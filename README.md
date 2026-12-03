@@ -1,6 +1,6 @@
 # SGRA — Proyecto Fin de Curso, Aplicaciones Distribuidas
 
-**Estado:** E1 en integración: esqueleto funcional implementado y probado localmente; pendientes verificación desde clon limpio e integración final del informe
+**Estado:** E2 en curso. E1 dejó un informe integrado, un video de presentación y un esqueleto funcional de dos servicios con pruebas de integración registradas.
 
 **Proyecto:** Sistema de Gestión de Refuerzo Académico (SGRA).  
 **Equipo:** Lombeida Escaleras Bryan Humberto; Coronel Gomez Khriz Alexander; Zambrano Parraga Luis Mario; Toaquiza Zambrano Belinda Betzabeth.
@@ -19,7 +19,7 @@
 **Repositorio:** https://github.com/Yukisan-uwo/PFC-SGRA
 
 **Carátula para el SGA:** [PDF de una página](docs/caratula-e1.pdf). Comparte datos y diseño con la portada del informe mediante `docs/datos-portada.tex` y `docs/portada.tex`. Para regenerarla desde `docs/`, ejecutar `pdflatex -interaction=nonstopmode -halt-on-error caratula-e1.tex`.
-**Link del video: ** https://youtu.be/m74iTQC4bY4  
+
 ## Estructura
 
 - `docs/main.tex`: portada, preámbulo, configuración y enlaces a las secciones.
@@ -43,7 +43,7 @@ pdflatex -interaction=nonstopmode -halt-on-error main.tex
 pdflatex -interaction=nonstopmode -halt-on-error main.tex
 ```
 
-Al finalizar se genera `docs/main.pdf`. Ese PDF compilado se versionará con la entrega E1, después de completar y validar el contenido. En Overleaf, seleccionar `docs/main.tex` como archivo principal y usar pdfLaTeX/Biber.
+Al finalizar se genera `docs/main.pdf`. El [informe compilado de E1](docs/main.pdf) está versionado. En Overleaf, seleccionar `docs/main.tex` como archivo principal y usar pdfLaTeX/Biber.
 
 ## Ejecución del esqueleto
 
@@ -51,15 +51,15 @@ Al finalizar se genera `docs/main.pdf`. Ese PDF compilado se versionará con la 
 
 Para la Entrega 1 (E1) se implementaron dos servicios independientes que se comunican mediante REST/HTTP con intercambio de datos JSON.
 
-- `servicio-academico`: receptor que devuelve una asignatura sintética. Escucha en `127.0.0.1:8082`.
-- `servicio-refuerzos`: emisor que recibe una consulta y solicita la información al servicio académico. Escucha en `127.0.0.1:8081`.
+- [`servicio-academico`](src/servicio-academico/): receptor que devuelve una asignatura sintética mediante `GET /api/asignaturas/{id}` en `127.0.0.1:8082`.
+- [`servicio-refuerzos`](src/servicio-refuerzos/): emisor que atiende `GET /api/demo/asignaturas/{id}` en `127.0.0.1:8081` y consulta al servicio académico mediante `RestClient`.
 
 Esta implementación demuestra la comunicación entre procesos y el manejo de errores. No incluye base de datos, autenticación ni funcionalidades completas del SGRA.
 
 ### Requisitos para ejecutar
 
-- Java JDK 21.
-- Conexión a Internet para descargar las dependencias de Maven durante la primera ejecución.
+- Java JDK 21. Comprobar la versión con `java -version` y, si `JAVA_HOME` está definido, apuntarlo al mismo JDK.
+- Conexión a Internet durante el primer arranque si Maven Wrapper o las dependencias aún no están en caché.
 - PowerShell en Windows, o una terminal compatible con Maven Wrapper en otro sistema operativo.
 
 En Windows, clona el repositorio en una carpeta con una ruta corta. Un destino con muchos niveles puede superar el límite de longitud al extraer algunos PDF de referencia.
@@ -93,7 +93,7 @@ El emisor consulta al receptor mediante la dirección
 Esta dirección está definida en
 `ConsultaAsignaturaController.java`.
 
-No se requieren credenciales, variables de entorno ni conexiones a bases de datos para la demostración.
+La demostración utiliza la configuración local incluida en cada servicio. Puede ejecutarse sin credenciales, variables de configuración de la aplicación ni conexión a una base de datos.
 
 ### Iniciar el servicio académico
 
@@ -138,7 +138,7 @@ El estado HTTP esperado es `200 OK`.
 
 ### Comprobar errores
 
-**Identificador inválido:**
+**Identificador inválido:** `0` y los valores no numéricos producen HTTP 400.
 
 ```powershell
 curl.exe -i http://127.0.0.1:8081/api/demo/asignaturas/0
@@ -192,14 +192,28 @@ Las capturas auténticas se encuentran en
 - [Evidencia 3: consulta entre servicios](evidencias/Implementacion/09-integracion-consulta-entre-servicios.png).
 - [Registro completo de la integración](evidencias/Implementacion/README-integracion.md).
 
-Las pruebas fueron realizadas localmente mediante PowerShell y `curl.exe`. La reproducción desde un clon limpio por otro integrante sigue pendiente de verificación.
+El registro conserva las pruebas de E1 con PowerShell y `curl.exe`, incluidas las tres capturas, las pruebas complementarias del emisor y una reproducción técnica asistida desde un clon limpio. El responsable de calidad documentó una [reproducción independiente durante E2](evidencias/E2/verificacion-inicial/), vinculada a la [issue #100](https://github.com/Yukisan-uwo/PFC-SGRA/issues/100).
+
+**Comprobación de E2 (2 de diciembre de 2026).** Para la [issue #99](https://github.com/Yukisan-uwo/PFC-SGRA/issues/99), se iniciaron los dos servicios de la revisión `d117830` con JDK 21 y sus Maven Wrapper mediante `spring-boot:run`. Se verificó HTTP 200 en las consultas directa e indirecta, HTTP 400 para `0` y `abc`, HTTP 404 para `2`, HTTP 503 al detener el receptor y HTTP 200 tras reiniciar solo el receptor. La comprobación cubrió el esqueleto de E1 durante su revisión para E2.
+
+### Base reutilizable y adaptaciones para E2
+
+Se pueden reutilizar los dos proyectos Maven, el recorrido de consulta REST, la validación de identificadores y el tratamiento de errores como base de comprobación. El catálogo y el nombre de asignatura que valida el emisor son datos sintéticos de la demostración.
+
+| Aspecto | Estado del esqueleto de E1 y adaptación para E2 |
+|---|---|
+| Persistencia | El catálogo está codificado en el receptor. El recorrido que se acuerde para E2 requiere persistencia y configuración de acceso a datos. |
+| Autenticación y autorización | Los controladores son de acceso local sin credenciales ni verificación de identidad. E2 debe aplicar el acuerdo de seguridad al recorrido. |
+| Configuración externa | Los puertos y la interfaz se configuran con Spring Boot. La URL del receptor y los tiempos de espera están en el controlador y requieren parametrización. |
+| Comunicación entre contenedores | Los servicios escuchan en `127.0.0.1` y el emisor usa esa misma dirección para el receptor. En contenedores separados, cada instancia tiene su propia interfaz de bucle local. Hay que adaptar la interfaz de escucha y resolver el destino por el nombre del servicio en la red interna. |
+| API Gateway | El cliente de E1 accede directamente a refuerzos. En E2 deben definirse las rutas públicas y de servicio interno y comprobar el recorrido a través del Gateway. |
 
 **Versiones por alcance:** la base inicialmente prevista para la API completa del SGRA contemplaba Spring Boot 4.0.3. Los dos servicios implementados para E1, [académico](src/servicio-academico/pom.xml) y [refuerzos](src/servicio-refuerzos/pom.xml), utilizan Spring Boot 4.0.10, Java 21 y Maven. Véase [ADR-000](docs/adr/ADR-000-alcance-reutilizacion-tecnologias.md#tecnologías).
 
 ## GitHub Projects y video
 
 - **Tablero de tareas E1/E2:** [PFC-SGRA | Aplicaciones Distribuidas](https://github.com/users/Yukisan-uwo/projects/1/views/6). El estado de las tareas debe verificarse en el tablero antes de la entrega.
-- **Video de presentación (5–7 minutos):** pendiente de grabación y enlace.
+- **Video de presentación de E1:** [ver el video grupal](https://youtu.be/m74iTQC4bY4).
 - **Repositorio de E1:** https://github.com/Yukisan-uwo/PFC-SGRA. El equipo debe confirmar que esta será la URL única utilizada en las cuatro entregas.
 
 ## Código SGRA preexistente (referencia; repositorios aún no definitivos)
@@ -211,6 +225,6 @@ Los repositorios anteriores contienen la base funcional de referencia y todavía
 
 ## Evidencia y autoría
 
-El inventario del levantamiento anterior está en [evidencias/levantamiento/README.md](evidencias/levantamiento/README.md). Relaciona los audios, los consentimientos firmados, las transcripciones y una fotografía de validación. El informe incorpora un anexo de evidencias con sus fuentes y las comprobaciones pendientes del issue #8.
+El inventario del levantamiento anterior está en [evidencias/levantamiento/README.md](evidencias/levantamiento/README.md). Relaciona los audios, los consentimientos firmados, las transcripciones y una fotografía de validación. El informe incorpora el anexo de evidencias y sus fuentes, vinculados a la [issue #8](https://github.com/Yukisan-uwo/PFC-SGRA/issues/8).
 
 Cada integrante debe tener al menos 4 commits significativos propios e issues asignados/cerrados; el historial debe abarcar al menos 4 días diferentes. Registrar únicamente entrevistas, capturas, pruebas, reuniones, medidas y resultados reales. Los entregables previos FORM-AC-01, FORM-TL-02 y FORM-IC-01 son requisitos para presentar E1.

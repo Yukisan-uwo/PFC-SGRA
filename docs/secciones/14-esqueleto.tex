@@ -14,7 +14,7 @@ El código fuente se encuentra en el directorio \texttt{src/} del repositorio pr
     \item \textbf{Servicio de refuerzos:} \texttt{src/servicio-refuerzos/}. Actúa como emisor y consulta al servicio académico para obtener la asignatura solicitada.
 \end{itemize}
 
-Cada proyecto contiene su archivo \texttt{pom.xml}, el código Java bajo \texttt{src/main/java/}, la configuración \texttt{application.properties} y los archivos de Maven Wrapper necesarios para su ejecución sin instalar Maven globalmente.
+Cada proyecto declara Spring Web MVC en su archivo \texttt{pom.xml}. Incluye el código Java bajo \texttt{src/main/java/}, la configuración \texttt{application.properties} bajo \texttt{src/main/resources/} y los archivos de Maven Wrapper para ejecutarse sin instalar Maven globalmente.
 
 Las evidencias de implementación y las capturas de las pruebas se conservan en \nolinkurl{evidencias/Implementacion/}. Las instrucciones de ejecución se documentaron en el archivo \texttt{README.md} principal.
 
@@ -38,7 +38,7 @@ El cliente HTTP del emisor tiene configurados tiempos de espera de un segundo pa
 
 \subsubsection{Comportamiento verificado}
 
-Las pruebas manuales se realizaron con ambos servicios ejecutándose en terminales independientes y utilizando \texttt{curl.exe} desde PowerShell.
+Las pruebas manuales de E1 se realizaron con los servicios ejecutándose en terminales independientes y utilizando \texttt{curl.exe} desde PowerShell.
 
 La Tabla~\ref{tab:pruebas-esqueleto} resume los escenarios comprobados.
 
@@ -116,9 +116,17 @@ La configuración de los puertos se encuentra en los archivos \texttt{applicatio
 
 El procedimiento completo, los comandos adicionales y los resultados esperados están documentados en el archivo \texttt{README.md} del repositorio.
 
-La reproducción independiente desde un clon limpio se realizó
-durante E2, cuyos resultados se presentan en la subsección
-de verificación del esqueleto.
+El registro histórico de E1 incluye una reproducción técnica asistida desde un clon limpio. La verificación independiente durante E2 se describe más adelante.
+
+Para revisar la documentación en la issue 99, el 2 de diciembre de 2026 se ejecutaron los dos servicios de la revisión \texttt{d117830} con JDK 21 y Maven Wrapper. Se confirmó HTTP 200 en las consultas directa e indirecta, HTTP 400 para \texttt{0} y \texttt{abc}, HTTP 404 para \texttt{2}, HTTP 503 con el receptor detenido y HTTP 200 tras reiniciar solo el receptor.
+
+\subsection{Componentes reutilizables y adaptaciones para E2}
+
+Los proyectos Maven, el recorrido REST de consulta, la validación de identificadores y las respuestas de error sirven como base para comprobar la integración. El receptor usa un catálogo sintético y el emisor comprueba un nombre fijo de asignatura, por lo que ambos deberán adaptarse al contrato y a los datos del recorrido que acuerde el equipo.
+
+El catálogo codificado requiere una capa de persistencia. El acceso directo a las rutas locales deberá incorporar las reglas de autenticación y autorización acordadas. Spring Boot permite configurar el puerto y la interfaz de escucha. La URL del receptor y los tiempos de espera, definidos en el controlador, requieren configuración externa.
+
+En contenedores separados, la dirección \texttt{127.0.0.1} identifica al propio contenedor. Será necesario adaptar la interfaz de escucha y configurar el destino por nombre de servicio dentro de la red interna. El API Gateway deberá exponer las rutas públicas que se acuerden y permitir comprobar el recorrido sin acceso directo del cliente a los servicios internos.
 
 \subsection{Capturas y video de E1}
 
@@ -191,9 +199,7 @@ Se conservaron también capturas complementarias del error HTTP 503 cuando el re
 El registro completo de evidencias se encuentra en
 \url{https://github.com/Yukisan-uwo/PFC-SGRA/tree/main/evidencias/Implementacion}.
 
-El video de presentación correspondiente a E1 se encuentra
-publicado y su enlace está disponible en el README principal
-del repositorio.
+El \href{https://youtu.be/m74iTQC4bY4}{video grupal de presentación de E1} está enlazado también desde el README principal.
 
 \subsection{Verificación independiente del esqueleto durante E2}
 
