@@ -1292,15 +1292,15 @@ Redacté 8.1 distinguiendo explícitamente lo conservado y lo precisado, y enlac
 
 ### Problemas y comportamientos observados
 
-Aspectos que puedes explicar con tus propias palabras:
-
 - La planificación preliminar no contemplaba suficientemente las correcciones de E1 ni el levantamiento actual.
 - Algunas actividades necesitaban agruparse para evitar una división excesiva del trabajo.
 - Era necesario establecer actividades individuales que pudieran iniciarse sin depender de la aprobación de la nueva arquitectura.
 
 ### Solución y recuperación
 
-Explicar cómo reorganizaste los issues principales y subissues, delimitaste las responsabilidades individuales y estableciste las dependencias entre actividades, manteniendo la correspondencia con los dieciséis entregables de la rúbrica.
+Reorganicé los issues principales y sus subissues agrupando las actividades relacionadas con un mismo entregable. Ajusté la distribución de responsabilidades de acuerdo con los roles de cada integrante, procurando mantener un reparto equilibrado del trabajo.
+
+Incorporé un bloque específico para el levantamiento actual y distribuí las revisiones iniciales de E1 entre los responsables de arquitectura, desarrollo y calidad. Establecí fechas objetivo y dependencias considerando el orden de ejecución de las actividades y el plazo disponible para la integración y revisión final.
 
 ### Resultados obtenidos
 
@@ -1360,3 +1360,52 @@ Se comprobó mediante Maven Wrapper que el JDK utilizado correspondía a Java 21
 ### Tiempo dedicado
 
 2 horas.
+
+## 2 de diciembre de 2026 — Organización de la estructura documental y convenciones de colaboración de E2 (issues #93 y #94)
+
+**Integrante participante:** TOAQUIZA ZAMBRANO BELINDA BETZABETH.
+
+### Actividades realizadas
+
+- Revisión de la estructura LaTeX de E1, los avances recientes del equipo y los entregables solicitados en la rúbrica de E2.
+- Reorganización del archivo `docs/main.tex` para incorporar los nuevos apartados del documento acumulativo, conservando las secciones y evidencias históricas.
+- Creación de las plantillas correspondientes al registro de cambios, API Gateway, contrato REST, seguridad, contenerización, resiliencia y matriz de trazabilidad.
+- Organización de archivos independientes dentro de `docs/secciones/e2/` para distribuir los contenidos compartidos entre sus respectivos autores.
+- Incorporación de los anexos destinados al levantamiento actual y a las evidencias de diseño y ejecución de E2.
+- Actualización de `13-plan.tex` con la planificación de E2, la distribución de responsabilidades documentales, la organización de archivos compartidos y los criterios de verificación de la entrega.
+- Preparación de los apartados destinados a las convenciones de colaboración, control de versiones, autoría y protección de evidencias.
+- Publicación de la estructura documental y del PDF actualizado en el repositorio.
+
+### Problemas y comportamientos observados
+
+La estructura de E1 no contemplaba todos los apartados solicitados en E2. Además, varias secciones requerían aportes de diferentes integrantes, lo que podía generar conflictos durante la integración de los archivos LaTeX.
+
+### Solución y recuperación
+
+Se conservaron los nombres de los archivos existentes y se incorporaron nuevas secciones con el prefijo `e2-`. Los apartados compartidos se dividieron en archivos independientes por autor y se integraron mediante la estructura del documento principal.
+
+Se centralizó en el apartado de planificación la distribución de archivos y sus responsables para facilitar la coordinación del equipo.
+
+### Resultados obtenidos
+
+- Estructura documental acumulativa preparada para los dieciséis entregables de E2.
+- Archivos individuales organizados según las responsabilidades de cada integrante.
+- Secciones históricas de E1 conservadas.
+- Distribución documental y responsabilidades sobre archivos compartidos incorporadas al informe.
+- Criterios de integración y verificación de E2 documentados.
+- Cambios publicados en GitHub y cierre de los issues #93 y #94.
+- Queda pendiente completar y acordar las convenciones de colaboración y autoría señaladas en el apartado de planificación.
+
+### Evidencias
+
+- **Issues:** [#93 — Preparar la estructura del documento LaTeX acumulativo](https://github.com/Yukisan-uwo/PFC-SGRA/issues/93) y [#94 — Establecer las convenciones de colaboración y autoría](https://github.com/Yukisan-uwo/PFC-SGRA/issues/94).
+- **Commit:** [a617022 — Organice la estructura documental y las convenciones de E2](https://github.com/Yukisan-uwo/PFC-SGRA/commit/a6170227b2a93a6391e81cbe64086e00cb625a5f).
+- **Archivos principales:** `docs/main.tex`, `docs/secciones/`, `docs/secciones/e2/` y `docs/main.pdf`.
+
+### Asistencia de IA
+
+ChatGPT (GPT-6.2) como apoyo para la organización documental y la propuesta de estructuras y plantillas LaTeX.
+
+### Tiempo dedicado
+
+1 hora.
