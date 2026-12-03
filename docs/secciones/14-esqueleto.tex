@@ -116,9 +116,11 @@ La configuración de los puertos se encuentra en los archivos \texttt{applicatio
 
 El procedimiento completo, los comandos adicionales y los resultados esperados están documentados en el archivo \texttt{README.md} del repositorio.
 
-Las instrucciones se utilizaron en las pruebas locales registradas. La reproducción independiente desde un clon limpio por otro integrante permanece pendiente de verificación.
+La reproducción independiente desde un clon limpio se realizó
+durante E2, cuyos resultados se presentan en la subsección
+de verificación del esqueleto.
 
-\subsection{Capturas y video}
+\subsection{Capturas y video de E1}
 
 Como evidencia de la implementación se conservaron capturas originales obtenidas durante la ejecución local del 21 de noviembre de 2026.
 
@@ -189,4 +191,81 @@ Se conservaron también capturas complementarias del error HTTP 503 cuando el re
 El registro completo de evidencias se encuentra en
 \url{https://github.com/Yukisan-uwo/PFC-SGRA/tree/main/evidencias/Implementacion}.
 
-El video grupal de presentación, de cinco a siete minutos, es un entregable pendiente de grabación y publicación. Su enlace deberá incorporarse al README principal antes del cierre de E1.
+El video de presentación correspondiente a E1 se encuentra
+publicado y su enlace está disponible en el README principal
+del repositorio.
+
+\subsection{Verificación independiente del esqueleto durante E2}
+
+El 2 de diciembre de 2026 se realizó una nueva comprobación del esqueleto funcional para atender la observación del docente sobre su reproducibilidad. Se clonó el repositorio en un directorio distinto al utilizado durante el desarrollo y se verificó que la revisión \texttt{d117830} no presentara modificaciones locales.
+
+Las pruebas se realizaron en Windows 11 mediante PowerShell, utilizando Maven 3.10.1 y Spring Boot 4.0.10. Aunque el comando \texttt{java -version} mostró la versión 25.0.1, se comprobó que Maven Wrapper y ambos servicios utilizaron Java 21.0.9, de acuerdo con la versión requerida por el proyecto.
+
+\begin{center}
+\IfFileExists{evidencias/E2/verificacion-inicial/01-clon-limpio-entorno.png}{
+    \includegraphics[width=0.85\linewidth]
+    {evidencias/E2/verificacion-inicial/01-clon-limpio-entorno.png}
+}{
+    \includegraphics[width=0.85\linewidth]
+    {../evidencias/E2/verificacion-inicial/01-clon-limpio-entorno.png}
+}
+\captionof{figure}{Clonación del repositorio y comprobación del entorno.}
+\label{fig:e2-clon-limpio}
+\end{center}
+
+Una vez comprobado el entorno, se iniciaron los servicios académico y de refuerzos en los puertos 8082 y 8081, respectivamente, siguiendo las instrucciones del README. Se realizaron consultas directas al servicio académico y consultas a través del servicio de refuerzos. También se probaron identificadores inválidos, recursos inexistentes y la indisponibilidad temporal del servicio académico.
+
+\begin{table}[htbp]
+\centering
+\caption{Resultados de la verificación independiente de E1}
+\label{tab:verificacion-e1-e2}
+\small
+\begin{tabularx}{\textwidth}{@{}Xccc@{}}
+\toprule
+\textbf{Escenario} &
+\textbf{Esperado} &
+\textbf{Obtenido} &
+\textbf{Estado} \\
+\midrule
+Consulta directa & 200 & 200 & Conforme \\
+Consulta mediante refuerzos & 200 & 200 & Conforme \\
+Identificador 0 & 400 & 400 & Conforme \\
+Identificador abc & 400 & 400 & Conforme \\
+Asignatura inexistente & 404 & 404 & Conforme \\
+Dependencia detenida & 503 & 503 & Conforme \\
+Recuperación & 200 & 200 & Conforme \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Los siete escenarios presentados en la Tabla~\ref{tab:verificacion-e1-e2} coincidieron con los resultados esperados. Al detener el servicio académico, el servicio de refuerzos respondió con HTTP 503, informando que su dependencia no estaba disponible. Después de reiniciar el servicio académico, la consulta volvió a responder correctamente con HTTP 200.
+
+\subsubsection{Limitaciones identificadas}
+
+Durante la revisión no se encontraron errores que impidieran reproducir el funcionamiento del esqueleto. Sin embargo, se identificaron aspectos que deberán atenderse para adaptar los servicios a la arquitectura de E2:
+
+\begin{itemize}
+    \item Los servicios escuchan únicamente en la dirección
+    local \texttt{127.0.0.1}.
+
+    \item La dirección del servicio académico está definida
+    directamente en el código del servicio de refuerzos.
+
+    \item Los datos utilizados son sintéticos y no cuentan
+    con persistencia en una base de datos.
+
+    \item Las solicitudes no requieren autenticación y todavía
+    no se dispone de un API Gateway.
+
+    \item La comunicación cuenta con tiempos de espera definidos,
+    pero no incorpora reintentos ni un mecanismo de disyuntor
+    (\textit{circuit breaker}).
+\end{itemize}
+
+Estas limitaciones corresponden al alcance inicial de E1 y no impidieron la ejecución de las pruebas. Su revisión permite identificar los cambios necesarios para la contenerización, seguridad y resiliencia previstas en E2.
+
+La comprobación actual fue ejecutada personalmente por el responsable de calidad, de manera independiente de las verificaciones asistidas registradas durante E1.
+
+Las capturas y el registro técnico de las pruebas se
+encuentran disponibles en
+\url{https://github.com/Yukisan-uwo/PFC-SGRA/tree/main/evidencias/E2/verificacion-inicial}.
