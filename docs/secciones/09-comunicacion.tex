@@ -114,3 +114,6 @@ Los CSV de intentos y lotes, los metadatos del equipo y los resúmenes están di
 
 \subsection{Comprobación y cierre}
 El esqueleto implementa ambos servicios con Spring Boot 4.0.10, Java 21 y Maven. Las pruebas de integración locales verificaron la consulta correcta (\texttt{200}), el ID inválido (\texttt{400}), la asignatura inexistente (\texttt{404}), el receptor detenido (\texttt{503}) y la recuperación posterior (\texttt{200}), sin reintentos automáticos. La reproducción técnica asistida desde un clon limpio está registrada en las evidencias de integración; queda por confirmar su reproducción por un segundo integrante. Los resultados de PE-U1 fundamentan la comparación con los límites descritos, y las pruebas del esqueleto respaldan la consulta HTTP implementada.
+
+\subsection{Comunicación asincrónica de E2}
+\pendiente{Bryan: documentar el modelo de comunicación asincrónica y mensajería, de acuerdo con las decisiones verificadas del equipo.}
