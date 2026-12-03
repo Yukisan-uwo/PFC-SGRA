@@ -42,8 +42,8 @@ No se muestra un cambio como guardado si el resultado es incierto. Al recuperar 
 Programación y reservas &
 PostgreSQL. El docente asignado programa o reprograma; el gestor resuelve la reserva presencial. &
 Sin verificar el intervalo y guardar el cambio, no se confirma el horario ni el espacio. &
-\textbf{P:} no reservar desde una copia aislada sin disponibilidad verificable.
-\textbf{E:} verificar la ocupación vigente, incluso si hay que esperar, para evitar dobles reservas. \\
+\textbf{P:} no confirmar reservas desde una réplica aislada cuando no sea posible garantizar la disponibilidad del horario o espacio.
+\textbf{E:} priorizar la consistencia de la información sobre la latencia. La prevención de reservas simultáneas requiere adicionalmente transacciones y mecanismos de control de concurrencia.  \\
 
 Participación y asistencia &
 PostgreSQL. Cada participante responde por sí mismo; el docente asignado registra la asistencia. &
@@ -54,8 +54,8 @@ Sin confirmar el guardado, no se da por registrada la asistencia ni se interpret
 Recursos, observaciones y cierre &
 Archivos en Azure Blob Storage; vínculos, observaciones y cierre en PostgreSQL. El docente registra y publica. &
 Si falla el almacenamiento de archivos, no se anuncia el adjunto como disponible. La sesión puede cerrarse sin él si cumple las condiciones de cierre. &
-\textbf{P:} no publicar sin verificar el archivo y su vínculo.
-\textbf{E:} esperar la confirmación antes de mostrarlo como disponible, para evitar enlaces que no se pueden usar. \\
+\textbf{P:} no confirmar modificaciones cuyo estado vigente no se pueda garantizar.
+\textbf{E:} priorizar informacion consistente para publicaciones y modificaciones. La coordinación entre los archivos y sus metadatos requiere mecanismos adicionales de verificación y recuperación ante fallos. \\
 
 Historial y reportes &
 Se generan a partir de registros confirmados en PostgreSQL. Los usuarios autorizados los consultan; no los editan directamente. &
@@ -79,11 +79,11 @@ A partir de la matriz anterior, se establecen las siguientes prioridades de dise
 
     \item \textbf{Solicitudes y estados:} se prioriza la consistencia para evitar cambios contradictorios. Ante un resultado incierto, el usuario deberá consultar el estado antes de repetir una operación.
 
-    \item \textbf{Programación y reservas:} se prioriza la consistencia, aunque aumente el tiempo de respuesta. El docente no podrá confirmar horarios o espacios cuya disponibilidad no haya sido comprobada.
+    \item \textbf{Programación y reservas:} se prioriza la consistencia de los datos y la integridad de las operaciones concurrentes. De esa manera, el docente no podrá confirmar horarios o espacios cuya disponibilidad no pueda garantizarse.
 
     \item \textbf{Participación y asistencia:} se prioriza la consistencia para conservar registros válidos. Una asistencia no confirmada no deberá mostrarse como registrada ni interpretarse automáticamente como ausencia.
 
-    \item \textbf{Recursos y observaciones:} se prioriza la consistencia de los archivos y sus vínculos. Los usuarios no visualizarán un recurso como disponible hasta comprobar que fue almacenado correctamente.
+    \item \textbf{Recursos y observaciones:} se requiere coherencia entre los archivos almacenados y sus metadatos. Un recurso no deberá mostrarse como disponible hasta verificar su almacenamiento y publicación.
 
     \item \textbf{Historial y reportes informativos:} podría priorizarse la disponibilidad durante una partición y una menor latencia cuando la red funcione normalmente, siempre que existan copias adecuadas. El usuario podría consultar información anterior, identificada con su fecha de actualización. Esta posibilidad no se aplicará a decisiones operativas.
 \end{itemize}

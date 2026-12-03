@@ -1,4 +1,22 @@
 % Autor: Bryan Lombeida
 % Agregar una fila por cada modificación documentada.
 % Situación anterior & Evidencia & Cambio o justificación & ADR \\
-\pendiente{Bryan} & Pendiente de registro & Pendiente de registro & -- \\
+El informe mostraba las vistas C4 formales sin explicar cómo se llegó a ellas. &
+El docente solicitó explicar la evolución del bosquejo al C4 formal. &
+Se incorporaron los dos bosquejos y se precisó qué se conservó, qué se ajustó durante la formalización y cómo se distingue la arquitectura propuesta de la demostración de E1. &
+Cotejo con ADR-000, ADR-001 y ADR-002 \\
+
+El registro de alcance, tecnologías y datos críticos se identificaba como ADR-003. &
+La rúbrica de E2 reserva ADR-003 para la descomposición en servicios. &
+Se renumeró el registro de alcance a ADR-000 y se actualizaron las referencias del informe, del README y de los ADR-001 y ADR-002. &
+ADR-000 \\
+
+El análisis de reservas exigía verificar la ocupación vigente. &
+La verificación por sí sola no evita que dos solicitudes concurrentes intenten reservar el mismo horario o espacio. &
+Se precisó que no se confirma una reserva sin disponibilidad garantizada y que la prevención de reservas simultáneas requiere transacciones y control de concurrencia. &
+Ajuste\newline CAP/\allowbreak PACELC \\
+
+El análisis de recursos exigía verificar el archivo y su vínculo antes de publicarlo. &
+Los archivos se almacenan en Azure Blob Storage y sus vínculos y metadatos en PostgreSQL. &
+Se explicitó la necesidad de verificar la coherencia entre el archivo y sus metadatos, y de prever la recuperación ante fallos antes de mostrar un recurso como disponible. &
+Ajuste\newline CAP/\allowbreak PACELC \\

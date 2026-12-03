@@ -1360,3 +1360,45 @@ Se comprobó mediante Maven Wrapper que el JDK utilizado correspondía a Java 21
 ### Tiempo dedicado
 
 2 horas.
+
+## 2 de diciembre de 2026 — Integración de cambios de E2 y registro de cambios de Bryan (R02.1)
+
+**Integrante participante:** Bryan Lombeida.
+
+### Actividades realizadas
+
+- Actualicé el repositorio local con los cambios publicados en `origin/main` mediante integración fast-forward, desde `b768274` hasta `a617022`.
+- Revisé los apartados nuevos de E2: registro de cambios, API Gateway, OpenAPI, seguridad, contenerización, resiliencia, trazabilidad y los marcadores de los ADR-003, ADR-004 y ADR-005.
+- Comprobé que la sección de evolución del diseño conservara sus referencias y su numeración automática tras el reordenamiento del documento, y que el registro de alcance siguiera identificado como ADR-000.
+- Corregí la redacción de apertura de la sección de arquitectura, que había quedado como «durante la actividad diseño».
+- Registré en `docs/secciones/e2/cambios-bryan.tex` cuatro filas con la situación anterior, la observación o evidencia, el cambio realizado y el ADR o análisis que lo respalda.
+- Ajusté la columna de ADR de la tabla para que el texto del análisis CAP/PACELC no desbordara el margen.
+- Recompilé el informe con pdfLaTeX y Biber y revisé visualmente la tabla del registro de cambios.
+
+### Problemas y comportamientos observados
+
+Los cambios del equipo llegaron con marcadores pendientes asignados a varios integrantes y con una sección nueva al inicio del documento, lo que desplazó la numeración de arquitectura y de los ADR. En la tabla, el rótulo «Ajuste del análisis CAP/PACELC» excedía el ancho de la columna de ADR y provocaba un desbordamiento de 13 pt. La tabla general conserva además un desbordamiento mínimo previo de 1,85 pt en la alineación de columnas.
+
+### Solución y recuperación
+
+Verifiqué que la numeración desplazada no rompiera las referencias internas del informe ni los enlaces entre figuras. Sustituí el rótulo largo por un salto de línea explícito y un punto de corte después de la barra, de modo que el texto se distribuya en dos líneas sin invadir la columna vecina. El desbordamiento mínimo de la tabla no proviene de esta entrada y no afecta la lectura.
+
+### Resultados obtenidos
+
+- El registro de cambios incluye cuatro filas propias: la evolución del bosquejo al C4 formal, la renumeración del ADR de alcance, y las dos precisiones del análisis CAP/PACELC sobre reservas y recursos.
+- Las filas distinguen lo documentado de lo implementado y no atribuyen pruebas ni resultados que no se hayan ejecutado.
+- El informe recompilado tiene 87 páginas y no presenta errores de compilación ni referencias sin resolver.
+- Los marcadores pendientes de los demás integrantes se conservaron intactos.
+- Los cambios permanecen en el árbol de trabajo local, sin commit ni publicación.
+
+### Evidencias
+
+- **Archivos modificados:** `docs/secciones/e2/cambios-bryan.tex`, `docs/secciones/08-arquitectura.tex`, `docs/secciones/10-cap-pacelc.tex` y `docs/main.pdf`.
+- **Cambios integrados:** [commit a617022](https://github.com/Yukisan-uwo/PFC-SGRA/commit/a617022).
+- **Registro de cambios:** [e2/cambios-bryan.tex](docs/secciones/e2/cambios-bryan.tex) y [tabla del apartado 2](docs/secciones/e2-registro-cambios.tex).
+- **Rúbrica de referencia:** `Rubrica E2.md`, entregable 2.
+- **Verificación:** compilación con pdfLaTeX y Biber y revisión visual de la tabla en el PDF.
+
+### Tiempo dedicado
+
+1 hora.
