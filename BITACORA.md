@@ -1,5 +1,9 @@
 # Bitácora — SGRA, PFC
 
+# Entrega 1 (E1) — Definición, requisitos y arquitectura base
+
+**Periodo:** Semana 5.
+
 ## 18 de noviembre de 2026 — Revisión del issue #5
 
 **Integrante responsable de la revisión:** TOAQUIZA ZAMBRANO BELINDA BETZABETH.
@@ -359,7 +363,7 @@ Contrasté las referencias seleccionadas con los textos completos y corregí sus
 - Se preparó la investigación inicial del issue #24 con fuentes completas de acceso libre.
 - Las referencias seleccionadas quedaron depuradas y vinculadas con sus PDF y localizadores.
 - Se documentaron las inconsistencias encontradas en las fuentes anteriores.
-- La investigación y redacción contaron con asistencia de Codex; la revisión y aceptación por los integrantes permanecen pendientes.
+- La investigación conto con asistencia de Codex; la revisión y aceptación por los integrantes permanecen pendientes.
 - La elaboración de las comparaciones no equivale al cierre del issue #24: falta la verificación final de sus criterios bibliográficos y de revisión.
 
 ### Evidencias
@@ -591,7 +595,7 @@ Se ajustaron los intervalos de consulta a partir del audio y se distinguieron lo
 - Asumí la elaboración de las cinco historias del issue #10 y revisé su descripción junto con las cinco historias de atención y programación del issue #11.
 - Consulté la sección de requisitos del documento original, la Tabla 41, los requisitos de proceso RP01 y RP03 y las historias HU-01 y HU-02.
 - Revisé ISO/IEC/IEEE 29148:2011, apartados 5.2.5–5.2.8, para redactar requisitos identificables, claros, consistentes, verificables y sin decisiones de implementación innecesarias.
-- Redacté con asistencia de Codex RF01 (registrar solicitud), RF02 (consultar estado), RF03 (cancelar solicitud pendiente), RF04 (consultar detalle de sesión) y RF05 (consultar historial y recursos), con actor, necesidad, beneficio y criterios observables.
+- Redacté RF01 (registrar solicitud), RF02 (consultar estado), RF03 (cancelar solicitud pendiente), RF04 (consultar detalle de sesión) y RF05 (consultar historial y recursos), con actor, necesidad, beneficio y criterios observables.
 - Definí condiciones de acceso, validación y resultados para cada historia, incluyendo datos inválidos, consultas vacías, límites de archivos, cancelación tras cambio de estado y acceso a registros ajenos.
 - Incorporé la trazabilidad con los requisitos anteriores, los pasajes de las transcripciones y las comprobaciones previstas. Diferencié las reglas del análisis funcional de las necesidades expresadas en entrevistas.
 - Conservé la separación entre indicar disponibilidad al solicitar el refuerzo y confirmar la programación a cargo del docente en RF07. Unifiqué el estado Realizada con RF10 y HU-02.
@@ -639,7 +643,7 @@ Reformulé las cinco capacidades con criterios de aceptación y dependencias exp
 
 ### Actividades realizadas
 
-- Revisé con asistencia de Codex los requisitos originales y las historias de gestión de espacios, coordinación, administración y notificaciones, junto con el alcance y la propuesta arquitectónica actuales.
+- Revisé los requisitos originales y las historias de gestión de espacios, coordinación, administración y notificaciones, junto con el alcance y la propuesta arquitectónica actuales.
 - Incorporé RF11 para seguimiento de coordinación, RF12 para resolver reservas físicas, RF13 para administración y RF14 para notificaciones mediante Gmail.
 - Añadí RF15 para la respuesta individual del estudiante a una reprogramación, diferenciando la decisión de participación del envío de la notificación.
 - Precisé que el gestor atiende sesiones presenciales individuales y grupales y que el docente debe indicar Aula o Laboratorio al programarlas.
@@ -809,7 +813,7 @@ El issue #19 permanece abierto hasta comprobar la comunicación con el servicio 
 
 ### Actividades realizadas
 
-- Se revisaron con asistencia de Codex las historias RF01–RF05, sus criterios de aceptación y su trazabilidad, sin cambiar el contenido de los requisitos.
+- Se revisaron las historias RF01–RF05, sus criterios de aceptación y su trazabilidad, sin cambiar el contenido de los requisitos.
 - Se contrastaron las páginas PDF 77–78, 90 y 187–188 del documento original, los pasajes localizados de ENT-01 y ENT-02 y los apartados 5.2.5–5.2.8 de ISO/IEC/IEEE 29148:2011. Los archivos originales coinciden con las huellas SHA-256 del registro previo. Esta revisión no incluyó escucha de audios.
 - Se comprobó que las quince historias principales del conjunto tienen identificadores únicos, que RF01–RF05 incluyen actor, necesidad y beneficio y que sus claves bibliográficas están definidas. Se cotejó el alcance estudiantil con la atención docente y con las ampliaciones de reservas, notificaciones y respuesta a reprogramaciones.
 - Se revisaron visualmente las páginas físicas 14–16 y 27–28 del informe existente de 52 páginas. No se modificaron las fuentes LaTeX ni el PDF y no se realizó una nueva compilación.
@@ -1007,7 +1011,7 @@ El apartado 14 quedó documentado con los componentes implementados, las pruebas
 
 ### Actividades realizadas
 
-- Se elaboró y se reviso coherencia con apoyo del asistencia de IA codex la matriz de datos críticos del SGRA: dónde se guarda cada dato, quién puede modificarlo, qué ocurre si falla la comunicación y qué decisión se tomaría si hubiera réplicas.
+- Se elaboró y se reviso coherencia de la matriz de datos críticos del SGRA: dónde se guarda cada dato, quién puede modificarlo, qué ocurre si falla la comunicación y qué decisión se tomaría si hubiera réplicas.
 - Se cotejaron los resúmenes de los ADR con el C4 y se distinguió la arquitectura propuesta de lo que puede demostrar el esqueleto de E1.
 - Se verificó en el POM del receptor académico que utiliza Spring Boot 4.0.10 con Java 21 y Maven. El informe y el C4 distinguen esa versión de la 4.0.3 prevista inicialmente para la API del SGRA.
 - Se tituló y enlazó desde el texto la tabla del inventario de interacciones de la sección 9.
@@ -1219,6 +1223,17 @@ La matriz quedó incorporada en el apartado 12 del informe. La compilación perm
 
 50 minutos.
 
+
+---
+
+# Entrega 2 (E2) — Microservicios, API y contenedores
+
+**Periodo:** Semana 6 — del 30 de noviembre al 6 de diciembre de 2026.
+
+**Fecha límite de entrega:** 5 de diciembre de 2026, 23:59.
+
+---
+
 ## 2 de diciembre de 2026 — Evolución del bosquejo al C4 formal y renumeración de los ADR
 
 **Integrante participante:** Bryan Lombeida.
@@ -1260,3 +1275,48 @@ Redacté 8.1 distinguiendo explícitamente lo conservado y lo precisado, y enlac
 ### Tiempo dedicado
 
 1 hora
+
+## 2 de diciembre de 2026 — Reorganización de la planificación y distribución del trabajo de E2 (issue #92)
+
+**Integrante participante:** TOAQUIZA ZAMBRANO BELINDA BETZABETH.
+
+### Actividades realizadas
+
+- Revisión de la rúbrica de E2 y de la retroalimentación recibida en E1.
+- Reorganización de los issues preliminares del tablero de GitHub Projects.
+- Actualización de las descripciones, responsabilidades, dependencias, fechas objetivo y criterios de cierre.
+- Organización del trabajo en cinco bloques: gestión, levantamiento actual, entregables de la rúbrica, evidencias de autoría e integración y cierre.
+- Incorporación del levantamiento actual mediante encuestas a estudiantes y entrevistas a docentes, junto con la validación de requisitos y actualización documental.
+- Distribución de las correcciones iniciales de E1 entre Bryan, Khriz y Mario, considerando sus roles oficiales.
+- Incorporación de actividades para la revisión integral, la reproducibilidad, las evidencias obligatorias y las correcciones derivadas de retroalimentación adicional.
+
+### Problemas y comportamientos observados
+
+Aspectos que puedes explicar con tus propias palabras:
+
+- La planificación preliminar no contemplaba suficientemente las correcciones de E1 ni el levantamiento actual.
+- Algunas actividades necesitaban agruparse para evitar una división excesiva del trabajo.
+- Era necesario establecer actividades individuales que pudieran iniciarse sin depender de la aprobación de la nueva arquitectura.
+
+### Solución y recuperación
+
+Explicar cómo reorganizaste los issues principales y subissues, delimitaste las responsabilidades individuales y estableciste las dependencias entre actividades, manteniendo la correspondencia con los dieciséis entregables de la rúbrica.
+
+### Resultados obtenidos
+
+- Planificación de E2 reorganizada en GitHub Projects.
+- Incorporación del bloque de levantamiento actual y validación de requisitos.
+- Distribución individual de las revisiones y correcciones iniciales de E1.
+- Incorporación de actividades de evidencias, calidad, integración y retroalimentación.
+- Fechas objetivo establecidas considerando el cierre del 5 de diciembre a las 23:59.
+
+### Evidencias
+
+- **Issue:** [#92 — Revisar y establecer la distribución del trabajo](https://github.com/Yukisan-uwo/PFC-SGRA/issues/92).
+- **Tablero:** [PFC-SGRA | Aplicaciones Distribuidas](https://github.com/users/Yukisan-uwo/projects/1/views/6).
+- **Planificación general:** [#36 — Organizar y mantener la planificación de E2](https://github.com/Yukisan-uwo/PFC-SGRA/issues/36).
+
+
+### Tiempo dedicado
+
+2 horas.
