@@ -1,6 +1,29 @@
 \begin{landscape}
 \setstretch{1.15}
 \section{Arquitectura base: modelo C4}
+\subsection{Evolución del diseño arquitectónico}
+Los bosquejos preliminares permitieron identificar los actores del sistema, sus límites, los principales contenedores y las relaciones con sistemas externos. Se elaboraron durante la actividad diseño y después se contrastaron con las decisiones arquitectónicas registradas en ADR-000, ADR-001 y ADR-002, y con el inventario de comunicaciones del informe. Las Figuras~\ref{fig:c4-contexto-preliminar} y~\ref{fig:c4-contenedores-preliminar} conservan el punto de partida, mientras que las Figuras~\ref{fig:c4-contexto} y~\ref{fig:c4-contenedores} presentan las vistas formales que se incorporan en esta entrega. Los refinamientos aplicados distinguen la arquitectura propuesta del esqueleto funcional implementado y mantienen la coherencia con las decisiones arquitectónicas documentadas.
+
+\subsubsection{Bosquejo preliminar de contexto}
+El bosquejo de la Figura~\ref{fig:c4-contexto-preliminar} ya representaba al SGRA como límite del sistema, a los cinco perfiles institucionales y la consulta de información académica al SGA externo. Durante la formalización se precisaron las responsabilidades de cada perfil, se delimitó la función de seguimiento de coordinación académica y se representó la consulta al SGA simulado mediante una API. También se hicieron visibles al nivel de contexto las dependencias externas que el boceto mostraba en la vista de contenedores: SMTP para notificaciones, Azure Blob Storage para los recursos de las sesiones y Groq como apoyo a la validación del formulario de solicitudes de refuerzo. La vista formal resultante se presenta en la Figura~\ref{fig:c4-contexto}.
+
+\begin{center}
+  \includegraphics[width=\linewidth,height=13.5cm,keepaspectratio]{c4-nivel-1-contexto-preliminar.drawio.png}
+  \captionof{figure}{Bosquejo preliminar del C4 nivel 1: contexto del SGRA.}
+  \label{fig:c4-contexto-preliminar}
+\end{center}
+
+\clearpage
+\subsubsection{Bosquejo preliminar de contenedores}
+El bosquejo de la Figura~\ref{fig:c4-contenedores-preliminar} ya distinguía la aplicación web Angular, la API Spring Boot, la base de datos PostgreSQL y los servicios externos del SGRA. La formalización conservó esa separación y precisó que los módulos Java pertenecen a un mismo backend desplegable, que la SPA se comunica con la API por HTTP/JSON con sesión HTTP y que la API consulta al SGA simulado sin acceso directo a sus tablas, conforme a la propuesta de ADR-001. Además, se incorporó un recuadro independiente para la consulta local entre \texttt{servicio-refuerzos} y \texttt{servicio-academico}, que representa el esqueleto funcional de E1 y la comunicación REST/HTTP con JSON de ADR-002. La vista formal resultante se presenta en la Figura~\ref{fig:c4-contenedores}.
+
+\begin{center}
+  \includegraphics[width=\linewidth,height=9.8cm,keepaspectratio]{c4-nivel-2-contenedores-preliminar.drawio.png}
+  \captionof{figure}{Bosquejo preliminar del C4 nivel 2: contenedores del SGRA.}
+  \label{fig:c4-contenedores-preliminar}
+\end{center}
+
+\clearpage
 \subsection{C4 nivel 1: contexto}
 La Figura~\ref{fig:c4-contexto} delimita el SGRA y sus relaciones con personas y sistemas externos~\cite{atodiresei-c4-2024}. El estudiante solicita y consulta refuerzos; el docente decide, programa y registra sesiones; coordinación académica realiza seguimiento; administración gestiona cuentas y configuración; y el gestor de áreas de trabajo atiende reservas. El SGA simulado proporcionaría los datos académicos por API. SMTP apoya las notificaciones, Azure Blob Storage almacena los recursos de las sesiones y Groq se propone únicamente como apoyo a la validación del formulario de solicitudes de refuerzo.
 

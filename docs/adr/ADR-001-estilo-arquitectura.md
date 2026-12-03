@@ -7,7 +7,7 @@
 
 ## Contexto y problema
 
-El SGRA apoya la organización y el seguimiento de los refuerzos académicos de la Universidad Técnica Estatal de Quevedo. El [alcance de ADR-003](ADR-003-alcance-reutilizacion-tecnologias.md#alcance) contempla a estudiantes, docentes, coordinación académica, administración y al gestor de áreas de trabajo. Coordinación realiza seguimiento; la provisión de datos académicos se plantea mediante el SGA simulado.
+El SGRA apoya la organización y el seguimiento de los refuerzos académicos de la Universidad Técnica Estatal de Quevedo. El [alcance de ADR-000](ADR-000-alcance-reutilizacion-tecnologias.md#alcance) contempla a estudiantes, docentes, coordinación académica, administración y al gestor de áreas de trabajo. Coordinación realiza seguimiento; la provisión de datos académicos se plantea mediante el SGA simulado.
 
 La base técnica comprende una SPA Angular, un backend Spring Boot organizado por capas y dominios (`academic`, `general`, `reinforcement` y `security`) y PostgreSQL. Azure Blob Storage y SMTP apoyan el manejo de recursos y las notificaciones. En la arquitectura propuesta, Groq solo apoya la validación del formulario de solicitudes de refuerzo. Estas dependencias externas no convierten los dominios internos en servicios desplegables por separado. La [revisión estática del código](../referencias/analisis-arquitectura-sgra.json) identificó consultas a funciones de la base de datos desde el módulo de refuerzos; la organización por paquetes no acredita fronteras de persistencia independientes.
 

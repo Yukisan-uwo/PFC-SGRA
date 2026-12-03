@@ -173,7 +173,7 @@ Se ajustó la configuración de LaTeX para mostrar la denominación «Tabla» y 
 - Revisé con el equipo el alcance del SGRA para E1 y la base funcional reutilizable.
 - Acordamos los límites del sistema, los módulos que se reutilizan y la base tecnológica.
 - Identificamos los datos críticos candidatos para el análisis de consistencia y disponibilidad.
-- Registré los acuerdos en `docs/adr/ADR-003-alcance-reutilizacion-tecnologias.md` y en la sección 11 del informe.
+- Registré los acuerdos en `docs/adr/ADR-000-alcance-reutilizacion-tecnologias.md` y en la sección 11 del informe.
 
 ### Acuerdos
 
@@ -198,7 +198,7 @@ Sin incidencias.
 
 ### Resultados obtenidos
 
-- Los acuerdos de alcance, reutilización, tecnologías y datos críticos quedaron registrados en el ADR-003.
+- Los acuerdos de alcance, reutilización, tecnologías y datos críticos quedaron registrados en el ADR-000.
 - El informe resume los acuerdos en la sección de registros de arquitectura.
 - La sesión queda documentada con la captura de la reunión.
 
@@ -463,7 +463,7 @@ Amplié y contrasté las fuentes para respaldar cada subapartado. Corregí los m
 
 ### Actividades realizadas
 
-- Se revisó el borrador de ADR-001 y su correspondencia con los requisitos no funcionales, la consulta mínima de ADR-002 y el alcance acordado en ADR-003.
+- Se revisó el borrador de ADR-001 y su correspondencia con los requisitos no funcionales, la consulta mínima de ADR-002 y el alcance acordado en ADR-000.
 - Se contrastaron las afirmaciones del borrador con la bibliografía existente y se revisaron las referencias propuestas en la conversación sobre comunicación entre procesos, fallos parciales, entrega de mensajes, rendimiento y contención de fallos.
 - Se actualizaron el ADR-001 y su resumen en el informe. Se diferenciaron los estilos arquitectónicos de la topología de despliegue y se presentó la mensajería asíncrona como un complemento, no como una cuarta alternativa excluyente.
 - Se redactó la sección 7 como una justificación autónoma. Tras revisar el borrador,se redacto a partir de las necesidades del SGRA y dejar el reconocimiento de la investigación y el desarrollo iniciales en la sección 5.
@@ -651,7 +651,7 @@ Reformulé las cinco capacidades con criterios de aceptación y dependencias exp
 
 ### Problemas y comportamientos observados
 
-El original asignaba a coordinación la carga de datos académicos, mientras que el enfoque de SGA separado la sitúa como perfil de seguimiento. ADR-003 ya incluye al gestor, pero ADR-001 y el texto del C4 conservan referencias a cuatro actores o a una incorporación pendiente. Tampoco quedaban distinguidos el rechazo de una reserva, la reasignación de espacio y la cancelación completa del refuerzo. La respuesta a una reprogramación necesitaba reglas distintas del envío de correo.
+El original asignaba a coordinación la carga de datos académicos, mientras que el enfoque de SGA separado la sitúa como perfil de seguimiento. ADR-000 ya incluye al gestor, pero ADR-001 y el texto del C4 conservan referencias a cuatro actores o a una incorporación pendiente. Tampoco quedaban distinguidos el rechazo de una reserva, la reasignación de espacio y la cancelación completa del refuerzo. La respuesta a una reprogramación necesitaba reglas distintas del envío de correo.
 
 ### Solución y recuperación
 
@@ -722,7 +722,7 @@ Se mantuvieron los bocetos en una subcarpeta identificada como preliminar y la c
 ### Actividades realizadas
 
 - Se prepararon las vistas formales de contexto y contenedores a partir de los bocetos del issue #35.
-- Se cotejaron las vistas con ADR-001, ADR-002 y ADR-003 y con el inventario de comunicaciones del informe, con revision de un asistencia de IA para que todo este alineados y coherentes.
+- Se cotejaron las vistas con ADR-001, ADR-002 y ADR-000 y con el inventario de comunicaciones del informe, con revision de un asistencia de IA para que todo este alineados y coherentes.
 - Se exportaron ambas vistas a PDF y se incorporaron a la sección 8. Se recompiló el informe con pdfLaTeX y Biber y se revisaron visualmente las figuras.
 
 ### Problemas y comportamientos observados
@@ -769,7 +769,7 @@ Se incorporaron los cinco perfiles al texto del informe y se precisó que coordi
 ### Problemas y comportamientos observados
 
 Durante la preparación se identificó que el entorno tenía Java 25 como versión predeterminada, mientras que el proyecto requería Java 21. También fue necesario distinguir las dependencias de la arquitectura completa del SGRA de las necesarias para el esqueleto funcional de E1.
-Spring Initializr ofrecía Spring Boot 4.0.10, una versión posterior a la 4.0.3 registrada en ADR-003.
+Spring Initializr ofrecía Spring Boot 4.0.10, una versión posterior a la 4.0.3 registrada en ADR-000.
 
 ### Solución y recuperación
 Se configuró el proyecto con Java 21 y se comprobó que la aplicación arrancara con esa versión. Para la demostración se mantuvo únicamente Spring Web como dependencia funcional, ya que el servicio consulta datos sintéticos y no necesita persistencia ni autenticación.
@@ -1031,7 +1031,7 @@ Se separaron los fallos de comunicación del diseño actual de los escenarios hi
 - **Issue:** [#17 — Analizar CAP/PACELC y resumir los ADR](https://github.com/Yukisan-uwo/PFC-SGRA/issues/17).
 - **Informe:** [inventario de interacciones](docs/secciones/09-comunicacion.tex), [análisis CAP/PACELC](docs/secciones/10-cap-pacelc.tex) e [informe compilado](docs/main.pdf).
 - **Fuente:** [Ahmed et al. (2023)](docs/referencias/PDFs_Fuentes/Ahmed-2023-CAP-PACELC.pdf) y [registro de investigación](docs/referencias/analisis-arquitectura-sgra.json), apartado `issue17_cap_pacelc`.
-- **Versión de E1:** [ADR-003](docs/adr/ADR-003-alcance-reutilizacion-tecnologias.md), [C4 de contenedores](docs/diagramas/formales/c4-nivel-2-contenedores-formal.drawio) y [POM del receptor académico](src/servicio-academico/pom.xml).
+- **Versión de E1:** [ADR-000](docs/adr/ADR-000-alcance-reutilizacion-tecnologias.md), [C4 de contenedores](docs/diagramas/formales/c4-nivel-2-contenedores-formal.drawio) y [POM del receptor académico](src/servicio-academico/pom.xml).
 
 ### Tiempo dedicado
 
@@ -1071,7 +1071,7 @@ El informe y el README quedaron actualizados para reflejar las decisiones docume
 ### Actividades pendientes
 
 - Solicitar a Bryan la revisión de las prioridades y la conclusión CAP/PACELC incorporadas en el apartado 10.
-- Coordinar la actualización de ADR-003 y del diagrama C4 para distinguir las versiones tecnológicas previstas de las utilizadas en E1.
+- Coordinar la actualización de ADR-000 y del diagrama C4 para distinguir las versiones tecnológicas previstas de las utilizadas en E1.
 - Corregir el formato del bloque JSON de `09-comunicacion.tex` y comprobar nuevamente la compilación.
 - Incorporar las evidencias originales de PE-U1 que correspondan al issue #16.
 - Completar la reproducción independiente de los servicios desde un clon limpio.
@@ -1190,17 +1190,17 @@ La matriz quedó incorporada en el apartado 12 del informe. La compilación perm
 
 ### Material cotejado
 
-- ADR-001, ADR-002 y ADR-003 con las secciones 6, 8, 9, 10, 11 y 14 del informe; los C4 formales editables y sus PDF; los dos `pom.xml`, controladores y archivos `application.properties` del esqueleto E1.
+- ADR-001, ADR-002 y ADR-000 con las secciones 6, 8, 9, 10, 11 y 14 del informe; los C4 formales editables y sus PDF; los dos `pom.xml`, controladores y archivos `application.properties` del esqueleto E1.
 - Los dos bocetos preliminares, las capturas de diseño del 20 y 21 de noviembre, la captura de reunión del 18 de noviembre, el inventario de pruebas HTTP y los enlaces del README y de esta bitácora.
 - Los C4 muestran cinco perfiles, una API SGRA modular, PostgreSQL y sistemas externos. ADR-001 permanece propuesto; ADR-002 está aceptado. El código y las evidencias registran las rutas, puertos y respuestas HTTP 200, 400, 404 y 503, además de la recuperación tras reiniciar el receptor. La sección CAP/PACELC no atribuye replicación ni alta disponibilidad a E1.
 
 ### Diferencias y correcciones documentales
 
-- ADR-003 enumeraba catálogos académicos sin expresar que, en la integración propuesta, el SGRA los consulta y el SGA simulado administra los datos de origen. Se precisó la responsabilidad y se mantuvo separado el desglose de requisitos de administración de RF13.
-- ADR-003, el resumen del apartado 11 y una nota del README identificaban Spring Boot 4.0.10 solo para el receptor. Los dos POM fijan esa versión. Se distinguió la base inicialmente prevista para la API SGRA (4.0.3) de los dos servicios E1 implementados (4.0.10).
+- ADR-000 enumeraba catálogos académicos sin expresar que, en la integración propuesta, el SGRA los consulta y el SGA simulado administra los datos de origen. Se precisó la responsabilidad y se mantuvo separado el desglose de requisitos de administración de RF13.
+- ADR-000, el resumen del apartado 11 y una nota del README identificaban Spring Boot 4.0.10 solo para el receptor. Los dos POM fijan esa versión. Se distinguió la base inicialmente prevista para la API SGRA (4.0.3) de los dos servicios E1 implementados (4.0.10).
 - El C4 editable de contenedores indicaba por error 4.0.10 para la API SGRA, mientras su figura PDF indicaba 4.0.3. Ambos quedaron alineados en 4.0.3 para la base inicial. El recuadro E1 dejó de llamarse «propuesto» y muestra los dos servicios implementados con 4.0.10; se actualizaron la figura PDF y su leyenda en el informe.
 - El README conservaba texto de plantilla que ponía en duda la implementación del esqueleto. Se precisó que `src/` contiene los dos servicios E1, no la API SGRA completa. Se añadió el enlace al tablero documentado previamente en esta bitácora y la URL del repositorio actual; esta última se incorporó también a la portada del informe. Ambos enlaces respondieron HTTP 200 en la comprobación de esta revisión.
-- Se compiló el informe con pdfLaTeX y Biber tras instalar las dependencias TeX faltantes en un árbol temporal; no quedaron citas ni referencias sin resolver. Se revisaron visualmente la figura de contenedores y el resumen de ADR-003 en el PDF generado. No se ejecutaron pruebas nuevas de los servicios.
+- Se compiló el informe con pdfLaTeX y Biber tras instalar las dependencias TeX faltantes en un árbol temporal; no quedaron citas ni referencias sin resolver. Se revisaron visualmente la figura de contenedores y el resumen de ADR-000 en el PDF generado. No se ejecutaron pruebas nuevas de los servicios.
 - Al integrar los cambios posteriores de los issues #8, #10 y #25 en `main`, se conservaron sus entradas de bitácora junto con este cotejo. El conflicto del PDF se resolvió recompilándolo a partir de todas las fuentes LaTeX y bibliográficas integradas; se revisaron el C4, el resumen de ADR y el anexo resultante.
 
 ### Pendientes para cerrar la revisión grupal
@@ -1218,3 +1218,45 @@ La matriz quedó incorporada en el apartado 12 del informe. La compilación perm
 ### Tiempo dedicado
 
 50 minutos.
+
+## 2 de diciembre de 2026 — Evolución del bosquejo al C4 formal y renumeración de los ADR
+
+**Integrante participante:** Bryan Lombeida.
+
+### Actividades realizadas
+
+- Atendí la observación del docente sobre la sección 8: el informe mostraba las vistas C4 formales, pero no explicaba cómo se llegó a ellas desde el bosquejo grupal.
+- Incorporé la subsección 8.1, «Evolución del diseño arquitectónico», con dos apartados: 8.1.1, bosquejo preliminar de contexto, y 8.1.2, bosquejo preliminar de contenedores.
+- Incluí los dos bocetos del issue #35 como figuras con pie y etiqueta, y referencié en el texto tanto los bosquejos como las vistas formales que se conservan en 8.2 y 8.3.
+- Diferencié lo que ya estaba en el boceto —los cinco perfiles, el límite del sistema, el SGA externo, Angular, Spring Boot y PostgreSQL— de lo que precisó la formalización: responsabilidades por perfil, un solo backend desplegable, la consulta al SGA por API sin acceso directo a sus tablas y el recuadro separado de la demostración de E1.
+- Renumeré el ADR de alcance, reutilización, tecnologías y datos críticos de ADR-003 a ADR-000, y reordené la sección 11 como ADR-000, ADR-001 y ADR-002.
+- Actualicé el encabezado del archivo del ADR, los enlaces de ADR-001 y ADR-002, la descripción del README y las menciones de esta bitácora. Dejé libre el número ADR-003 para la futura decisión de descomposición en servicios.
+- Añadí la ruta de `docs/diagramas/preliminares/` al `\graphicspath` de `main.tex` para incluir los bocetos sin duplicar archivos.
+- Recompilé el informe con pdfLaTeX y Biber y revisé visualmente las páginas de la sección 8 y de la sección 11.
+
+### Problemas y comportamientos observados
+
+La sección 8 describía únicamente las figuras formales, de modo que el lector no podía identificar el punto de partida ni qué se había conservado y qué se había precisado. Los bocetos están exportados en modo oscuro y con etiquetas pequeñas; el de contexto, al ser casi cuadrado, no cabía después del texto y dejaba una página con espacio sin usar. Además, el ADR de alcance conservaba el número 003 en su encabezado interno, en el README, en esta bitácora y en los enlaces de ADR-001 y ADR-002.
+
+### Solución y recuperación
+
+Redacté 8.1 distinguiendo explícitamente lo conservado y lo precisado, y enlacé cada bosquejo con su vista formal. Ajusté el tamaño de las figuras y los saltos de página para que cada vista quedara completa y sin páginas vacías intermedias. Corregí también la redacción de apertura y presenté la consulta al SGA como una representación del diseño propuesto. Para la renumeración, actualicé el encabezado del ADR, los enlaces relativos de ADR-001 y ADR-002, el README y todas las menciones de la bitácora, y reordené los resúmenes de la sección 11.
+
+### Resultados obtenidos
+
+- La sección 8 explica la evolución del bosquejo al C4 formal y permite comparar las Figuras 1 y 2 con las Figuras 3 y 4.
+- La sección 11 queda ordenada como ADR-000 (alcance), ADR-001 (estilo) y ADR-002 (comunicación), sin referencias residuales al anterior ADR-003.
+- El ADR-003 queda disponible para la decisión de descomposición en servicios prevista en la rúbrica de E2.
+- El informe recompilado tiene 71 páginas y no presenta citas ni referencias sin resolver.
+
+### Evidencias
+
+- **Informe:** [sección 8](docs/secciones/08-arquitectura.tex), [sección 11](docs/secciones/11-adr.tex) e [informe compilado](docs/main.pdf).
+- **Bocetos:** [C4 nivel 1 — Contexto](docs/diagramas/preliminares/c4-nivel-1-contexto-preliminar.drawio.png) y [C4 nivel 2 — Contenedores](docs/diagramas/preliminares/c4-nivel-2-contenedores-preliminar.drawio.png).
+- **Registro renumerado:** [ADR-000](docs/adr/ADR-000-alcance-reutilizacion-tecnologias.md).
+- **Issues relacionados:** [#35 — Boceto preliminar de C4](https://github.com/Yukisan-uwo/PFC-SGRA/issues/35) y [#15 — Diagramas C4 formales](https://github.com/Yukisan-uwo/PFC-SGRA/issues/15).
+- **Verificación:** compilación con pdfLaTeX y Biber y revisión visual de las páginas modificadas.
+
+### Tiempo dedicado
+
+1 hora

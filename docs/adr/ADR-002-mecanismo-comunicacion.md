@@ -18,7 +18,7 @@ La primera entrega (E1) requiere demostrar la comunicación entre al menos dos s
 
 La vista C4 de contenedores representa la arquitectura propuesta del SGRA, que contempla una API modular y su comunicación con un SGA simulado. Por su parte, la demostración de E1 implementa dos procesos locales independientes que permiten comprobar el mecanismo de comunicación seleccionado, sin constituir el despliegue definitivo del sistema.
 
-Los servicios `servicio-academico` y `servicio-refuerzos` fueron implementados utilizando Java 21, Spring Boot 4.0.10 y Maven. La versión inicial prevista para el backend completo era Spring Boot 4.0.3; la diferencia correspondiente a la demostración se documenta en [ADR-003](ADR-003-alcance-reutilizacion-tecnologias.md).
+Los servicios `servicio-academico` y `servicio-refuerzos` fueron implementados utilizando Java 21, Spring Boot 4.0.10 y Maven. La versión inicial prevista para el backend completo era Spring Boot 4.0.3; la diferencia correspondiente a la demostración se documenta en [ADR-000](ADR-000-alcance-reutilizacion-tecnologias.md).
 
 Durante las pruebas locales se verificaron la consulta satisfactoria, el tratamiento de identificadores inválidos, la respuesta ante asignaturas inexistentes y el comportamiento cuando el servicio académico deja de estar disponible. Estas comprobaciones permiten respaldar la implementación del contrato, pero no sustituyen las mediciones de rendimiento, las pruebas de disponibilidad ni la validación de los requisitos no funcionales.
 

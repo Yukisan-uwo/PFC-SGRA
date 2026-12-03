@@ -1,4 +1,4 @@
-# ADR-003 — Alcance, reutilización, tecnologías y datos críticos
+# ADR-000 — Alcance, reutilización, tecnologías y datos críticos
 
 **Estado:** Aprobado  
 **Fecha:** 18 de noviembre de 2026  
