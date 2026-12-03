@@ -1320,3 +1320,43 @@ Explicar cómo reorganizaste los issues principales y subissues, delimitaste las
 ### Tiempo dedicado
 
 2 horas.
+
+
+## 2 de diciembre de 2026 — Verificación independiente del esqueleto E1 (issue #100)
+
+**Integrante participante:** ZAMBRANO PARRAGA LUIS MARIO.
+
+### Actividades realizadas
+
+- Clonación del repositorio en un directorio independiente.
+- Ejecución de los servicios académico y de refuerzos.
+- Verificación de la comunicación REST y las respuestas HTTP.
+- Comprobación de la caída y recuperación del servicio académico.
+- Registro de evidencias y actualización del apartado correspondiente en LaTeX.
+
+### Problemas y comportamientos observados
+
+El comando `java -version` mostró Java 25.0.1, mientras que los servicios iniciaron con Java 21.0.9. También se identificaron limitaciones relacionadas con la configuración local de los servicios, la falta de persistencia y autenticación.
+
+### Solución y recuperación
+
+Se comprobó mediante Maven Wrapper que el JDK utilizado correspondía a Java 21. Se detuvo y reinició el servicio académico para verificar el comportamiento del servicio de refuerzos ante la indisponibilidad de su dependencia.
+
+### Resultados obtenidos
+
+- Siete escenarios de prueba conformes.
+- Recuperación de la comunicación sin reiniciar el servicio de refuerzos.
+- Ocho capturas de evidencia.
+- Registro de las limitaciones técnicas que deberán atenderse durante E2.
+- Actualización del informe y del registro técnico de verificación.
+
+### Evidencias
+
+- **Issue:** [#100](https://github.com/Yukisan-uwo/PFC-SGRA/issues/100).
+- **Commit:** [4ce1d49](https://github.com/Yukisan-uwo/PFC-SGRA/commit/4ce1d49dbe1a7eec30672ef754e59b192c56980b).
+- **Pruebas:** [Verificación inicial](evidencias/E2/verificacion-inicial/).
+- **Documentación:** [Esqueleto funcional](docs/secciones/14-esqueleto.tex).
+
+### Tiempo dedicado
+
+2 horas.
