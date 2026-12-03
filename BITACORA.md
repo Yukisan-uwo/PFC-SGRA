@@ -1451,3 +1451,40 @@ Verifiqué que la numeración desplazada no rompiera las referencias internas de
 ### Tiempo dedicado
 
 1 hora.
+
+## 3 de diciembre de 2026 — Registro de cambios de E1 y revisión del entorno Docker (issue #40)
+
+**Integrante participante:** ZAMBRANO PARRAGA LUIS MARIO.
+
+### Actividades realizadas
+
+- Actualización del repositorio local.
+- Revisión de las correcciones realizadas por los integrantes.
+- Registro de tres modificaciones correspondientes a la verificación independiente de E1.
+- Identificación de los ADR relacionados con los cambios.
+- Compilación y revisión visual del informe.
+- Comprobación de las versiones de Docker Engine y Docker Compose.
+
+### Problemas y comportamientos observados
+
+Inicialmente Docker no estableció conexión con el motor de ejecución. Además, la configuración definitiva de los contenedores depende de la arquitectura de microservicios que se encuentra desarrollando el responsable de arquitectura.
+
+### Solución y recuperación
+
+Se inició el motor de Docker y se comprobó nuevamente su disponibilidad. Se decidió esperar la definición de los microservicios antes de construir las imágenes definitivas.
+
+### Resultados obtenidos
+
+- Registro individual de cambios incorporado al informe.
+- Compilación correcta del documento LaTeX.
+- Docker Engine 29.9.3 y Docker Compose v5.7.1 disponibles.
+- Referencia al ADR-005 pendiente de actualizar después de su elaboración.
+
+### Evidencias
+
+- **Issue:** [#40](https://github.com/Yukisan-uwo/PFC-SGRA/issues/40).
+- **Documentación:** [Registro individual de cambios](docs/secciones/e2/cambios-mario.tex).
+
+### Tiempo dedicado
+
+30 minutos.
