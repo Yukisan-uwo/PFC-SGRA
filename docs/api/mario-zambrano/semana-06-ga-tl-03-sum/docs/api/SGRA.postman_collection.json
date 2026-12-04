@@ -1,0 +1,2062 @@
+{
+  "info": {
+    "_postman_id": "2bbed2b1-8741-4cee-b234-8118b094a34c",
+    "name": "SGRA - API del microservicio Refuerzos",
+    "description": "Contrato de diseño del microservicio encargado de registrar y consultar solicitudes, programar sesiones de refuerzo académico y reprogramarlas.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "51948794",
+    "_collection_link": "https://go.postman.co/collection/51948794-2bbed2b1-8741-4cee-b234-8118b094a34c?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "api",
+      "item": [
+        {
+          "name": "v1",
+          "item": [
+            {
+              "name": "solicitudes",
+              "item": [
+                {
+                  "name": "Registrar una solicitud de refuerzo",
+                  "request": {
+                    "method": "POST",
+                    "header": [
+                      {
+                        "key": "Content-Type",
+                        "value": "application/json"
+                      },
+                      {
+                        "key": "Accept",
+                        "value": "application/json"
+                      }
+                    ],
+                    "body": {
+                      "mode": "raw",
+                      "raw": "{\n  \"asignaturaId\": 301,\n  \"horarioPreferencia\": \"Martes de 14:00 a 16:00\",\n  \"motivo\": \"Necesito reforzar el diseño de contratos REST.\",\n  \"tipo\": \"INDIVIDUAL\"\n}",
+                      "options": {
+                        "raw": {
+                          "headerFamily": "json",
+                          "language": "json"
+                        }
+                      }
+                    },
+                    "url": {
+                      "raw": "{{baseUrl}}/api/v1/solicitudes",
+                      "host": [
+                        "{{baseUrl}}"
+                      ],
+                      "path": [
+                        "api",
+                        "v1",
+                        "solicitudes"
+                      ]
+                    },
+                    "description": "RF01. Solo estudiantes autenticados. Valida matrícula y docente asignado, motivo, participantes del mismo curso y paralelo y archivo opcional. La solicitud se registra en estado PENDIENTE. Si falla una validación no se guarda."
+                  },
+                  "response": [
+                    {
+                      "name": "Solicitud creada.",
+                      "originalRequest": {
+                        "method": "POST",
+                        "header": [
+                          {
+                            "key": "Content-Type",
+                            "value": "application/json"
+                          },
+                          {
+                            "key": "Accept",
+                            "value": "application/json"
+                          },
+                          {
+                            "description": "Added as a part of security scheme: bearer",
+                            "key": "Authorization",
+                            "value": "Bearer <token>"
+                          }
+                        ],
+                        "body": {
+                          "mode": "raw",
+                          "raw": "{\n  \"asignaturaId\": 301,\n  \"horarioPreferencia\": \"Martes de 14:00 a 16:00\",\n  \"motivo\": \"Necesito reforzar el diseño de contratos REST.\",\n  \"tipo\": \"INDIVIDUAL\"\n}",
+                          "options": {
+                            "raw": {
+                              "headerFamily": "json",
+                              "language": "json"
+                            }
+                          }
+                        },
+                        "url": {
+                          "raw": "{{baseUrl}}/api/v1/solicitudes",
+                          "host": [
+                            "{{baseUrl}}"
+                          ],
+                          "path": [
+                            "api",
+                            "v1",
+                            "solicitudes"
+                          ]
+                        }
+                      },
+                      "status": "Created",
+                      "code": 201,
+                      "_postman_previewlanguage": "json",
+                      "header": [
+                        {
+                          "key": "Content-Type",
+                          "value": "application/json"
+                        }
+                      ],
+                      "cookie": [],
+                      "body": "{\n  \"id\": 25,\n  \"solicitanteId\": 1001,\n  \"docenteId\": 87,\n  \"asignaturaId\": 301,\n  \"participantes\": [\n    1001\n  ],\n  \"horarioPreferencia\": \"Martes de 14:00 a 16:00\",\n  \"motivo\": \"Necesito reforzar el diseño de contratos REST.\",\n  \"tipo\": \"INDIVIDUAL\",\n  \"estado\": \"PENDIENTE\",\n  \"fechaCreacion\": \"2026-12-02T23:00:00Z\"\n}"
+                    },
+                    {
+                      "name": "Los datos o parámetros no son válidos.",
+                      "originalRequest": {
+                        "method": "POST",
+                        "header": [
+                          {
+                            "key": "Content-Type",
+                            "value": "application/json"
+                          },
+                          {
+                            "key": "Accept",
+                            "value": "application/json"
+                          },
+                          {
+                            "description": "Added as a part of security scheme: bearer",
+                            "key": "Authorization",
+                            "value": "Bearer <token>"
+                          }
+                        ],
+                        "body": {
+                          "mode": "raw",
+                          "raw": "{\n  \"asignaturaId\": 301,\n  \"horarioPreferencia\": \"Martes de 14:00 a 16:00\",\n  \"motivo\": \"Necesito reforzar el diseño de contratos REST.\",\n  \"tipo\": \"INDIVIDUAL\"\n}",
+                          "options": {
+                            "raw": {
+                              "headerFamily": "json",
+                              "language": "json"
+                            }
+                          }
+                        },
+                        "url": {
+                          "raw": "{{baseUrl}}/api/v1/solicitudes",
+                          "host": [
+                            "{{baseUrl}}"
+                          ],
+                          "path": [
+                            "api",
+                            "v1",
+                            "solicitudes"
+                          ]
+                        }
+                      },
+                      "status": "Bad Request",
+                      "code": 400,
+                      "_postman_previewlanguage": "json",
+                      "header": [
+                        {
+                          "key": "Content-Type",
+                          "value": "application/json"
+                        }
+                      ],
+                      "cookie": [],
+                      "body": "{\n  \"status\": 400,\n  \"codigo\": \"DATOS_INVALIDOS\",\n  \"mensaje\": \"Los datos o parámetros no son válidos.\",\n  \"timestamp\": \"2026-12-02T23:05:00Z\"\n}"
+                    },
+                    {
+                      "name": "Se requiere un token JWT válido.",
+                      "originalRequest": {
+                        "method": "POST",
+                        "header": [
+                          {
+                            "key": "Content-Type",
+                            "value": "application/json"
+                          },
+                          {
+                            "key": "Accept",
+                            "value": "application/json"
+                          },
+                          {
+                            "description": "Added as a part of security scheme: bearer",
+                            "key": "Authorization",
+                            "value": "Bearer <token>"
+                          }
+                        ],
+                        "body": {
+                          "mode": "raw",
+                          "raw": "{\n  \"asignaturaId\": 301,\n  \"horarioPreferencia\": \"Martes de 14:00 a 16:00\",\n  \"motivo\": \"Necesito reforzar el diseño de contratos REST.\",\n  \"tipo\": \"INDIVIDUAL\"\n}",
+                          "options": {
+                            "raw": {
+                              "headerFamily": "json",
+                              "language": "json"
+                            }
+                          }
+                        },
+                        "url": {
+                          "raw": "{{baseUrl}}/api/v1/solicitudes",
+                          "host": [
+                            "{{baseUrl}}"
+                          ],
+                          "path": [
+                            "api",
+                            "v1",
+                            "solicitudes"
+                          ]
+                        }
+                      },
+                      "status": "Unauthorized",
+                      "code": 401,
+                      "_postman_previewlanguage": "json",
+                      "header": [
+                        {
+                          "key": "Content-Type",
+                          "value": "application/json"
+                        }
+                      ],
+                      "cookie": [],
+                      "body": "{\n  \"status\": 401,\n  \"codigo\": \"TOKEN_INVALIDO\",\n  \"mensaje\": \"Se requiere un token JWT válido.\",\n  \"timestamp\": \"2026-12-02T23:05:00Z\"\n}"
+                    },
+                    {
+                      "name": "El rol no puede ejecutar esta operación.",
+                      "originalRequest": {
+                        "method": "POST",
+                        "header": [
+                          {
+                            "key": "Content-Type",
+                            "value": "application/json"
+                          },
+                          {
+                            "key": "Accept",
+                            "value": "application/json"
+                          },
+                          {
+                            "description": "Added as a part of security scheme: bearer",
+                            "key": "Authorization",
+                            "value": "Bearer <token>"
+                          }
+                        ],
+                        "body": {
+                          "mode": "raw",
+                          "raw": "{\n  \"asignaturaId\": 301,\n  \"horarioPreferencia\": \"Martes de 14:00 a 16:00\",\n  \"motivo\": \"Necesito reforzar el diseño de contratos REST.\",\n  \"tipo\": \"INDIVIDUAL\"\n}",
+                          "options": {
+                            "raw": {
+                              "headerFamily": "json",
+                              "language": "json"
+                            }
+                          }
+                        },
+                        "url": {
+                          "raw": "{{baseUrl}}/api/v1/solicitudes",
+                          "host": [
+                            "{{baseUrl}}"
+                          ],
+                          "path": [
+                            "api",
+                            "v1",
+                            "solicitudes"
+                          ]
+                        }
+                      },
+                      "status": "Forbidden",
+                      "code": 403,
+                      "_postman_previewlanguage": "json",
+                      "header": [
+                        {
+                          "key": "Content-Type",
+                          "value": "application/json"
+                        }
+                      ],
+                      "cookie": [],
+                      "body": "{\n  \"status\": 403,\n  \"codigo\": \"ROL_NO_AUTORIZADO\",\n  \"mensaje\": \"El rol no puede ejecutar esta operación.\",\n  \"timestamp\": \"2026-12-02T23:05:00Z\"\n}"
+                    },
+                    {
+                      "name": "El recurso no existe o no está disponible para el usuario.",
+                      "originalRequest": {
+                        "method": "POST",
+                        "header": [
+                          {
+                            "key": "Content-Type",
+                            "value": "application/json"
+                          },
+                          {
+                            "key": "Accept",
+                            "value": "application/json"
+                          },
+                          {
+                            "description": "Added as a part of security scheme: bearer",
+                            "key": "Authorization",
+                            "value": "Bearer <token>"
+                          }
+                        ],
+                        "body": {
+                          "mode": "raw",
+                          "raw": "{\n  \"asignaturaId\": 301,\n  \"horarioPreferencia\": \"Martes de 14:00 a 16:00\",\n  \"motivo\": \"Necesito reforzar el diseño de contratos REST.\",\n  \"tipo\": \"INDIVIDUAL\"\n}",
+                          "options": {
+                            "raw": {
+                              "headerFamily": "json",
+                              "language": "json"
+                            }
+                          }
+                        },
+                        "url": {
+                          "raw": "{{baseUrl}}/api/v1/solicitudes",
+                          "host": [
+                            "{{baseUrl}}"
+                          ],
+                          "path": [
+                            "api",
+                            "v1",
+                            "solicitudes"
+                          ]
+                        }
+                      },
+                      "status": "Not Found",
+                      "code": 404,
+                      "_postman_previewlanguage": "json",
+                      "header": [
+                        {
+                          "key": "Content-Type",
+                          "value": "application/json"
+                        }
+                      ],
+                      "cookie": [],
+                      "body": "{\n  \"status\": 404,\n  \"codigo\": \"RECURSO_NO_ENCONTRADO\",\n  \"mensaje\": \"El recurso no existe o no está disponible para el usuario.\",\n  \"timestamp\": \"2026-12-02T23:05:00Z\"\n}"
+                    },
+                    {
+                      "name": "Ocurrió un error interno. Intente nuevamente.",
+                      "originalRequest": {
+                        "method": "POST",
+                        "header": [
+                          {
+                            "key": "Content-Type",
+                            "value": "application/json"
+                          },
+                          {
+                            "key": "Accept",
+                            "value": "application/json"
+                          },
+                          {
+                            "description": "Added as a part of security scheme: bearer",
+                            "key": "Authorization",
+                            "value": "Bearer <token>"
+                          }
+                        ],
+                        "body": {
+                          "mode": "raw",
+                          "raw": "{\n  \"asignaturaId\": 301,\n  \"horarioPreferencia\": \"Martes de 14:00 a 16:00\",\n  \"motivo\": \"Necesito reforzar el diseño de contratos REST.\",\n  \"tipo\": \"INDIVIDUAL\"\n}",
+                          "options": {
+                            "raw": {
+                              "headerFamily": "json",
+                              "language": "json"
+                            }
+                          }
+                        },
+                        "url": {
+                          "raw": "{{baseUrl}}/api/v1/solicitudes",
+                          "host": [
+                            "{{baseUrl}}"
+                          ],
+                          "path": [
+                            "api",
+                            "v1",
+                            "solicitudes"
+                          ]
+                        }
+                      },
+                      "status": "Internal Server Error",
+                      "code": 500,
+                      "_postman_previewlanguage": "json",
+                      "header": [
+                        {
+                          "key": "Content-Type",
+                          "value": "application/json"
+                        }
+                      ],
+                      "cookie": [],
+                      "body": "{\n  \"status\": 500,\n  \"codigo\": \"ERROR_INTERNO\",\n  \"mensaje\": \"Ocurrió un error interno. Intente nuevamente.\",\n  \"timestamp\": \"2026-12-02T23:05:00Z\"\n}"
+                    }
+                  ]
+                },
+                {
+                  "name": "Consultar solicitudes de refuerzo",
+                  "request": {
+                    "method": "GET",
+                    "header": [
+                      {
+                        "key": "Accept",
+                        "value": "application/json"
+                      }
+                    ],
+                    "url": {
+                      "raw": "{{baseUrl}}/api/v1/solicitudes?page=0&size=20&estado=PENDIENTE&asignaturaId=301&tipo=INDIVIDUAL",
+                      "host": [
+                        "{{baseUrl}}"
+                      ],
+                      "path": [
+                        "api",
+                        "v1",
+                        "solicitudes"
+                      ],
+                      "query": [
+                        {
+                          "key": "page",
+                          "value": "0",
+                          "description": "Índice de página, comenzando en cero."
+                        },
+                        {
+                          "key": "size",
+                          "value": "20",
+                          "description": "Cantidad de registros por página."
+                        },
+                        {
+                          "key": "estado",
+                          "value": "PENDIENTE",
+                          "description": "Estado vigente del refuerzo."
+                        },
+                        {
+                          "key": "asignaturaId",
+                          "value": "301",
+                          "description": "Identificador de asignatura."
+                        },
+                        {
+                          "key": "tipo",
+                          "value": "INDIVIDUAL",
+                          "description": "Tipo individual o grupal."
+                        }
+                      ]
+                    },
+                    "description": "RF02 y revisión de RF06. El estudiante consulta solicitudes propias o grupales en las que participa; el docente consulta las pendientes asignadas a él. Filtros opcionales, orden por id descendente. Si no hay resultados, devuelve 200 con items vacío. El 404 corresponde a un identificador de asignatura inexistente o no accesible."
+                  },
+                  "response": [
+                    {
+                      "name": "Página de solicitudes.",
+                      "originalRequest": {
+                        "method": "GET",
+                        "header": [
+                          {
+                            "key": "Accept",
+                            "value": "application/json"
+                          },
+                          {
+                            "description": "Added as a part of security scheme: bearer",
+                            "key": "Authorization",
+                            "value": "Bearer <token>"
+                          }
+                        ],
+                        "url": {
+                          "raw": "{{baseUrl}}/api/v1/solicitudes?page=0&size=20&estado=PENDIENTE&asignaturaId=301&tipo=INDIVIDUAL",
+                          "host": [
+                            "{{baseUrl}}"
+                          ],
+                          "path": [
+                            "api",
+                            "v1",
+                            "solicitudes"
+                          ],
+                          "query": [
+                            {
+                              "description": "Índice de página, comenzando en cero.",
+                              "key": "page",
+                              "value": "0"
+                            },
+                            {
+                              "description": "Cantidad de registros por página.",
+                              "key": "size",
+                              "value": "20"
+                            },
+                            {
+                              "description": "Estado vigente del refuerzo.",
+                              "key": "estado",
+                              "value": "PENDIENTE"
+                            },
+                            {
+                              "description": "Identificador de asignatura.",
+                              "key": "asignaturaId",
+                              "value": "301"
+                            },
+                            {
+                              "description": "Tipo individual o grupal.",
+                              "key": "tipo",
+                              "value": "INDIVIDUAL"
+                            }
+                          ]
+                        }
+                      },
+                      "status": "OK",
+                      "code": 200,
+                      "_postman_previewlanguage": "json",
+                      "header": [
+                        {
+                          "key": "Content-Type",
+                          "value": "application/json"
+                        }
+                      ],
+                      "cookie": [],
+                      "body": "{\n  \"items\": [\n    {\n      \"id\": 25,\n      \"solicitanteId\": 1001,\n      \"docenteId\": 87,\n      \"asignaturaId\": 301,\n      \"participantes\": [\n        1001\n      ],\n      \"horarioPreferencia\": \"Martes de 14:00 a 16:00\",\n      \"motivo\": \"Necesito reforzar el diseño de contratos REST.\",\n      \"tipo\": \"INDIVIDUAL\",\n      \"estado\": \"PENDIENTE\",\n      \"fechaCreacion\": \"2026-12-02T23:00:00Z\"\n    }\n  ],\n  \"paginacion\": {\n    \"page\": 0,\n    \"size\": 20,\n    \"totalElements\": 1,\n    \"totalPages\": 1\n  }\n}"
+                    },
+                    {
+                      "name": "Los datos o parámetros no son válidos.",
+                      "originalRequest": {
+                        "method": "GET",
+                        "header": [
+                          {
+                            "key": "Accept",
+                            "value": "application/json"
+                          },
+                          {
+                            "description": "Added as a part of security scheme: bearer",
+                            "key": "Authorization",
+                            "value": "Bearer <token>"
+                          }
+                        ],
+                        "url": {
+                          "raw": "{{baseUrl}}/api/v1/solicitudes?page=0&size=20&estado=PENDIENTE&asignaturaId=301&tipo=INDIVIDUAL",
+                          "host": [
+                            "{{baseUrl}}"
+                          ],
+                          "path": [
+                            "api",
+                            "v1",
+                            "solicitudes"
+                          ],
+                          "query": [
+                            {
+                              "description": "Índice de página, comenzando en cero.",
+                              "key": "page",
+                              "value": "0"
+                            },
+                            {
+                              "description": "Cantidad de registros por página.",
+                              "key": "size",
+                              "value": "20"
+                            },
+                            {
+                              "description": "Estado vigente del refuerzo.",
+                              "key": "estado",
+                              "value": "PENDIENTE"
+                            },
+                            {
+                              "description": "Identificador de asignatura.",
+                              "key": "asignaturaId",
+                              "value": "301"
+                            },
+                            {
+                              "description": "Tipo individual o grupal.",
+                              "key": "tipo",
+                              "value": "INDIVIDUAL"
+                            }
+                          ]
+                        }
+                      },
+                      "status": "Bad Request",
+                      "code": 400,
+                      "_postman_previewlanguage": "json",
+                      "header": [
+                        {
+                          "key": "Content-Type",
+                          "value": "application/json"
+                        }
+                      ],
+                      "cookie": [],
+                      "body": "{\n  \"status\": 400,\n  \"codigo\": \"DATOS_INVALIDOS\",\n  \"mensaje\": \"Los datos o parámetros no son válidos.\",\n  \"timestamp\": \"2026-12-02T23:05:00Z\"\n}"
+                    },
+                    {
+                      "name": "Se requiere un token JWT válido.",
+                      "originalRequest": {
+                        "method": "GET",
+                        "header": [
+                          {
+                            "key": "Accept",
+                            "value": "application/json"
+                          },
+                          {
+                            "description": "Added as a part of security scheme: bearer",
+                            "key": "Authorization",
+                            "value": "Bearer <token>"
+                          }
+                        ],
+                        "url": {
+                          "raw": "{{baseUrl}}/api/v1/solicitudes?page=0&size=20&estado=PENDIENTE&asignaturaId=301&tipo=INDIVIDUAL",
+                          "host": [
+                            "{{baseUrl}}"
+                          ],
+                          "path": [
+                            "api",
+                            "v1",
+                            "solicitudes"
+                          ],
+                          "query": [
+                            {
+                              "description": "Índice de página, comenzando en cero.",
+                              "key": "page",
+                              "value": "0"
+                            },
+                            {
+                              "description": "Cantidad de registros por página.",
+                              "key": "size",
+                              "value": "20"
+                            },
+                            {
+                              "description": "Estado vigente del refuerzo.",
+                              "key": "estado",
+                              "value": "PENDIENTE"
+                            },
+                            {
+                              "description": "Identificador de asignatura.",
+                              "key": "asignaturaId",
+                              "value": "301"
+                            },
+                            {
+                              "description": "Tipo individual o grupal.",
+                              "key": "tipo",
+                              "value": "INDIVIDUAL"
+                            }
+                          ]
+                        }
+                      },
+                      "status": "Unauthorized",
+                      "code": 401,
+                      "_postman_previewlanguage": "json",
+                      "header": [
+                        {
+                          "key": "Content-Type",
+                          "value": "application/json"
+                        }
+                      ],
+                      "cookie": [],
+                      "body": "{\n  \"status\": 401,\n  \"codigo\": \"TOKEN_INVALIDO\",\n  \"mensaje\": \"Se requiere un token JWT válido.\",\n  \"timestamp\": \"2026-12-02T23:05:00Z\"\n}"
+                    },
+                    {
+                      "name": "El rol no puede ejecutar esta operación.",
+                      "originalRequest": {
+                        "method": "GET",
+                        "header": [
+                          {
+                            "key": "Accept",
+                            "value": "application/json"
+                          },
+                          {
+                            "description": "Added as a part of security scheme: bearer",
+                            "key": "Authorization",
+                            "value": "Bearer <token>"
+                          }
+                        ],
+                        "url": {
+                          "raw": "{{baseUrl}}/api/v1/solicitudes?page=0&size=20&estado=PENDIENTE&asignaturaId=301&tipo=INDIVIDUAL",
+                          "host": [
+                            "{{baseUrl}}"
+                          ],
+                          "path": [
+                            "api",
+                            "v1",
+                            "solicitudes"
+                          ],
+                          "query": [
+                            {
+                              "description": "Índice de página, comenzando en cero.",
+                              "key": "page",
+                              "value": "0"
+                            },
+                            {
+                              "description": "Cantidad de registros por página.",
+                              "key": "size",
+                              "value": "20"
+                            },
+                            {
+                              "description": "Estado vigente del refuerzo.",
+                              "key": "estado",
+                              "value": "PENDIENTE"
+                            },
+                            {
+                              "description": "Identificador de asignatura.",
+                              "key": "asignaturaId",
+                              "value": "301"
+                            },
+                            {
+                              "description": "Tipo individual o grupal.",
+                              "key": "tipo",
+                              "value": "INDIVIDUAL"
+                            }
+                          ]
+                        }
+                      },
+                      "status": "Forbidden",
+                      "code": 403,
+                      "_postman_previewlanguage": "json",
+                      "header": [
+                        {
+                          "key": "Content-Type",
+                          "value": "application/json"
+                        }
+                      ],
+                      "cookie": [],
+                      "body": "{\n  \"status\": 403,\n  \"codigo\": \"ROL_NO_AUTORIZADO\",\n  \"mensaje\": \"El rol no puede ejecutar esta operación.\",\n  \"timestamp\": \"2026-12-02T23:05:00Z\"\n}"
+                    },
+                    {
+                      "name": "El recurso no existe o no está disponible para el usuario.",
+                      "originalRequest": {
+                        "method": "GET",
+                        "header": [
+                          {
+                            "key": "Accept",
+                            "value": "application/json"
+                          },
+                          {
+                            "description": "Added as a part of security scheme: bearer",
+                            "key": "Authorization",
+                            "value": "Bearer <token>"
+                          }
+                        ],
+                        "url": {
+                          "raw": "{{baseUrl}}/api/v1/solicitudes?page=0&size=20&estado=PENDIENTE&asignaturaId=301&tipo=INDIVIDUAL",
+                          "host": [
+                            "{{baseUrl}}"
+                          ],
+                          "path": [
+                            "api",
+                            "v1",
+                            "solicitudes"
+                          ],
+                          "query": [
+                            {
+                              "description": "Índice de página, comenzando en cero.",
+                              "key": "page",
+                              "value": "0"
+                            },
+                            {
+                              "description": "Cantidad de registros por página.",
+                              "key": "size",
+                              "value": "20"
+                            },
+                            {
+                              "description": "Estado vigente del refuerzo.",
+                              "key": "estado",
+                              "value": "PENDIENTE"
+                            },
+                            {
+                              "description": "Identificador de asignatura.",
+                              "key": "asignaturaId",
+                              "value": "301"
+                            },
+                            {
+                              "description": "Tipo individual o grupal.",
+                              "key": "tipo",
+                              "value": "INDIVIDUAL"
+                            }
+                          ]
+                        }
+                      },
+                      "status": "Not Found",
+                      "code": 404,
+                      "_postman_previewlanguage": "json",
+                      "header": [
+                        {
+                          "key": "Content-Type",
+                          "value": "application/json"
+                        }
+                      ],
+                      "cookie": [],
+                      "body": "{\n  \"status\": 404,\n  \"codigo\": \"RECURSO_NO_ENCONTRADO\",\n  \"mensaje\": \"El recurso no existe o no está disponible para el usuario.\",\n  \"timestamp\": \"2026-12-02T23:05:00Z\"\n}"
+                    },
+                    {
+                      "name": "Ocurrió un error interno. Intente nuevamente.",
+                      "originalRequest": {
+                        "method": "GET",
+                        "header": [
+                          {
+                            "key": "Accept",
+                            "value": "application/json"
+                          },
+                          {
+                            "description": "Added as a part of security scheme: bearer",
+                            "key": "Authorization",
+                            "value": "Bearer <token>"
+                          }
+                        ],
+                        "url": {
+                          "raw": "{{baseUrl}}/api/v1/solicitudes?page=0&size=20&estado=PENDIENTE&asignaturaId=301&tipo=INDIVIDUAL",
+                          "host": [
+                            "{{baseUrl}}"
+                          ],
+                          "path": [
+                            "api",
+                            "v1",
+                            "solicitudes"
+                          ],
+                          "query": [
+                            {
+                              "description": "Índice de página, comenzando en cero.",
+                              "key": "page",
+                              "value": "0"
+                            },
+                            {
+                              "description": "Cantidad de registros por página.",
+                              "key": "size",
+                              "value": "20"
+                            },
+                            {
+                              "description": "Estado vigente del refuerzo.",
+                              "key": "estado",
+                              "value": "PENDIENTE"
+                            },
+                            {
+                              "description": "Identificador de asignatura.",
+                              "key": "asignaturaId",
+                              "value": "301"
+                            },
+                            {
+                              "description": "Tipo individual o grupal.",
+                              "key": "tipo",
+                              "value": "INDIVIDUAL"
+                            }
+                          ]
+                        }
+                      },
+                      "status": "Internal Server Error",
+                      "code": 500,
+                      "_postman_previewlanguage": "json",
+                      "header": [
+                        {
+                          "key": "Content-Type",
+                          "value": "application/json"
+                        }
+                      ],
+                      "cookie": [],
+                      "body": "{\n  \"status\": 500,\n  \"codigo\": \"ERROR_INTERNO\",\n  \"mensaje\": \"Ocurrió un error interno. Intente nuevamente.\",\n  \"timestamp\": \"2026-12-02T23:05:00Z\"\n}"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "sesiones",
+              "item": [
+                {
+                  "name": "{id}",
+                  "item": [
+                    {
+                      "name": "Consultar detalle de una sesión",
+                      "request": {
+                        "method": "GET",
+                        "header": [
+                          {
+                            "key": "Accept",
+                            "value": "application/json"
+                          }
+                        ],
+                        "url": {
+                          "raw": "{{baseUrl}}/api/v1/sesiones/:id",
+                          "host": [
+                            "{{baseUrl}}"
+                          ],
+                          "path": [
+                            "api",
+                            "v1",
+                            "sesiones",
+                            ":id"
+                          ],
+                          "variable": [
+                            {
+                              "key": "id",
+                              "value": "48",
+                              "description": "Identificador de la sesión de refuerzo."
+                            }
+                          ]
+                        },
+                        "description": "RF04. El estudiante vinculado consulta la programación vigente; el docente asignado puede consultar su sesión. Una sesión no programada o no accesible por su identificador devuelve 404, sin revelar datos ajenos."
+                      },
+                      "response": [
+                        {
+                          "name": "Detalle de sesión.",
+                          "originalRequest": {
+                            "method": "GET",
+                            "header": [
+                              {
+                                "key": "Accept",
+                                "value": "application/json"
+                              },
+                              {
+                                "description": "Added as a part of security scheme: bearer",
+                                "key": "Authorization",
+                                "value": "Bearer <token>"
+                              }
+                            ],
+                            "url": {
+                              "raw": "{{baseUrl}}/api/v1/sesiones/:id",
+                              "host": [
+                                "{{baseUrl}}"
+                              ],
+                              "path": [
+                                "api",
+                                "v1",
+                                "sesiones",
+                                ":id"
+                              ],
+                              "variable": [
+                                {
+                                  "key": "id",
+                                  "value": "48",
+                                  "description": "Identificador de la sesión de refuerzo."
+                                }
+                              ]
+                            }
+                          },
+                          "status": "OK",
+                          "code": 200,
+                          "_postman_previewlanguage": "json",
+                          "header": [
+                            {
+                              "key": "Content-Type",
+                              "value": "application/json"
+                            }
+                          ],
+                          "cookie": [],
+                          "body": "{\n  \"id\": 48,\n  \"solicitudId\": 25,\n  \"asignaturaId\": 301,\n  \"asignatura\": \"Aplicaciones Distribuidas\",\n  \"docente\": {\n    \"id\": 87,\n    \"nombre\": \"Docente de ejemplo\",\n    \"correoInstitucional\": \"docente@example.org\"\n  },\n  \"fecha\": \"2026-12-08\",\n  \"horaInicio\": \"14:00\",\n  \"duracionMinutos\": 60,\n  \"modalidad\": \"VIRTUAL\",\n  \"estado\": \"ACEPTADA\",\n  \"enlaceVirtual\": \"https://example.org/refuerzos/48\"\n}"
+                        },
+                        {
+                          "name": "Los datos o parámetros no son válidos.",
+                          "originalRequest": {
+                            "method": "GET",
+                            "header": [
+                              {
+                                "key": "Accept",
+                                "value": "application/json"
+                              },
+                              {
+                                "description": "Added as a part of security scheme: bearer",
+                                "key": "Authorization",
+                                "value": "Bearer <token>"
+                              }
+                            ],
+                            "url": {
+                              "raw": "{{baseUrl}}/api/v1/sesiones/:id",
+                              "host": [
+                                "{{baseUrl}}"
+                              ],
+                              "path": [
+                                "api",
+                                "v1",
+                                "sesiones",
+                                ":id"
+                              ],
+                              "variable": [
+                                {
+                                  "key": "id",
+                                  "value": "48",
+                                  "description": "Identificador de la sesión de refuerzo."
+                                }
+                              ]
+                            }
+                          },
+                          "status": "Bad Request",
+                          "code": 400,
+                          "_postman_previewlanguage": "json",
+                          "header": [
+                            {
+                              "key": "Content-Type",
+                              "value": "application/json"
+                            }
+                          ],
+                          "cookie": [],
+                          "body": "{\n  \"status\": 400,\n  \"codigo\": \"DATOS_INVALIDOS\",\n  \"mensaje\": \"Los datos o parámetros no son válidos.\",\n  \"timestamp\": \"2026-12-02T23:05:00Z\"\n}"
+                        },
+                        {
+                          "name": "Se requiere un token JWT válido.",
+                          "originalRequest": {
+                            "method": "GET",
+                            "header": [
+                              {
+                                "key": "Accept",
+                                "value": "application/json"
+                              },
+                              {
+                                "description": "Added as a part of security scheme: bearer",
+                                "key": "Authorization",
+                                "value": "Bearer <token>"
+                              }
+                            ],
+                            "url": {
+                              "raw": "{{baseUrl}}/api/v1/sesiones/:id",
+                              "host": [
+                                "{{baseUrl}}"
+                              ],
+                              "path": [
+                                "api",
+                                "v1",
+                                "sesiones",
+                                ":id"
+                              ],
+                              "variable": [
+                                {
+                                  "key": "id",
+                                  "value": "48",
+                                  "description": "Identificador de la sesión de refuerzo."
+                                }
+                              ]
+                            }
+                          },
+                          "status": "Unauthorized",
+                          "code": 401,
+                          "_postman_previewlanguage": "json",
+                          "header": [
+                            {
+                              "key": "Content-Type",
+                              "value": "application/json"
+                            }
+                          ],
+                          "cookie": [],
+                          "body": "{\n  \"status\": 401,\n  \"codigo\": \"TOKEN_INVALIDO\",\n  \"mensaje\": \"Se requiere un token JWT válido.\",\n  \"timestamp\": \"2026-12-02T23:05:00Z\"\n}"
+                        },
+                        {
+                          "name": "El rol no puede ejecutar esta operación.",
+                          "originalRequest": {
+                            "method": "GET",
+                            "header": [
+                              {
+                                "key": "Accept",
+                                "value": "application/json"
+                              },
+                              {
+                                "description": "Added as a part of security scheme: bearer",
+                                "key": "Authorization",
+                                "value": "Bearer <token>"
+                              }
+                            ],
+                            "url": {
+                              "raw": "{{baseUrl}}/api/v1/sesiones/:id",
+                              "host": [
+                                "{{baseUrl}}"
+                              ],
+                              "path": [
+                                "api",
+                                "v1",
+                                "sesiones",
+                                ":id"
+                              ],
+                              "variable": [
+                                {
+                                  "key": "id",
+                                  "value": "48",
+                                  "description": "Identificador de la sesión de refuerzo."
+                                }
+                              ]
+                            }
+                          },
+                          "status": "Forbidden",
+                          "code": 403,
+                          "_postman_previewlanguage": "json",
+                          "header": [
+                            {
+                              "key": "Content-Type",
+                              "value": "application/json"
+                            }
+                          ],
+                          "cookie": [],
+                          "body": "{\n  \"status\": 403,\n  \"codigo\": \"ROL_NO_AUTORIZADO\",\n  \"mensaje\": \"El rol no puede ejecutar esta operación.\",\n  \"timestamp\": \"2026-12-02T23:05:00Z\"\n}"
+                        },
+                        {
+                          "name": "El recurso no existe o no está disponible para el usuario.",
+                          "originalRequest": {
+                            "method": "GET",
+                            "header": [
+                              {
+                                "key": "Accept",
+                                "value": "application/json"
+                              },
+                              {
+                                "description": "Added as a part of security scheme: bearer",
+                                "key": "Authorization",
+                                "value": "Bearer <token>"
+                              }
+                            ],
+                            "url": {
+                              "raw": "{{baseUrl}}/api/v1/sesiones/:id",
+                              "host": [
+                                "{{baseUrl}}"
+                              ],
+                              "path": [
+                                "api",
+                                "v1",
+                                "sesiones",
+                                ":id"
+                              ],
+                              "variable": [
+                                {
+                                  "key": "id",
+                                  "value": "48",
+                                  "description": "Identificador de la sesión de refuerzo."
+                                }
+                              ]
+                            }
+                          },
+                          "status": "Not Found",
+                          "code": 404,
+                          "_postman_previewlanguage": "json",
+                          "header": [
+                            {
+                              "key": "Content-Type",
+                              "value": "application/json"
+                            }
+                          ],
+                          "cookie": [],
+                          "body": "{\n  \"status\": 404,\n  \"codigo\": \"RECURSO_NO_ENCONTRADO\",\n  \"mensaje\": \"El recurso no existe o no está disponible para el usuario.\",\n  \"timestamp\": \"2026-12-02T23:05:00Z\"\n}"
+                        },
+                        {
+                          "name": "Ocurrió un error interno. Intente nuevamente.",
+                          "originalRequest": {
+                            "method": "GET",
+                            "header": [
+                              {
+                                "key": "Accept",
+                                "value": "application/json"
+                              },
+                              {
+                                "description": "Added as a part of security scheme: bearer",
+                                "key": "Authorization",
+                                "value": "Bearer <token>"
+                              }
+                            ],
+                            "url": {
+                              "raw": "{{baseUrl}}/api/v1/sesiones/:id",
+                              "host": [
+                                "{{baseUrl}}"
+                              ],
+                              "path": [
+                                "api",
+                                "v1",
+                                "sesiones",
+                                ":id"
+                              ],
+                              "variable": [
+                                {
+                                  "key": "id",
+                                  "value": "48",
+                                  "description": "Identificador de la sesión de refuerzo."
+                                }
+                              ]
+                            }
+                          },
+                          "status": "Internal Server Error",
+                          "code": 500,
+                          "_postman_previewlanguage": "json",
+                          "header": [
+                            {
+                              "key": "Content-Type",
+                              "value": "application/json"
+                            }
+                          ],
+                          "cookie": [],
+                          "body": "{\n  \"status\": 500,\n  \"codigo\": \"ERROR_INTERNO\",\n  \"mensaje\": \"Ocurrió un error interno. Intente nuevamente.\",\n  \"timestamp\": \"2026-12-02T23:05:00Z\"\n}"
+                        }
+                      ]
+                    },
+                    {
+                      "name": "Modificar fecha y horario de una sesión",
+                      "request": {
+                        "method": "PATCH",
+                        "header": [
+                          {
+                            "key": "Content-Type",
+                            "value": "application/json"
+                          },
+                          {
+                            "key": "Accept",
+                            "value": "application/json"
+                          }
+                        ],
+                        "body": {
+                          "mode": "raw",
+                          "raw": "{\n  \"fecha\": \"2026-12-09\",\n  \"horaInicio\": \"15:00\"\n}",
+                          "options": {
+                            "raw": {
+                              "headerFamily": "json",
+                              "language": "json"
+                            }
+                          }
+                        },
+                        "url": {
+                          "raw": "{{baseUrl}}/api/v1/sesiones/:id",
+                          "host": [
+                            "{{baseUrl}}"
+                          ],
+                          "path": [
+                            "api",
+                            "v1",
+                            "sesiones",
+                            ":id"
+                          ],
+                          "variable": [
+                            {
+                              "key": "id",
+                              "value": "48",
+                              "description": "Identificador de la sesión de refuerzo."
+                            }
+                          ]
+                        },
+                        "description": "RF08. Solo el docente asignado, si la sesión está ACEPTADA, REPROGRAMADA o EN_ESPERA_DE_ESPACIO con programación. Si hay solapamiento conserva el horario anterior. La sesión queda REPROGRAMADA o EN_ESPERA_DE_ESPACIO si la nueva reserva presencial no se confirma. Se genera la notificación correspondiente a RF14."
+                      },
+                      "response": [
+                        {
+                          "name": "Sesión reprogramada.",
+                          "originalRequest": {
+                            "method": "PATCH",
+                            "header": [
+                              {
+                                "key": "Content-Type",
+                                "value": "application/json"
+                              },
+                              {
+                                "key": "Accept",
+                                "value": "application/json"
+                              },
+                              {
+                                "description": "Added as a part of security scheme: bearer",
+                                "key": "Authorization",
+                                "value": "Bearer <token>"
+                              }
+                            ],
+                            "body": {
+                              "mode": "raw",
+                              "raw": "{\n  \"fecha\": \"2026-12-09\",\n  \"horaInicio\": \"15:00\"\n}",
+                              "options": {
+                                "raw": {
+                                  "headerFamily": "json",
+                                  "language": "json"
+                                }
+                              }
+                            },
+                            "url": {
+                              "raw": "{{baseUrl}}/api/v1/sesiones/:id",
+                              "host": [
+                                "{{baseUrl}}"
+                              ],
+                              "path": [
+                                "api",
+                                "v1",
+                                "sesiones",
+                                ":id"
+                              ],
+                              "variable": [
+                                {
+                                  "key": "id",
+                                  "value": "48",
+                                  "description": "Identificador de la sesión de refuerzo."
+                                }
+                              ]
+                            }
+                          },
+                          "status": "OK",
+                          "code": 200,
+                          "_postman_previewlanguage": "json",
+                          "header": [
+                            {
+                              "key": "Content-Type",
+                              "value": "application/json"
+                            }
+                          ],
+                          "cookie": [],
+                          "body": "{\n  \"id\": 48,\n  \"solicitudId\": 25,\n  \"asignaturaId\": 301,\n  \"asignatura\": \"Aplicaciones Distribuidas\",\n  \"docente\": {\n    \"id\": 87,\n    \"nombre\": \"Docente de ejemplo\",\n    \"correoInstitucional\": \"docente@example.org\"\n  },\n  \"fecha\": \"2026-12-09\",\n  \"horaInicio\": \"15:00\",\n  \"duracionMinutos\": 60,\n  \"modalidad\": \"VIRTUAL\",\n  \"estado\": \"REPROGRAMADA\",\n  \"enlaceVirtual\": \"https://example.org/refuerzos/48\"\n}"
+                        },
+                        {
+                          "name": "Los datos o parámetros no son válidos.",
+                          "originalRequest": {
+                            "method": "PATCH",
+                            "header": [
+                              {
+                                "key": "Content-Type",
+                                "value": "application/json"
+                              },
+                              {
+                                "key": "Accept",
+                                "value": "application/json"
+                              },
+                              {
+                                "description": "Added as a part of security scheme: bearer",
+                                "key": "Authorization",
+                                "value": "Bearer <token>"
+                              }
+                            ],
+                            "body": {
+                              "mode": "raw",
+                              "raw": "{\n  \"fecha\": \"2026-12-09\",\n  \"horaInicio\": \"15:00\"\n}",
+                              "options": {
+                                "raw": {
+                                  "headerFamily": "json",
+                                  "language": "json"
+                                }
+                              }
+                            },
+                            "url": {
+                              "raw": "{{baseUrl}}/api/v1/sesiones/:id",
+                              "host": [
+                                "{{baseUrl}}"
+                              ],
+                              "path": [
+                                "api",
+                                "v1",
+                                "sesiones",
+                                ":id"
+                              ],
+                              "variable": [
+                                {
+                                  "key": "id",
+                                  "value": "48",
+                                  "description": "Identificador de la sesión de refuerzo."
+                                }
+                              ]
+                            }
+                          },
+                          "status": "Bad Request",
+                          "code": 400,
+                          "_postman_previewlanguage": "json",
+                          "header": [
+                            {
+                              "key": "Content-Type",
+                              "value": "application/json"
+                            }
+                          ],
+                          "cookie": [],
+                          "body": "{\n  \"status\": 400,\n  \"codigo\": \"DATOS_INVALIDOS\",\n  \"mensaje\": \"Los datos o parámetros no son válidos.\",\n  \"timestamp\": \"2026-12-02T23:05:00Z\"\n}"
+                        },
+                        {
+                          "name": "Se requiere un token JWT válido.",
+                          "originalRequest": {
+                            "method": "PATCH",
+                            "header": [
+                              {
+                                "key": "Content-Type",
+                                "value": "application/json"
+                              },
+                              {
+                                "key": "Accept",
+                                "value": "application/json"
+                              },
+                              {
+                                "description": "Added as a part of security scheme: bearer",
+                                "key": "Authorization",
+                                "value": "Bearer <token>"
+                              }
+                            ],
+                            "body": {
+                              "mode": "raw",
+                              "raw": "{\n  \"fecha\": \"2026-12-09\",\n  \"horaInicio\": \"15:00\"\n}",
+                              "options": {
+                                "raw": {
+                                  "headerFamily": "json",
+                                  "language": "json"
+                                }
+                              }
+                            },
+                            "url": {
+                              "raw": "{{baseUrl}}/api/v1/sesiones/:id",
+                              "host": [
+                                "{{baseUrl}}"
+                              ],
+                              "path": [
+                                "api",
+                                "v1",
+                                "sesiones",
+                                ":id"
+                              ],
+                              "variable": [
+                                {
+                                  "key": "id",
+                                  "value": "48",
+                                  "description": "Identificador de la sesión de refuerzo."
+                                }
+                              ]
+                            }
+                          },
+                          "status": "Unauthorized",
+                          "code": 401,
+                          "_postman_previewlanguage": "json",
+                          "header": [
+                            {
+                              "key": "Content-Type",
+                              "value": "application/json"
+                            }
+                          ],
+                          "cookie": [],
+                          "body": "{\n  \"status\": 401,\n  \"codigo\": \"TOKEN_INVALIDO\",\n  \"mensaje\": \"Se requiere un token JWT válido.\",\n  \"timestamp\": \"2026-12-02T23:05:00Z\"\n}"
+                        },
+                        {
+                          "name": "El rol no puede ejecutar esta operación.",
+                          "originalRequest": {
+                            "method": "PATCH",
+                            "header": [
+                              {
+                                "key": "Content-Type",
+                                "value": "application/json"
+                              },
+                              {
+                                "key": "Accept",
+                                "value": "application/json"
+                              },
+                              {
+                                "description": "Added as a part of security scheme: bearer",
+                                "key": "Authorization",
+                                "value": "Bearer <token>"
+                              }
+                            ],
+                            "body": {
+                              "mode": "raw",
+                              "raw": "{\n  \"fecha\": \"2026-12-09\",\n  \"horaInicio\": \"15:00\"\n}",
+                              "options": {
+                                "raw": {
+                                  "headerFamily": "json",
+                                  "language": "json"
+                                }
+                              }
+                            },
+                            "url": {
+                              "raw": "{{baseUrl}}/api/v1/sesiones/:id",
+                              "host": [
+                                "{{baseUrl}}"
+                              ],
+                              "path": [
+                                "api",
+                                "v1",
+                                "sesiones",
+                                ":id"
+                              ],
+                              "variable": [
+                                {
+                                  "key": "id",
+                                  "value": "48",
+                                  "description": "Identificador de la sesión de refuerzo."
+                                }
+                              ]
+                            }
+                          },
+                          "status": "Forbidden",
+                          "code": 403,
+                          "_postman_previewlanguage": "json",
+                          "header": [
+                            {
+                              "key": "Content-Type",
+                              "value": "application/json"
+                            }
+                          ],
+                          "cookie": [],
+                          "body": "{\n  \"status\": 403,\n  \"codigo\": \"ROL_NO_AUTORIZADO\",\n  \"mensaje\": \"El rol no puede ejecutar esta operación.\",\n  \"timestamp\": \"2026-12-02T23:05:00Z\"\n}"
+                        },
+                        {
+                          "name": "El recurso no existe o no está disponible para el usuario.",
+                          "originalRequest": {
+                            "method": "PATCH",
+                            "header": [
+                              {
+                                "key": "Content-Type",
+                                "value": "application/json"
+                              },
+                              {
+                                "key": "Accept",
+                                "value": "application/json"
+                              },
+                              {
+                                "description": "Added as a part of security scheme: bearer",
+                                "key": "Authorization",
+                                "value": "Bearer <token>"
+                              }
+                            ],
+                            "body": {
+                              "mode": "raw",
+                              "raw": "{\n  \"fecha\": \"2026-12-09\",\n  \"horaInicio\": \"15:00\"\n}",
+                              "options": {
+                                "raw": {
+                                  "headerFamily": "json",
+                                  "language": "json"
+                                }
+                              }
+                            },
+                            "url": {
+                              "raw": "{{baseUrl}}/api/v1/sesiones/:id",
+                              "host": [
+                                "{{baseUrl}}"
+                              ],
+                              "path": [
+                                "api",
+                                "v1",
+                                "sesiones",
+                                ":id"
+                              ],
+                              "variable": [
+                                {
+                                  "key": "id",
+                                  "value": "48",
+                                  "description": "Identificador de la sesión de refuerzo."
+                                }
+                              ]
+                            }
+                          },
+                          "status": "Not Found",
+                          "code": 404,
+                          "_postman_previewlanguage": "json",
+                          "header": [
+                            {
+                              "key": "Content-Type",
+                              "value": "application/json"
+                            }
+                          ],
+                          "cookie": [],
+                          "body": "{\n  \"status\": 404,\n  \"codigo\": \"RECURSO_NO_ENCONTRADO\",\n  \"mensaje\": \"El recurso no existe o no está disponible para el usuario.\",\n  \"timestamp\": \"2026-12-02T23:05:00Z\"\n}"
+                        },
+                        {
+                          "name": "La operación entra en conflicto con el estado o la programación vigente.",
+                          "originalRequest": {
+                            "method": "PATCH",
+                            "header": [
+                              {
+                                "key": "Content-Type",
+                                "value": "application/json"
+                              },
+                              {
+                                "key": "Accept",
+                                "value": "application/json"
+                              },
+                              {
+                                "description": "Added as a part of security scheme: bearer",
+                                "key": "Authorization",
+                                "value": "Bearer <token>"
+                              }
+                            ],
+                            "body": {
+                              "mode": "raw",
+                              "raw": "{\n  \"fecha\": \"2026-12-09\",\n  \"horaInicio\": \"15:00\"\n}",
+                              "options": {
+                                "raw": {
+                                  "headerFamily": "json",
+                                  "language": "json"
+                                }
+                              }
+                            },
+                            "url": {
+                              "raw": "{{baseUrl}}/api/v1/sesiones/:id",
+                              "host": [
+                                "{{baseUrl}}"
+                              ],
+                              "path": [
+                                "api",
+                                "v1",
+                                "sesiones",
+                                ":id"
+                              ],
+                              "variable": [
+                                {
+                                  "key": "id",
+                                  "value": "48",
+                                  "description": "Identificador de la sesión de refuerzo."
+                                }
+                              ]
+                            }
+                          },
+                          "status": "Conflict",
+                          "code": 409,
+                          "_postman_previewlanguage": "json",
+                          "header": [
+                            {
+                              "key": "Content-Type",
+                              "value": "application/json"
+                            }
+                          ],
+                          "cookie": [],
+                          "body": "{\n  \"status\": 409,\n  \"codigo\": \"CONFLICTO_ESTADO\",\n  \"mensaje\": \"La operación entra en conflicto con el estado o la programación vigente.\",\n  \"timestamp\": \"2026-12-02T23:05:00Z\"\n}"
+                        },
+                        {
+                          "name": "Ocurrió un error interno. Intente nuevamente.",
+                          "originalRequest": {
+                            "method": "PATCH",
+                            "header": [
+                              {
+                                "key": "Content-Type",
+                                "value": "application/json"
+                              },
+                              {
+                                "key": "Accept",
+                                "value": "application/json"
+                              },
+                              {
+                                "description": "Added as a part of security scheme: bearer",
+                                "key": "Authorization",
+                                "value": "Bearer <token>"
+                              }
+                            ],
+                            "body": {
+                              "mode": "raw",
+                              "raw": "{\n  \"fecha\": \"2026-12-09\",\n  \"horaInicio\": \"15:00\"\n}",
+                              "options": {
+                                "raw": {
+                                  "headerFamily": "json",
+                                  "language": "json"
+                                }
+                              }
+                            },
+                            "url": {
+                              "raw": "{{baseUrl}}/api/v1/sesiones/:id",
+                              "host": [
+                                "{{baseUrl}}"
+                              ],
+                              "path": [
+                                "api",
+                                "v1",
+                                "sesiones",
+                                ":id"
+                              ],
+                              "variable": [
+                                {
+                                  "key": "id",
+                                  "value": "48",
+                                  "description": "Identificador de la sesión de refuerzo."
+                                }
+                              ]
+                            }
+                          },
+                          "status": "Internal Server Error",
+                          "code": 500,
+                          "_postman_previewlanguage": "json",
+                          "header": [
+                            {
+                              "key": "Content-Type",
+                              "value": "application/json"
+                            }
+                          ],
+                          "cookie": [],
+                          "body": "{\n  \"status\": 500,\n  \"codigo\": \"ERROR_INTERNO\",\n  \"mensaje\": \"Ocurrió un error interno. Intente nuevamente.\",\n  \"timestamp\": \"2026-12-02T23:05:00Z\"\n}"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "name": "Aceptar solicitud y programar sesión",
+                  "request": {
+                    "method": "POST",
+                    "header": [
+                      {
+                        "key": "Content-Type",
+                        "value": "application/json"
+                      },
+                      {
+                        "key": "Accept",
+                        "value": "application/json"
+                      }
+                    ],
+                    "body": {
+                      "mode": "raw",
+                      "raw": "{\n  \"solicitudId\": 25,\n  \"fecha\": \"2026-12-08\",\n  \"horaInicio\": \"14:00\",\n  \"duracionMinutos\": 60,\n  \"modalidad\": \"VIRTUAL\",\n  \"enlaceVirtual\": \"https://example.org/refuerzos/48\"\n}",
+                      "options": {
+                        "raw": {
+                          "headerFamily": "json",
+                          "language": "json"
+                        }
+                      }
+                    },
+                    "url": {
+                      "raw": "{{baseUrl}}/api/v1/sesiones",
+                      "host": [
+                        "{{baseUrl}}"
+                      ],
+                      "path": [
+                        "api",
+                        "v1",
+                        "sesiones"
+                      ]
+                    },
+                    "description": "RF06 y RF07. Solo el docente asignado puede programar una solicitud PENDIENTE. Valida los datos y que no exista solapamiento. La sesión virtual queda ACEPTADA; la presencial queda EN_ESPERA_DE_ESPACIO hasta confirmar la reserva. Si hay conflicto no se altera la solicitud."
+                  },
+                  "response": [
+                    {
+                      "name": "Sesión creada.",
+                      "originalRequest": {
+                        "method": "POST",
+                        "header": [
+                          {
+                            "key": "Content-Type",
+                            "value": "application/json"
+                          },
+                          {
+                            "key": "Accept",
+                            "value": "application/json"
+                          },
+                          {
+                            "description": "Added as a part of security scheme: bearer",
+                            "key": "Authorization",
+                            "value": "Bearer <token>"
+                          }
+                        ],
+                        "body": {
+                          "mode": "raw",
+                          "raw": "{\n  \"solicitudId\": 25,\n  \"fecha\": \"2026-12-08\",\n  \"horaInicio\": \"14:00\",\n  \"duracionMinutos\": 60,\n  \"modalidad\": \"VIRTUAL\",\n  \"enlaceVirtual\": \"https://example.org/refuerzos/48\"\n}",
+                          "options": {
+                            "raw": {
+                              "headerFamily": "json",
+                              "language": "json"
+                            }
+                          }
+                        },
+                        "url": {
+                          "raw": "{{baseUrl}}/api/v1/sesiones",
+                          "host": [
+                            "{{baseUrl}}"
+                          ],
+                          "path": [
+                            "api",
+                            "v1",
+                            "sesiones"
+                          ]
+                        }
+                      },
+                      "status": "Created",
+                      "code": 201,
+                      "_postman_previewlanguage": "json",
+                      "header": [
+                        {
+                          "key": "Content-Type",
+                          "value": "application/json"
+                        }
+                      ],
+                      "cookie": [],
+                      "body": "{\n  \"id\": 48,\n  \"solicitudId\": 25,\n  \"asignaturaId\": 301,\n  \"asignatura\": \"Aplicaciones Distribuidas\",\n  \"docente\": {\n    \"id\": 87,\n    \"nombre\": \"Docente de ejemplo\",\n    \"correoInstitucional\": \"docente@example.org\"\n  },\n  \"fecha\": \"2026-12-08\",\n  \"horaInicio\": \"14:00\",\n  \"duracionMinutos\": 60,\n  \"modalidad\": \"VIRTUAL\",\n  \"estado\": \"ACEPTADA\",\n  \"enlaceVirtual\": \"https://example.org/refuerzos/48\"\n}"
+                    },
+                    {
+                      "name": "Los datos o parámetros no son válidos.",
+                      "originalRequest": {
+                        "method": "POST",
+                        "header": [
+                          {
+                            "key": "Content-Type",
+                            "value": "application/json"
+                          },
+                          {
+                            "key": "Accept",
+                            "value": "application/json"
+                          },
+                          {
+                            "description": "Added as a part of security scheme: bearer",
+                            "key": "Authorization",
+                            "value": "Bearer <token>"
+                          }
+                        ],
+                        "body": {
+                          "mode": "raw",
+                          "raw": "{\n  \"solicitudId\": 25,\n  \"fecha\": \"2026-12-08\",\n  \"horaInicio\": \"14:00\",\n  \"duracionMinutos\": 60,\n  \"modalidad\": \"VIRTUAL\",\n  \"enlaceVirtual\": \"https://example.org/refuerzos/48\"\n}",
+                          "options": {
+                            "raw": {
+                              "headerFamily": "json",
+                              "language": "json"
+                            }
+                          }
+                        },
+                        "url": {
+                          "raw": "{{baseUrl}}/api/v1/sesiones",
+                          "host": [
+                            "{{baseUrl}}"
+                          ],
+                          "path": [
+                            "api",
+                            "v1",
+                            "sesiones"
+                          ]
+                        }
+                      },
+                      "status": "Bad Request",
+                      "code": 400,
+                      "_postman_previewlanguage": "json",
+                      "header": [
+                        {
+                          "key": "Content-Type",
+                          "value": "application/json"
+                        }
+                      ],
+                      "cookie": [],
+                      "body": "{\n  \"status\": 400,\n  \"codigo\": \"DATOS_INVALIDOS\",\n  \"mensaje\": \"Los datos o parámetros no son válidos.\",\n  \"timestamp\": \"2026-12-02T23:05:00Z\"\n}"
+                    },
+                    {
+                      "name": "Se requiere un token JWT válido.",
+                      "originalRequest": {
+                        "method": "POST",
+                        "header": [
+                          {
+                            "key": "Content-Type",
+                            "value": "application/json"
+                          },
+                          {
+                            "key": "Accept",
+                            "value": "application/json"
+                          },
+                          {
+                            "description": "Added as a part of security scheme: bearer",
+                            "key": "Authorization",
+                            "value": "Bearer <token>"
+                          }
+                        ],
+                        "body": {
+                          "mode": "raw",
+                          "raw": "{\n  \"solicitudId\": 25,\n  \"fecha\": \"2026-12-08\",\n  \"horaInicio\": \"14:00\",\n  \"duracionMinutos\": 60,\n  \"modalidad\": \"VIRTUAL\",\n  \"enlaceVirtual\": \"https://example.org/refuerzos/48\"\n}",
+                          "options": {
+                            "raw": {
+                              "headerFamily": "json",
+                              "language": "json"
+                            }
+                          }
+                        },
+                        "url": {
+                          "raw": "{{baseUrl}}/api/v1/sesiones",
+                          "host": [
+                            "{{baseUrl}}"
+                          ],
+                          "path": [
+                            "api",
+                            "v1",
+                            "sesiones"
+                          ]
+                        }
+                      },
+                      "status": "Unauthorized",
+                      "code": 401,
+                      "_postman_previewlanguage": "json",
+                      "header": [
+                        {
+                          "key": "Content-Type",
+                          "value": "application/json"
+                        }
+                      ],
+                      "cookie": [],
+                      "body": "{\n  \"status\": 401,\n  \"codigo\": \"TOKEN_INVALIDO\",\n  \"mensaje\": \"Se requiere un token JWT válido.\",\n  \"timestamp\": \"2026-12-02T23:05:00Z\"\n}"
+                    },
+                    {
+                      "name": "El rol no puede ejecutar esta operación.",
+                      "originalRequest": {
+                        "method": "POST",
+                        "header": [
+                          {
+                            "key": "Content-Type",
+                            "value": "application/json"
+                          },
+                          {
+                            "key": "Accept",
+                            "value": "application/json"
+                          },
+                          {
+                            "description": "Added as a part of security scheme: bearer",
+                            "key": "Authorization",
+                            "value": "Bearer <token>"
+                          }
+                        ],
+                        "body": {
+                          "mode": "raw",
+                          "raw": "{\n  \"solicitudId\": 25,\n  \"fecha\": \"2026-12-08\",\n  \"horaInicio\": \"14:00\",\n  \"duracionMinutos\": 60,\n  \"modalidad\": \"VIRTUAL\",\n  \"enlaceVirtual\": \"https://example.org/refuerzos/48\"\n}",
+                          "options": {
+                            "raw": {
+                              "headerFamily": "json",
+                              "language": "json"
+                            }
+                          }
+                        },
+                        "url": {
+                          "raw": "{{baseUrl}}/api/v1/sesiones",
+                          "host": [
+                            "{{baseUrl}}"
+                          ],
+                          "path": [
+                            "api",
+                            "v1",
+                            "sesiones"
+                          ]
+                        }
+                      },
+                      "status": "Forbidden",
+                      "code": 403,
+                      "_postman_previewlanguage": "json",
+                      "header": [
+                        {
+                          "key": "Content-Type",
+                          "value": "application/json"
+                        }
+                      ],
+                      "cookie": [],
+                      "body": "{\n  \"status\": 403,\n  \"codigo\": \"ROL_NO_AUTORIZADO\",\n  \"mensaje\": \"El rol no puede ejecutar esta operación.\",\n  \"timestamp\": \"2026-12-02T23:05:00Z\"\n}"
+                    },
+                    {
+                      "name": "El recurso no existe o no está disponible para el usuario.",
+                      "originalRequest": {
+                        "method": "POST",
+                        "header": [
+                          {
+                            "key": "Content-Type",
+                            "value": "application/json"
+                          },
+                          {
+                            "key": "Accept",
+                            "value": "application/json"
+                          },
+                          {
+                            "description": "Added as a part of security scheme: bearer",
+                            "key": "Authorization",
+                            "value": "Bearer <token>"
+                          }
+                        ],
+                        "body": {
+                          "mode": "raw",
+                          "raw": "{\n  \"solicitudId\": 25,\n  \"fecha\": \"2026-12-08\",\n  \"horaInicio\": \"14:00\",\n  \"duracionMinutos\": 60,\n  \"modalidad\": \"VIRTUAL\",\n  \"enlaceVirtual\": \"https://example.org/refuerzos/48\"\n}",
+                          "options": {
+                            "raw": {
+                              "headerFamily": "json",
+                              "language": "json"
+                            }
+                          }
+                        },
+                        "url": {
+                          "raw": "{{baseUrl}}/api/v1/sesiones",
+                          "host": [
+                            "{{baseUrl}}"
+                          ],
+                          "path": [
+                            "api",
+                            "v1",
+                            "sesiones"
+                          ]
+                        }
+                      },
+                      "status": "Not Found",
+                      "code": 404,
+                      "_postman_previewlanguage": "json",
+                      "header": [
+                        {
+                          "key": "Content-Type",
+                          "value": "application/json"
+                        }
+                      ],
+                      "cookie": [],
+                      "body": "{\n  \"status\": 404,\n  \"codigo\": \"RECURSO_NO_ENCONTRADO\",\n  \"mensaje\": \"El recurso no existe o no está disponible para el usuario.\",\n  \"timestamp\": \"2026-12-02T23:05:00Z\"\n}"
+                    },
+                    {
+                      "name": "La operación entra en conflicto con el estado o la programación vigente.",
+                      "originalRequest": {
+                        "method": "POST",
+                        "header": [
+                          {
+                            "key": "Content-Type",
+                            "value": "application/json"
+                          },
+                          {
+                            "key": "Accept",
+                            "value": "application/json"
+                          },
+                          {
+                            "description": "Added as a part of security scheme: bearer",
+                            "key": "Authorization",
+                            "value": "Bearer <token>"
+                          }
+                        ],
+                        "body": {
+                          "mode": "raw",
+                          "raw": "{\n  \"solicitudId\": 25,\n  \"fecha\": \"2026-12-08\",\n  \"horaInicio\": \"14:00\",\n  \"duracionMinutos\": 60,\n  \"modalidad\": \"VIRTUAL\",\n  \"enlaceVirtual\": \"https://example.org/refuerzos/48\"\n}",
+                          "options": {
+                            "raw": {
+                              "headerFamily": "json",
+                              "language": "json"
+                            }
+                          }
+                        },
+                        "url": {
+                          "raw": "{{baseUrl}}/api/v1/sesiones",
+                          "host": [
+                            "{{baseUrl}}"
+                          ],
+                          "path": [
+                            "api",
+                            "v1",
+                            "sesiones"
+                          ]
+                        }
+                      },
+                      "status": "Conflict",
+                      "code": 409,
+                      "_postman_previewlanguage": "json",
+                      "header": [
+                        {
+                          "key": "Content-Type",
+                          "value": "application/json"
+                        }
+                      ],
+                      "cookie": [],
+                      "body": "{\n  \"status\": 409,\n  \"codigo\": \"CONFLICTO_ESTADO\",\n  \"mensaje\": \"La operación entra en conflicto con el estado o la programación vigente.\",\n  \"timestamp\": \"2026-12-02T23:05:00Z\"\n}"
+                    },
+                    {
+                      "name": "Ocurrió un error interno. Intente nuevamente.",
+                      "originalRequest": {
+                        "method": "POST",
+                        "header": [
+                          {
+                            "key": "Content-Type",
+                            "value": "application/json"
+                          },
+                          {
+                            "key": "Accept",
+                            "value": "application/json"
+                          },
+                          {
+                            "description": "Added as a part of security scheme: bearer",
+                            "key": "Authorization",
+                            "value": "Bearer <token>"
+                          }
+                        ],
+                        "body": {
+                          "mode": "raw",
+                          "raw": "{\n  \"solicitudId\": 25,\n  \"fecha\": \"2026-12-08\",\n  \"horaInicio\": \"14:00\",\n  \"duracionMinutos\": 60,\n  \"modalidad\": \"VIRTUAL\",\n  \"enlaceVirtual\": \"https://example.org/refuerzos/48\"\n}",
+                          "options": {
+                            "raw": {
+                              "headerFamily": "json",
+                              "language": "json"
+                            }
+                          }
+                        },
+                        "url": {
+                          "raw": "{{baseUrl}}/api/v1/sesiones",
+                          "host": [
+                            "{{baseUrl}}"
+                          ],
+                          "path": [
+                            "api",
+                            "v1",
+                            "sesiones"
+                          ]
+                        }
+                      },
+                      "status": "Internal Server Error",
+                      "code": 500,
+                      "_postman_previewlanguage": "json",
+                      "header": [
+                        {
+                          "key": "Content-Type",
+                          "value": "application/json"
+                        }
+                      ],
+                      "cookie": [],
+                      "body": "{\n  \"status\": 500,\n  \"codigo\": \"ERROR_INTERNO\",\n  \"mensaje\": \"Ocurrió un error interno. Intente nuevamente.\",\n  \"timestamp\": \"2026-12-02T23:05:00Z\"\n}"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "auth": {
+    "type": "bearer",
+    "bearer": [
+      {
+        "key": "token",
+        "value": "{{token}}",
+        "type": "string"
+      }
+    ]
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://127.0.0.1:8081"
+    }
+  ]
+}
