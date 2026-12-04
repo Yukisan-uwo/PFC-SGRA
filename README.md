@@ -41,7 +41,7 @@ Contratos API REST elaborados individualmente por los integrantes del equipo.
 | Zambrano Parraga Luis Mario | [GA-TL-03-SUM](docs/api/mario-zambrano/semana-06-ga-tl-03-sum/) |
 | Lombeida Escaleras Bryan Humberto | Pendiente |
 | Coronel Gomez Khriz Alexander | Pendiente |
-| Toaquiza Zambrano Belinda Betzabeth | Pendiente |
+| Toaquiza Zambrano Belinda Betzabeth | [GA-TL-03-SUM](docs/api/belinda-toaquiza/semana-06-ga-tl-03-sum/) |
 
 ## Compilar el documento
 
