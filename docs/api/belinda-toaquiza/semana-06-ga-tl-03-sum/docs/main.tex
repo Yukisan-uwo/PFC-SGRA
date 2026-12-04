@@ -1,0 +1,63 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[spanish]{babel}
+\usepackage[margin=2cm]{geometry}
+\usepackage{lmodern,booktabs,tabularx,array,microtype}
+\usepackage[backend=biber,style=ieee]{biblatex}
+\addbibresource{referencias/referencias.bib}
+\usepackage[hidelinks]{hyperref}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3pt}
+\setlength{\bibitemsep}{2pt}
+\newcommand{\repositorio}{https://github.com/Yukisan-uwo/PFC-SGRA}
+\newcommand{\taller}{https://github.com/Yukisan-uwo/PFC-SGRA/tree/main/docs/api/belinda-toaquiza/semana-06-ga-tl-03-sum}
+\begin{document}
+\begin{center}
+{\small Universidad Técnica Estatal de Quevedo --- Facultad de Ciencias de la Computación}\\
+{\small Ingeniería de Software --- Séptimo semestre, paralelo A}\\[3pt]
+{\large\bfseries GA-TL-03-SUM: Diseño y documentación del API REST con OpenAPI 3}\\[3pt]
+\textbf{Proyecto:} Sistema de Gestión de Refuerzo Académico (SGRA)\\
+\textbf{Estudiante:} Belinda Betzabeth Toaquiza Zambrano\\
+\textbf{Asignatura:} Aplicaciones Distribuidas \quad \textbf{Fecha:} 4 de diciembre de 2026
+\end{center}
+\section{Alcance}
+Se documenta un subconjunto del contrato externo de MS01 (Refuerzos), responsable del ciclo de solicitudes y sesiones de refuerzo académico. Se seleccionan cinco operaciones para registrar, listar, consultar, cancelar y decidir solicitudes. Se conservan los requisitos y convenciones de E2 del \href{https://github.com/Yukisan-uwo/PFC-SGRA}{repositorio PFC-SGRA}. Espacios, Identidad, Notificaciones e Integración académica son dominios relacionados, pero sus operaciones propias quedan fuera de este taller.
+
+\section{Decisiones de diseño}
+\textbf{Contrato y recursos.} Se mantiene OpenAPI 3.0.3, versión del API 1.0.0 y ruta base \texttt{/api/v1}; se consulta la revisión 3.0.4 de la misma familia como referencia técnica \cite{openapi2024}. Los recursos se nombran en español y plural. GET consulta sin modificar el estado; POST registra solicitudes o crea subrecursos de cancelación y decisión, evitando cambios arbitrarios del estado. El listado admite \texttt{page}, \texttt{size} y \texttt{sort}, con índice desde cero, 20 registros por defecto y máximo de 100. Los esquemas reutilizables describen campos obligatorios, formatos y ejemplos; la solicitud admite un adjunto opcional mediante \texttt{multipart/form-data}.
+
+\textbf{Respuestas HTTP.} Según la semántica HTTP \cite{rfc9110}, 200 representa consultas exitosas o recuperación de un resultado ya confirmado; 201, una creación; 400, datos inválidos; 401, autenticación ausente o inválida; 403, falta de autorización; 404, recurso inexistente o no visible; 409, conflicto de estado o disponibilidad; 500, error interno; y 503, indisponibilidad de una dependencia crítica cuando corresponda. Un listado sin coincidencias devuelve 200 con una colección vacía. Se propone una clave opcional de idempotencia para los POST.
+
+\textbf{Errores y seguridad.} Se reutiliza \texttt{ProblemaHttp}, basado en RFC 9457 \cite{rfc9457}, con \texttt{application/problem+json}, los campos \texttt{type}, \texttt{title}, \texttt{status}, \texttt{detail}, \texttt{instance} y la extensión de negocio \texttt{codigo}. Todas las rutas declaran Bearer JWT. El servicio deberá validar identidad, rol, pertenencia al recurso y estado vigente; el contrato por sí solo no garantiza esas verificaciones.
+
+\section{Trazabilidad de requisitos}
+\begin{tabularx}{\linewidth}{@{}l>{\raggedright\arraybackslash}X l@{}}
+\toprule
+\textbf{Método} & \textbf{Ruta (relativa a /api/v1)} & \textbf{RF}\\
+\midrule
+POST & \texttt{/solicitudes} & RF01\\
+GET & \texttt{/solicitudes} & RF02, RF06\\
+GET & \texttt{/solicitudes/\{id\}} & RF02, RF04, RF06\\
+POST & \texttt{/solicitudes/\{id\}/cancelaciones} & RF03\\
+POST & \texttt{/solicitudes/\{id\}/decisiones} & RF06, RF07, RF14\\
+\bottomrule
+\end{tabularx}
+
+\section{Validación y evidencias}
+El contrato se validó en Swagger Editor el 4 de diciembre de 2026. Se importaron en Postman cinco operaciones con ejemplos guardados de solicitud y respuesta y un entorno con URL base y token. Las descripciones y los ejemplos de OpenAPI pueden servir como insumos para generar pruebas posteriores \cite{kim2023}. Se conserva evidencia de la \href{\taller/evidencias/01-validacion-swagger.png}{validación}, la \href{\taller/evidencias/02-coleccion-postman.png}{colección}, el \href{\taller/evidencias/03-entorno-postman.png}{entorno}, la \href{\taller/evidencias/04-autenticacion-bearer.png}{autenticación} y un \href{\taller/evidencias/05-ejemplo-solicitud-respuesta.png}{ejemplo HTTP 201}. Los ejemplos no constituyen pruebas de ejecución del backend.
+
+\section{Aportes individuales}
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{0.29\linewidth}X@{}}
+\toprule
+\textbf{Integrante} & \textbf{Aporte}\\
+\midrule
+Belinda Toaquiza Zambrano & Selección del alcance, elaboración asistida y revisión del contrato, validación en Swagger Editor, importación de Postman, captura de evidencias y documentación individual.\\
+\bottomrule
+\end{tabularx}
+
+\section{Declaración de uso de inteligencia artificial}
+Se utilizó ChatGPT (GPT-6.2) como apoyo para corregir el YAML y localizar bibliografía con SciSpace y fuentes oficiales. 
+
+\printbibliography[title={Referencias}]
+\end{document}
