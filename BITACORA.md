@@ -1716,3 +1716,86 @@ conservando la identificación histórica de la primera entrega.
   y `docs/main.pdf`.
 - **Informe actualizado:** [main.pdf](docs/main.pdf).
 
+
+### 2026-12-03 — R05.1: Estructura y convenciones del contrato OpenAPI
+
+- **Responsable:** Belinda Betzabeth Toaquiza Zambrano.
+- **Rol:** Responsable de documentación.
+- **Tiempo dedicado:** 1 hora 30 min.
+- **Issue:** [#47](https://github.com/Yukisan-uwo/PFC-SGRA/issues/47).
+
+**Trabajo realizado:**
+
+Revisé la descomposición del SGRA en cinco microservicios
+documentada en el ADR-003 como referencia para establecer
+la organización del contrato REST.
+
+Definí las convenciones iniciales de nomenclatura de recursos,
+versionado, métodos HTTP, parámetros, filtros, paginación,
+identificadores de operaciones, seguridad y manejo de errores.
+
+Opté por una estructura modular del contrato OpenAPI para
+facilitar el trabajo simultáneo de los integrantes y reducir
+los conflictos de integración.
+
+Preparé los archivos iniciales por dominio, los componentes
+comunes y la guía de convenciones para los responsables
+de incorporar las operaciones REST.
+
+**Decisiones técnicas:**
+
+- OpenAPI 3.0.3 y versión 1.0.0 del contrato.
+- Ruta base externa `/api/v1`.
+- Recursos en español, plural y `kebab-case`.
+- Campos JSON e identificadores de operaciones en `camelCase`.
+- Operaciones específicas para transiciones complejas de estado.
+- Paginación con índice inicial cero.
+- Manejo uniforme de errores mediante RFC 9457.
+- Autenticación JWT Bearer por defecto para la API externa.
+- Extensiones OpenAPI para la trazabilidad de requisitos,
+  microservicios y estado de implementación.
+- Separación entre contratos REST externos e internos.
+- Consolidación automática mediante Redocly CLI 2.87.0.
+
+**Comprobaciones realizadas:**
+
+Utilicé Node.js 26.13.1, NPM 11.20.0 y Redocly CLI 2.87.0
+para comprobar la estructura inicial del contrato.
+
+| Comprobación | Tiempo | Resultado |
+| --- | --- | --- |
+| Validación de `openapi-root.yaml` | 31 ms | Válido |
+| Consolidación de `openapi.yaml` | 16 ms | Correcto |
+| Validación de `openapi.yaml` | 19 ms | Válido |
+
+Las validaciones se realizaron mediante el conjunto de
+reglas `spec`. Se comprobó la estructura inicial y la
+resolución de las referencias existentes.
+
+Estas comprobaciones no constituyen la validación definitiva
+del contrato completo ni de su concordancia con la
+implementación, actividades correspondientes a R05.6 (#106).
+
+**Uso de IA:**
+
+Utilicé ChatGPT (GPT-6.2) para analizar alternativas de
+organización del contrato, revisar las convenciones REST
+y OpenAPI.
+
+**Evidencias:**
+
+- **Commit:** [`2286a5e`](https://github.com/Yukisan-uwo/PFC-SGRA/commit/2286a5e13731f63ca6c92c63e2671064a046a2d0).
+- **Contrato modular:** [openapi-root.yaml](api/openapi-root.yaml).
+- **Contrato consolidado:** [openapi.yaml](api/openapi.yaml).
+- **Convenciones:** [README del API](api/README.md).
+- **Componentes iniciales:** [components/](api/components/).
+- **Operaciones por dominio:** [paths/](api/paths/).
+- **Contratos internos:** [internal/](api/internal/).
+- **Documentación:** `docs/secciones/e2/openapi-diseno.tex`.
+- **Informe:** [main.pdf](docs/main.pdf).
+
+**Actividad siguiente:**
+
+Construir los esquemas y componentes reutilizables
+del contrato mediante R05.2 (#48), en coordinación
+con los responsables de arquitectura y desarrollo.
