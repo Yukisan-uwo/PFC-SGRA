@@ -1,3 +1,170 @@
-% Responsable: Mario
+% Responsable: Mario Zambrano
 % Issue: L01.3
-\pendiente{Mario: incorporar la validación de requisitos del levantamiento actual.}
+
+\subsubsection{Contraste del levantamiento estudiantil}
+
+Los resultados de la encuesta aplicada el 3 de diciembre de 2026 permiten contrastar las necesidades actuales de los estudiantes con los requisitos funcionales establecidos durante E1.
+
+La revisión de las catorce respuestas anonimizadas y de sus resultados descriptivos permite identificar preferencias relacionadas con la programación, la participación grupal y el seguimiento de los refuerzos académicos.
+
+La muestra es voluntaria y no probabilística, por lo que los resultados se interpretan como evidencia exploratoria y no como una representación de toda la población estudiantil.
+
+\subsubsection{Requisitos respaldados por la encuesta}
+
+\begin{table}[htbp]
+\centering
+\caption{Correspondencia entre hallazgos y requisitos existentes}
+\begin{tabularx}{\textwidth}{lXX}
+\toprule
+\textbf{RF} &
+\textbf{Hallazgo} &
+\textbf{Valoración preliminar}\\
+\midrule
+
+RF01 &
+Preferencias por refuerzos individuales y grupales. &
+Mantener ambas modalidades de participación. \\
+
+RF02 &
+Diversidad de canales y dificultades para solicitar
+refuerzos. &
+Respaldo indirecto al seguimiento centralizado. \\
+
+RF05 &
+Nueve participantes desean consultar materiales
+académicos. &
+Mantener el acceso a recursos mediante el historial. \\
+
+RF07 &
+Preferencias variables entre atención presencial
+y virtual. &
+Mantener ambas modalidades de programación. \\
+
+RF10 &
+Interés en consultar materiales, recomendaciones
+y actividades posteriores. &
+Mantener la publicación de recursos y evaluar
+la ampliación de información disponible. \\
+
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsubsection{Evaluación preliminar de las modificaciones}
+
+Las propuestas de modificación se contrastan con las historias de usuario y los criterios de aceptación vigentes, considerando sus posibles efectos sobre las responsabilidades de cada actor.
+
+\begingroup
+\small
+\setlength{\tabcolsep}{4pt}
+
+\begin{longtable}{@{}p{0.08\textwidth}
+p{0.25\textwidth}
+p{0.22\textwidth}
+p{0.35\textwidth}@{}}
+
+\caption{Validación preliminar de propuestas estudiantiles}
+\label{tab:validacion-propuestas-e2}\\
+
+\toprule
+\textbf{ID} &
+\textbf{Propuesta} &
+\textbf{RF relacionados} &
+\textbf{Valoración técnica}\\
+\midrule
+\endfirsthead
+
+\toprule
+\textbf{ID} &
+\textbf{Propuesta} &
+\textbf{RF relacionados} &
+\textbf{Valoración técnica}\\
+\midrule
+\endhead
+
+\bottomrule
+\endlastfoot
+
+PC-01 &
+Preferencia de modalidad. &
+RF01, RF07 &
+Viable como preferencia del estudiante, sin
+modificar la responsabilidad de programación
+del docente. \\
+
+PC-02 &
+Selección de franjas horarias. &
+RF01, RF07, RF15 &
+Requiere comprobar la disponibilidad de datos
+del SGA y las restricciones de atención docente. \\
+
+PC-03 &
+Anticipación de la programación. &
+RF07, RF08, RF14 &
+Las 24 horas pueden considerarse una recomendación,
+pero no una restricción obligatoria a partir de
+la encuesta. \\
+
+PC-04 &
+Retiro individual de sesiones confirmadas. &
+RF03, RF09, RF14, RF15 &
+Requiere diferenciar el retiro de un participante
+de la cancelación del refuerzo completo. \\
+
+PC-05 &
+Solicitud de reprogramación por el estudiante. &
+RF08, RF14, RF15 &
+La propuesta no debe modificar automáticamente
+el horario vigente. \\
+
+PC-06 &
+Incorporación a refuerzos grupales existentes. &
+RF01, RF04, RF12, RF14 &
+Requiere validar matrícula, capacidad del espacio,
+autorización y privacidad de los participantes. \\
+
+PC-07 &
+Confirmación de participación grupal. &
+RF01, RF14, RF15 &
+Requiere definir las condiciones de invitación,
+confirmación y participación individual. \\
+
+PC-08 &
+Organización de grupos por el docente. &
+RF01, RF06, RF07 &
+Puede modificar el origen del proceso de refuerzo.
+Requiere validación institucional y docente. \\
+
+PC-09 &
+Ampliación de la información posterior. &
+RF05, RF10 &
+Puede incorporarse mediante la ampliación de los
+contenidos existentes, preservando la privacidad
+de las observaciones individuales. \\
+
+PC-10 &
+Consulta de asistencia propia. &
+RF05, RF09 &
+Presenta respaldo reducido en la muestra.
+Su incorporación depende de su utilidad académica. \\
+
+PC-11 &
+Retroalimentación estudiantil. &
+Posible nuevo RF &
+Requiere delimitar su finalidad, visibilidad,
+confidencialidad y alcance funcional. \\
+
+\end{longtable}
+\endgroup
+
+Las propuestas anteriores constituyen alternativas de modificación y no cambios aprobados del catálogo de requisitos.
+
+\subsubsection{Requisitos no funcionales y limitaciones}
+
+Los resultados relacionados con las dificultades para solicitar refuerzos aportan evidencia indirecta sobre la importancia de la usabilidad del sistema (RNF03).
+
+Sin embargo, la encuesta no permite validar los umbrales de rendimiento, disponibilidad, seguridad, compatibilidad ni integridad establecidos durante E1.
+
+Tampoco proporciona evidencia directa suficiente para modificar las funciones administrativas agrupadas en RF13, ni las responsabilidades institucionales de coordinación y gestión de espacios.
+
+Por tanto, se conservan provisionalmente estos requisitos y sus criterios de aceptación hasta disponer del contraste con el levantamiento docente y los resultados técnicos correspondientes.
