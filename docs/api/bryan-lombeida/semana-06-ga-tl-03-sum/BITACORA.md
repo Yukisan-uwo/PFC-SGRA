@@ -13,7 +13,7 @@
 ### Resultados y pendientes
 
 - Se completaron los dos primeros puntos del taller: contrato y evidencia de validación. La comprobación cubrió el contrato, sin ejecutar las operaciones contra un servidor.
-- Quedan pendientes la colección de Postman y el informe breve en LaTeX con su PDF.
+- Al cierre de esta etapa quedaban pendientes la colección de Postman y el informe breve en LaTeX con su PDF.
 
 ### Uso de IA
 
@@ -23,6 +23,34 @@ Se utilizó OpenCode con GPT-6.2 Sol como apoyo la revisión que todo este corre
 
 - **Contrato:** [YAML exportado](docs/api/openapi.yaml).
 - **Captura final:** [Validación en Swagger Editor](evidencias/01-validacion-swagger.png).
+
+### Tiempo dedicado
+
+1 hora.
+
+## 4 de diciembre de 2026 — Colección y evidencias en Postman Web
+
+**Integrante participante:** Bryan Lombeida.
+
+### Actividades realizadas
+
+- Se preparó una colección con las cinco operaciones de `openapi.yaml` y 34 ejemplos de respuesta. Se comprobó la coincidencia de los códigos HTTP y los cuerpos de respuesta con el contrato.
+- Se creó el entorno `SGRA-Local`, con `baseUrl` para la dirección del servicio y `token` vacío, configurado como variable secreta. La colección usa autenticación Bearer mediante `{{token}}`.
+- Se importaron la colección y el entorno en Postman Web. Se verificaron la lista de operaciones, las variables del entorno, la configuración Bearer y un ejemplo guardado de aceptación de una solicitud con su respuesta `200 OK`.
+
+### Resultados y pendientes
+
+- Los JSON y cuatro capturas de Postman quedaron incorporados a la carpeta del taller. Las respuestas son ejemplos del contrato; no se ejecutaron peticiones contra el servicio.
+- Queda pendiente el informe breve en LaTeX y su PDF compilado.
+
+### Uso de IA
+
+Se utilizó OpenCode con GPT-6.2 Sol como apoyo para preparar y verificar los JSON.
+
+### Evidencias
+
+- **Archivos de Postman:** [Colección](docs/api/SGRA.postman_collection.json) y [entorno](docs/api/SGRA.postman_environment.json).
+- **Capturas:** [Cinco operaciones](evidencias/02-coleccion-postman.png), [variables del entorno](evidencias/03-entorno-postman.png), [autenticación Bearer](evidencias/04-autenticacion-bearer.png) y [ejemplo de solicitud y respuesta](evidencias/05-ejemplo-solicitud-respuesta.png).
 
 ### Tiempo dedicado
 
