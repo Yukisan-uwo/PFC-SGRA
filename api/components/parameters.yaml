@@ -1,0 +1,24 @@
+Pagina:
+  name: page
+  in: query
+  description: Índice de página desde cero.
+  schema:
+    type: integer
+    minimum: 0
+    default: 0
+TamanoPagina:
+  name: size
+  in: query
+  description: Cantidad de registros por página.
+  schema:
+    type: integer
+    minimum: 1
+    maximum: 100
+    default: 20
+Orden:
+  name: sort
+  in: query
+  description: Campo autorizado y dirección asc o desc.
+  schema:
+    type: string
+  example: fechaSolicitud,desc

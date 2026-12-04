@@ -1,0 +1,6 @@
+Conflicto:
+  description: Conflicto con el estado o disponibilidad actual.
+  content:
+    application/problem+json:
+      schema:
+        $ref: ./schemas.yaml#/ProblemaHttp

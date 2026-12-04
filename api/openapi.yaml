@@ -1,0 +1,92 @@
+openapi: 3.0.3
+info:
+  title: API REST del SGRA
+  version: 1.0.0
+  description: Contrato externo del SGRA. Base inicial R05.1; operaciones pendientes de incorporación.
+servers:
+  - url: /api/v1
+    description: Ruta base del API Gateway
+security:
+  - bearerAuth: []
+tags:
+  - name: Refuerzos
+    description: Operaciones externas autorizadas del dominio Refuerzos.
+  - name: Espacios
+    description: Operaciones externas autorizadas del dominio Espacios.
+  - name: Identidad
+    description: Operaciones externas autorizadas del dominio Identidad.
+  - name: Notificaciones
+    description: Operaciones externas autorizadas del dominio Notificaciones.
+  - name: Integración académica
+    description: Operaciones externas autorizadas del dominio Integración académica.
+paths: {}
+components:
+  schemas:
+    ProblemaHttp:
+      type: object
+      description: Error HTTP basado en RFC 9457.
+      required:
+        - type
+        - title
+        - status
+        - codigo
+      properties:
+        type:
+          type: string
+          format: uri-reference
+          example: about:blank
+        title:
+          type: string
+          example: Conflict
+        status:
+          type: integer
+          minimum: 400
+          maximum: 599
+          example: 409
+        detail:
+          type: string
+          example: La franja seleccionada no está disponible.
+        instance:
+          type: string
+          format: uri-reference
+          example: /api/v1/solicitudes/15
+        codigo:
+          type: string
+          example: HORARIO_NO_DISPONIBLE
+  parameters:
+    Pagina:
+      name: page
+      in: query
+      description: Índice de página desde cero.
+      schema:
+        type: integer
+        minimum: 0
+        default: 0
+    TamanoPagina:
+      name: size
+      in: query
+      description: Cantidad de registros por página.
+      schema:
+        type: integer
+        minimum: 1
+        maximum: 100
+        default: 20
+    Orden:
+      name: sort
+      in: query
+      description: Campo autorizado y dirección asc o desc.
+      schema:
+        type: string
+      example: fechaSolicitud,desc
+  responses:
+    Conflicto:
+      description: Conflicto con el estado o disponibilidad actual.
+      content:
+        application/problem+json:
+          schema:
+            $ref: '#/components/schemas/ProblemaHttp'
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT

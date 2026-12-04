@@ -1,0 +1,31 @@
+ProblemaHttp:
+  type: object
+  description: Error HTTP basado en RFC 9457.
+  required:
+  - type
+  - title
+  - status
+  - codigo
+  properties:
+    type:
+      type: string
+      format: uri-reference
+      example: about:blank
+    title:
+      type: string
+      example: Conflict
+    status:
+      type: integer
+      minimum: 400
+      maximum: 599
+      example: 409
+    detail:
+      type: string
+      example: La franja seleccionada no está disponible.
+    instance:
+      type: string
+      format: uri-reference
+      example: /api/v1/solicitudes/15
+    codigo:
+      type: string
+      example: HORARIO_NO_DISPONIBLE

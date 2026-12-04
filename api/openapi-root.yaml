@@ -1,0 +1,40 @@
+openapi: 3.0.3
+info:
+  title: API REST del SGRA
+  version: 1.0.0
+  description: Contrato externo del SGRA. Base inicial R05.1; operaciones pendientes
+    de incorporación.
+servers:
+- url: /api/v1
+  description: Ruta base del API Gateway
+tags:
+- name: Refuerzos
+  description: Operaciones externas autorizadas del dominio Refuerzos.
+- name: Espacios
+  description: Operaciones externas autorizadas del dominio Espacios.
+- name: Identidad
+  description: Operaciones externas autorizadas del dominio Identidad.
+- name: Notificaciones
+  description: Operaciones externas autorizadas del dominio Notificaciones.
+- name: Integración académica
+  description: Operaciones externas autorizadas del dominio Integración académica.
+security:
+- bearerAuth: []
+paths: {}
+components:
+  schemas:
+    ProblemaHttp:
+      $ref: ./components/schemas.yaml#/ProblemaHttp
+  parameters:
+    Pagina:
+      $ref: ./components/parameters.yaml#/Pagina
+    TamanoPagina:
+      $ref: ./components/parameters.yaml#/TamanoPagina
+    Orden:
+      $ref: ./components/parameters.yaml#/Orden
+  responses:
+    Conflicto:
+      $ref: ./components/responses.yaml#/Conflicto
+  securitySchemes:
+    bearerAuth:
+      $ref: ./components/security-schemes.yaml#/bearerAuth
