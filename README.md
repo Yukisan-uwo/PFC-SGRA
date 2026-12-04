@@ -225,6 +225,6 @@ Los repositorios anteriores contienen la base funcional de referencia y todavía
 
 ## Evidencia y autoría
 
-El inventario del levantamiento anterior está en [evidencias/levantamiento/README.md](evidencias/levantamiento/README.md). Relaciona los audios, los consentimientos firmados, las transcripciones y una fotografía de validación. El informe incorpora el anexo de evidencias y sus fuentes, vinculados a la [issue #8](https://github.com/Yukisan-uwo/PFC-SGRA/issues/8).
+El inventario del levantamiento anterior está en [evidencias/levantamiento/E1/README.md](evidencias/levantamiento/E1/README.md). Relaciona los audios, los consentimientos firmados, las transcripciones y una fotografía de validación. El informe incorpora el anexo de evidencias y sus fuentes, vinculados a la [issue #8](https://github.com/Yukisan-uwo/PFC-SGRA/issues/8).
 
 Cada integrante debe tener al menos 4 commits significativos propios e issues asignados/cerrados; el historial debe abarcar al menos 4 días diferentes. Registrar únicamente entrevistas, capturas, pruebas, reuniones, medidas y resultados reales. Los entregables previos FORM-AC-01, FORM-TL-02 y FORM-IC-01 son requisitos para presentar E1.

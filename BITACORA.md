@@ -218,7 +218,7 @@ Sin incidencias.
 
 - Revisé las transcripciones del levantamiento anterior del SGRA y las referencias con enlaces a entrevistas, encuestas y conversaciones de validación.
 - Recuperé de Google Drive cinco audios de entrevistas y tres consentimientos firmados. Revisé visualmente los consentimientos y comprobé su autorización para grabar voz y utilizar los audios con fines educativos.
-- Organicé el material en `evidencias/levantamiento/`, con carpetas de audios, consentimientos y fotografías. Preparé un inventario que relaciona cada entrevista con su participante, su archivo, su enlace y el respaldo de consentimiento disponible.
+- Organicé el material en `evidencias/levantamiento/E1/`, con carpetas de audios, consentimientos y fotografías. Preparé un inventario que relaciona cada entrevista con su participante, su archivo, su enlace y el respaldo de consentimiento disponible.
 - Incorporé una copia de la documentación anterior y recuperé sus cinco transcripciones, conservando las intervenciones y las marcas de tiempo disponibles.
 - Recuperé una fotografía del trabajo presencial con los interesados y la incorporé como evidencia referencial.
 - Añadí al informe el Anexo A de evidencias del levantamiento y trazabilidad y el Anexo B con las transcripciones de las cinco entrevistas.
@@ -246,8 +246,8 @@ Corregí la referencia de la entrevista de coordinación, asocié las fuentes co
 
 - **Issue:** [#8 — Recuperar y verificar la evidencia original](https://github.com/Yukisan-uwo/PFC-SGRA/issues/8).
 - **Commit:** [482f02e — Incorpora evidencias del levantamiento y transcripciones](https://github.com/Yukisan-uwo/PFC-SGRA/commit/482f02e).
-- **Inventario:** [Evidencias del levantamiento](evidencias/levantamiento/README.md).
-- **Archivos modificados:** `README.md`, `docs/main.tex`, `docs/main.pdf`, `docs/referencias/referencias.bib`, `docs/secciones/03-contexto.tex`, `docs/secciones/17-referencias.tex`, `docs/secciones/18-evidencias.tex`, `docs/secciones/19-transcripciones.tex` y los archivos de `evidencias/levantamiento/`.
+- **Inventario:** [Evidencias del levantamiento](evidencias/levantamiento/E1/README.md).
+- **Archivos modificados:** `README.md`, `docs/main.tex`, `docs/main.pdf`, `docs/referencias/referencias.bib`, `docs/secciones/03-contexto.tex`, `docs/secciones/17-referencias.tex`, `docs/secciones/18-evidencias.tex`, `docs/secciones/19-transcripciones.tex` y los archivos de `evidencias/levantamiento/E1/`.
 
 ### Tiempo dedicado
 
@@ -579,7 +579,7 @@ Se ajustaron los intervalos de consulta a partir del audio y se distinguieron lo
 
 - **Issue:** [#11 — Redactar cinco historias sobre atención y programación](https://github.com/Yukisan-uwo/PFC-SGRA/issues/11).
 - **Informe:** [requisitos y trazabilidad](docs/secciones/06-requisitos.tex) e [informe compilado](docs/main.pdf).
-- **Fuente del levantamiento:** [audio ENT-02](evidencias/levantamiento/audios/efrain-diaz.mp3) y [transcripción](docs/secciones/19-transcripciones.tex). RF07: 01:26–02:23, 09:14–10:40 y 12:39–13:15; RF09: 16:45–17:04.
+- **Fuente del levantamiento:** [audio ENT-02](evidencias/levantamiento/E1/audios/efrain-diaz.mp3) y [transcripción](docs/secciones/19-transcripciones.tex). RF07: 01:26–02:23, 09:14–10:40 y 12:39–13:15; RF09: 16:45–17:04.
 - **Evidencia del avance:** [captura del tablero de GitHub Projects del 21 de noviembre de 2026](evidencias/capturas%20de%20trabajo%20en%20equipo/avance-tablero-githubprojects-21112026.png).
 
 ### Tiempo dedicado
@@ -1132,7 +1132,7 @@ Se reunió la trazabilidad de los quince RF en una tabla con localizadores y hal
 - **Issues:** [#8 — Levantamiento y evidencias](https://github.com/Yukisan-uwo/PFC-SGRA/issues/8) y [#10 — Requisitos funcionales](https://github.com/Yukisan-uwo/PFC-SGRA/issues/10).
 - **Commit:** [2024211 — Completa trazabilidad y formaliza el anexo de levantamiento](https://github.com/Yukisan-uwo/PFC-SGRA/commit/2024211).
 - **Informe:** [anexo de evidencias](docs/secciones/18-evidencias.tex), [requisitos y trazabilidad](docs/secciones/06-requisitos.tex) e [informe compilado](docs/main.pdf).
-- **Fuentes:** [documentación original del SGRA](evidencias/levantamiento/SGRA-documentacion-original.pdf), [transcripciones](docs/secciones/19-transcripciones.tex) e [inventario del levantamiento](evidencias/levantamiento/README.md).
+- **Fuentes:** [documentación original del SGRA](evidencias/levantamiento/E1/SGRA-documentacion-original.pdf), [transcripciones](docs/secciones/19-transcripciones.tex) e [inventario del levantamiento](evidencias/levantamiento/E1/README.md).
 - **Bibliografía y asistencia:** [referencias](docs/referencias/referencias.bib) y [declaración de IA](docs/secciones/16-ia.tex).
 
 ### Tiempo dedicado
