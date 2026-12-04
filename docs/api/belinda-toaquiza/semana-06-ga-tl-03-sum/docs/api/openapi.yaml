@@ -1,0 +1,829 @@
+openapi: 3.0.3
+info:
+  title: API REST del SGRA — Refuerzos
+  version: 1.0.0
+  description: Contrato individual GA-TL-03-SUM. Subconjunto externo propuesto de MS01; no acredita implementación ni
+    aprobación del equipo.
+servers:
+- url: /api/v1
+  description: Ruta base del API Gateway
+tags:
+- name: Refuerzos
+  description: Solicitudes y decisiones del proceso central.
+security:
+- bearerAuth: []
+paths:
+  /solicitudes:
+    post:
+      tags:
+      - Refuerzos
+      summary: Registrar solicitud
+      description: Estudiante autenticado. Valida matrícula vigente, docente asignado, participantes y archivo opcional.
+        Identidad del solicitante derivada del JWT. Crea en PENDIENTE. Si no se puede validar un dato crítico no confirma.
+        Una repetición idéntica con la misma clave de idempotencia devuelve 200 con el resultado previamente confirmado;
+        una clave reutilizada con datos distintos devuelve 409.
+      operationId: crearSolicitud
+      x-microservicio: MS01
+      x-requisitos:
+      - RF01
+      x-estado-implementacion: PLANIFICADO
+      requestBody:
+        required: true
+        content:
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/SolicitudCreacion'
+            example:
+              asignaturaId: 310
+              tipo: INDIVIDUAL
+              motivo: Necesito reforzar los conceptos de comunicación distribuida.
+              horarioPreferencia: Martes de 10:00 a 12:00
+      responses:
+        '200':
+          description: Operación completada; para creaciones, representación de un resultado existente recuperado sin
+            repetir la creación.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Solicitud'
+              example:
+                id: 15
+                solicitanteId: 1201
+                asignaturaId: 310
+                docenteId: 87
+                tipo: INDIVIDUAL
+                motivo: Necesito reforzar los conceptos de comunicación distribuida.
+                horarioPreferencia: Martes de 10:00 a 12:00
+                participantesIds:
+                - 1201
+                estado: PENDIENTE
+                fechaSolicitud: '2026-12-04T16:00:00-05:00'
+        '201':
+          description: Recurso creado correctamente.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Solicitud'
+              example:
+                id: 15
+                solicitanteId: 1201
+                asignaturaId: 310
+                docenteId: 87
+                tipo: INDIVIDUAL
+                motivo: Necesito reforzar los conceptos de comunicación distribuida.
+                horarioPreferencia: Martes de 10:00 a 12:00
+                participantesIds:
+                - 1201
+                estado: PENDIENTE
+                fechaSolicitud: '2026-12-04T16:00:00-05:00'
+        '400':
+          $ref: '#/components/responses/Error400'
+        '401':
+          $ref: '#/components/responses/Error401'
+        '403':
+          $ref: '#/components/responses/Error403'
+        '404':
+          $ref: '#/components/responses/Error404'
+        '500':
+          $ref: '#/components/responses/Error500'
+        '503':
+          $ref: '#/components/responses/Error503'
+        '409':
+          $ref: '#/components/responses/Error409'
+      parameters:
+      - name: Idempotency-Key
+        in: header
+        required: false
+        description: Clave opcional propuesta para recuperar el resultado de una operación idéntica ya confirmada, dentro
+          del ámbito del actor. No reutilizar con datos diferentes.
+        schema:
+          type: string
+          example: sgra-operacion-001
+    get:
+      tags:
+      - Refuerzos
+      summary: Listar solicitudes
+      description: 'Estudiante: propias y grupales donde participa. Docente: pendientes asignadas; no puede consultar
+        registros ajenos. Sin coincidencias devuelve content vacío, no 404. 404 se reserva para referencia de filtro
+        inexistente o no visible.'
+      operationId: listarSolicitudes
+      x-microservicio: MS01
+      x-requisitos:
+      - RF02
+      - RF06
+      x-estado-implementacion: PLANIFICADO
+      parameters:
+      - $ref: '#/components/parameters/Pagina'
+      - $ref: '#/components/parameters/TamanoPagina'
+      - $ref: '#/components/parameters/Orden'
+      - name: estado
+        in: query
+        schema:
+          $ref: '#/components/schemas/EstadoRefuerzo'
+      - name: asignaturaId
+        in: query
+        schema:
+          type: integer
+          format: int64
+          minimum: 1
+          example: 15
+      - name: tipo
+        in: query
+        schema:
+          type: string
+          enum:
+          - INDIVIDUAL
+          - GRUPAL
+      responses:
+        '200':
+          description: Consulta u operación completada.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginaSolicitudes'
+              example:
+                content:
+                - id: 15
+                  solicitanteId: 1201
+                  asignaturaId: 310
+                  docenteId: 87
+                  tipo: INDIVIDUAL
+                  motivo: Necesito reforzar los conceptos de comunicación distribuida.
+                  horarioPreferencia: Martes de 10:00 a 12:00
+                  participantesIds:
+                  - 1201
+                  estado: PENDIENTE
+                  fechaSolicitud: '2026-12-04T16:00:00-05:00'
+                page: 0
+                size: 20
+                totalElements: 1
+                totalPages: 1
+        '400':
+          $ref: '#/components/responses/Error400'
+        '401':
+          $ref: '#/components/responses/Error401'
+        '403':
+          $ref: '#/components/responses/Error403'
+        '404':
+          $ref: '#/components/responses/Error404'
+        '500':
+          $ref: '#/components/responses/Error500'
+  /solicitudes/{id}:
+    parameters:
+    - $ref: '#/components/parameters/Id'
+    get:
+      tags:
+      - Refuerzos
+      summary: Consultar solicitud
+      description: Devuelve detalle autorizado y programación vigente si existe. No presenta horario, espacio o enlace
+        como confirmado cuando no existe.
+      operationId: consultarSolicitud
+      x-microservicio: MS01
+      x-requisitos:
+      - RF02
+      - RF04
+      - RF06
+      x-estado-implementacion: PLANIFICADO
+      responses:
+        '200':
+          description: Consulta u operación completada.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Solicitud'
+              example:
+                id: 15
+                solicitanteId: 1201
+                asignaturaId: 310
+                docenteId: 87
+                tipo: INDIVIDUAL
+                motivo: Necesito reforzar los conceptos de comunicación distribuida.
+                horarioPreferencia: Martes de 10:00 a 12:00
+                participantesIds:
+                - 1201
+                estado: PENDIENTE
+                fechaSolicitud: '2026-12-04T16:00:00-05:00'
+        '400':
+          $ref: '#/components/responses/Error400'
+        '401':
+          $ref: '#/components/responses/Error401'
+        '403':
+          $ref: '#/components/responses/Error403'
+        '404':
+          $ref: '#/components/responses/Error404'
+        '500':
+          $ref: '#/components/responses/Error500'
+  /solicitudes/{id}/cancelaciones:
+    parameters:
+    - $ref: '#/components/parameters/Id'
+    post:
+      tags:
+      - Refuerzos
+      summary: Cancelar solicitud pendiente
+      description: Solo el estudiante solicitante puede confirmar la cancelación mientras esté PENDIENTE. Conserva el
+        registro y audita el cambio. Un estado incompatible devuelve 409. Una repetición idéntica con la misma clave
+        de idempotencia devuelve 200 con el resultado previamente confirmado; una clave reutilizada con datos distintos
+        devuelve 409.
+      operationId: cancelarSolicitud
+      x-microservicio: MS01
+      x-requisitos:
+      - RF03
+      x-estado-implementacion: PLANIFICADO
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Cancelacion'
+            example:
+              confirmada: true
+      responses:
+        '200':
+          description: Operación completada; para creaciones, representación de un resultado existente recuperado sin
+            repetir la creación.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Solicitud'
+              example:
+                id: 15
+                solicitanteId: 1201
+                asignaturaId: 310
+                docenteId: 87
+                tipo: INDIVIDUAL
+                motivo: Necesito reforzar los conceptos de comunicación distribuida.
+                horarioPreferencia: Martes de 10:00 a 12:00
+                participantesIds:
+                - 1201
+                estado: CANCELADA
+                fechaSolicitud: '2026-12-04T16:00:00-05:00'
+        '201':
+          description: Recurso creado correctamente.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Solicitud'
+              example:
+                id: 15
+                solicitanteId: 1201
+                asignaturaId: 310
+                docenteId: 87
+                tipo: INDIVIDUAL
+                motivo: Necesito reforzar los conceptos de comunicación distribuida.
+                horarioPreferencia: Martes de 10:00 a 12:00
+                participantesIds:
+                - 1201
+                estado: CANCELADA
+                fechaSolicitud: '2026-12-04T16:00:00-05:00'
+        '400':
+          $ref: '#/components/responses/Error400'
+        '401':
+          $ref: '#/components/responses/Error401'
+        '403':
+          $ref: '#/components/responses/Error403'
+        '404':
+          $ref: '#/components/responses/Error404'
+        '500':
+          $ref: '#/components/responses/Error500'
+        '409':
+          $ref: '#/components/responses/Error409'
+      parameters:
+      - name: Idempotency-Key
+        in: header
+        required: false
+        description: Clave opcional propuesta para recuperar el resultado de una operación idéntica ya confirmada, dentro
+          del ámbito del actor. No reutilizar con datos diferentes.
+        schema:
+          type: string
+          example: sgra-operacion-001
+  /solicitudes/{id}/decisiones:
+    parameters:
+    - $ref: '#/components/parameters/Id'
+    post:
+      tags:
+      - Refuerzos
+      summary: Aceptar o rechazar solicitud
+      description: Solo docente asignado y solicitud PENDIENTE. ACEPTAR requiere programación válida sin solapamientos;
+        presencial exige tipoEspacio y queda EN_ESPERA_DE_ESPACIO hasta asignación válida; virtual queda ACEPTADA. RECHAZAR
+        permite motivo opcional. Los cambios confirmados generan aviso; el fallo de envío no revierte el cambio. Una
+        repetición idéntica con la misma clave de idempotencia devuelve 200 con el resultado previamente confirmado;
+        una clave reutilizada con datos distintos devuelve 409.
+      operationId: decidirSolicitud
+      x-microservicio: MS01
+      x-requisitos:
+      - RF06
+      - RF07
+      - RF14
+      x-estado-implementacion: PLANIFICADO
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Decision'
+            examples:
+              aceptacion:
+                value:
+                  decision: ACEPTAR
+                  programacion:
+                    fechaHoraInicio: '2026-12-08T10:00:00-05:00'
+                    duracionMinutos: 60
+                    modalidad: VIRTUAL
+              rechazo:
+                value:
+                  decision: RECHAZAR
+                  motivo: No dispongo de una franja compatible.
+      responses:
+        '200':
+          description: Operación completada; para creaciones, representación de un resultado existente recuperado sin
+            repetir la creación.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Solicitud'
+              examples:
+                aceptada:
+                  value:
+                    id: 15
+                    solicitanteId: 1201
+                    asignaturaId: 310
+                    docenteId: 87
+                    tipo: INDIVIDUAL
+                    motivo: Necesito reforzar los conceptos de comunicación distribuida.
+                    horarioPreferencia: Martes de 10:00 a 12:00
+                    participantesIds:
+                    - 1201
+                    estado: ACEPTADA
+                    fechaSolicitud: '2026-12-04T16:00:00-05:00'
+                    programacion:
+                      fechaHoraInicio: '2026-12-08T10:00:00-05:00'
+                      duracionMinutos: 60
+                      modalidad: VIRTUAL
+                rechazada:
+                  value:
+                    id: 15
+                    solicitanteId: 1201
+                    asignaturaId: 310
+                    docenteId: 87
+                    tipo: INDIVIDUAL
+                    motivo: Necesito reforzar los conceptos de comunicación distribuida.
+                    horarioPreferencia: Martes de 10:00 a 12:00
+                    participantesIds:
+                    - 1201
+                    estado: RECHAZADA
+                    fechaSolicitud: '2026-12-04T16:00:00-05:00'
+                esperaEspacio:
+                  value:
+                    id: 15
+                    solicitanteId: 1201
+                    asignaturaId: 310
+                    docenteId: 87
+                    tipo: INDIVIDUAL
+                    motivo: Necesito reforzar los conceptos de comunicación distribuida.
+                    horarioPreferencia: Martes de 10:00 a 12:00
+                    participantesIds:
+                    - 1201
+                    estado: EN_ESPERA_DE_ESPACIO
+                    fechaSolicitud: '2026-12-04T16:00:00-05:00'
+                    programacion:
+                      fechaHoraInicio: '2026-12-08T10:00:00-05:00'
+                      duracionMinutos: 60
+                      modalidad: PRESENCIAL
+                      tipoEspacio: AULA
+        '201':
+          description: Recurso creado correctamente.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Solicitud'
+              examples:
+                aceptada:
+                  value:
+                    id: 15
+                    solicitanteId: 1201
+                    asignaturaId: 310
+                    docenteId: 87
+                    tipo: INDIVIDUAL
+                    motivo: Necesito reforzar los conceptos de comunicación distribuida.
+                    horarioPreferencia: Martes de 10:00 a 12:00
+                    participantesIds:
+                    - 1201
+                    estado: ACEPTADA
+                    fechaSolicitud: '2026-12-04T16:00:00-05:00'
+                    programacion:
+                      fechaHoraInicio: '2026-12-08T10:00:00-05:00'
+                      duracionMinutos: 60
+                      modalidad: VIRTUAL
+                rechazada:
+                  value:
+                    id: 15
+                    solicitanteId: 1201
+                    asignaturaId: 310
+                    docenteId: 87
+                    tipo: INDIVIDUAL
+                    motivo: Necesito reforzar los conceptos de comunicación distribuida.
+                    horarioPreferencia: Martes de 10:00 a 12:00
+                    participantesIds:
+                    - 1201
+                    estado: RECHAZADA
+                    fechaSolicitud: '2026-12-04T16:00:00-05:00'
+                esperaEspacio:
+                  value:
+                    id: 15
+                    solicitanteId: 1201
+                    asignaturaId: 310
+                    docenteId: 87
+                    tipo: INDIVIDUAL
+                    motivo: Necesito reforzar los conceptos de comunicación distribuida.
+                    horarioPreferencia: Martes de 10:00 a 12:00
+                    participantesIds:
+                    - 1201
+                    estado: EN_ESPERA_DE_ESPACIO
+                    fechaSolicitud: '2026-12-04T16:00:00-05:00'
+                    programacion:
+                      fechaHoraInicio: '2026-12-08T10:00:00-05:00'
+                      duracionMinutos: 60
+                      modalidad: PRESENCIAL
+                      tipoEspacio: AULA
+        '400':
+          $ref: '#/components/responses/Error400'
+        '401':
+          $ref: '#/components/responses/Error401'
+        '403':
+          $ref: '#/components/responses/Error403'
+        '404':
+          $ref: '#/components/responses/Error404'
+        '500':
+          $ref: '#/components/responses/Error500'
+        '409':
+          $ref: '#/components/responses/Error409'
+        '503':
+          $ref: '#/components/responses/Error503'
+      parameters:
+      - name: Idempotency-Key
+        in: header
+        required: false
+        description: Clave opcional propuesta para recuperar el resultado de una operación idéntica ya confirmada, dentro
+          del ámbito del actor. No reutilizar con datos diferentes.
+        schema:
+          type: string
+          example: sgra-operacion-001
+components:
+  schemas:
+    ProblemaHttp:
+      type: object
+      properties:
+        type:
+          type: string
+          format: uri-reference
+          example: about:blank
+        title:
+          type: string
+        status:
+          type: integer
+          minimum: 400
+          maximum: 599
+        detail:
+          type: string
+        instance:
+          type: string
+          format: uri-reference
+        codigo:
+          type: string
+      required:
+      - type
+      - title
+      - status
+      - codigo
+    EstadoRefuerzo:
+      type: string
+      enum:
+      - PENDIENTE
+      - EN_ESPERA_DE_ESPACIO
+      - ACEPTADA
+      - REPROGRAMADA
+      - CANCELADA
+      - REALIZADA
+      - RECHAZADA
+    SolicitudCreacion:
+      type: object
+      properties:
+        asignaturaId:
+          type: integer
+          format: int64
+          minimum: 1
+          example: 15
+        tipo:
+          type: string
+          enum:
+          - INDIVIDUAL
+          - GRUPAL
+        motivo:
+          type: string
+          minLength: 10
+          description: Mínimo 10 caracteres después de retirar espacios exteriores.
+        horarioPreferencia:
+          type: string
+          minLength: 1
+        participantesIds:
+          type: array
+          items:
+            type: integer
+            format: int64
+            minimum: 1
+            example: 15
+          uniqueItems: true
+          description: En solicitudes grupales, al menos otro estudiante de la misma asignatura, curso y paralelo; no
+            incluir al solicitante.
+        archivoApoyo:
+          type: string
+          format: binary
+          description: 'Opcional: PDF, DOCX, XLSX, JPG o PNG; máximo 10000000 bytes.'
+      required:
+      - asignaturaId
+      - tipo
+      - motivo
+      - horarioPreferencia
+    Programacion:
+      type: object
+      properties:
+        fechaHoraInicio:
+          type: string
+          format: date-time
+          example: '2026-12-08T10:00:00-05:00'
+        duracionMinutos:
+          type: integer
+          minimum: 1
+          example: 60
+        modalidad:
+          type: string
+          enum:
+          - VIRTUAL
+          - PRESENCIAL
+        tipoEspacio:
+          type: string
+          enum:
+          - AULA
+          - LABORATORIO
+          description: Obligatorio para PRESENCIAL; no corresponde a VIRTUAL.
+      required:
+      - fechaHoraInicio
+      - duracionMinutos
+      - modalidad
+    Solicitud:
+      type: object
+      properties:
+        id:
+          type: integer
+          format: int64
+          minimum: 1
+          example: 15
+        solicitanteId:
+          type: integer
+          format: int64
+          minimum: 1
+          example: 15
+        asignaturaId:
+          type: integer
+          format: int64
+          minimum: 1
+          example: 15
+        docenteId:
+          type: integer
+          format: int64
+          minimum: 1
+          example: 15
+        tipo:
+          type: string
+          enum:
+          - INDIVIDUAL
+          - GRUPAL
+        motivo:
+          type: string
+        horarioPreferencia:
+          type: string
+        participantesIds:
+          type: array
+          items:
+            type: integer
+            format: int64
+            minimum: 1
+            example: 15
+          uniqueItems: true
+        estado:
+          $ref: '#/components/schemas/EstadoRefuerzo'
+        fechaSolicitud:
+          type: string
+          format: date-time
+          example: '2026-12-08T10:00:00-05:00'
+        programacion:
+          $ref: '#/components/schemas/Programacion'
+        espacioAsignado:
+          type: string
+          description: Solo se incluye si existe asignación válida.
+        enlaceVirtual:
+          type: string
+          format: uri
+          description: Solo se incluye si fue registrado.
+        docenteCorreo:
+          type: string
+          format: email
+          description: Dato opcional de contacto autorizado; no es necesario para crear una solicitud.
+          example: docente@uteq.edu.ec
+      required:
+      - id
+      - solicitanteId
+      - asignaturaId
+      - docenteId
+      - tipo
+      - motivo
+      - horarioPreferencia
+      - participantesIds
+      - estado
+      - fechaSolicitud
+    PaginaSolicitudes:
+      type: object
+      properties:
+        content:
+          type: array
+          items:
+            $ref: '#/components/schemas/Solicitud'
+        page:
+          type: integer
+          minimum: 0
+        size:
+          type: integer
+          minimum: 1
+          maximum: 100
+        totalElements:
+          type: integer
+          minimum: 0
+          format: int64
+        totalPages:
+          type: integer
+          minimum: 0
+      required:
+      - content
+      - page
+      - size
+      - totalElements
+      - totalPages
+    Cancelacion:
+      type: object
+      properties:
+        confirmada:
+          type: boolean
+          enum:
+          - true
+      required:
+      - confirmada
+    DecisionAceptacion:
+      type: object
+      properties:
+        decision:
+          type: string
+          enum:
+          - ACEPTAR
+        programacion:
+          $ref: '#/components/schemas/Programacion'
+      required:
+      - decision
+      - programacion
+    DecisionRechazo:
+      type: object
+      properties:
+        decision:
+          type: string
+          enum:
+          - RECHAZAR
+        motivo:
+          type: string
+      required:
+      - decision
+    Decision:
+      oneOf:
+      - $ref: '#/components/schemas/DecisionAceptacion'
+      - $ref: '#/components/schemas/DecisionRechazo'
+  parameters:
+    Id:
+      name: id
+      in: path
+      required: true
+      schema:
+        type: integer
+        format: int64
+        minimum: 1
+        example: 15
+    Pagina:
+      name: page
+      in: query
+      description: Índice desde cero.
+      schema:
+        type: integer
+        minimum: 0
+        default: 0
+    TamanoPagina:
+      name: size
+      in: query
+      schema:
+        type: integer
+        minimum: 1
+        maximum: 100
+        default: 20
+    Orden:
+      name: sort
+      in: query
+      description: Campo autorizado y dirección asc o desc.
+      schema:
+        type: string
+        example: fechaSolicitud,desc
+  responses:
+    Error400:
+      description: Revise los datos de la solicitud.
+      content:
+        application/problem+json:
+          schema:
+            $ref: '#/components/schemas/ProblemaHttp'
+          example:
+            type: about:blank
+            title: Bad Request
+            status: 400
+            detail: Revise los datos de la solicitud.
+            codigo: DATOS_INVALIDOS
+    Error401:
+      description: Se requiere un token JWT válido.
+      content:
+        application/problem+json:
+          schema:
+            $ref: '#/components/schemas/ProblemaHttp'
+          example:
+            type: about:blank
+            title: Unauthorized
+            status: 401
+            detail: Se requiere un token JWT válido.
+            codigo: TOKEN_INVALIDO
+    Error403:
+      description: El rol no permite esta operación.
+      content:
+        application/problem+json:
+          schema:
+            $ref: '#/components/schemas/ProblemaHttp'
+          example:
+            type: about:blank
+            title: Forbidden
+            status: 403
+            detail: El rol no permite esta operación.
+            codigo: ACCESO_DENEGADO
+    Error404:
+      description: El recurso no existe o no está dentro del ámbito autorizado.
+      content:
+        application/problem+json:
+          schema:
+            $ref: '#/components/schemas/ProblemaHttp'
+          example:
+            type: about:blank
+            title: Not Found
+            status: 404
+            detail: El recurso no existe o no está dentro del ámbito autorizado.
+            codigo: RECURSO_NO_ENCONTRADO
+    Error409:
+      description: El estado actual o la disponibilidad impide la operación.
+      content:
+        application/problem+json:
+          schema:
+            $ref: '#/components/schemas/ProblemaHttp'
+          example:
+            type: about:blank
+            title: Conflict
+            status: 409
+            detail: El estado actual o la disponibilidad impide la operación.
+            codigo: ESTADO_O_HORARIO_INCOMPATIBLE
+    Error500:
+      description: No se pudo completar la operación.
+      content:
+        application/problem+json:
+          schema:
+            $ref: '#/components/schemas/ProblemaHttp'
+          example:
+            type: about:blank
+            title: Internal Server Error
+            status: 500
+            detail: No se pudo completar la operación.
+            codigo: ERROR_INTERNO
+    Error503:
+      description: No se pudo verificar una dependencia necesaria.
+      content:
+        application/problem+json:
+          schema:
+            $ref: '#/components/schemas/ProblemaHttp'
+          example:
+            type: about:blank
+            title: Service Unavailable
+            status: 503
+            detail: No se pudo verificar una dependencia necesaria.
+            codigo: DEPENDENCIA_NO_DISPONIBLE
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT

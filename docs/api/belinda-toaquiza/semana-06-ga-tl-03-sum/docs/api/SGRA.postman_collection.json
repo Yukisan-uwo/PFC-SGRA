@@ -1,0 +1,2771 @@
+{
+  "info": {
+    "name": "SGRA — MS01 Refuerzos | GA-TL-03-SUM",
+    "description": "Colección de diseño derivada del contrato OpenAPI 3.0.3 validado. Respuestas guardadas como ejemplos, no resultados de ejecución. Cancelación y decisión son escenarios alternativos sobre una solicitud pendiente. Los ejemplos de error ilustran el formato, no una prueba ejecutada.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "auth": {
+    "type": "bearer",
+    "bearer": [
+      {
+        "key": "token",
+        "value": "{{token}}",
+        "type": "string"
+      }
+    ]
+  },
+  "item": [
+    {
+      "name": "Registrar solicitud",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json, application/problem+json"
+          },
+          {
+            "key": "Idempotency-Key",
+            "value": "{{crearSolicitudKey}}",
+            "disabled": true,
+            "description": "Clave opcional propuesta para recuperar el resultado de una operación idéntica ya confirmada, dentro del ámbito del actor. No reutilizar con datos diferentes."
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/solicitudes",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "solicitudes"
+          ]
+        },
+        "description": "Estudiante autenticado. Valida matrícula vigente, docente asignado, participantes y archivo opcional. Identidad del solicitante derivada del JWT. Crea en PENDIENTE. Si no se puede validar un dato crítico no confirma. Una repetición idéntica con la misma clave de idempotencia devuelve 200 con el resultado previamente confirmado; una clave reutilizada con datos distintos devuelve 409.",
+        "body": {
+          "mode": "formdata",
+          "formdata": [
+            {
+              "key": "asignaturaId",
+              "value": "310",
+              "type": "text"
+            },
+            {
+              "key": "tipo",
+              "value": "INDIVIDUAL",
+              "type": "text"
+            },
+            {
+              "key": "motivo",
+              "value": "Necesito reforzar los conceptos de comunicación distribuida.",
+              "type": "text"
+            },
+            {
+              "key": "horarioPreferencia",
+              "value": "Martes de 10:00 a 12:00",
+              "type": "text"
+            }
+          ]
+        }
+      },
+      "response": [
+        {
+          "name": "200 OK",
+          "originalRequest": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json, application/problem+json"
+              },
+              {
+                "key": "Idempotency-Key",
+                "value": "{{crearSolicitudKey}}",
+                "disabled": false,
+                "description": "Clave opcional propuesta para recuperar el resultado de una operación idéntica ya confirmada, dentro del ámbito del actor. No reutilizar con datos diferentes."
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/solicitudes",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "solicitudes"
+              ]
+            },
+            "description": "Estudiante autenticado. Valida matrícula vigente, docente asignado, participantes y archivo opcional. Identidad del solicitante derivada del JWT. Crea en PENDIENTE. Si no se puede validar un dato crítico no confirma. Una repetición idéntica con la misma clave de idempotencia devuelve 200 con el resultado previamente confirmado; una clave reutilizada con datos distintos devuelve 409.",
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "asignaturaId",
+                  "value": "310",
+                  "type": "text"
+                },
+                {
+                  "key": "tipo",
+                  "value": "INDIVIDUAL",
+                  "type": "text"
+                },
+                {
+                  "key": "motivo",
+                  "value": "Necesito reforzar los conceptos de comunicación distribuida.",
+                  "type": "text"
+                },
+                {
+                  "key": "horarioPreferencia",
+                  "value": "Martes de 10:00 a 12:00",
+                  "type": "text"
+                }
+              ]
+            }
+          },
+          "status": "OK",
+          "code": 200,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "cookie": [],
+          "body": "{\n  \"id\": 15,\n  \"solicitanteId\": 1201,\n  \"asignaturaId\": 310,\n  \"docenteId\": 87,\n  \"tipo\": \"INDIVIDUAL\",\n  \"motivo\": \"Necesito reforzar los conceptos de comunicación distribuida.\",\n  \"horarioPreferencia\": \"Martes de 10:00 a 12:00\",\n  \"participantesIds\": [\n    1201\n  ],\n  \"estado\": \"PENDIENTE\",\n  \"fechaSolicitud\": \"2026-12-04T16:00:00-05:00\"\n}"
+        },
+        {
+          "name": "201 Created",
+          "originalRequest": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json, application/problem+json"
+              },
+              {
+                "key": "Idempotency-Key",
+                "value": "{{crearSolicitudKey}}",
+                "disabled": true,
+                "description": "Clave opcional propuesta para recuperar el resultado de una operación idéntica ya confirmada, dentro del ámbito del actor. No reutilizar con datos diferentes."
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/solicitudes",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "solicitudes"
+              ]
+            },
+            "description": "Estudiante autenticado. Valida matrícula vigente, docente asignado, participantes y archivo opcional. Identidad del solicitante derivada del JWT. Crea en PENDIENTE. Si no se puede validar un dato crítico no confirma. Una repetición idéntica con la misma clave de idempotencia devuelve 200 con el resultado previamente confirmado; una clave reutilizada con datos distintos devuelve 409.",
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "asignaturaId",
+                  "value": "310",
+                  "type": "text"
+                },
+                {
+                  "key": "tipo",
+                  "value": "INDIVIDUAL",
+                  "type": "text"
+                },
+                {
+                  "key": "motivo",
+                  "value": "Necesito reforzar los conceptos de comunicación distribuida.",
+                  "type": "text"
+                },
+                {
+                  "key": "horarioPreferencia",
+                  "value": "Martes de 10:00 a 12:00",
+                  "type": "text"
+                }
+              ]
+            }
+          },
+          "status": "Created",
+          "code": 201,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "cookie": [],
+          "body": "{\n  \"id\": 15,\n  \"solicitanteId\": 1201,\n  \"asignaturaId\": 310,\n  \"docenteId\": 87,\n  \"tipo\": \"INDIVIDUAL\",\n  \"motivo\": \"Necesito reforzar los conceptos de comunicación distribuida.\",\n  \"horarioPreferencia\": \"Martes de 10:00 a 12:00\",\n  \"participantesIds\": [\n    1201\n  ],\n  \"estado\": \"PENDIENTE\",\n  \"fechaSolicitud\": \"2026-12-04T16:00:00-05:00\"\n}"
+        },
+        {
+          "name": "400 Bad Request",
+          "originalRequest": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json, application/problem+json"
+              },
+              {
+                "key": "Idempotency-Key",
+                "value": "{{crearSolicitudKey}}",
+                "disabled": true,
+                "description": "Clave opcional propuesta para recuperar el resultado de una operación idéntica ya confirmada, dentro del ámbito del actor. No reutilizar con datos diferentes."
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/solicitudes",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "solicitudes"
+              ]
+            },
+            "description": "Estudiante autenticado. Valida matrícula vigente, docente asignado, participantes y archivo opcional. Identidad del solicitante derivada del JWT. Crea en PENDIENTE. Si no se puede validar un dato crítico no confirma. Una repetición idéntica con la misma clave de idempotencia devuelve 200 con el resultado previamente confirmado; una clave reutilizada con datos distintos devuelve 409.",
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "asignaturaId",
+                  "value": "310",
+                  "type": "text"
+                },
+                {
+                  "key": "tipo",
+                  "value": "INDIVIDUAL",
+                  "type": "text"
+                },
+                {
+                  "key": "motivo",
+                  "value": "Necesito reforzar los conceptos de comunicación distribuida.",
+                  "type": "text"
+                },
+                {
+                  "key": "horarioPreferencia",
+                  "value": "Martes de 10:00 a 12:00",
+                  "type": "text"
+                }
+              ]
+            }
+          },
+          "status": "Bad Request",
+          "code": 400,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/problem+json"
+            }
+          ],
+          "cookie": [],
+          "body": "{\n  \"type\": \"about:blank\",\n  \"title\": \"Bad Request\",\n  \"status\": 400,\n  \"detail\": \"Revise los datos de la solicitud.\",\n  \"codigo\": \"DATOS_INVALIDOS\"\n}"
+        },
+        {
+          "name": "401 Unauthorized",
+          "originalRequest": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json, application/problem+json"
+              },
+              {
+                "key": "Idempotency-Key",
+                "value": "{{crearSolicitudKey}}",
+                "disabled": true,
+                "description": "Clave opcional propuesta para recuperar el resultado de una operación idéntica ya confirmada, dentro del ámbito del actor. No reutilizar con datos diferentes."
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/solicitudes",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "solicitudes"
+              ]
+            },
+            "description": "Estudiante autenticado. Valida matrícula vigente, docente asignado, participantes y archivo opcional. Identidad del solicitante derivada del JWT. Crea en PENDIENTE. Si no se puede validar un dato crítico no confirma. Una repetición idéntica con la misma clave de idempotencia devuelve 200 con el resultado previamente confirmado; una clave reutilizada con datos distintos devuelve 409.",
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "asignaturaId",
+                  "value": "310",
+                  "type": "text"
+                },
+                {
+                  "key": "tipo",
+                  "value": "INDIVIDUAL",
+                  "type": "text"
+                },
+                {
+                  "key": "motivo",
+                  "value": "Necesito reforzar los conceptos de comunicación distribuida.",
+                  "type": "text"
+                },
+                {
+                  "key": "horarioPreferencia",
+                  "value": "Martes de 10:00 a 12:00",
+                  "type": "text"
+                }
+              ]
+            }
+          },
+          "status": "Unauthorized",
+          "code": 401,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/problem+json"
+            }
+          ],
+          "cookie": [],
+          "body": "{\n  \"type\": \"about:blank\",\n  \"title\": \"Unauthorized\",\n  \"status\": 401,\n  \"detail\": \"Se requiere un token JWT válido.\",\n  \"codigo\": \"TOKEN_INVALIDO\"\n}"
+        },
+        {
+          "name": "403 Forbidden",
+          "originalRequest": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json, application/problem+json"
+              },
+              {
+                "key": "Idempotency-Key",
+                "value": "{{crearSolicitudKey}}",
+                "disabled": true,
+                "description": "Clave opcional propuesta para recuperar el resultado de una operación idéntica ya confirmada, dentro del ámbito del actor. No reutilizar con datos diferentes."
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/solicitudes",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "solicitudes"
+              ]
+            },
+            "description": "Estudiante autenticado. Valida matrícula vigente, docente asignado, participantes y archivo opcional. Identidad del solicitante derivada del JWT. Crea en PENDIENTE. Si no se puede validar un dato crítico no confirma. Una repetición idéntica con la misma clave de idempotencia devuelve 200 con el resultado previamente confirmado; una clave reutilizada con datos distintos devuelve 409.",
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "asignaturaId",
+                  "value": "310",
+                  "type": "text"
+                },
+                {
+                  "key": "tipo",
+                  "value": "INDIVIDUAL",
+                  "type": "text"
+                },
+                {
+                  "key": "motivo",
+                  "value": "Necesito reforzar los conceptos de comunicación distribuida.",
+                  "type": "text"
+                },
+                {
+                  "key": "horarioPreferencia",
+                  "value": "Martes de 10:00 a 12:00",
+                  "type": "text"
+                }
+              ]
+            }
+          },
+          "status": "Forbidden",
+          "code": 403,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/problem+json"
+            }
+          ],
+          "cookie": [],
+          "body": "{\n  \"type\": \"about:blank\",\n  \"title\": \"Forbidden\",\n  \"status\": 403,\n  \"detail\": \"El rol no permite esta operación.\",\n  \"codigo\": \"ACCESO_DENEGADO\"\n}"
+        },
+        {
+          "name": "404 Not Found",
+          "originalRequest": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json, application/problem+json"
+              },
+              {
+                "key": "Idempotency-Key",
+                "value": "{{crearSolicitudKey}}",
+                "disabled": true,
+                "description": "Clave opcional propuesta para recuperar el resultado de una operación idéntica ya confirmada, dentro del ámbito del actor. No reutilizar con datos diferentes."
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/solicitudes",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "solicitudes"
+              ]
+            },
+            "description": "Estudiante autenticado. Valida matrícula vigente, docente asignado, participantes y archivo opcional. Identidad del solicitante derivada del JWT. Crea en PENDIENTE. Si no se puede validar un dato crítico no confirma. Una repetición idéntica con la misma clave de idempotencia devuelve 200 con el resultado previamente confirmado; una clave reutilizada con datos distintos devuelve 409.",
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "asignaturaId",
+                  "value": "310",
+                  "type": "text"
+                },
+                {
+                  "key": "tipo",
+                  "value": "INDIVIDUAL",
+                  "type": "text"
+                },
+                {
+                  "key": "motivo",
+                  "value": "Necesito reforzar los conceptos de comunicación distribuida.",
+                  "type": "text"
+                },
+                {
+                  "key": "horarioPreferencia",
+                  "value": "Martes de 10:00 a 12:00",
+                  "type": "text"
+                }
+              ]
+            }
+          },
+          "status": "Not Found",
+          "code": 404,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/problem+json"
+            }
+          ],
+          "cookie": [],
+          "body": "{\n  \"type\": \"about:blank\",\n  \"title\": \"Not Found\",\n  \"status\": 404,\n  \"detail\": \"El recurso no existe o no está dentro del ámbito autorizado.\",\n  \"codigo\": \"RECURSO_NO_ENCONTRADO\"\n}"
+        },
+        {
+          "name": "500 Internal Server Error",
+          "originalRequest": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json, application/problem+json"
+              },
+              {
+                "key": "Idempotency-Key",
+                "value": "{{crearSolicitudKey}}",
+                "disabled": true,
+                "description": "Clave opcional propuesta para recuperar el resultado de una operación idéntica ya confirmada, dentro del ámbito del actor. No reutilizar con datos diferentes."
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/solicitudes",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "solicitudes"
+              ]
+            },
+            "description": "Estudiante autenticado. Valida matrícula vigente, docente asignado, participantes y archivo opcional. Identidad del solicitante derivada del JWT. Crea en PENDIENTE. Si no se puede validar un dato crítico no confirma. Una repetición idéntica con la misma clave de idempotencia devuelve 200 con el resultado previamente confirmado; una clave reutilizada con datos distintos devuelve 409.",
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "asignaturaId",
+                  "value": "310",
+                  "type": "text"
+                },
+                {
+                  "key": "tipo",
+                  "value": "INDIVIDUAL",
+                  "type": "text"
+                },
+                {
+                  "key": "motivo",
+                  "value": "Necesito reforzar los conceptos de comunicación distribuida.",
+                  "type": "text"
+                },
+                {
+                  "key": "horarioPreferencia",
+                  "value": "Martes de 10:00 a 12:00",
+                  "type": "text"
+                }
+              ]
+            }
+          },
+          "status": "Internal Server Error",
+          "code": 500,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/problem+json"
+            }
+          ],
+          "cookie": [],
+          "body": "{\n  \"type\": \"about:blank\",\n  \"title\": \"Internal Server Error\",\n  \"status\": 500,\n  \"detail\": \"No se pudo completar la operación.\",\n  \"codigo\": \"ERROR_INTERNO\"\n}"
+        },
+        {
+          "name": "503 Service Unavailable",
+          "originalRequest": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json, application/problem+json"
+              },
+              {
+                "key": "Idempotency-Key",
+                "value": "{{crearSolicitudKey}}",
+                "disabled": true,
+                "description": "Clave opcional propuesta para recuperar el resultado de una operación idéntica ya confirmada, dentro del ámbito del actor. No reutilizar con datos diferentes."
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/solicitudes",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "solicitudes"
+              ]
+            },
+            "description": "Estudiante autenticado. Valida matrícula vigente, docente asignado, participantes y archivo opcional. Identidad del solicitante derivada del JWT. Crea en PENDIENTE. Si no se puede validar un dato crítico no confirma. Una repetición idéntica con la misma clave de idempotencia devuelve 200 con el resultado previamente confirmado; una clave reutilizada con datos distintos devuelve 409.",
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "asignaturaId",
+                  "value": "310",
+                  "type": "text"
+                },
+                {
+                  "key": "tipo",
+                  "value": "INDIVIDUAL",
+                  "type": "text"
+                },
+                {
+                  "key": "motivo",
+                  "value": "Necesito reforzar los conceptos de comunicación distribuida.",
+                  "type": "text"
+                },
+                {
+                  "key": "horarioPreferencia",
+                  "value": "Martes de 10:00 a 12:00",
+                  "type": "text"
+                }
+              ]
+            }
+          },
+          "status": "Service Unavailable",
+          "code": 503,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/problem+json"
+            }
+          ],
+          "cookie": [],
+          "body": "{\n  \"type\": \"about:blank\",\n  \"title\": \"Service Unavailable\",\n  \"status\": 503,\n  \"detail\": \"No se pudo verificar una dependencia necesaria.\",\n  \"codigo\": \"DEPENDENCIA_NO_DISPONIBLE\"\n}"
+        },
+        {
+          "name": "409 Conflict",
+          "originalRequest": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json, application/problem+json"
+              },
+              {
+                "key": "Idempotency-Key",
+                "value": "{{crearSolicitudKey}}",
+                "disabled": true,
+                "description": "Clave opcional propuesta para recuperar el resultado de una operación idéntica ya confirmada, dentro del ámbito del actor. No reutilizar con datos diferentes."
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/solicitudes",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "solicitudes"
+              ]
+            },
+            "description": "Estudiante autenticado. Valida matrícula vigente, docente asignado, participantes y archivo opcional. Identidad del solicitante derivada del JWT. Crea en PENDIENTE. Si no se puede validar un dato crítico no confirma. Una repetición idéntica con la misma clave de idempotencia devuelve 200 con el resultado previamente confirmado; una clave reutilizada con datos distintos devuelve 409.",
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "asignaturaId",
+                  "value": "310",
+                  "type": "text"
+                },
+                {
+                  "key": "tipo",
+                  "value": "INDIVIDUAL",
+                  "type": "text"
+                },
+                {
+                  "key": "motivo",
+                  "value": "Necesito reforzar los conceptos de comunicación distribuida.",
+                  "type": "text"
+                },
+                {
+                  "key": "horarioPreferencia",
+                  "value": "Martes de 10:00 a 12:00",
+                  "type": "text"
+                }
+              ]
+            }
+          },
+          "status": "Conflict",
+          "code": 409,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/problem+json"
+            }
+          ],
+          "cookie": [],
+          "body": "{\n  \"type\": \"about:blank\",\n  \"title\": \"Conflict\",\n  \"status\": 409,\n  \"detail\": \"El estado actual o la disponibilidad impide la operación.\",\n  \"codigo\": \"ESTADO_O_HORARIO_INCOMPATIBLE\"\n}"
+        }
+      ]
+    },
+    {
+      "name": "Listar solicitudes",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json, application/problem+json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/solicitudes?page=0&size=20&sort=fechaSolicitud,desc",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "solicitudes"
+          ],
+          "query": [
+            {
+              "key": "page",
+              "value": "0",
+              "disabled": false,
+              "description": "Índice desde cero."
+            },
+            {
+              "key": "size",
+              "value": "20",
+              "disabled": false,
+              "description": "Filtro opcional"
+            },
+            {
+              "key": "sort",
+              "value": "fechaSolicitud,desc",
+              "disabled": false,
+              "description": "Campo autorizado y dirección asc o desc."
+            },
+            {
+              "key": "estado",
+              "value": "PENDIENTE",
+              "disabled": true,
+              "description": "Filtro opcional"
+            },
+            {
+              "key": "asignaturaId",
+              "value": "310",
+              "disabled": true,
+              "description": "Filtro opcional"
+            },
+            {
+              "key": "tipo",
+              "value": "INDIVIDUAL",
+              "disabled": true,
+              "description": "Filtro opcional"
+            }
+          ]
+        },
+        "description": "Estudiante: propias y grupales donde participa. Docente: pendientes asignadas; no puede consultar registros ajenos. Sin coincidencias devuelve content vacío, no 404. 404 se reserva para referencia de filtro inexistente o no visible."
+      },
+      "response": [
+        {
+          "name": "200 OK",
+          "originalRequest": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json, application/problem+json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/solicitudes?page=0&size=20&sort=fechaSolicitud,desc",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "solicitudes"
+              ],
+              "query": [
+                {
+                  "key": "page",
+                  "value": "0",
+                  "disabled": false,
+                  "description": "Índice desde cero."
+                },
+                {
+                  "key": "size",
+                  "value": "20",
+                  "disabled": false,
+                  "description": "Filtro opcional"
+                },
+                {
+                  "key": "sort",
+                  "value": "fechaSolicitud,desc",
+                  "disabled": false,
+                  "description": "Campo autorizado y dirección asc o desc."
+                },
+                {
+                  "key": "estado",
+                  "value": "PENDIENTE",
+                  "disabled": true,
+                  "description": "Filtro opcional"
+                },
+                {
+                  "key": "asignaturaId",
+                  "value": "310",
+                  "disabled": true,
+                  "description": "Filtro opcional"
+                },
+                {
+                  "key": "tipo",
+                  "value": "INDIVIDUAL",
+                  "disabled": true,
+                  "description": "Filtro opcional"
+                }
+              ]
+            },
+            "description": "Estudiante: propias y grupales donde participa. Docente: pendientes asignadas; no puede consultar registros ajenos. Sin coincidencias devuelve content vacío, no 404. 404 se reserva para referencia de filtro inexistente o no visible."
+          },
+          "status": "OK",
+          "code": 200,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "cookie": [],
+          "body": "{\n  \"content\": [\n    {\n      \"id\": 15,\n      \"solicitanteId\": 1201,\n      \"asignaturaId\": 310,\n      \"docenteId\": 87,\n      \"tipo\": \"INDIVIDUAL\",\n      \"motivo\": \"Necesito reforzar los conceptos de comunicación distribuida.\",\n      \"horarioPreferencia\": \"Martes de 10:00 a 12:00\",\n      \"participantesIds\": [\n        1201\n      ],\n      \"estado\": \"PENDIENTE\",\n      \"fechaSolicitud\": \"2026-12-04T16:00:00-05:00\"\n    }\n  ],\n  \"page\": 0,\n  \"size\": 20,\n  \"totalElements\": 1,\n  \"totalPages\": 1\n}"
+        },
+        {
+          "name": "400 Bad Request",
+          "originalRequest": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json, application/problem+json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/solicitudes?page=0&size=20&sort=fechaSolicitud,desc",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "solicitudes"
+              ],
+              "query": [
+                {
+                  "key": "page",
+                  "value": "0",
+                  "disabled": false,
+                  "description": "Índice desde cero."
+                },
+                {
+                  "key": "size",
+                  "value": "20",
+                  "disabled": false,
+                  "description": "Filtro opcional"
+                },
+                {
+                  "key": "sort",
+                  "value": "fechaSolicitud,desc",
+                  "disabled": false,
+                  "description": "Campo autorizado y dirección asc o desc."
+                },
+                {
+                  "key": "estado",
+                  "value": "PENDIENTE",
+                  "disabled": true,
+                  "description": "Filtro opcional"
+                },
+                {
+                  "key": "asignaturaId",
+                  "value": "310",
+                  "disabled": true,
+                  "description": "Filtro opcional"
+                },
+                {
+                  "key": "tipo",
+                  "value": "INDIVIDUAL",
+                  "disabled": true,
+                  "description": "Filtro opcional"
+                }
+              ]
+            },
+            "description": "Estudiante: propias y grupales donde participa. Docente: pendientes asignadas; no puede consultar registros ajenos. Sin coincidencias devuelve content vacío, no 404. 404 se reserva para referencia de filtro inexistente o no visible."
+          },
+          "status": "Bad Request",
+          "code": 400,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/problem+json"
+            }
+          ],
+          "cookie": [],
+          "body": "{\n  \"type\": \"about:blank\",\n  \"title\": \"Bad Request\",\n  \"status\": 400,\n  \"detail\": \"Revise los datos de la solicitud.\",\n  \"codigo\": \"DATOS_INVALIDOS\"\n}"
+        },
+        {
+          "name": "401 Unauthorized",
+          "originalRequest": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json, application/problem+json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/solicitudes?page=0&size=20&sort=fechaSolicitud,desc",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "solicitudes"
+              ],
+              "query": [
+                {
+                  "key": "page",
+                  "value": "0",
+                  "disabled": false,
+                  "description": "Índice desde cero."
+                },
+                {
+                  "key": "size",
+                  "value": "20",
+                  "disabled": false,
+                  "description": "Filtro opcional"
+                },
+                {
+                  "key": "sort",
+                  "value": "fechaSolicitud,desc",
+                  "disabled": false,
+                  "description": "Campo autorizado y dirección asc o desc."
+                },
+                {
+                  "key": "estado",
+                  "value": "PENDIENTE",
+                  "disabled": true,
+                  "description": "Filtro opcional"
+                },
+                {
+                  "key": "asignaturaId",
+                  "value": "310",
+                  "disabled": true,
+                  "description": "Filtro opcional"
+                },
+                {
+                  "key": "tipo",
+                  "value": "INDIVIDUAL",
+                  "disabled": true,
+                  "description": "Filtro opcional"
+                }
+              ]
+            },
+            "description": "Estudiante: propias y grupales donde participa. Docente: pendientes asignadas; no puede consultar registros ajenos. Sin coincidencias devuelve content vacío, no 404. 404 se reserva para referencia de filtro inexistente o no visible."
+          },
+          "status": "Unauthorized",
+          "code": 401,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/problem+json"
+            }
+          ],
+          "cookie": [],
+          "body": "{\n  \"type\": \"about:blank\",\n  \"title\": \"Unauthorized\",\n  \"status\": 401,\n  \"detail\": \"Se requiere un token JWT válido.\",\n  \"codigo\": \"TOKEN_INVALIDO\"\n}"
+        },
+        {
+          "name": "403 Forbidden",
+          "originalRequest": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json, application/problem+json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/solicitudes?page=0&size=20&sort=fechaSolicitud,desc",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "solicitudes"
+              ],
+              "query": [
+                {
+                  "key": "page",
+                  "value": "0",
+                  "disabled": false,
+                  "description": "Índice desde cero."
+                },
+                {
+                  "key": "size",
+                  "value": "20",
+                  "disabled": false,
+                  "description": "Filtro opcional"
+                },
+                {
+                  "key": "sort",
+                  "value": "fechaSolicitud,desc",
+                  "disabled": false,
+                  "description": "Campo autorizado y dirección asc o desc."
+                },
+                {
+                  "key": "estado",
+                  "value": "PENDIENTE",
+                  "disabled": true,
+                  "description": "Filtro opcional"
+                },
+                {
+                  "key": "asignaturaId",
+                  "value": "310",
+                  "disabled": true,
+                  "description": "Filtro opcional"
+                },
+                {
+                  "key": "tipo",
+                  "value": "INDIVIDUAL",
+                  "disabled": true,
+                  "description": "Filtro opcional"
+                }
+              ]
+            },
+            "description": "Estudiante: propias y grupales donde participa. Docente: pendientes asignadas; no puede consultar registros ajenos. Sin coincidencias devuelve content vacío, no 404. 404 se reserva para referencia de filtro inexistente o no visible."
+          },
+          "status": "Forbidden",
+          "code": 403,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/problem+json"
+            }
+          ],
+          "cookie": [],
+          "body": "{\n  \"type\": \"about:blank\",\n  \"title\": \"Forbidden\",\n  \"status\": 403,\n  \"detail\": \"El rol no permite esta operación.\",\n  \"codigo\": \"ACCESO_DENEGADO\"\n}"
+        },
+        {
+          "name": "404 Not Found",
+          "originalRequest": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json, application/problem+json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/solicitudes?page=0&size=20&sort=fechaSolicitud,desc",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "solicitudes"
+              ],
+              "query": [
+                {
+                  "key": "page",
+                  "value": "0",
+                  "disabled": false,
+                  "description": "Índice desde cero."
+                },
+                {
+                  "key": "size",
+                  "value": "20",
+                  "disabled": false,
+                  "description": "Filtro opcional"
+                },
+                {
+                  "key": "sort",
+                  "value": "fechaSolicitud,desc",
+                  "disabled": false,
+                  "description": "Campo autorizado y dirección asc o desc."
+                },
+                {
+                  "key": "estado",
+                  "value": "PENDIENTE",
+                  "disabled": true,
+                  "description": "Filtro opcional"
+                },
+                {
+                  "key": "asignaturaId",
+                  "value": "310",
+                  "disabled": true,
+                  "description": "Filtro opcional"
+                },
+                {
+                  "key": "tipo",
+                  "value": "INDIVIDUAL",
+                  "disabled": true,
+                  "description": "Filtro opcional"
+                }
+              ]
+            },
+            "description": "Estudiante: propias y grupales donde participa. Docente: pendientes asignadas; no puede consultar registros ajenos. Sin coincidencias devuelve content vacío, no 404. 404 se reserva para referencia de filtro inexistente o no visible."
+          },
+          "status": "Not Found",
+          "code": 404,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/problem+json"
+            }
+          ],
+          "cookie": [],
+          "body": "{\n  \"type\": \"about:blank\",\n  \"title\": \"Not Found\",\n  \"status\": 404,\n  \"detail\": \"El recurso no existe o no está dentro del ámbito autorizado.\",\n  \"codigo\": \"RECURSO_NO_ENCONTRADO\"\n}"
+        },
+        {
+          "name": "500 Internal Server Error",
+          "originalRequest": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json, application/problem+json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/solicitudes?page=0&size=20&sort=fechaSolicitud,desc",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "solicitudes"
+              ],
+              "query": [
+                {
+                  "key": "page",
+                  "value": "0",
+                  "disabled": false,
+                  "description": "Índice desde cero."
+                },
+                {
+                  "key": "size",
+                  "value": "20",
+                  "disabled": false,
+                  "description": "Filtro opcional"
+                },
+                {
+                  "key": "sort",
+                  "value": "fechaSolicitud,desc",
+                  "disabled": false,
+                  "description": "Campo autorizado y dirección asc o desc."
+                },
+                {
+                  "key": "estado",
+                  "value": "PENDIENTE",
+                  "disabled": true,
+                  "description": "Filtro opcional"
+                },
+                {
+                  "key": "asignaturaId",
+                  "value": "310",
+                  "disabled": true,
+                  "description": "Filtro opcional"
+                },
+                {
+                  "key": "tipo",
+                  "value": "INDIVIDUAL",
+                  "disabled": true,
+                  "description": "Filtro opcional"
+                }
+              ]
+            },
+            "description": "Estudiante: propias y grupales donde participa. Docente: pendientes asignadas; no puede consultar registros ajenos. Sin coincidencias devuelve content vacío, no 404. 404 se reserva para referencia de filtro inexistente o no visible."
+          },
+          "status": "Internal Server Error",
+          "code": 500,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/problem+json"
+            }
+          ],
+          "cookie": [],
+          "body": "{\n  \"type\": \"about:blank\",\n  \"title\": \"Internal Server Error\",\n  \"status\": 500,\n  \"detail\": \"No se pudo completar la operación.\",\n  \"codigo\": \"ERROR_INTERNO\"\n}"
+        }
+      ]
+    },
+    {
+      "name": "Consultar solicitud",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json, application/problem+json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/solicitudes/:id",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "solicitudes",
+            ":id"
+          ],
+          "variable": [
+            {
+              "key": "id",
+              "value": "15"
+            }
+          ]
+        },
+        "description": "Devuelve detalle autorizado y programación vigente si existe. No presenta horario, espacio o enlace como confirmado cuando no existe."
+      },
+      "response": [
+        {
+          "name": "200 OK",
+          "originalRequest": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json, application/problem+json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/solicitudes/:id",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "solicitudes",
+                ":id"
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "15"
+                }
+              ]
+            },
+            "description": "Devuelve detalle autorizado y programación vigente si existe. No presenta horario, espacio o enlace como confirmado cuando no existe."
+          },
+          "status": "OK",
+          "code": 200,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "cookie": [],
+          "body": "{\n  \"id\": 15,\n  \"solicitanteId\": 1201,\n  \"asignaturaId\": 310,\n  \"docenteId\": 87,\n  \"tipo\": \"INDIVIDUAL\",\n  \"motivo\": \"Necesito reforzar los conceptos de comunicación distribuida.\",\n  \"horarioPreferencia\": \"Martes de 10:00 a 12:00\",\n  \"participantesIds\": [\n    1201\n  ],\n  \"estado\": \"PENDIENTE\",\n  \"fechaSolicitud\": \"2026-12-04T16:00:00-05:00\"\n}"
+        },
+        {
+          "name": "400 Bad Request",
+          "originalRequest": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json, application/problem+json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/solicitudes/:id",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "solicitudes",
+                ":id"
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "15"
+                }
+              ]
+            },
+            "description": "Devuelve detalle autorizado y programación vigente si existe. No presenta horario, espacio o enlace como confirmado cuando no existe."
+          },
+          "status": "Bad Request",
+          "code": 400,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/problem+json"
+            }
+          ],
+          "cookie": [],
+          "body": "{\n  \"type\": \"about:blank\",\n  \"title\": \"Bad Request\",\n  \"status\": 400,\n  \"detail\": \"Revise los datos de la solicitud.\",\n  \"codigo\": \"DATOS_INVALIDOS\"\n}"
+        },
+        {
+          "name": "401 Unauthorized",
+          "originalRequest": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json, application/problem+json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/solicitudes/:id",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "solicitudes",
+                ":id"
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "15"
+                }
+              ]
+            },
+            "description": "Devuelve detalle autorizado y programación vigente si existe. No presenta horario, espacio o enlace como confirmado cuando no existe."
+          },
+          "status": "Unauthorized",
+          "code": 401,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/problem+json"
+            }
+          ],
+          "cookie": [],
+          "body": "{\n  \"type\": \"about:blank\",\n  \"title\": \"Unauthorized\",\n  \"status\": 401,\n  \"detail\": \"Se requiere un token JWT válido.\",\n  \"codigo\": \"TOKEN_INVALIDO\"\n}"
+        },
+        {
+          "name": "403 Forbidden",
+          "originalRequest": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json, application/problem+json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/solicitudes/:id",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "solicitudes",
+                ":id"
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "15"
+                }
+              ]
+            },
+            "description": "Devuelve detalle autorizado y programación vigente si existe. No presenta horario, espacio o enlace como confirmado cuando no existe."
+          },
+          "status": "Forbidden",
+          "code": 403,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/problem+json"
+            }
+          ],
+          "cookie": [],
+          "body": "{\n  \"type\": \"about:blank\",\n  \"title\": \"Forbidden\",\n  \"status\": 403,\n  \"detail\": \"El rol no permite esta operación.\",\n  \"codigo\": \"ACCESO_DENEGADO\"\n}"
+        },
+        {
+          "name": "404 Not Found",
+          "originalRequest": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json, application/problem+json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/solicitudes/:id",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "solicitudes",
+                ":id"
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "15"
+                }
+              ]
+            },
+            "description": "Devuelve detalle autorizado y programación vigente si existe. No presenta horario, espacio o enlace como confirmado cuando no existe."
+          },
+          "status": "Not Found",
+          "code": 404,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/problem+json"
+            }
+          ],
+          "cookie": [],
+          "body": "{\n  \"type\": \"about:blank\",\n  \"title\": \"Not Found\",\n  \"status\": 404,\n  \"detail\": \"El recurso no existe o no está dentro del ámbito autorizado.\",\n  \"codigo\": \"RECURSO_NO_ENCONTRADO\"\n}"
+        },
+        {
+          "name": "500 Internal Server Error",
+          "originalRequest": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json, application/problem+json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/solicitudes/:id",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "solicitudes",
+                ":id"
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "15"
+                }
+              ]
+            },
+            "description": "Devuelve detalle autorizado y programación vigente si existe. No presenta horario, espacio o enlace como confirmado cuando no existe."
+          },
+          "status": "Internal Server Error",
+          "code": 500,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/problem+json"
+            }
+          ],
+          "cookie": [],
+          "body": "{\n  \"type\": \"about:blank\",\n  \"title\": \"Internal Server Error\",\n  \"status\": 500,\n  \"detail\": \"No se pudo completar la operación.\",\n  \"codigo\": \"ERROR_INTERNO\"\n}"
+        }
+      ]
+    },
+    {
+      "name": "Cancelar solicitud pendiente",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json, application/problem+json"
+          },
+          {
+            "key": "Idempotency-Key",
+            "value": "{{cancelarSolicitudKey}}",
+            "disabled": true,
+            "description": "Clave opcional propuesta para recuperar el resultado de una operación idéntica ya confirmada, dentro del ámbito del actor. No reutilizar con datos diferentes."
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/solicitudes/:id/cancelaciones",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "solicitudes",
+            ":id",
+            "cancelaciones"
+          ],
+          "variable": [
+            {
+              "key": "id",
+              "value": "15"
+            }
+          ]
+        },
+        "description": "Solo el estudiante solicitante puede confirmar la cancelación mientras esté PENDIENTE. Conserva el registro y audita el cambio. Un estado incompatible devuelve 409. Una repetición idéntica con la misma clave de idempotencia devuelve 200 con el resultado previamente confirmado; una clave reutilizada con datos distintos devuelve 409.",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"confirmada\": true\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "response": [
+        {
+          "name": "200 OK",
+          "originalRequest": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json, application/problem+json"
+              },
+              {
+                "key": "Idempotency-Key",
+                "value": "{{cancelarSolicitudKey}}",
+                "disabled": false,
+                "description": "Clave opcional propuesta para recuperar el resultado de una operación idéntica ya confirmada, dentro del ámbito del actor. No reutilizar con datos diferentes."
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/solicitudes/:id/cancelaciones",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "solicitudes",
+                ":id",
+                "cancelaciones"
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "15"
+                }
+              ]
+            },
+            "description": "Solo el estudiante solicitante puede confirmar la cancelación mientras esté PENDIENTE. Conserva el registro y audita el cambio. Un estado incompatible devuelve 409. Una repetición idéntica con la misma clave de idempotencia devuelve 200 con el resultado previamente confirmado; una clave reutilizada con datos distintos devuelve 409.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"confirmada\": true\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "status": "OK",
+          "code": 200,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "cookie": [],
+          "body": "{\n  \"id\": 15,\n  \"solicitanteId\": 1201,\n  \"asignaturaId\": 310,\n  \"docenteId\": 87,\n  \"tipo\": \"INDIVIDUAL\",\n  \"motivo\": \"Necesito reforzar los conceptos de comunicación distribuida.\",\n  \"horarioPreferencia\": \"Martes de 10:00 a 12:00\",\n  \"participantesIds\": [\n    1201\n  ],\n  \"estado\": \"CANCELADA\",\n  \"fechaSolicitud\": \"2026-12-04T16:00:00-05:00\"\n}"
+        },
+        {
+          "name": "201 Created",
+          "originalRequest": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json, application/problem+json"
+              },
+              {
+                "key": "Idempotency-Key",
+                "value": "{{cancelarSolicitudKey}}",
+                "disabled": true,
+                "description": "Clave opcional propuesta para recuperar el resultado de una operación idéntica ya confirmada, dentro del ámbito del actor. No reutilizar con datos diferentes."
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/solicitudes/:id/cancelaciones",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "solicitudes",
+                ":id",
+                "cancelaciones"
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "15"
+                }
+              ]
+            },
+            "description": "Solo el estudiante solicitante puede confirmar la cancelación mientras esté PENDIENTE. Conserva el registro y audita el cambio. Un estado incompatible devuelve 409. Una repetición idéntica con la misma clave de idempotencia devuelve 200 con el resultado previamente confirmado; una clave reutilizada con datos distintos devuelve 409.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"confirmada\": true\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "status": "Created",
+          "code": 201,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "cookie": [],
+          "body": "{\n  \"id\": 15,\n  \"solicitanteId\": 1201,\n  \"asignaturaId\": 310,\n  \"docenteId\": 87,\n  \"tipo\": \"INDIVIDUAL\",\n  \"motivo\": \"Necesito reforzar los conceptos de comunicación distribuida.\",\n  \"horarioPreferencia\": \"Martes de 10:00 a 12:00\",\n  \"participantesIds\": [\n    1201\n  ],\n  \"estado\": \"CANCELADA\",\n  \"fechaSolicitud\": \"2026-12-04T16:00:00-05:00\"\n}"
+        },
+        {
+          "name": "400 Bad Request",
+          "originalRequest": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json, application/problem+json"
+              },
+              {
+                "key": "Idempotency-Key",
+                "value": "{{cancelarSolicitudKey}}",
+                "disabled": true,
+                "description": "Clave opcional propuesta para recuperar el resultado de una operación idéntica ya confirmada, dentro del ámbito del actor. No reutilizar con datos diferentes."
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/solicitudes/:id/cancelaciones",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "solicitudes",
+                ":id",
+                "cancelaciones"
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "15"
+                }
+              ]
+            },
+            "description": "Solo el estudiante solicitante puede confirmar la cancelación mientras esté PENDIENTE. Conserva el registro y audita el cambio. Un estado incompatible devuelve 409. Una repetición idéntica con la misma clave de idempotencia devuelve 200 con el resultado previamente confirmado; una clave reutilizada con datos distintos devuelve 409.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"confirmada\": true\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "status": "Bad Request",
+          "code": 400,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/problem+json"
+            }
+          ],
+          "cookie": [],
+          "body": "{\n  \"type\": \"about:blank\",\n  \"title\": \"Bad Request\",\n  \"status\": 400,\n  \"detail\": \"Revise los datos de la solicitud.\",\n  \"codigo\": \"DATOS_INVALIDOS\"\n}"
+        },
+        {
+          "name": "401 Unauthorized",
+          "originalRequest": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json, application/problem+json"
+              },
+              {
+                "key": "Idempotency-Key",
+                "value": "{{cancelarSolicitudKey}}",
+                "disabled": true,
+                "description": "Clave opcional propuesta para recuperar el resultado de una operación idéntica ya confirmada, dentro del ámbito del actor. No reutilizar con datos diferentes."
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/solicitudes/:id/cancelaciones",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "solicitudes",
+                ":id",
+                "cancelaciones"
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "15"
+                }
+              ]
+            },
+            "description": "Solo el estudiante solicitante puede confirmar la cancelación mientras esté PENDIENTE. Conserva el registro y audita el cambio. Un estado incompatible devuelve 409. Una repetición idéntica con la misma clave de idempotencia devuelve 200 con el resultado previamente confirmado; una clave reutilizada con datos distintos devuelve 409.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"confirmada\": true\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "status": "Unauthorized",
+          "code": 401,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/problem+json"
+            }
+          ],
+          "cookie": [],
+          "body": "{\n  \"type\": \"about:blank\",\n  \"title\": \"Unauthorized\",\n  \"status\": 401,\n  \"detail\": \"Se requiere un token JWT válido.\",\n  \"codigo\": \"TOKEN_INVALIDO\"\n}"
+        },
+        {
+          "name": "403 Forbidden",
+          "originalRequest": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json, application/problem+json"
+              },
+              {
+                "key": "Idempotency-Key",
+                "value": "{{cancelarSolicitudKey}}",
+                "disabled": true,
+                "description": "Clave opcional propuesta para recuperar el resultado de una operación idéntica ya confirmada, dentro del ámbito del actor. No reutilizar con datos diferentes."
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/solicitudes/:id/cancelaciones",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "solicitudes",
+                ":id",
+                "cancelaciones"
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "15"
+                }
+              ]
+            },
+            "description": "Solo el estudiante solicitante puede confirmar la cancelación mientras esté PENDIENTE. Conserva el registro y audita el cambio. Un estado incompatible devuelve 409. Una repetición idéntica con la misma clave de idempotencia devuelve 200 con el resultado previamente confirmado; una clave reutilizada con datos distintos devuelve 409.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"confirmada\": true\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "status": "Forbidden",
+          "code": 403,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/problem+json"
+            }
+          ],
+          "cookie": [],
+          "body": "{\n  \"type\": \"about:blank\",\n  \"title\": \"Forbidden\",\n  \"status\": 403,\n  \"detail\": \"El rol no permite esta operación.\",\n  \"codigo\": \"ACCESO_DENEGADO\"\n}"
+        },
+        {
+          "name": "404 Not Found",
+          "originalRequest": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json, application/problem+json"
+              },
+              {
+                "key": "Idempotency-Key",
+                "value": "{{cancelarSolicitudKey}}",
+                "disabled": true,
+                "description": "Clave opcional propuesta para recuperar el resultado de una operación idéntica ya confirmada, dentro del ámbito del actor. No reutilizar con datos diferentes."
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/solicitudes/:id/cancelaciones",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "solicitudes",
+                ":id",
+                "cancelaciones"
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "15"
+                }
+              ]
+            },
+            "description": "Solo el estudiante solicitante puede confirmar la cancelación mientras esté PENDIENTE. Conserva el registro y audita el cambio. Un estado incompatible devuelve 409. Una repetición idéntica con la misma clave de idempotencia devuelve 200 con el resultado previamente confirmado; una clave reutilizada con datos distintos devuelve 409.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"confirmada\": true\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "status": "Not Found",
+          "code": 404,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/problem+json"
+            }
+          ],
+          "cookie": [],
+          "body": "{\n  \"type\": \"about:blank\",\n  \"title\": \"Not Found\",\n  \"status\": 404,\n  \"detail\": \"El recurso no existe o no está dentro del ámbito autorizado.\",\n  \"codigo\": \"RECURSO_NO_ENCONTRADO\"\n}"
+        },
+        {
+          "name": "500 Internal Server Error",
+          "originalRequest": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json, application/problem+json"
+              },
+              {
+                "key": "Idempotency-Key",
+                "value": "{{cancelarSolicitudKey}}",
+                "disabled": true,
+                "description": "Clave opcional propuesta para recuperar el resultado de una operación idéntica ya confirmada, dentro del ámbito del actor. No reutilizar con datos diferentes."
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/solicitudes/:id/cancelaciones",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "solicitudes",
+                ":id",
+                "cancelaciones"
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "15"
+                }
+              ]
+            },
+            "description": "Solo el estudiante solicitante puede confirmar la cancelación mientras esté PENDIENTE. Conserva el registro y audita el cambio. Un estado incompatible devuelve 409. Una repetición idéntica con la misma clave de idempotencia devuelve 200 con el resultado previamente confirmado; una clave reutilizada con datos distintos devuelve 409.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"confirmada\": true\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "status": "Internal Server Error",
+          "code": 500,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/problem+json"
+            }
+          ],
+          "cookie": [],
+          "body": "{\n  \"type\": \"about:blank\",\n  \"title\": \"Internal Server Error\",\n  \"status\": 500,\n  \"detail\": \"No se pudo completar la operación.\",\n  \"codigo\": \"ERROR_INTERNO\"\n}"
+        },
+        {
+          "name": "409 Conflict",
+          "originalRequest": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json, application/problem+json"
+              },
+              {
+                "key": "Idempotency-Key",
+                "value": "{{cancelarSolicitudKey}}",
+                "disabled": true,
+                "description": "Clave opcional propuesta para recuperar el resultado de una operación idéntica ya confirmada, dentro del ámbito del actor. No reutilizar con datos diferentes."
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/solicitudes/:id/cancelaciones",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "solicitudes",
+                ":id",
+                "cancelaciones"
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "15"
+                }
+              ]
+            },
+            "description": "Solo el estudiante solicitante puede confirmar la cancelación mientras esté PENDIENTE. Conserva el registro y audita el cambio. Un estado incompatible devuelve 409. Una repetición idéntica con la misma clave de idempotencia devuelve 200 con el resultado previamente confirmado; una clave reutilizada con datos distintos devuelve 409.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"confirmada\": true\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "status": "Conflict",
+          "code": 409,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/problem+json"
+            }
+          ],
+          "cookie": [],
+          "body": "{\n  \"type\": \"about:blank\",\n  \"title\": \"Conflict\",\n  \"status\": 409,\n  \"detail\": \"El estado actual o la disponibilidad impide la operación.\",\n  \"codigo\": \"ESTADO_O_HORARIO_INCOMPATIBLE\"\n}"
+        }
+      ]
+    },
+    {
+      "name": "Aceptar o rechazar solicitud",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json, application/problem+json"
+          },
+          {
+            "key": "Idempotency-Key",
+            "value": "{{decidirSolicitudKey}}",
+            "disabled": true,
+            "description": "Clave opcional propuesta para recuperar el resultado de una operación idéntica ya confirmada, dentro del ámbito del actor. No reutilizar con datos diferentes."
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/solicitudes/:id/decisiones",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "solicitudes",
+            ":id",
+            "decisiones"
+          ],
+          "variable": [
+            {
+              "key": "id",
+              "value": "15"
+            }
+          ]
+        },
+        "description": "Solo docente asignado y solicitud PENDIENTE. ACEPTAR requiere programación válida sin solapamientos; presencial exige tipoEspacio y queda EN_ESPERA_DE_ESPACIO hasta asignación válida; virtual queda ACEPTADA. RECHAZAR permite motivo opcional. Los cambios confirmados generan aviso; el fallo de envío no revierte el cambio. Una repetición idéntica con la misma clave de idempotencia devuelve 200 con el resultado previamente confirmado; una clave reutilizada con datos distintos devuelve 409.",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"decision\": \"ACEPTAR\",\n  \"programacion\": {\n    \"fechaHoraInicio\": \"2026-12-08T10:00:00-05:00\",\n    \"duracionMinutos\": 60,\n    \"modalidad\": \"VIRTUAL\"\n  }\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "response": [
+        {
+          "name": "200 OK - aceptada",
+          "originalRequest": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json, application/problem+json"
+              },
+              {
+                "key": "Idempotency-Key",
+                "value": "{{decidirSolicitudKey}}",
+                "disabled": false,
+                "description": "Clave opcional propuesta para recuperar el resultado de una operación idéntica ya confirmada, dentro del ámbito del actor. No reutilizar con datos diferentes."
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/solicitudes/:id/decisiones",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "solicitudes",
+                ":id",
+                "decisiones"
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "15"
+                }
+              ]
+            },
+            "description": "Solo docente asignado y solicitud PENDIENTE. ACEPTAR requiere programación válida sin solapamientos; presencial exige tipoEspacio y queda EN_ESPERA_DE_ESPACIO hasta asignación válida; virtual queda ACEPTADA. RECHAZAR permite motivo opcional. Los cambios confirmados generan aviso; el fallo de envío no revierte el cambio. Una repetición idéntica con la misma clave de idempotencia devuelve 200 con el resultado previamente confirmado; una clave reutilizada con datos distintos devuelve 409.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"decision\": \"ACEPTAR\",\n  \"programacion\": {\n    \"fechaHoraInicio\": \"2026-12-08T10:00:00-05:00\",\n    \"duracionMinutos\": 60,\n    \"modalidad\": \"VIRTUAL\"\n  }\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "status": "OK",
+          "code": 200,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "cookie": [],
+          "body": "{\n  \"id\": 15,\n  \"solicitanteId\": 1201,\n  \"asignaturaId\": 310,\n  \"docenteId\": 87,\n  \"tipo\": \"INDIVIDUAL\",\n  \"motivo\": \"Necesito reforzar los conceptos de comunicación distribuida.\",\n  \"horarioPreferencia\": \"Martes de 10:00 a 12:00\",\n  \"participantesIds\": [\n    1201\n  ],\n  \"estado\": \"ACEPTADA\",\n  \"fechaSolicitud\": \"2026-12-04T16:00:00-05:00\",\n  \"programacion\": {\n    \"fechaHoraInicio\": \"2026-12-08T10:00:00-05:00\",\n    \"duracionMinutos\": 60,\n    \"modalidad\": \"VIRTUAL\"\n  }\n}"
+        },
+        {
+          "name": "200 OK - rechazada",
+          "originalRequest": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json, application/problem+json"
+              },
+              {
+                "key": "Idempotency-Key",
+                "value": "{{decidirSolicitudKey}}",
+                "disabled": false,
+                "description": "Clave opcional propuesta para recuperar el resultado de una operación idéntica ya confirmada, dentro del ámbito del actor. No reutilizar con datos diferentes."
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/solicitudes/:id/decisiones",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "solicitudes",
+                ":id",
+                "decisiones"
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "15"
+                }
+              ]
+            },
+            "description": "Solo docente asignado y solicitud PENDIENTE. ACEPTAR requiere programación válida sin solapamientos; presencial exige tipoEspacio y queda EN_ESPERA_DE_ESPACIO hasta asignación válida; virtual queda ACEPTADA. RECHAZAR permite motivo opcional. Los cambios confirmados generan aviso; el fallo de envío no revierte el cambio. Una repetición idéntica con la misma clave de idempotencia devuelve 200 con el resultado previamente confirmado; una clave reutilizada con datos distintos devuelve 409.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"decision\": \"RECHAZAR\",\n  \"motivo\": \"No dispongo de una franja compatible.\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "status": "OK",
+          "code": 200,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "cookie": [],
+          "body": "{\n  \"id\": 15,\n  \"solicitanteId\": 1201,\n  \"asignaturaId\": 310,\n  \"docenteId\": 87,\n  \"tipo\": \"INDIVIDUAL\",\n  \"motivo\": \"Necesito reforzar los conceptos de comunicación distribuida.\",\n  \"horarioPreferencia\": \"Martes de 10:00 a 12:00\",\n  \"participantesIds\": [\n    1201\n  ],\n  \"estado\": \"RECHAZADA\",\n  \"fechaSolicitud\": \"2026-12-04T16:00:00-05:00\"\n}"
+        },
+        {
+          "name": "200 OK - esperaEspacio",
+          "originalRequest": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json, application/problem+json"
+              },
+              {
+                "key": "Idempotency-Key",
+                "value": "{{decidirSolicitudKey}}",
+                "disabled": false,
+                "description": "Clave opcional propuesta para recuperar el resultado de una operación idéntica ya confirmada, dentro del ámbito del actor. No reutilizar con datos diferentes."
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/solicitudes/:id/decisiones",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "solicitudes",
+                ":id",
+                "decisiones"
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "15"
+                }
+              ]
+            },
+            "description": "Solo docente asignado y solicitud PENDIENTE. ACEPTAR requiere programación válida sin solapamientos; presencial exige tipoEspacio y queda EN_ESPERA_DE_ESPACIO hasta asignación válida; virtual queda ACEPTADA. RECHAZAR permite motivo opcional. Los cambios confirmados generan aviso; el fallo de envío no revierte el cambio. Una repetición idéntica con la misma clave de idempotencia devuelve 200 con el resultado previamente confirmado; una clave reutilizada con datos distintos devuelve 409.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"decision\": \"ACEPTAR\",\n  \"programacion\": {\n    \"fechaHoraInicio\": \"2026-12-08T10:00:00-05:00\",\n    \"duracionMinutos\": 60,\n    \"modalidad\": \"PRESENCIAL\",\n    \"tipoEspacio\": \"AULA\"\n  }\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "status": "OK",
+          "code": 200,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "cookie": [],
+          "body": "{\n  \"id\": 15,\n  \"solicitanteId\": 1201,\n  \"asignaturaId\": 310,\n  \"docenteId\": 87,\n  \"tipo\": \"INDIVIDUAL\",\n  \"motivo\": \"Necesito reforzar los conceptos de comunicación distribuida.\",\n  \"horarioPreferencia\": \"Martes de 10:00 a 12:00\",\n  \"participantesIds\": [\n    1201\n  ],\n  \"estado\": \"EN_ESPERA_DE_ESPACIO\",\n  \"fechaSolicitud\": \"2026-12-04T16:00:00-05:00\",\n  \"programacion\": {\n    \"fechaHoraInicio\": \"2026-12-08T10:00:00-05:00\",\n    \"duracionMinutos\": 60,\n    \"modalidad\": \"PRESENCIAL\",\n    \"tipoEspacio\": \"AULA\"\n  }\n}"
+        },
+        {
+          "name": "201 Created - aceptada",
+          "originalRequest": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json, application/problem+json"
+              },
+              {
+                "key": "Idempotency-Key",
+                "value": "{{decidirSolicitudKey}}",
+                "disabled": true,
+                "description": "Clave opcional propuesta para recuperar el resultado de una operación idéntica ya confirmada, dentro del ámbito del actor. No reutilizar con datos diferentes."
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/solicitudes/:id/decisiones",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "solicitudes",
+                ":id",
+                "decisiones"
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "15"
+                }
+              ]
+            },
+            "description": "Solo docente asignado y solicitud PENDIENTE. ACEPTAR requiere programación válida sin solapamientos; presencial exige tipoEspacio y queda EN_ESPERA_DE_ESPACIO hasta asignación válida; virtual queda ACEPTADA. RECHAZAR permite motivo opcional. Los cambios confirmados generan aviso; el fallo de envío no revierte el cambio. Una repetición idéntica con la misma clave de idempotencia devuelve 200 con el resultado previamente confirmado; una clave reutilizada con datos distintos devuelve 409.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"decision\": \"ACEPTAR\",\n  \"programacion\": {\n    \"fechaHoraInicio\": \"2026-12-08T10:00:00-05:00\",\n    \"duracionMinutos\": 60,\n    \"modalidad\": \"VIRTUAL\"\n  }\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "status": "Created",
+          "code": 201,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "cookie": [],
+          "body": "{\n  \"id\": 15,\n  \"solicitanteId\": 1201,\n  \"asignaturaId\": 310,\n  \"docenteId\": 87,\n  \"tipo\": \"INDIVIDUAL\",\n  \"motivo\": \"Necesito reforzar los conceptos de comunicación distribuida.\",\n  \"horarioPreferencia\": \"Martes de 10:00 a 12:00\",\n  \"participantesIds\": [\n    1201\n  ],\n  \"estado\": \"ACEPTADA\",\n  \"fechaSolicitud\": \"2026-12-04T16:00:00-05:00\",\n  \"programacion\": {\n    \"fechaHoraInicio\": \"2026-12-08T10:00:00-05:00\",\n    \"duracionMinutos\": 60,\n    \"modalidad\": \"VIRTUAL\"\n  }\n}"
+        },
+        {
+          "name": "201 Created - rechazada",
+          "originalRequest": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json, application/problem+json"
+              },
+              {
+                "key": "Idempotency-Key",
+                "value": "{{decidirSolicitudKey}}",
+                "disabled": true,
+                "description": "Clave opcional propuesta para recuperar el resultado de una operación idéntica ya confirmada, dentro del ámbito del actor. No reutilizar con datos diferentes."
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/solicitudes/:id/decisiones",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "solicitudes",
+                ":id",
+                "decisiones"
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "15"
+                }
+              ]
+            },
+            "description": "Solo docente asignado y solicitud PENDIENTE. ACEPTAR requiere programación válida sin solapamientos; presencial exige tipoEspacio y queda EN_ESPERA_DE_ESPACIO hasta asignación válida; virtual queda ACEPTADA. RECHAZAR permite motivo opcional. Los cambios confirmados generan aviso; el fallo de envío no revierte el cambio. Una repetición idéntica con la misma clave de idempotencia devuelve 200 con el resultado previamente confirmado; una clave reutilizada con datos distintos devuelve 409.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"decision\": \"RECHAZAR\",\n  \"motivo\": \"No dispongo de una franja compatible.\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "status": "Created",
+          "code": 201,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "cookie": [],
+          "body": "{\n  \"id\": 15,\n  \"solicitanteId\": 1201,\n  \"asignaturaId\": 310,\n  \"docenteId\": 87,\n  \"tipo\": \"INDIVIDUAL\",\n  \"motivo\": \"Necesito reforzar los conceptos de comunicación distribuida.\",\n  \"horarioPreferencia\": \"Martes de 10:00 a 12:00\",\n  \"participantesIds\": [\n    1201\n  ],\n  \"estado\": \"RECHAZADA\",\n  \"fechaSolicitud\": \"2026-12-04T16:00:00-05:00\"\n}"
+        },
+        {
+          "name": "201 Created - esperaEspacio",
+          "originalRequest": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json, application/problem+json"
+              },
+              {
+                "key": "Idempotency-Key",
+                "value": "{{decidirSolicitudKey}}",
+                "disabled": true,
+                "description": "Clave opcional propuesta para recuperar el resultado de una operación idéntica ya confirmada, dentro del ámbito del actor. No reutilizar con datos diferentes."
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/solicitudes/:id/decisiones",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "solicitudes",
+                ":id",
+                "decisiones"
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "15"
+                }
+              ]
+            },
+            "description": "Solo docente asignado y solicitud PENDIENTE. ACEPTAR requiere programación válida sin solapamientos; presencial exige tipoEspacio y queda EN_ESPERA_DE_ESPACIO hasta asignación válida; virtual queda ACEPTADA. RECHAZAR permite motivo opcional. Los cambios confirmados generan aviso; el fallo de envío no revierte el cambio. Una repetición idéntica con la misma clave de idempotencia devuelve 200 con el resultado previamente confirmado; una clave reutilizada con datos distintos devuelve 409.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"decision\": \"ACEPTAR\",\n  \"programacion\": {\n    \"fechaHoraInicio\": \"2026-12-08T10:00:00-05:00\",\n    \"duracionMinutos\": 60,\n    \"modalidad\": \"PRESENCIAL\",\n    \"tipoEspacio\": \"AULA\"\n  }\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "status": "Created",
+          "code": 201,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "cookie": [],
+          "body": "{\n  \"id\": 15,\n  \"solicitanteId\": 1201,\n  \"asignaturaId\": 310,\n  \"docenteId\": 87,\n  \"tipo\": \"INDIVIDUAL\",\n  \"motivo\": \"Necesito reforzar los conceptos de comunicación distribuida.\",\n  \"horarioPreferencia\": \"Martes de 10:00 a 12:00\",\n  \"participantesIds\": [\n    1201\n  ],\n  \"estado\": \"EN_ESPERA_DE_ESPACIO\",\n  \"fechaSolicitud\": \"2026-12-04T16:00:00-05:00\",\n  \"programacion\": {\n    \"fechaHoraInicio\": \"2026-12-08T10:00:00-05:00\",\n    \"duracionMinutos\": 60,\n    \"modalidad\": \"PRESENCIAL\",\n    \"tipoEspacio\": \"AULA\"\n  }\n}"
+        },
+        {
+          "name": "400 Bad Request",
+          "originalRequest": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json, application/problem+json"
+              },
+              {
+                "key": "Idempotency-Key",
+                "value": "{{decidirSolicitudKey}}",
+                "disabled": true,
+                "description": "Clave opcional propuesta para recuperar el resultado de una operación idéntica ya confirmada, dentro del ámbito del actor. No reutilizar con datos diferentes."
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/solicitudes/:id/decisiones",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "solicitudes",
+                ":id",
+                "decisiones"
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "15"
+                }
+              ]
+            },
+            "description": "Solo docente asignado y solicitud PENDIENTE. ACEPTAR requiere programación válida sin solapamientos; presencial exige tipoEspacio y queda EN_ESPERA_DE_ESPACIO hasta asignación válida; virtual queda ACEPTADA. RECHAZAR permite motivo opcional. Los cambios confirmados generan aviso; el fallo de envío no revierte el cambio. Una repetición idéntica con la misma clave de idempotencia devuelve 200 con el resultado previamente confirmado; una clave reutilizada con datos distintos devuelve 409.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"decision\": \"ACEPTAR\",\n  \"programacion\": {\n    \"fechaHoraInicio\": \"2026-12-08T10:00:00-05:00\",\n    \"duracionMinutos\": 60,\n    \"modalidad\": \"VIRTUAL\"\n  }\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "status": "Bad Request",
+          "code": 400,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/problem+json"
+            }
+          ],
+          "cookie": [],
+          "body": "{\n  \"type\": \"about:blank\",\n  \"title\": \"Bad Request\",\n  \"status\": 400,\n  \"detail\": \"Revise los datos de la solicitud.\",\n  \"codigo\": \"DATOS_INVALIDOS\"\n}"
+        },
+        {
+          "name": "401 Unauthorized",
+          "originalRequest": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json, application/problem+json"
+              },
+              {
+                "key": "Idempotency-Key",
+                "value": "{{decidirSolicitudKey}}",
+                "disabled": true,
+                "description": "Clave opcional propuesta para recuperar el resultado de una operación idéntica ya confirmada, dentro del ámbito del actor. No reutilizar con datos diferentes."
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/solicitudes/:id/decisiones",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "solicitudes",
+                ":id",
+                "decisiones"
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "15"
+                }
+              ]
+            },
+            "description": "Solo docente asignado y solicitud PENDIENTE. ACEPTAR requiere programación válida sin solapamientos; presencial exige tipoEspacio y queda EN_ESPERA_DE_ESPACIO hasta asignación válida; virtual queda ACEPTADA. RECHAZAR permite motivo opcional. Los cambios confirmados generan aviso; el fallo de envío no revierte el cambio. Una repetición idéntica con la misma clave de idempotencia devuelve 200 con el resultado previamente confirmado; una clave reutilizada con datos distintos devuelve 409.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"decision\": \"ACEPTAR\",\n  \"programacion\": {\n    \"fechaHoraInicio\": \"2026-12-08T10:00:00-05:00\",\n    \"duracionMinutos\": 60,\n    \"modalidad\": \"VIRTUAL\"\n  }\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "status": "Unauthorized",
+          "code": 401,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/problem+json"
+            }
+          ],
+          "cookie": [],
+          "body": "{\n  \"type\": \"about:blank\",\n  \"title\": \"Unauthorized\",\n  \"status\": 401,\n  \"detail\": \"Se requiere un token JWT válido.\",\n  \"codigo\": \"TOKEN_INVALIDO\"\n}"
+        },
+        {
+          "name": "403 Forbidden",
+          "originalRequest": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json, application/problem+json"
+              },
+              {
+                "key": "Idempotency-Key",
+                "value": "{{decidirSolicitudKey}}",
+                "disabled": true,
+                "description": "Clave opcional propuesta para recuperar el resultado de una operación idéntica ya confirmada, dentro del ámbito del actor. No reutilizar con datos diferentes."
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/solicitudes/:id/decisiones",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "solicitudes",
+                ":id",
+                "decisiones"
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "15"
+                }
+              ]
+            },
+            "description": "Solo docente asignado y solicitud PENDIENTE. ACEPTAR requiere programación válida sin solapamientos; presencial exige tipoEspacio y queda EN_ESPERA_DE_ESPACIO hasta asignación válida; virtual queda ACEPTADA. RECHAZAR permite motivo opcional. Los cambios confirmados generan aviso; el fallo de envío no revierte el cambio. Una repetición idéntica con la misma clave de idempotencia devuelve 200 con el resultado previamente confirmado; una clave reutilizada con datos distintos devuelve 409.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"decision\": \"ACEPTAR\",\n  \"programacion\": {\n    \"fechaHoraInicio\": \"2026-12-08T10:00:00-05:00\",\n    \"duracionMinutos\": 60,\n    \"modalidad\": \"VIRTUAL\"\n  }\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "status": "Forbidden",
+          "code": 403,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/problem+json"
+            }
+          ],
+          "cookie": [],
+          "body": "{\n  \"type\": \"about:blank\",\n  \"title\": \"Forbidden\",\n  \"status\": 403,\n  \"detail\": \"El rol no permite esta operación.\",\n  \"codigo\": \"ACCESO_DENEGADO\"\n}"
+        },
+        {
+          "name": "404 Not Found",
+          "originalRequest": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json, application/problem+json"
+              },
+              {
+                "key": "Idempotency-Key",
+                "value": "{{decidirSolicitudKey}}",
+                "disabled": true,
+                "description": "Clave opcional propuesta para recuperar el resultado de una operación idéntica ya confirmada, dentro del ámbito del actor. No reutilizar con datos diferentes."
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/solicitudes/:id/decisiones",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "solicitudes",
+                ":id",
+                "decisiones"
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "15"
+                }
+              ]
+            },
+            "description": "Solo docente asignado y solicitud PENDIENTE. ACEPTAR requiere programación válida sin solapamientos; presencial exige tipoEspacio y queda EN_ESPERA_DE_ESPACIO hasta asignación válida; virtual queda ACEPTADA. RECHAZAR permite motivo opcional. Los cambios confirmados generan aviso; el fallo de envío no revierte el cambio. Una repetición idéntica con la misma clave de idempotencia devuelve 200 con el resultado previamente confirmado; una clave reutilizada con datos distintos devuelve 409.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"decision\": \"ACEPTAR\",\n  \"programacion\": {\n    \"fechaHoraInicio\": \"2026-12-08T10:00:00-05:00\",\n    \"duracionMinutos\": 60,\n    \"modalidad\": \"VIRTUAL\"\n  }\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "status": "Not Found",
+          "code": 404,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/problem+json"
+            }
+          ],
+          "cookie": [],
+          "body": "{\n  \"type\": \"about:blank\",\n  \"title\": \"Not Found\",\n  \"status\": 404,\n  \"detail\": \"El recurso no existe o no está dentro del ámbito autorizado.\",\n  \"codigo\": \"RECURSO_NO_ENCONTRADO\"\n}"
+        },
+        {
+          "name": "500 Internal Server Error",
+          "originalRequest": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json, application/problem+json"
+              },
+              {
+                "key": "Idempotency-Key",
+                "value": "{{decidirSolicitudKey}}",
+                "disabled": true,
+                "description": "Clave opcional propuesta para recuperar el resultado de una operación idéntica ya confirmada, dentro del ámbito del actor. No reutilizar con datos diferentes."
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/solicitudes/:id/decisiones",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "solicitudes",
+                ":id",
+                "decisiones"
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "15"
+                }
+              ]
+            },
+            "description": "Solo docente asignado y solicitud PENDIENTE. ACEPTAR requiere programación válida sin solapamientos; presencial exige tipoEspacio y queda EN_ESPERA_DE_ESPACIO hasta asignación válida; virtual queda ACEPTADA. RECHAZAR permite motivo opcional. Los cambios confirmados generan aviso; el fallo de envío no revierte el cambio. Una repetición idéntica con la misma clave de idempotencia devuelve 200 con el resultado previamente confirmado; una clave reutilizada con datos distintos devuelve 409.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"decision\": \"ACEPTAR\",\n  \"programacion\": {\n    \"fechaHoraInicio\": \"2026-12-08T10:00:00-05:00\",\n    \"duracionMinutos\": 60,\n    \"modalidad\": \"VIRTUAL\"\n  }\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "status": "Internal Server Error",
+          "code": 500,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/problem+json"
+            }
+          ],
+          "cookie": [],
+          "body": "{\n  \"type\": \"about:blank\",\n  \"title\": \"Internal Server Error\",\n  \"status\": 500,\n  \"detail\": \"No se pudo completar la operación.\",\n  \"codigo\": \"ERROR_INTERNO\"\n}"
+        },
+        {
+          "name": "409 Conflict",
+          "originalRequest": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json, application/problem+json"
+              },
+              {
+                "key": "Idempotency-Key",
+                "value": "{{decidirSolicitudKey}}",
+                "disabled": true,
+                "description": "Clave opcional propuesta para recuperar el resultado de una operación idéntica ya confirmada, dentro del ámbito del actor. No reutilizar con datos diferentes."
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/solicitudes/:id/decisiones",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "solicitudes",
+                ":id",
+                "decisiones"
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "15"
+                }
+              ]
+            },
+            "description": "Solo docente asignado y solicitud PENDIENTE. ACEPTAR requiere programación válida sin solapamientos; presencial exige tipoEspacio y queda EN_ESPERA_DE_ESPACIO hasta asignación válida; virtual queda ACEPTADA. RECHAZAR permite motivo opcional. Los cambios confirmados generan aviso; el fallo de envío no revierte el cambio. Una repetición idéntica con la misma clave de idempotencia devuelve 200 con el resultado previamente confirmado; una clave reutilizada con datos distintos devuelve 409.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"decision\": \"ACEPTAR\",\n  \"programacion\": {\n    \"fechaHoraInicio\": \"2026-12-08T10:00:00-05:00\",\n    \"duracionMinutos\": 60,\n    \"modalidad\": \"VIRTUAL\"\n  }\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "status": "Conflict",
+          "code": 409,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/problem+json"
+            }
+          ],
+          "cookie": [],
+          "body": "{\n  \"type\": \"about:blank\",\n  \"title\": \"Conflict\",\n  \"status\": 409,\n  \"detail\": \"El estado actual o la disponibilidad impide la operación.\",\n  \"codigo\": \"ESTADO_O_HORARIO_INCOMPATIBLE\"\n}"
+        },
+        {
+          "name": "503 Service Unavailable",
+          "originalRequest": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json, application/problem+json"
+              },
+              {
+                "key": "Idempotency-Key",
+                "value": "{{decidirSolicitudKey}}",
+                "disabled": true,
+                "description": "Clave opcional propuesta para recuperar el resultado de una operación idéntica ya confirmada, dentro del ámbito del actor. No reutilizar con datos diferentes."
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/solicitudes/:id/decisiones",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "solicitudes",
+                ":id",
+                "decisiones"
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "15"
+                }
+              ]
+            },
+            "description": "Solo docente asignado y solicitud PENDIENTE. ACEPTAR requiere programación válida sin solapamientos; presencial exige tipoEspacio y queda EN_ESPERA_DE_ESPACIO hasta asignación válida; virtual queda ACEPTADA. RECHAZAR permite motivo opcional. Los cambios confirmados generan aviso; el fallo de envío no revierte el cambio. Una repetición idéntica con la misma clave de idempotencia devuelve 200 con el resultado previamente confirmado; una clave reutilizada con datos distintos devuelve 409.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"decision\": \"ACEPTAR\",\n  \"programacion\": {\n    \"fechaHoraInicio\": \"2026-12-08T10:00:00-05:00\",\n    \"duracionMinutos\": 60,\n    \"modalidad\": \"VIRTUAL\"\n  }\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "status": "Service Unavailable",
+          "code": 503,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/problem+json"
+            }
+          ],
+          "cookie": [],
+          "body": "{\n  \"type\": \"about:blank\",\n  \"title\": \"Service Unavailable\",\n  \"status\": 503,\n  \"detail\": \"No se pudo verificar una dependencia necesaria.\",\n  \"codigo\": \"DEPENDENCIA_NO_DISPONIBLE\"\n}"
+        }
+      ]
+    }
+  ]
+}
