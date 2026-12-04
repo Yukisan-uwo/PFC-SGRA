@@ -1532,3 +1532,147 @@ Mantuve la propuesta en estado Propuesto y redacté el texto en condicional dond
 ### Tiempo dedicado
 
 4 horas.
+
+
+### 2026-12-03 — Reorganización de las evidencias del levantamiento
+
+- **Responsable:** Belinda Betzabeth Toaquiza Zambrano.
+- **Rol:** Responsable de documentación.
+- **Tiempo dedicado:** 30 min.
+- **Actividad:** Organización documental de E1 y E2.
+
+**Trabajo realizado:**
+
+Reorganicé las evidencias del levantamiento anterior para
+diferenciarlas de las obtenidas durante la segunda entrega.
+Trasladé los audios, consentimientos, fotografía,
+transcripciones, inventario e informe original a la carpeta
+`evidencias/levantamiento/E1/`.
+
+Actualicé las referencias y rutas de los archivos afectados
+para mantener la trazabilidad del material histórico y evitar
+conflictos con las nuevas evidencias del levantamiento actual.
+
+**Resultados y comprobaciones:**
+
+- Separación de las evidencias históricas de E1 y actuales de E2.
+- Actualización de las referencias documentales y bibliográficas.
+- Conservación de los 12 archivos históricos, cuyo traslado
+  fue reconocido por Git con un 100 % de similitud.
+- Comprobación de las rutas relativas del inventario de E1.
+- Verificación mediante búsqueda de referencias antiguas
+  en los archivos Markdown, LaTeX y BibTeX.
+
+
+**Evidencias:**
+
+- **Commit:** `e0f5c3f`.
+- **Inventario histórico:** [Evidencias E1](evidencias/levantamiento/E1/README.md).
+- **Archivos modificados:** `README.md`, `BITACORA.md`,
+  `docs/referencias/referencias.bib`,
+  `docs/secciones/18-evidencias.tex` y los archivos
+  trasladados a `evidencias/levantamiento/E1/`.
+
+
+### 2026-12-03 — L01.1: Levantamiento actual con estudiantes
+
+- **Responsable:** Belinda Betzabeth Toaquiza Zambrano.
+- **Rol:** Responsable de documentación.
+- **Tiempo dedicado:** 2 horas.
+- **Issue:** [#38](https://github.com/Yukisan-uwo/PFC-SGRA/issues/38).
+
+**Trabajo realizado:**
+
+Preparé y apliqué una encuesta mediante Microsoft Forms
+para identificar las necesidades, dificultades y preferencias
+de los estudiantes respecto a la gestión actual de los
+refuerzos académicos.
+
+El instrumento estuvo compuesto por 15 preguntas, incluyendo
+preguntas de selección simple, selección múltiple, valoración
+y respuesta abierta. Se obtuvieron 14 respuestas voluntarias
+durante el 3 de diciembre de 2026.
+
+Organicé las respuestas, retiré los correos electrónicos
+de los participantes de los datos destinados al repositorio
+y preparé los resultados descriptivos mediante frecuencias,
+porcentajes y gráficos.
+
+Durante la revisión de los resultados identifiqué la necesidad
+de recodificar la pregunta de satisfacción, convirtiendo
+las valoraciones originales de 1 a 6 estrellas en una
+escala de 0 a 5 puntos.
+
+Incorporé la metodología, los resultados, las interpretaciones,
+los hallazgos y las limitaciones del levantamiento en
+`docs/secciones/e2/contexto-estudiantes.tex`.
+
+Además, preparé un documento de propuestas de actualización
+de requisitos funcionales como insumo para la revisión
+y formalización correspondiente a L01.3 (#96).
+
+**Resultados obtenidos:**
+
+- 14 respuestas recopiladas y anonimizadas.
+- Instrumento de encuesta documentado en PDF.
+- Dos archivos CSV con las respuestas anonimizadas
+  y los resultados descriptivos.
+- 14 gráficos estadísticos disponibles en formatos PDF y PNG.
+- Dos capturas de la aplicación de la encuesta.
+- 12 hallazgos estudiantiles relacionados con las
+  necesidades funcionales del SGRA.
+- 11 propuestas candidatas para la revisión de requisitos.
+
+Entre los principales resultados se identificaron
+dificultades para solicitar refuerzos, preferencias
+respecto a la selección de horarios, interés en la
+participación grupal, necesidad de alternativas ante
+la imposibilidad de asistir y acceso a materiales
+posteriores a las sesiones.
+
+**Decisiones y consideraciones:**
+
+- Diferenciar el levantamiento actual del material
+  histórico utilizado en E1.
+- Considerar las limitaciones de una muestra voluntaria
+  no probabilística de 14 participantes.
+- Proponer el aprovechamiento de los horarios académicos
+  proporcionados por el SGA para identificar franjas
+  potencialmente disponibles, considerando las restricciones
+  y preferencias establecidas por el docente.
+- Mantener en discusión la posible incorporación de
+  una funcionalidad de valoración o retroalimentación
+  estudiantil posterior al refuerzo.
+- No modificar directamente el catálogo de requisitos
+  funcionales hasta completar su revisión y formalización
+  en L01.3.
+
+**Uso de IA:**
+
+Utilicé ChatGPT (GPT-6.2) como apoyo en el diseño, procesamiento de las respuestas y generación de gráficos-
+
+
+**Evidencias:**
+
+- **Commit:** `cb70598`.
+- **Issue de origen:** [#38](https://github.com/Yukisan-uwo/PFC-SGRA/issues/38).
+- **Issue destinatario:** [#96 — L01.3](https://github.com/Yukisan-uwo/PFC-SGRA/issues/96).
+- **Inventario:** [Levantamiento estudiantil E2](evidencias/levantamiento/E2/estudiantes/README.md).
+- **Instrumento:** [Encuesta aplicada](evidencias/levantamiento/E2/estudiantes/instrumento-encuesta.pdf).
+- **Datos:** [Respuestas anonimizadas](evidencias/levantamiento/E2/estudiantes/respuestas-anonimizadas.csv).
+- **Resultados:** [Resultados descriptivos](evidencias/levantamiento/E2/estudiantes/resultados-descriptivos.csv).
+- **Gráficos:** [Gráficos estadísticos](evidencias/levantamiento/E2/estudiantes/graficos/).
+- **Capturas:** [Evidencias de aplicación](evidencias/levantamiento/E2/estudiantes/capturas/).
+- **Propuesta:** [Cambios candidatos de requisitos](evidencias/levantamiento/E2/estudiantes/propuesta-cambios-requisitos.md).
+- **Documentación:** `docs/secciones/e2/contexto-estudiantes.tex`
+  y `docs/main.pdf`.
+
+**Actividad siguiente:**
+
+Contrastar los hallazgos estudiantiles con el levantamiento
+docente y formalizar los requisitos mediante L01.3 (#96),
+a cargo del responsable de calidad. Posteriormente,
+completar la integración documental y los anexos del
+levantamiento actual mediante L01.4 (#97).
+
+
