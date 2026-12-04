@@ -1968,3 +1968,41 @@ Se ampliaron los riesgos considerando la arquitectura de microservicios, el Gate
 
 1 hora.
 
+
+## 4 de diciembre de 2026 — Validación preliminar de requisitos (issue #96)
+
+**Integrante participante:** ZAMBRANO PARRAGA LUIS MARIO.
+
+### Actividades realizadas
+
+- Revisión del levantamiento estudiantil realizado durante E2.
+- Comprobación de los resultados mediante las respuestas anonimizadas.
+- Contraste de los hallazgos con los requisitos existentes.
+- Análisis de las once propuestas de modificación y ampliación.
+- Actualización y compilación del informe.
+
+### Problemas y comportamientos observados
+
+Varias propuestas estudiantiles requieren modificar las reglas de programación y participación en sesiones grupales. Sin embargo, todavía falta contrastarlas con las necesidades y restricciones identificadas por los docentes.
+
+### Resultados obtenidos
+
+- Verificación de las 14 respuestas recopiladas.
+- Ocho participantes respaldan el retiro individual.
+- Siete participantes respaldan la incorporación a refuerzos grupales existentes.
+- Once propuestas evaluadas preliminarmente.
+- Identificación de requisitos respaldados y limitaciones del levantamiento.
+
+Se conserva el catálogo vigente hasta completar la validación conjunta.
+
+### Evidencias
+
+- **Commit:** [a04ed7c](https://github.com/Yukisan-uwo/PFC-SGRA/commit/a04ed7c7d4777acc8e0e63daecc879ba6bf6f801).
+- **Documentación:** [Validación de requisitos](docs/secciones/e2/validacion-requisitos.tex).
+- **Captura:** [Verificación de resultados](evidencias/levantamiento/E2/validacion/).
+- **Issue:** #96.
+
+### Tiempo dedicado
+
+1 hora.
+
