@@ -1,4 +1,5 @@
 \documentclass[11pt,a4paper,oneside]{article}
+
 \usepackage[utf8]{inputenc}
 \usepackage[T1]{fontenc}
 \usepackage[spanish,es-nodecimaldot]{babel}
@@ -7,9 +8,24 @@
 \usepackage{setspace,tabularx,array}
 \onehalfspacing
 \usepackage{hyperref}
+
 \hypersetup{colorlinks=true,urlcolor=blue}
 \urlstyle{same}
-\IfFileExists{docs/datos-portada.tex}{\input{docs/datos-portada.tex}}{\input{datos-portada.tex}}
+
+\IfFileExists{docs/datos-portada.tex}
+  {\input{docs/datos-portada.tex}}
+  {\input{datos-portada.tex}}
+
+% Conservar la identificación histórica de E1.
+\renewcommand{\numeroentrega}{1}
+\renewcommand{\fechadeentrega}{\fechaentregaeuno}
+\renewcommand{\versionproyecto}{\versioneuno}
+\renewcommand{\tituloentrega}{TA-PFC-E1: Propuesta y Análisis del Sistema Distribuido}
+
 \begin{document}
-\IfFileExists{docs/portada.tex}{\input{docs/portada.tex}}{\input{portada.tex}}
+
+\IfFileExists{docs/portada.tex}
+  {\input{docs/portada.tex}}
+  {\input{portada.tex}}
+
 \end{document}
