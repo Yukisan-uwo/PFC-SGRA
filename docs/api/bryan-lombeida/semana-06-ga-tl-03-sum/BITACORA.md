@@ -13,7 +13,7 @@
 ### Resultados y pendientes
 
 - Se completaron los dos primeros puntos del taller: contrato y evidencia de validación. La comprobación cubrió el contrato, sin ejecutar las operaciones contra un servidor.
-- Quedan pendientes la colección de Postman y el informe breve en LaTeX con su PDF. Los cambios quedaron en el repositorio local, sin commit ni push.
+- Quedan pendientes la colección de Postman y el informe breve en LaTeX con su PDF.
 
 ### Uso de IA
 
