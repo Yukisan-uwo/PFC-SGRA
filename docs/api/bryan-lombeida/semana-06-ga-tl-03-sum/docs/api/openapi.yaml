@@ -1,0 +1,854 @@
+openapi: 3.0.3
+info:
+  title: API REST del servicio de refuerzos académicos
+  version: 1.0.0
+  description: |
+    Contrato del taller GA-TL-03 para registrar, listar, consultar, cancelar y atender solicitudes de refuerzo académico del SGRA (MS01).
+servers:
+  - url: /api/v1
+    description: Ruta base del API Gateway
+security:
+  - bearerAuth: []
+tags:
+  - name: Refuerzos
+    description: Operaciones externas autorizadas del dominio Refuerzos.
+paths:
+  /solicitudes:
+    get:
+      tags:
+        - Refuerzos
+      summary: Listar solicitudes de refuerzo
+      operationId: listarSolicitudes
+      x-microservicio: MS01
+      x-requisitos:
+        - RF02
+        - RF06
+      x-estado-implementacion: planificado
+      description: |
+        Un estudiante ve las solicitudes que registró y las grupales en las que participa.
+        Un docente ve las solicitudes asignadas a él y puede usar estado=PENDIENTE
+        para revisar las que aún requieren decisión. Los filtros y totales se aplican
+        únicamente a las solicitudes visibles para el usuario.
+        De forma predeterminada se ordena por fechaSolicitud descendente. Solo se
+        admite ordenar por fechaSolicitud, con el identificador como desempate en
+        la misma dirección. Una página sin coincidencias devuelve 200 con content vacío.
+        Si se indica un identificador de asignatura inexistente, devuelve 404.
+      parameters:
+        - $ref: '#/components/parameters/Pagina'
+        - $ref: '#/components/parameters/TamanoPagina'
+        - $ref: '#/components/parameters/Orden'
+        - name: estado
+          in: query
+          description: Estado vigente de la solicitud.
+          schema:
+            $ref: '#/components/schemas/EstadoSolicitud'
+          example: PENDIENTE
+        - name: asignaturaId
+          in: query
+          description: Identificador de la asignatura.
+          schema:
+            type: integer
+            format: int64
+            minimum: 1
+          example: 42
+        - name: tipo
+          in: query
+          description: Tipo de solicitud.
+          schema:
+            $ref: '#/components/schemas/TipoSolicitud'
+          example: INDIVIDUAL
+        - name: modalidad
+          in: query
+          description: Modalidad de la sesión programada. Al indicar este filtro se excluyen las solicitudes sin sesión.
+          schema:
+            $ref: '#/components/schemas/ModalidadSesion'
+          example: VIRTUAL
+      responses:
+        '200':
+          description: Página de solicitudes visibles según los filtros.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginaSolicitudes'
+              examples:
+                conCoincidencias:
+                  summary: Primera página de solicitudes pendientes
+                  value:
+                    content:
+                      - id: 301
+                        solicitanteId: 102
+                        docenteId: 17
+                        datos:
+                          asignaturaId: 42
+                          tipo: INDIVIDUAL
+                          motivo: Quiero repasar la comunicación REST entre microservicios.
+                          horarioPreferencia: Martes de 14:00 a 16:00.
+                        estado: PENDIENTE
+                        fechaSolicitud: '2026-12-04T09:30:00-05:00'
+                    page: 0
+                    size: 20
+                    totalElements: 1
+                    totalPages: 1
+                sinCoincidencias:
+                  summary: Ninguna solicitud visible coincide con los filtros
+                  value:
+                    content: []
+                    page: 0
+                    size: 20
+                    totalElements: 0
+                    totalPages: 0
+        '400':
+          $ref: '#/components/responses/ParametrosInvalidos'
+        '401':
+          $ref: '#/components/responses/NoAutenticado'
+        '403':
+          $ref: '#/components/responses/AccesoDenegado'
+        '404':
+          $ref: '#/components/responses/RecursoNoEncontrado'
+        '500':
+          $ref: '#/components/responses/ErrorInterno'
+    post:
+      tags:
+        - Refuerzos
+      summary: Registrar una solicitud de refuerzo
+      operationId: registrarSolicitud
+      x-microservicio: MS01
+      x-requisitos:
+        - RF01
+      x-estado-implementacion: planificado
+      description: |
+        Requiere el rol estudiante. El solicitante se identifica mediante el JWT.
+        Solo se admite una asignatura del período vigente en la que esté matriculado
+        y que tenga un docente asignado a su paralelo. Ese docente se vincula a la
+        solicitud. Los integrantes adicionales de una solicitud grupal deben
+        pertenecer a la misma asignatura, curso y paralelo.
+        La solicitud se registra en estado PENDIENTE, sin programar la sesión.
+        Si falla una validación no se guarda la solicitud. Una asignatura inexistente
+        devuelve 404; una asignatura existente sin matrícula vigente o sin docente
+        asignado devuelve 400.
+      requestBody:
+        required: true
+        content:
+          multipart/form-data:
+            schema:
+              type: object
+              required:
+                - solicitud
+              properties:
+                solicitud:
+                  $ref: '#/components/schemas/RegistroSolicitud'
+                archivo:
+                  type: string
+                  format: binary
+                  description: Archivo opcional PDF, DOCX, XLSX, JPG o PNG de hasta 10 000 000 bytes.
+            encoding:
+              solicitud:
+                contentType: application/json
+              archivo:
+                contentType: application/pdf, application/vnd.openxmlformats-officedocument.wordprocessingml.document, application/vnd.openxmlformats-officedocument.spreadsheetml.sheet, image/jpeg, image/png
+            examples:
+              individual:
+                summary: Solicitud individual sin adjunto
+                value:
+                  solicitud:
+                    asignaturaId: 42
+                    tipo: INDIVIDUAL
+                    motivo: Quiero repasar la comunicación REST entre microservicios.
+                    horarioPreferencia: Martes de 14:00 a 16:00.
+              grupal:
+                summary: Solicitud grupal sin adjunto
+                value:
+                  solicitud:
+                    asignaturaId: 42
+                    tipo: GRUPAL
+                    motivo: Necesitamos revisar el manejo de errores HTTP en la práctica.
+                    horarioPreferencia: Jueves de 10:00 a 12:00.
+                    estudiantesAdicionalesIds:
+                      - 103
+                      - 104
+      responses:
+        '201':
+          description: Solicitud registrada en estado pendiente.
+          headers:
+            Location:
+              description: Ruta de consulta de la solicitud registrada.
+              schema:
+                type: string
+                format: uri-reference
+              example: /api/v1/solicitudes/301
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SolicitudRegistrada'
+              example:
+                id: 301
+                solicitanteId: 102
+                docenteId: 17
+                datos:
+                  asignaturaId: 42
+                  tipo: INDIVIDUAL
+                  motivo: Quiero repasar la comunicación REST entre microservicios.
+                  horarioPreferencia: Martes de 14:00 a 16:00.
+                estado: PENDIENTE
+                fechaSolicitud: '2026-12-04T09:30:00-05:00'
+        '400':
+          $ref: '#/components/responses/SolicitudInvalida'
+        '401':
+          $ref: '#/components/responses/NoAutenticado'
+        '403':
+          $ref: '#/components/responses/AccesoDenegado'
+        '404':
+          $ref: '#/components/responses/RecursoNoEncontrado'
+        '500':
+          $ref: '#/components/responses/ErrorInterno'
+  /solicitudes/{id}:
+    get:
+      tags:
+        - Refuerzos
+      summary: Consultar el detalle de una solicitud
+      operationId: obtenerSolicitud
+      x-microservicio: MS01
+      x-requisitos:
+        - RF02
+        - RF04
+        - RF06
+      x-estado-implementacion: planificado
+      description: |
+        El solicitante, los integrantes de la solicitud grupal y el docente
+        asignado pueden consultar el detalle. Una solicitud inexistente o fuera
+        del ámbito de acceso devuelve 404.
+        Si la solicitud aún no tiene sesión programada, se omite sesion. Si ya
+        existe, se devuelve la programación vigente, incluida la última
+        reprogramación confirmada. En modalidad virtual, la ausencia de
+        enlaceVirtual indica que el enlace está pendiente de registro. En
+        modalidad presencial, la ausencia de espacioAsignado indica que la
+        asignación está pendiente de confirmación.
+      parameters:
+        - $ref: '#/components/parameters/SolicitudId'
+      responses:
+        '200':
+          description: Detalle de la solicitud y, si existe, de la sesión vigente.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/DetalleSolicitud'
+              examples:
+                pendiente:
+                  summary: Solicitud pendiente sin sesión programada
+                  value:
+                    id: 301
+                    solicitanteId: 102
+                    docenteId: 17
+                    datos:
+                      asignaturaId: 42
+                      tipo: INDIVIDUAL
+                      motivo: Quiero repasar la comunicación REST entre microservicios.
+                      horarioPreferencia: Martes de 14:00 a 16:00.
+                    estado: PENDIENTE
+                    fechaSolicitud: '2026-12-04T09:30:00-05:00'
+                programada:
+                  summary: La misma solicitud después de programar una sesión virtual
+                  value:
+                    id: 301
+                    solicitanteId: 102
+                    docenteId: 17
+                    datos:
+                      asignaturaId: 42
+                      tipo: INDIVIDUAL
+                      motivo: Quiero repasar la comunicación REST entre microservicios.
+                      horarioPreferencia: Martes de 14:00 a 16:00.
+                    estado: ACEPTADA
+                    fechaSolicitud: '2026-12-04T09:30:00-05:00'
+                    sesion:
+                      asignatura: Aplicaciones Distribuidas
+                      docente: Daniela Mera
+                      estado: ACEPTADA
+                      inicio: '2026-12-08T14:00:00-05:00'
+                      fin: '2026-12-08T15:00:00-05:00'
+                      duracionMinutos: 60
+                      modalidad: VIRTUAL
+                      enlaceVirtual: https://example.org/refuerzos/sesion-301
+        '400':
+          $ref: '#/components/responses/ParametrosInvalidos'
+        '401':
+          $ref: '#/components/responses/NoAutenticado'
+        '403':
+          $ref: '#/components/responses/AccesoDenegado'
+        '404':
+          $ref: '#/components/responses/RecursoNoEncontrado'
+        '500':
+          $ref: '#/components/responses/ErrorInterno'
+    patch:
+      tags:
+        - Refuerzos
+      summary: Aceptar o rechazar una solicitud pendiente
+      operationId: decidirSolicitud
+      x-microservicio: MS01
+      x-requisitos:
+        - RF06
+        - RF07
+      x-estado-implementacion: planificado
+      description: |
+        Solo el docente asignado puede decidir sobre una solicitud pendiente.
+        Para aceptar se requiere una programación válida y sin solapamientos con
+        otra sesión activa del docente. Si falla la validación, no se guarda la
+        programación ni cambia el estado.
+        Una sesión virtual queda ACEPTADA y no genera reserva física. Una sesión
+        presencial requiere AULA o LABORATORIO, genera una solicitud de reserva
+        y queda EN_ESPERA_DE_ESPACIO hasta que se confirme la asignación.
+        El rechazo pasa la solicitud a RECHAZADA, admite un motivo opcional y
+        notifica al estudiante. No crea una sesión.
+        Devuelve 409 si la solicitud ya no está pendiente o si la programación
+        se solapa con otra sesión activa.
+      parameters:
+        - $ref: '#/components/parameters/SolicitudId'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/DecisionDocente'
+            examples:
+              aceptarVirtual:
+                summary: Aceptar y programar una sesión virtual
+                value:
+                  decision: ACEPTAR
+                  programacion:
+                    inicio: '2026-12-08T14:00:00-05:00'
+                    duracionMinutos: 60
+                    modalidad: VIRTUAL
+                    enlaceVirtual: https://example.org/refuerzos/sesion-301
+              aceptarPresencial:
+                summary: Aceptar y solicitar un laboratorio
+                value:
+                  decision: ACEPTAR
+                  programacion:
+                    inicio: '2026-12-08T14:00:00-05:00'
+                    duracionMinutos: 60
+                    modalidad: PRESENCIAL
+                    tipoEspacio: LABORATORIO
+              rechazar:
+                summary: Rechazar con un motivo opcional
+                value:
+                  decision: RECHAZAR
+                  motivoRechazo: El tema solicitado corresponde a otra asignatura.
+      responses:
+        '200':
+          description: Decisión registrada. Devuelve el estado actualizado y la sesión si se programó.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/DetalleSolicitud'
+              example:
+                id: 301
+                solicitanteId: 102
+                docenteId: 17
+                datos:
+                  asignaturaId: 42
+                  tipo: INDIVIDUAL
+                  motivo: Quiero repasar la comunicación REST entre microservicios.
+                  horarioPreferencia: Martes de 14:00 a 16:00.
+                estado: ACEPTADA
+                fechaSolicitud: '2026-12-04T09:30:00-05:00'
+                sesion:
+                  asignatura: Aplicaciones Distribuidas
+                  docente: Daniela Mera
+                  estado: ACEPTADA
+                  inicio: '2026-12-08T14:00:00-05:00'
+                  fin: '2026-12-08T15:00:00-05:00'
+                  duracionMinutos: 60
+                  modalidad: VIRTUAL
+                  enlaceVirtual: https://example.org/refuerzos/sesion-301
+        '400':
+          description: El identificador, la decisión o los datos de programación no son válidos.
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/ProblemaHttp'
+              example:
+                type: about:blank
+                title: Programación inválida
+                status: 400
+                codigo: PROGRAMACION_INVALIDA
+                detail: Indique Aula o Laboratorio para una sesión presencial.
+        '401':
+          $ref: '#/components/responses/NoAutenticado'
+        '403':
+          $ref: '#/components/responses/AccesoDenegado'
+        '404':
+          $ref: '#/components/responses/RecursoNoEncontrado'
+        '409':
+          $ref: '#/components/responses/Conflicto'
+        '500':
+          $ref: '#/components/responses/ErrorInterno'
+  /solicitudes/{id}/cancelaciones:
+    post:
+      tags:
+        - Refuerzos
+      summary: Cancelar una solicitud pendiente
+      operationId: cancelarSolicitud
+      x-microservicio: MS01
+      x-requisitos:
+        - RF03
+      x-estado-implementacion: planificado
+      description: |
+        Enviar esta petición confirma la cancelación; no requiere cuerpo.
+        Solo el estudiante que registró la solicitud puede cancelarla. Ser
+        integrante de una solicitud grupal no concede ese permiso.
+        Si todavía está pendiente, pasa a CANCELADA, se conserva para consulta
+        y se registra la acción en la auditoría. Si el estado cambió antes de la
+        confirmación, devuelve 409 y conserva el estado vigente.
+      parameters:
+        - $ref: '#/components/parameters/SolicitudId'
+      responses:
+        '200':
+          description: Solicitud cancelada y conservada en el historial de solicitudes.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Solicitud'
+              example:
+                id: 302
+                solicitanteId: 102
+                docenteId: 17
+                datos:
+                  asignaturaId: 42
+                  tipo: GRUPAL
+                  motivo: Necesitamos revisar el manejo de errores HTTP en la práctica.
+                  horarioPreferencia: Jueves de 10:00 a 12:00.
+                  estudiantesAdicionalesIds:
+                    - 103
+                    - 104
+                estado: CANCELADA
+                fechaSolicitud: '2026-12-04T09:45:00-05:00'
+        '400':
+          $ref: '#/components/responses/ParametrosInvalidos'
+        '401':
+          $ref: '#/components/responses/NoAutenticado'
+        '403':
+          $ref: '#/components/responses/AccesoDenegado'
+        '404':
+          $ref: '#/components/responses/RecursoNoEncontrado'
+        '409':
+          $ref: '#/components/responses/Conflicto'
+        '500':
+          $ref: '#/components/responses/ErrorInterno'
+components:
+  schemas:
+    ProblemaHttp:
+      type: object
+      description: Error HTTP basado en RFC 9457.
+      required:
+        - type
+        - title
+        - status
+        - codigo
+      properties:
+        type:
+          type: string
+          format: uri-reference
+          example: about:blank
+        title:
+          type: string
+          example: Conflict
+        status:
+          type: integer
+          minimum: 400
+          maximum: 599
+          example: 409
+        detail:
+          type: string
+          example: La franja seleccionada no está disponible.
+        instance:
+          type: string
+          format: uri-reference
+          example: /api/v1/solicitudes/15
+        codigo:
+          type: string
+          example: HORARIO_NO_DISPONIBLE
+    RegistroSolicitud:
+      type: object
+      additionalProperties: false
+      required:
+        - asignaturaId
+        - tipo
+        - motivo
+        - horarioPreferencia
+      properties:
+        asignaturaId:
+          type: integer
+          format: int64
+          minimum: 1
+        tipo:
+          $ref: '#/components/schemas/TipoSolicitud'
+        motivo:
+          type: string
+          minLength: 10
+          description: Debe conservar al menos 10 caracteres después de recortar espacios al inicio y al final.
+        horarioPreferencia:
+          type: string
+          minLength: 1
+          description: Disponibilidad indicada por el estudiante. No confirma una fecha de sesión.
+        estudiantesAdicionalesIds:
+          type: array
+          description: Identificadores de los demás integrantes. No incluye al solicitante.
+          uniqueItems: true
+          items:
+            type: integer
+            format: int64
+            minimum: 1
+      oneOf:
+        - required:
+            - tipo
+          properties:
+            tipo:
+              enum:
+                - INDIVIDUAL
+            estudiantesAdicionalesIds:
+              maxItems: 0
+        - required:
+            - tipo
+            - estudiantesAdicionalesIds
+          properties:
+            tipo:
+              enum:
+                - GRUPAL
+            estudiantesAdicionalesIds:
+              minItems: 1
+    TipoSolicitud:
+      type: string
+      enum:
+        - INDIVIDUAL
+        - GRUPAL
+    EstadoSolicitud:
+      type: string
+      enum:
+        - PENDIENTE
+        - EN_ESPERA_DE_ESPACIO
+        - ACEPTADA
+        - REPROGRAMADA
+        - CANCELADA
+        - REALIZADA
+        - RECHAZADA
+    ModalidadSesion:
+      type: string
+      enum:
+        - PRESENCIAL
+        - VIRTUAL
+    Solicitud:
+      type: object
+      required:
+        - id
+        - solicitanteId
+        - docenteId
+        - datos
+        - estado
+        - fechaSolicitud
+      properties:
+        id:
+          type: integer
+          format: int64
+          minimum: 1
+        solicitanteId:
+          type: integer
+          format: int64
+          minimum: 1
+        docenteId:
+          type: integer
+          format: int64
+          minimum: 1
+        datos:
+          $ref: '#/components/schemas/RegistroSolicitud'
+        estado:
+          $ref: '#/components/schemas/EstadoSolicitud'
+        fechaSolicitud:
+          type: string
+          format: date-time
+    SolicitudRegistrada:
+      allOf:
+        - $ref: '#/components/schemas/Solicitud'
+        - type: object
+          properties:
+            estado:
+              type: string
+              enum:
+                - PENDIENTE
+    PaginaSolicitudes:
+      type: object
+      required:
+        - content
+        - page
+        - size
+        - totalElements
+        - totalPages
+      properties:
+        content:
+          type: array
+          items:
+            $ref: '#/components/schemas/Solicitud'
+        page:
+          type: integer
+          minimum: 0
+        size:
+          type: integer
+          minimum: 1
+          maximum: 100
+        totalElements:
+          type: integer
+          format: int64
+          minimum: 0
+          description: Cantidad total de solicitudes visibles que cumplen los filtros.
+        totalPages:
+          type: integer
+          minimum: 0
+    DetalleSolicitud:
+      allOf:
+        - $ref: '#/components/schemas/Solicitud'
+        - type: object
+          properties:
+            sesion:
+              $ref: '#/components/schemas/SesionProgramada'
+    SesionProgramada:
+      type: object
+      description: Programación vigente. Se omite del detalle mientras no haya una sesión programada.
+      required:
+        - asignatura
+        - docente
+        - estado
+        - inicio
+        - fin
+        - duracionMinutos
+        - modalidad
+      properties:
+        asignatura:
+          type: string
+          description: Nombre de la asignatura.
+        docente:
+          type: string
+          description: Nombre del docente asignado.
+        estado:
+          $ref: '#/components/schemas/EstadoSolicitud'
+        inicio:
+          type: string
+          format: date-time
+        fin:
+          type: string
+          format: date-time
+        duracionMinutos:
+          type: integer
+          minimum: 1
+        modalidad:
+          $ref: '#/components/schemas/ModalidadSesion'
+        enlaceVirtual:
+          type: string
+          format: uri
+          description: Solo se incluye en una sesión virtual si el docente ya registró el enlace.
+        espacioAsignado:
+          type: string
+          description: Solo se incluye en una sesión presencial si el espacio ya está confirmado.
+    DecisionDocente:
+      oneOf:
+        - type: object
+          additionalProperties: false
+          required:
+            - decision
+            - programacion
+          properties:
+            decision:
+              type: string
+              enum:
+                - ACEPTAR
+            programacion:
+              $ref: '#/components/schemas/ProgramacionInicial'
+        - type: object
+          additionalProperties: false
+          required:
+            - decision
+          properties:
+            decision:
+              type: string
+              enum:
+                - RECHAZAR
+            motivoRechazo:
+              type: string
+              minLength: 1
+              description: Motivo opcional de la decisión.
+    ProgramacionInicial:
+      type: object
+      additionalProperties: false
+      required:
+        - inicio
+        - duracionMinutos
+        - modalidad
+      properties:
+        inicio:
+          type: string
+          format: date-time
+          description: Fecha y hora de inicio con zona horaria. El fin se calcula a partir de la duración.
+        duracionMinutos:
+          type: integer
+          minimum: 1
+        modalidad:
+          $ref: '#/components/schemas/ModalidadSesion'
+        tipoEspacio:
+          type: string
+          enum:
+            - AULA
+            - LABORATORIO
+          description: Obligatorio para una sesión presencial.
+        enlaceVirtual:
+          type: string
+          format: uri
+          description: Opcional para una sesión virtual.
+      oneOf:
+        - required:
+            - modalidad
+            - tipoEspacio
+          properties:
+            modalidad:
+              enum:
+                - PRESENCIAL
+          not:
+            required:
+              - enlaceVirtual
+            properties:
+              enlaceVirtual:
+                type: string
+        - required:
+            - modalidad
+          properties:
+            modalidad:
+              enum:
+                - VIRTUAL
+          not:
+            required:
+              - tipoEspacio
+            properties:
+              tipoEspacio:
+                type: string
+  parameters:
+    Pagina:
+      name: page
+      in: query
+      description: Índice de página desde cero.
+      schema:
+        type: integer
+        minimum: 0
+        default: 0
+    TamanoPagina:
+      name: size
+      in: query
+      description: Cantidad de registros por página.
+      schema:
+        type: integer
+        minimum: 1
+        maximum: 100
+        default: 20
+    Orden:
+      name: sort
+      in: query
+      description: Campo autorizado y dirección asc o desc.
+      schema:
+        type: string
+      example: fechaSolicitud,desc
+    SolicitudId:
+      name: id
+      in: path
+      required: true
+      description: Identificador de la solicitud de refuerzo.
+      schema:
+        type: integer
+        format: int64
+        minimum: 1
+      example: 301
+  responses:
+    SolicitudInvalida:
+      description: Los datos de la solicitud no son válidos o incumplen una regla de registro.
+      content:
+        application/problem+json:
+          schema:
+            $ref: '#/components/schemas/ProblemaHttp'
+          example:
+            type: about:blank
+            title: Solicitud inválida
+            status: 400
+            codigo: DATOS_INVALIDOS
+            detail: El motivo debe tener al menos 10 caracteres sin contar los espacios de los extremos.
+    ParametrosInvalidos:
+      description: Un parámetro de ruta o de consulta tiene un valor no válido.
+      content:
+        application/problem+json:
+          schema:
+            $ref: '#/components/schemas/ProblemaHttp'
+          example:
+            type: about:blank
+            title: Parámetros inválidos
+            status: 400
+            codigo: PARAMETRO_INVALIDO
+    NoAutenticado:
+      description: Falta un token Bearer válido.
+      headers:
+        WWW-Authenticate:
+          description: Esquema de autenticación requerido.
+          schema:
+            type: string
+          example: Bearer
+      content:
+        application/problem+json:
+          schema:
+            $ref: '#/components/schemas/ProblemaHttp'
+          example:
+            type: about:blank
+            title: Autenticación requerida
+            status: 401
+            codigo: TOKEN_INVALIDO_O_AUSENTE
+    AccesoDenegado:
+      description: El usuario autenticado no tiene permiso para realizar la operación.
+      content:
+        application/problem+json:
+          schema:
+            $ref: '#/components/schemas/ProblemaHttp'
+          example:
+            type: about:blank
+            title: Acceso denegado
+            status: 403
+            codigo: PERMISOS_INSUFICIENTES
+    RecursoNoEncontrado:
+      description: El recurso solicitado o referenciado no existe o no está disponible para el usuario.
+      content:
+        application/problem+json:
+          schema:
+            $ref: '#/components/schemas/ProblemaHttp'
+          example:
+            type: about:blank
+            title: Recurso no encontrado
+            status: 404
+            codigo: RECURSO_NO_ENCONTRADO
+    Conflicto:
+      description: Conflicto con el estado o disponibilidad actual.
+      content:
+        application/problem+json:
+          schema:
+            $ref: '#/components/schemas/ProblemaHttp'
+          example:
+            type: about:blank
+            title: Conflicto de estado
+            status: 409
+            codigo: SOLICITUD_NO_PENDIENTE
+            detail: La solicitud ya no está pendiente.
+    ErrorInterno:
+      description: Ocurrió un error inesperado al procesar la operación.
+      content:
+        application/problem+json:
+          schema:
+            $ref: '#/components/schemas/ProblemaHttp'
+          example:
+            type: about:blank
+            title: Error interno
+            status: 500
+            codigo: ERROR_INTERNO
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
