@@ -1,0 +1,33 @@
+name: sgra-e2
+
+services:
+  servicio-academico:
+    build:
+      context: ./src/servicio-academico
+    image: sgra/servicio-academico:e2-base
+    environment:
+      SERVER_ADDRESS: "0.0.0.0"
+      SERVER_PORT: "8082"
+    ports:
+      - "127.0.0.1:18082:8082"
+    networks:
+      - sgra-interna
+
+  servicio-refuerzos:
+    build:
+      context: ./src/servicio-refuerzos
+    image: sgra/servicio-refuerzos:e2-base
+    environment:
+      SERVER_ADDRESS: "0.0.0.0"
+      SERVER_PORT: "8081"
+      SGRA_ACADEMICO_URL: "http://servicio-academico:8082"
+    ports:
+      - "127.0.0.1:18081:8081"
+    depends_on:
+      - servicio-academico
+    networks:
+      - sgra-interna
+
+networks:
+  sgra-interna:
+    driver: bridge

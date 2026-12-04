@@ -1,18 +1,79 @@
 \section{Estrategia de contenerización}
 % Responsable: Mario
-% Issue: R08
+% Issues: R08, R08.1, R08.2 y R08.3
 
 \subsection{Dockerfiles multi-stage}
-\pendiente{Mario: documentar los Dockerfiles multi-stage.}
+
+Para la construcción de las imágenes se utilizaron Dockerfiles de dos etapas. La primera utiliza Java JDK 21 y Maven Wrapper para compilar el código, ejecutar las pruebas y generar el archivo JAR.
+
+La segunda etapa utiliza Java JRE 21 e incorpora únicamente el artefacto generado. La aplicación se ejecuta mediante un usuario sin privilegios de root.
+
+Inicialmente se construyeron las imágenes de los servicios académico y de refuerzos, reutilizando los proyectos desarrollados durante E1.
 
 \subsection{Docker Compose}
-\pendiente{Mario: documentar la composición de los servicios.}
+
+Se creó una configuración inicial mediante Docker Compose para construir e iniciar los dos servicios. Las pruebas se realizaron el 3 de diciembre de 2026 con Docker Engine 29.9.3 y Docker Compose 5.7.1.
+
+\begin{table}[htbp]
+\centering
+\caption{Configuración inicial de los contenedores}
+\begin{tabularx}{\textwidth}{Xcc}
+\toprule
+\textbf{Servicio} & \textbf{Puerto interno} &
+\textbf{Puerto local} \\
+\midrule
+Académico & 8082 & 18082 \\
+Refuerzos & 8081 & 18081 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Los puertos publicados son temporales y se utilizan para las pruebas locales de integración. La configuración definitiva deberá incorporar el API Gateway.
 
 \subsection{Redes y volúmenes}
-\pendiente{Mario: documentar las redes y los volúmenes.}
+
+Se configuró una red de tipo bridge denominada \texttt{sgra-interna}, que permite la comunicación entre los contenedores mediante sus nombres de servicio.
+
+La configuración inicial todavía no incorpora bases de datos ni volúmenes persistentes. Estos componentes se integrarán junto con la implementación de E2.
 
 \subsection{Variables de entorno}
-\pendiente{Mario: documentar las variables de entorno sin incluir secretos reales.}
+
+Durante las primeras pruebas se comprobó que la dirección local del servicio académico impedía la comunicación entre contenedores.
+
+Para resolver este problema se externalizó la dirección del receptor mediante la variable \texttt{SGRA\_ACADEMICO\_URL}.
+
+La configuración de Docker Compose utiliza como destino \url{http://servicio-academico:8082}, conservando la dirección local como valor predeterminado para la ejecución fuera de Docker.
 
 \subsection{Healthchecks y orden de arranque}
-\pendiente{Mario: documentar las comprobaciones de salud y el orden de arranque.}
+
+Se estableció el orden inicial de arranque mediante \texttt{depends\_on}. Esta configuración no garantiza por sí sola que una dependencia esté preparada para recibir solicitudes.
+
+\pendiente{Incorporar healthchecks y condiciones de arranque para los servicios y sus bases de datos.}
+
+\subsection{Resultados de la integración inicial}
+
+\begin{table}[htbp]
+\centering
+\caption{Pruebas de comunicación mediante Docker Compose}
+\label{tab:pruebas-compose-inicial}
+\begin{tabularx}{\textwidth}{Xccc}
+\toprule
+\textbf{Escenario} & \textbf{Esperado} &
+\textbf{Obtenido} & \textbf{Estado} \\
+\midrule
+Consulta válida & 200 & 200 & Conforme \\
+Identificador inválido & 400 & 400 & Conforme \\
+Asignatura inexistente & 404 & 404 & Conforme \\
+Receptor detenido & 503 & 503 & Conforme \\
+Receptor reiniciado & 200 & 200 & Conforme \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Los resultados permiten comprobar la comunicación entre los servicios y su recuperación ante la indisponibilidad temporal del receptor.
+
+Las evidencias se encuentran disponibles en
+\href{https://github.com/Yukisan-uwo/PFC-SGRA/tree/main/evidencias/E2/contenerizacion}
+{el registro de contenerización del repositorio}.
+
+Estas pruebas corresponden a la adaptación del esqueleto de E1 y no representan todavía la prueba de concepto completa de E2.

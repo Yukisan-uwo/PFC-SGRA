@@ -13,6 +13,7 @@ import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.client.HttpClientErrorException;
 import org.springframework.web.client.RestClient;
 import org.springframework.web.client.RestClientException;
+import org.springframework.beans.factory.annotation.Value;
 
 @RestController
 @RequestMapping("/api/demo/asignaturas")
@@ -20,7 +21,8 @@ public class ConsultaAsignaturaController {
 
     private final RestClient clienteAcademico;
 
-    public ConsultaAsignaturaController() {
+    public ConsultaAsignaturaController(
+        @Value("${sgra.academico.url}") String urlAcademico) {
         SimpleClientHttpRequestFactory fabrica =
                 new SimpleClientHttpRequestFactory();
 
@@ -28,7 +30,7 @@ public class ConsultaAsignaturaController {
         fabrica.setReadTimeout(Duration.ofSeconds(1));
 
         this.clienteAcademico = RestClient.builder()
-                .baseUrl("http://127.0.0.1:8082")
+                .baseUrl(urlAcademico)
                 .requestFactory(fabrica)
                 .build();
     }
