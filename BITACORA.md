@@ -1488,3 +1488,47 @@ Se inició el motor de Docker y se comprobó nuevamente su disponibilidad. Se de
 ### Tiempo dedicado
 
 30 minutos.
+
+## 3 de diciembre de 2026 — Descomposición en microservicios y propiedad de datos (issues #101, #103 y #74)
+
+**Integrante participante:** Bryan Lombeida.
+
+### Actividades realizadas
+
+- Revisé los requisitos RF01–RF15 y RNF01–RNF06, el ADR-000 de alcance, el ADR-001 de estilo arquitectónico, el ADR-002 de comunicación y el análisis CAP/PACELC para contrastar la descomposición con las decisiones ya registradas.
+- Identifiqué las capacidades del negocio y las agrupé por cohesión de reglas: solicitudes, programación y participación, ejecución e historial, espacios físicos, seguimiento académico, identidad y acceso, administración y configuración, y notificaciones.
+- Redacté la subsección 9.4 «Descomposición en microservicios», con las subsecciones de capacidades y límites, alternativas y justificación, catálogo de los cinco servicios, y riesgos y verificación.
+- Comparé cuatro alternativas de descomposición (tres, cuatro, cinco y ocho servicios) según cohesión, autonomía de despliegue, consistencia de estados, costo de comunicación y capacidad operativa del equipo.
+- Documenté el catálogo de MS01 Refuerzos, MS02 Espacios, MS03 Identidad, MS04 Notificaciones y MS05 Integración Académica, con sus requisitos, responsabilidades, límites e interacciones.
+- Redacté la subsección 9.6 «Propiedad de datos», con una matriz de datos propios y accesos por contrato, y precisé la asignación entre Refuerzos y Espacios y la notificación de cambios confirmados.
+- Incorporé el patrón Cache-Aside como medida propuesta para reducir consultas repetidas al SGA, aclarando que no sustituye la verificación de vigencia en operaciones críticas y que su efecto aún debe medirse.
+- Agregué las referencias de Abgaz et al. para el enfoque de descomposición, Kazanavičius et al. para la propiedad de datos y Microsoft Learn para Cache-Aside.
+- Redacté el ADR-003 «Descomposición del SGRA en microservicios» en estado Propuesto, con contexto, alternativas, decisión propuesta y consecuencias, y actualicé su resumen en el informe.
+- Recompilé el informe con pdfLaTeX y Biber y revisé la tabla de contenido y las tablas nuevas.
+
+### Problemas y comportamientos observados
+
+La documentación de E1 describe un backend modular y una demostración de dos procesos, mientras que E2 requiere una arquitectura de microservicios. Era necesario distinguir lo implementado de lo propuesto para no atribuir a la demostración E1 resultados que no se verificaron. Además, el contrato del SGA simulado no confirma todavía si ofrece el catálogo y la ocupación institucional de aulas y laboratorios, dato del que depende parte de la validación de reservas. La subsección 9.5, correspondiente al C4 de nivel 3, sigue pendiente y no puede cerrarse hasta la revisión de diseño del equipo.
+
+### Solución y recuperación
+
+Mantuve la propuesta en estado Propuesto y redacté el texto en condicional donde la decisión aún no está acordada. Separé explícitamente los datos institucionales, cuyo propietario es el SGA, de los datos operativos del SGRA. Para las operaciones de reserva, distinguí el estado del refuerzo (MS01) del estado de la asignación (MS02) y dejé constancia de que la ocupación conocida no garantiza exclusión frente a escrituras externas que el contrato no coordine. Donde el borrador atribuía resultados a la caché, lo reformulé como una medida a evaluar bajo las condiciones de RNF01 y RNF02.
+
+### Resultados obtenidos
+
+- La sección 9.4 justifica la descomposición en cinco servicios y descarta explícitamente la separación excesiva de ocho servicios.
+- La sección 9.6 define la propiedad de datos por servicio y evita accesos directos entre bases.
+- El ADR-003 queda registrado en estado Propuesto, con sus alternativas y consecuencias, pendiente de revisión del equipo.
+- El informe recompilado tiene 93 páginas, sin referencias sin resolver.
+- El C4 de nivel 3 permanece pendiente y no se presentó como completado.
+
+### Evidencias
+
+- **Issues:** [#101](https://github.com/Yukisan-uwo/PFC-SGRA/issues/101), [#103](https://github.com/Yukisan-uwo/PFC-SGRA/issues/103) y [#74](https://github.com/Yukisan-uwo/PFC-SGRA/issues/74).
+- **Documentación:** [sección 9.4 y 9.6](docs/secciones/08-arquitectura.tex), [ADR-003](docs/adr/ADR-003-descomposicion-microservicios.md), [resumen del ADR-003](docs/secciones/e2/adr-003.tex) y [referencias](docs/referencias/referencias.bib).
+- **Rúbrica de referencia:** `Rubrica E2.md`, entregables 3, 4 y 12.
+- **Verificación:** compilación con pdfLaTeX y Biber; 93 páginas y sin referencias sin resolver.
+
+### Tiempo dedicado
+
+4 horas.

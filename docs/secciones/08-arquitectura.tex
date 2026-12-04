@@ -46,10 +46,117 @@ La Figura~\ref{fig:c4-contenedores} distingue la aplicación web Angular, la API
 
 % Estructura de E2; se conserva el diseño documentado anteriormente.
 \subsection{Descomposición en microservicios}
-\pendiente{Bryan: documentar la descomposición en microservicios y su justificación.}
+\label{sec:e2-descomposicion}
+En E1 se propuso conservar un backend modular y consultar al SGA simulado mediante una API (ADR-001). La demostración de E1 verificó una consulta mínima entre dos procesos. Para E2 se propone una arquitectura de cinco microservicios desplegables de forma independiente. La propuesta se documenta en el ADR-003 y queda sujeta a revisión del equipo.
+
+\subsubsection{Capacidades y límites del negocio}
+Se contrastaron los requisitos RF01--RF15, el desglose de RF13, la documentación original del SGRA~\cite{SGRA-documentacion-original} y el alcance acordado en el ADR-000. La revisión de Abgaz y colaboradores identifica el análisis del dominio y el análisis del código existente como fuentes complementarias para delimitar servicios~\cite{abgaz2023-decomposition}. En el SGRA, los requisitos y las reglas del refuerzo orientan los límites; los paquetes del backend anterior sirven como referencia. Los actores, las tablas y los paquetes no se convierten directamente en servicios.
+
+\begin{longtable}{@{}p{0.24\textwidth}p{0.19\textwidth}p{0.47\textwidth}@{}}
+\caption{Capacidades del SGRA y requisitos de origen.}
+\label{tab:capacidades-negocio-sgra}\\
+\toprule
+\textbf{Capacidad} & \textbf{Requisitos} & \textbf{Responsabilidad} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Capacidad} & \textbf{Requisitos} & \textbf{Responsabilidad} \\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+Solicitudes & RF01--RF03, RF06 & Registrar, consultar, cancelar y resolver solicitudes. \\
+Programación y participación & RF04, RF07, RF08, RF15 & Consultar el detalle de la sesión, programar, reprogramar y registrar la respuesta al horario vigente. \\
+Ejecución e historial & RF05, RF09, RF10 & Consultar historial y recursos, registrar asistencia y cerrar sesiones. \\
+Espacios físicos & RF12 & Resolver reservas, asignar y reasignar espacios, y liberar asignaciones. \\
+Seguimiento académico & RF11 & Consultar y exportar reportes del ámbito académico autorizado. \\
+Identidad y acceso & RF13.1 & Administrar cuentas, roles y permisos locales. \\
+Administración y configuración & RF13.2--RF13.6 & Administrar parámetros, consultar auditoría, coordinar respaldos y configurar el correo y la identidad visual. \\
+Notificaciones & RF14 & Comunicar cambios confirmados y conservar los envíos pendientes de reintento. \\
+\end{longtable}
+
+El diseño dirigido por el dominio ayuda a distinguir el núcleo de refuerzos, las capacidades de apoyo (espacios y seguimiento) y las capacidades genéricas o técnicas (identidad, notificaciones e integración). Un contexto delimitado reúne conceptos y reglas que deben interpretarse de forma coherente. No toda capacidad necesita un despliegue propio: el seguimiento de RF11 se mantiene en Refuerzos porque consulta su historial y no modifica los estados del proceso.
+
+En RF06 y RF07, la aceptación depende de validar la programación; si la sesión es presencial, queda en estado \emph{En espera de espacio} hasta contar con una asignación válida. En RF08 y RF15, las respuestas corresponden al horario vigente y, con RF09 y RF10, condicionan la asistencia y el cierre. Agrupar estas operaciones reduce la coordinación distribuida dentro del ciclo de vida. Las reservas, en cambio, tienen reglas propias de disponibilidad, capacidad y jurisdicción, y pueden rechazarse o reasignarse sin cancelar el refuerzo.
+
+\subsubsection{Alternativas y justificación}
+Se compararon las alternativas según la cohesión de las reglas, la autonomía del despliegue, la consistencia de los estados, el costo de las comunicaciones y la capacidad operativa del equipo.
+
+\begin{longtable}{@{}p{0.19\textwidth}p{0.30\textwidth}p{0.41\textwidth}@{}}
+\caption{Alternativas de descomposición del SGRA.}
+\label{tab:alternativas-descomposicion}\\
+\toprule
+\textbf{Alternativa} & \textbf{Ventaja} & \textbf{Limitación} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Alternativa} & \textbf{Ventaja} & \textbf{Limitación} \\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+Compacta: tres servicios & Refuerzos, Identidad y Notificaciones reducen el número de despliegues. & Refuerzos asume también el ciclo de reservas y sus reglas de disponibilidad y jurisdicción. \\
+Funcional: cuatro servicios & Separa Espacios y conserva unido el ciclo de refuerzos. & Cada consumidor se integra directamente con el SGA, con adaptadores propios o una biblioteca compartida. \\
+Con integración: cinco servicios & Añade un adaptador desplegable para ofrecer un contrato interno común frente al SGA. & Añade un salto de red y una dependencia operativa común que requiere supervisión y control de carga. \\
+Especializada: ocho servicios & Despliegue separado de Solicitudes, Programación, Ejecución, Seguimiento, Espacios, Identidad, Administración y Notificaciones. & Aceptación, programación, asistencia y cierre requerirían más coordinación remota. Ejecución conservaría recursos y cierre; Seguimiento consultaría el historial generado por los servicios del ciclo. \\
+\end{longtable}
+
+Se propone la alternativa de cinco servicios. La separación de Espacios responde a sus reglas propias, y la de Notificaciones permite recuperar los envíos fallidos sin revertir operaciones de negocio. Frente a la alternativa de cuatro servicios, Refuerzos, Espacios e Identidad pueden compartir un contrato académico interno sin replicar la adaptación al SGA. Una biblioteca común reduciría código duplicado, pero un cambio incompatible del proveedor aún podría exigir actualizar y desplegar varios consumidores. El servicio de integración actúa como capa anticorrupción: traduce el contrato externo y deja las validaciones de negocio en los consumidores. Su incorporación se justifica por el uso compartido de la integración, aunque añade latencia que deberá medirse.
+
+\subsubsection{Catálogo de microservicios}
+\paragraph{MS01. Refuerzos académicos (\texttt{servicio-refuerzos}).}
+Atiende RF01--RF11 y RF15, y configura tipos de sesión y modalidades (RF13.2). Gestiona solicitudes, programación, participación, asistencia, recursos, cierre, historial y reportes autorizados. Consulta datos académicos mediante MS05 y solicita o consulta reservas en MS02. Usa la identidad autenticada y aplica las restricciones de acceso propias del refuerzo. Remite a MS04 los cambios confirmados que requieren aviso. Azure Blob Storage es una dependencia para los archivos, y Groq es un apoyo propuesto para validar el formulario de solicitudes. MS01 no administra credenciales, reservas ni datos institucionales.
+
+\paragraph{MS02. Espacios físicos (\texttt{servicio-espacios}).}
+Atiende RF12 y los tipos de espacio y jurisdicciones de RF13.2. Recibe de MS01 la referencia de sesión, franja, duración, modalidad presencial y cupo. Valida jurisdicción, disponibilidad, capacidad y tipo de espacio; asigna, rechaza, reasigna o libera reservas. Consulta por MS05 los datos institucionales que el contrato del SGA llegue a ofrecer y comunica a MS01 el resultado de la reserva. Los cambios que deben notificarse se remiten a MS04. No modifica directamente el estado del refuerzo ni administra el catálogo institucional.
+
+\paragraph{MS03. Identidad y acceso (\texttt{servicio-identidad}).}
+Atiende RF13.1 e incluye módulos diferenciados para la consulta administrativa de auditoría, la coordinación de respaldos y la identidad visual (RF13.3, RF13.4 y RF13.6). Administra cuentas, credenciales, roles y permisos locales, y consulta MS05 si necesita comprobar una vinculación institucional. Se integra con el API Gateway para el acceso autenticado; cada servicio conserva la autorización específica de su dominio. Los servicios registran sus propias acciones de auditoría. MS03 consolida su consulta y autoriza las operaciones de respaldo y restauración que ejecuta la infraestructura. No asume reglas de refuerzos, reservas ni envío de correo.
+
+\paragraph{MS04. Notificaciones (\texttt{servicio-notificaciones}).}
+Atiende RF14 y la configuración del correo de salida (RF13.5). Recibe de Refuerzos y Espacios los cambios confirmados y los datos necesarios para identificar a sus destinatarios, consulta las cuentas locales cuando haga falta resolver su correo registrado y realiza los envíos mediante Gmail por SMTP. Registra resultados y conserva pendientes de reintento; un fallo de envío no deshace el cambio que dio origen al aviso. No modifica estados del refuerzo o de la reserva. Las credenciales del proveedor se suministran como secretos externos.
+
+\paragraph{MS05. Integración académica (\texttt{servicio-integracion-academica}).}
+Apoya las validaciones de RF01 y RF07, los filtros académicos de RF11, las consultas institucionales de RF12 y, cuando corresponda, la vinculación de cuentas de RF13.1. Encapsula la API del SGA simulado y adapta identificadores, matrículas, asignaturas, períodos y horarios a un contrato interno para MS01, MS02 y MS03. El catálogo y la ocupación institucional de aulas y laboratorios quedan sujetos a confirmar la cobertura del contrato del SGA. MS05 no es el propietario de los catálogos ni decide qué solicitudes, horarios o reservas son válidos. Notificaciones no depende de consultar el SGA para cada envío.
+
+Angular y el API Gateway son componentes de presentación y acceso; no se cuentan entre los cinco microservicios. El SGA simulado, Groq, Azure Blob Storage y Gmail son dependencias externas.
+
+\subsubsection{Riesgos y verificación}
+MS05 concentra consultas y puede aumentar el tiempo de respuesta. Se propone aplicar el patrón \emph{Cache-Aside}~\cite{microsoft-cache-aside} a lecturas repetidas de catálogos que toleren un desfase controlado, como el de asignaturas: si el dato no está en caché o ha expirado, MS05 consulta el SGA, almacena la respuesta temporalmente y la devuelve. El SGA conserva la autoridad sobre los datos. Si no es posible verificar la vigencia de una matrícula, un horario o la ocupación requerida para una operación crítica, la operación no se confirma con datos de caché. La duración de las entradas se definirá según la vigencia aceptable por tipo de dato.
+
+La caché puede reducir llamadas al SGA cuando se reutilizan entradas con vigencia aceptable; las consultas a MS05 agregan un salto de red y su indisponibilidad puede afectar a varios consumidores. Para evaluar la medida se compararán, bajo las condiciones de RNF01, los tiempos de respuesta y el número de solicitudes al SGA con y sin caché, distinguiendo aciertos, fallos y expiraciones. También deberá comprobarse el comportamiento de las operaciones dependientes cuando MS05 o el SGA no respondan, en relación con RNF02.
+
+La interfaz unificada conserva los flujos de usuario evaluados en RNF03 y deberá verificarse en los navegadores definidos en RNF04. La auditoría en los servicios propietarios permite verificar las acciones críticas de RNF05. La autorización específica de cada servicio y el cotejo de los reportes con sus datos de origen corresponden a RNF06. Los criterios y las metas de prueba se mantienen en la sección de requisitos no funcionales.
 
 \subsection{C4 nivel 3: componentes}
 \pendiente{Bryan: incorporar la vista de componentes y su explicación.}
 
 \subsection{Propiedad de datos}
-\pendiente{Bryan: documentar la propiedad de los datos por microservicio.}
+\label{sec:e2-propiedad-datos}
+Se propone una base de datos privada por servicio, con credenciales propias y sin consultas directas a bases ajenas. Los servicios obtienen datos por contratos y guardan identificadores de referencia o copias derivadas cuando el caso lo requiere. El estudio de Kazanavičius y colaboradores ilustra cómo exponer datos existentes mediante servicios~\cite{kazanavicius2022-database}; para el SGRA, se distingue explícitamente entre quién mantiene cada dato y cómo lo consultan los demás.
+
+\begin{longtable}{@{}p{0.17\textwidth}p{0.38\textwidth}p{0.35\textwidth}@{}}
+\caption{Propiedad de datos propuesta para E2.}
+\label{tab:e2-propiedad-datos}\\
+\toprule
+\textbf{Propietario} & \textbf{Datos propios} & \textbf{Acceso desde otros servicios} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Propietario} & \textbf{Datos propios} & \textbf{Acceso desde otros servicios} \\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+MS01 & Solicitudes, sesiones, programación y estados, participantes, asistencia, resultados, metadatos de recursos, tipos de sesión y modalidades. & Expone el detalle y las operaciones del refuerzo por contrato. Gestiona los archivos a través de Azure Blob Storage. \\
+MS02 & Reservas, asignaciones, historial de reservas, jurisdicciones y configuración local de tipos de espacio. & Expone disponibilidad y resultados de las reservas; MS01 conserva la referencia de la reserva asociada. \\
+MS03 & Cuentas, credenciales, roles, permisos y configuración global, incluida la identidad visual. & Proporciona autenticación y consultas autorizadas de identidad o configuración. La auditoría de origen queda en cada servicio. \\
+MS04 & Configuración no secreta del correo, mensajes, destinatarios, estados de envío e historial de reintentos. & Recibe avisos de cambios confirmados y expone el resultado de entrega mediante su contrato. \\
+MS05 & Configuración y registros técnicos de integración. Las entradas de caché son copias temporales. & Expone consultas académicas adaptadas. El SGA es el propietario de los registros institucionales de origen. \\
+\end{longtable}
+
+\paragraph{Asignación entre Refuerzos y Espacios.}
+MS01 conserva el refuerzo \emph{En espera de espacio} mientras MS02 no confirme una asignación válida para la programación vigente. MS02 controla en su base las asignaciones concurrentes del SGRA; verificar la disponibilidad institucional permite consultar la ocupación conocida, pero no garantiza exclusión frente a escrituras externas que el contrato del SGA no coordine. Al reprogramar, la respuesta de reserva debe corresponder a la nueva programación para que una confirmación tardía no se aplique al horario sustituido. Si se rechaza la reserva, el refuerzo sigue \emph{En espera de espacio}. Si el gestor solicita cancelar el refuerzo completo, MS02 canaliza la acción por el contrato de MS01. MS01 valida la transición de RF12 y confirma la cancelación del refuerzo; MS02 aplica la liberación de la reserva. Debe poder reintentarse una liberación pendiente sin repetir la transición del refuerzo.
+
+\paragraph{Notificación de cambios confirmados.}
+MS01 y MS02 deben poder recuperar un aviso que todavía no llegó a MS04 después de confirmar un cambio. En MS04, repetir una entrega debe reutilizar el registro del aviso por cambio y destinatario. El mecanismo de comunicación se definirá en el ADR-004; esta propuesta diferencia la consistencia del estado de negocio del resultado del correo.
