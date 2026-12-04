@@ -1799,3 +1799,49 @@ y OpenAPI.
 Construir los esquemas y componentes reutilizables
 del contrato mediante R05.2 (#48), en coordinación
 con los responsables de arquitectura y desarrollo.
+
+
+## 3 de diciembre de 2026 — Contenerización inicial e integración de servicios (issues #61, #62 y #107)
+
+**Integrante participante:** ZAMBRANO PARRAGA LUIS MARIO.
+
+### Actividades realizadas
+
+- Construcción de Dockerfiles multi-stage para los servicios académico y de refuerzos.
+- Configuración de archivos `.dockerignore`.
+- Construcción y ejecución de las imágenes Docker.
+- Externalización de la dirección del servicio académico.
+- Configuración inicial de Docker Compose y su red interna.
+- Pruebas de comunicación, indisponibilidad y recuperación.
+- Actualización del apartado de contenerización del informe.
+
+### Problemas y comportamientos observados
+
+Durante las primeras pruebas, el servicio de refuerzos devolvió HTTP 503 porque utilizaba una dirección localhost para consultar al servicio académico desde otro contenedor.
+
+### Solución y recuperación
+
+Se externalizó la dirección del receptor mediante la variable `SGRA_ACADEMICO_URL` y se configuró la comunicación utilizando el nombre del servicio dentro de la red Docker.
+Posteriormente, se detuvo y reinició el servicio académico para comprobar la recuperación de la comunicación.
+
+### Resultados obtenidos
+
+- Dos imágenes Docker construidas y ejecutadas correctamente.
+- Comunicación REST mediante la red interna de Docker Compose.
+- Respuestas HTTP 200, 400 y 404 conformes.
+- Respuesta HTTP 503 ante la detención del receptor.
+- Recuperación mediante HTTP 200 sin reiniciar refuerzos.
+- Siete capturas de evidencia.
+- Documentación técnica actualizada.
+
+### Evidencias
+
+- **Commit:** [755439f](https://github.com/Yukisan-uwo/PFC-SGRA/commit/755439fdaf433f49da2481bb805a42599995310f).
+- **Configuración:** [docker-compose.yml](docker-compose.yml).
+- **Capturas:** [Contenerización](evidencias/E2/contenerizacion/).
+- **Documentación:** [Estrategia de contenerización](docs/secciones/e2-contenerizacion.tex).
+- **Issues:** #61, #62 y #107.
+
+### Tiempo dedicado
+
+3 horas.
