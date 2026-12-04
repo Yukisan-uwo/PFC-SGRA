@@ -1,3 +1,534 @@
 % Responsable: Belinda
 % Issue: L01.1
-\pendiente{Belinda: incorporar los hallazgos del levantamiento actual con estudiantes.}
+
+\subsubsection{Metodología del levantamiento}
+
+El 3 de diciembre de 2026 se aplicó una encuesta mediante
+Microsoft Forms con el propósito de identificar las necesidades,
+experiencias y preferencias actuales de los estudiantes respecto
+a la gestión de refuerzos académicos.
+
+El instrumento estuvo compuesto por quince preguntas, incluyendo
+una de identificación mediante correo institucional, preguntas
+cerradas de selección única y múltiple, una valoración de
+satisfacción y una pregunta abierta opcional.
+
+La encuesta obtuvo catorce respuestas mediante participación
+voluntaria. La difusión se orientó principalmente a estudiantes
+de la carrera de Software de la UTEQ, aunque también participaron
+estudiantes de otras carreras.
+
+Para facilitar la participación y limitar la recopilación de
+datos personales, no se solicitaron nombres, carrera, semestre
+ni paralelo. El correo electrónico se utilizó únicamente para
+la gestión de las respuestas y fue eliminado del conjunto de
+datos publicado.
+
+El procesamiento de los resultados se realizó mediante
+estadística descriptiva, utilizando frecuencias absolutas,
+porcentajes y medidas de tendencia central cuando correspondía.
+
+En las preguntas de selección múltiple, los porcentajes se
+calcularon respecto al total de participantes, por lo que su
+suma puede superar el 100\,\%.
+
+El instrumento, las respuestas anonimizadas y los resultados
+descriptivos se encuentran en el directorio
+\href{https://github.com/Yukisan-uwo/PFC-SGRA/tree/main/evidencias/levantamiento/E2/estudiantes}
+{\nolinkurl{evidencias/levantamiento/E2/estudiantes/}}.
+
+
+\subsubsection{Necesidades y dificultades del proceso actual}
+
+De los catorce participantes, once (78,6\,\%) manifestaron
+haber necesitado apoyo académico al menos rara vez durante
+el periodo académico actual. Ocho (57,1\,\%) indicaron
+necesitarlo algunas veces o frecuentemente.
+
+Respecto a la solicitud de refuerzos, cuatro participantes
+indicaron haber solicitado y recibido atención académica,
+mientras que cinco necesitaron apoyo, pero no realizaron
+una solicitud. Un participante solicitó un refuerzo sin
+haberlo recibido al momento de responder la encuesta.
+
+\begin{figure}[htbp]
+    \centering
+    \IfFileExists{../evidencias/levantamiento/E2/estudiantes/graficos/p03-solicitud-refuerzos.pdf}{
+        \includegraphics[width=0.95\textwidth]{../evidencias/levantamiento/E2/estudiantes/graficos/p03-solicitud-refuerzos.pdf}
+    }{
+        \includegraphics[width=0.95\textwidth]{evidencias/levantamiento/E2/estudiantes/graficos/p03-solicitud-refuerzos.pdf}
+    }
+    \caption{Solicitud y recepción de refuerzos académicos durante
+    el periodo actual (P3, $n=14$).}
+    \label{fig:e2-estudiantes-p03}
+\end{figure}
+
+Como se observa en la Figura~\ref{fig:e2-estudiantes-p03},
+seis de los diez participantes que manifestaron necesitar
+apoyo según P3 no habían recibido un refuerzo solicitado,
+lo que representa el 60\,\% de ese subconjunto.
+
+Los medios de coordinación más seleccionados fueron
+WhatsApp y los representantes del curso, ambos con seis
+respuestas (42,9\,\%), seguidos de la comunicación presencial
+con el docente, con cuatro respuestas (28,6\,\%).
+
+Ningún participante seleccionó una plataforma académica
+institucional como medio utilizado para solicitar o coordinar
+refuerzos.
+
+Las principales barreras identificadas fueron el desconocimiento
+del procedimiento de solicitud, la incomodidad al solicitar
+ayuda al docente y la preferencia por resolver las dudas de
+manera autónoma o con compañeros. Cada alternativa fue
+seleccionada por seis participantes (42,9\,\%).
+
+\begin{figure}[htbp]
+    \centering
+    \IfFileExists{../evidencias/levantamiento/E2/estudiantes/graficos/p05-barreras-solicitud.pdf}{
+        \includegraphics[width=0.95\textwidth]{../evidencias/levantamiento/E2/estudiantes/graficos/p05-barreras-solicitud.pdf}
+    }{
+        \includegraphics[width=0.95\textwidth]{evidencias/levantamiento/E2/estudiantes/graficos/p05-barreras-solicitud.pdf}
+    }
+    \caption{Factores que limitan o desmotivan la solicitud
+    de refuerzos académicos (P5, $n=14$).}
+    \label{fig:e2-estudiantes-p05}
+\end{figure}
+
+Estos resultados respaldan la necesidad de contar con un
+procedimiento centralizado y claramente definido para
+gestionar las solicitudes, sin implicar necesariamente
+la integración de todos los canales utilizados actualmente.
+
+En cuanto a la satisfacción con el proceso actual, se
+obtuvieron catorce valoraciones en una escala de 0 a 5.
+
+Debido a las características del instrumento utilizado
+en Microsoft Forms, las calificaciones originales de
+una a seis estrellas se recodificaron restando una
+unidad a cada respuesta.
+
+La media obtenida fue de 2,79 puntos sobre 5, mientras
+que la mediana y la moda correspondieron a 3 puntos.
+La valoración más frecuente fue seleccionada por seis
+participantes (42,9\,\%).
+
+Estos resultados reflejan una valoración intermedia
+del proceso actual. Sin embargo, deben interpretarse
+con cautela, debido a que no todos los participantes
+habían solicitado refuerzos durante el periodo
+académico vigente.
+
+
+\subsubsection{Preferencias de programación y modalidad}
+
+Las respuestas muestran preferencias diversas respecto al
+tipo de refuerzo, la modalidad de atención y la anticipación
+con la que debería confirmarse una sesión.
+
+\begin{table}[htbp]
+\centering
+\caption{Preferencias de atención y programación identificadas
+en el levantamiento estudiantil.}
+\label{tab:e2-preferencias-estudiantes}
+\small
+\begin{tabularx}{\textwidth}{@{}p{0.24\textwidth}Xrr@{}}
+\toprule
+\textbf{Aspecto} &
+\textbf{Alternativa} &
+\textbf{Frecuencia} &
+\textbf{\%} \\
+\midrule
+
+Tipo (P7) & Grupal & 5 & 35,7 \\
+          & Depende del tema o asignatura & 4 & 28,6 \\
+          & Sin preferencia & 3 & 21,4 \\
+          & Individual & 2 & 14,3 \\
+
+\midrule
+
+Modalidad (P9) & Depende del tema y disponibilidad & 7 & 50,0 \\
+               & Presencial & 4 & 28,6 \\
+               & Virtual & 2 & 14,3 \\
+               & Sin preferencia & 1 & 7,1 \\
+
+\midrule
+
+Anticipación (P8) & Al menos 24 horas & 7 & 50,0 \\
+                  & Menos de 24 horas & 5 & 35,7 \\
+                  & Sin preferencia & 2 & 14,3 \\
+
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Los resultados de la
+Tabla~\ref{tab:e2-preferencias-estudiantes} respaldan la
+conservación de los refuerzos individuales y grupales, así
+como de las modalidades presencial y virtual.
+
+Respecto a la anticipación, la mitad de los participantes
+prefiere conocer la programación definitiva con al menos
+veinticuatro horas de anticipación. Sin embargo, las respuestas
+restantes muestran que también se necesitan alternativas
+con periodos menores, por lo que no se establece todavía
+una restricción obligatoria.
+
+En relación con el mecanismo para acordar horarios,
+seis participantes (42,9\,\%) prefieren recibir varias
+opciones propuestas por el docente y seleccionar una de ellas.
+
+\begin{figure}[htbp]
+    \centering
+    \IfFileExists{../evidencias/levantamiento/E2/estudiantes/graficos/p10-acuerdo-horario.pdf}{
+        \includegraphics[width=0.95\textwidth]{../evidencias/levantamiento/E2/estudiantes/graficos/p10-acuerdo-horario.pdf}
+    }{
+        \includegraphics[width=0.95\textwidth]{evidencias/levantamiento/E2/estudiantes/graficos/p10-acuerdo-horario.pdf}
+    }
+    \caption{Preferencias sobre el mecanismo de programación
+    de refuerzos (P10, $n=14$).}
+    \label{fig:e2-estudiantes-p10}
+\end{figure}
+
+La alternativa predominante en la
+Figura~\ref{fig:e2-estudiantes-p10} difiere del mecanismo
+actualmente definido en RF07, donde el docente determina
+directamente la programación.
+
+Por tanto, se propone evaluar un mecanismo de selección
+entre propuestas horarias, sujeto a la disponibilidad
+docente, las restricciones académicas y los resultados
+del levantamiento con docentes.
+
+
+\subsubsection{Cancelación y participación grupal}
+
+Ante la imposibilidad de asistir a un refuerzo confirmado,
+ocho participantes (57,1\,\%) consideraron necesario
+poder cancelar su participación individual sin afectar
+a los demás estudiantes.
+
+Asimismo, cinco participantes (35,7\,\%) seleccionaron
+la posibilidad de solicitar una reprogramación al docente
+y cuatro (28,6\,\%) consideraron conveniente proponer
+horarios alternativos.
+
+\begin{figure}[htbp]
+    \centering
+    \IfFileExists{../evidencias/levantamiento/E2/estudiantes/graficos/p11-alternativas-inasistencia.pdf}{
+        \includegraphics[width=0.95\textwidth]{../evidencias/levantamiento/E2/estudiantes/graficos/p11-alternativas-inasistencia.pdf}
+    }{
+        \includegraphics[width=0.95\textwidth]{evidencias/levantamiento/E2/estudiantes/graficos/p11-alternativas-inasistencia.pdf}
+    }
+    \caption{Alternativas requeridas ante la imposibilidad de asistir
+    a un refuerzo confirmado (P11, $n=14$).}
+    \label{fig:e2-estudiantes-p11}
+\end{figure}
+
+RF03 contempla la cancelación de solicitudes pendientes,
+mientras que RF15 permite aceptar o rechazar una
+reprogramación. No obstante, los requisitos existentes
+no contemplan expresamente el retiro individual de una
+sesión confirmada que conserva su programación.
+
+Este hallazgo permite identificar una posible ampliación
+de las reglas de participación y asistencia.
+
+En cuanto a la organización de refuerzos grupales,
+siete participantes (50\,\%) seleccionaron la posibilidad
+de consultar sesiones grupales de su asignatura y solicitar
+su incorporación. Seis participantes (42,9\,\%) prefieren
+participar en grupos organizados por el docente.
+
+\begin{figure}[htbp]
+    \centering
+    \IfFileExists{../evidencias/levantamiento/E2/estudiantes/graficos/p12-participacion-grupal.pdf}{
+        \includegraphics[width=0.95\textwidth]{../evidencias/levantamiento/E2/estudiantes/graficos/p12-participacion-grupal.pdf}
+    }{
+        \includegraphics[width=0.95\textwidth]{evidencias/levantamiento/E2/estudiantes/graficos/p12-participacion-grupal.pdf}
+    }
+    \caption{Preferencias de participación en refuerzos
+    académicos grupales (P12, $n=14$).}
+    \label{fig:e2-estudiantes-p12}
+\end{figure}
+
+El catálogo actual permite registrar solicitudes grupales
+agregando participantes, pero no define un mecanismo de
+consulta e incorporación a sesiones existentes.
+
+La posible incorporación de esta funcionalidad deberá
+considerar la pertenencia a la asignatura, la capacidad
+disponible, la privacidad de los participantes y las
+condiciones de autorización establecidas por el equipo.
+
+
+\subsubsection{Seguimiento académico y retroalimentación}
+
+Los materiales y recursos compartidos por el docente
+constituyen la información posterior al refuerzo más
+seleccionada, con nueve respuestas (64,3\,\%).
+
+Siete participantes (50\,\%) manifestaron interés en
+consultar actividades sugeridas para continuar el
+aprendizaje. Los temas tratados y las observaciones
+o recomendaciones académicas obtuvieron seis
+respuestas cada uno (42,9\,\%).
+
+\begin{figure}[htbp]
+    \centering
+    \IfFileExists{../evidencias/levantamiento/E2/estudiantes/graficos/p13-informacion-posterior.pdf}{
+        \includegraphics[width=0.95\textwidth]{../evidencias/levantamiento/E2/estudiantes/graficos/p13-informacion-posterior.pdf}
+    }{
+        \includegraphics[width=0.95\textwidth]{evidencias/levantamiento/E2/estudiantes/graficos/p13-informacion-posterior.pdf}
+    }
+    \caption{Información de interés después de asistir
+    a un refuerzo académico (P13, $n=14$).}
+    \label{fig:e2-estudiantes-p13}
+\end{figure}
+
+Estos resultados respaldan el acceso a materiales de apoyo
+establecido en RF05 y RF10. También permiten evaluar la
+incorporación de información adicional, como recomendaciones,
+temas tratados y actividades sugeridas.
+
+Aunque ningún participante seleccionó expresamente el
+historial de refuerzos realizados, este puede conservarse
+como mecanismo de acceso organizado a los recursos y
+resultados de cada sesión.
+
+Por otra parte, nueve participantes (64,3\,\%) consideraron
+muy o sumamente útil disponer de un mecanismo voluntario
+para expresar si el refuerzo recibido les permitió
+resolver sus dudas académicas.
+
+\begin{figure}[htbp]
+    \centering
+    \IfFileExists{../evidencias/levantamiento/E2/estudiantes/graficos/p14-retroalimentacion.pdf}{
+        \includegraphics[width=0.95\textwidth]{../evidencias/levantamiento/E2/estudiantes/graficos/p14-retroalimentacion.pdf}
+    }{
+        \includegraphics[width=0.95\textwidth]{evidencias/levantamiento/E2/estudiantes/graficos/p14-retroalimentacion.pdf}
+    }
+    \caption{Utilidad percibida de la retroalimentación
+    estudiantil sobre los refuerzos (P14, $n=14$).}
+    \label{fig:e2-estudiantes-p14}
+\end{figure}
+
+La retroalimentación estudiantil no se encuentra definida
+expresamente en los requisitos funcionales actuales.
+
+Por ello, se identifica como una posible funcionalidad
+adicional orientada a conocer la utilidad percibida de
+las sesiones, sin constituir necesariamente un mecanismo
+de evaluación del desempeño docente.
+
+
+\subsubsection{Respuestas abiertas y trazabilidad de hallazgos}
+
+La pregunta abierta opcional obtuvo cuatro respuestas,
+equivalentes al 28,6\,\% de los participantes.
+
+Las sugerencias se relacionaron principalmente con la
+flexibilidad de los horarios, la preparación de las
+personas encargadas de proporcionar el apoyo académico
+y la consideración de las opiniones estudiantiles.
+
+La preparación del personal corresponde principalmente
+a una cuestión institucional, mientras que la flexibilidad
+horaria y la participación estudiantil guardan relación
+directa con las funcionalidades del SGRA.
+
+A partir del análisis cuantitativo y cualitativo, se
+identificaron los hallazgos presentados en la
+Tabla~\ref{tab:e2-hallazgos-estudiantes}.
+
+\begin{longtable}{@{}p{0.10\textwidth}
+                      p{0.09\textwidth}
+                      p{0.31\textwidth}
+                      p{0.15\textwidth}
+                      p{0.25\textwidth}@{}}
+
+\caption{Trazabilidad de hallazgos del levantamiento
+estudiantil de E2.}
+\label{tab:e2-hallazgos-estudiantes}\\
+
+\toprule
+\textbf{ID} &
+\textbf{Fuente} &
+\textbf{Hallazgo} &
+\textbf{RF relacionado} &
+\textbf{Acción propuesta} \\
+\midrule
+\endfirsthead
+
+\toprule
+\textbf{ID} &
+\textbf{Fuente} &
+\textbf{Hallazgo} &
+\textbf{RF relacionado} &
+\textbf{Acción propuesta} \\
+\midrule
+\endhead
+
+\bottomrule
+\endlastfoot
+
+HE-01 &
+P2, P3 &
+Existe demanda de apoyo académico que no se convierte
+en solicitudes atendidas. &
+RF01 &
+Mantener un procedimiento formal de solicitud. \\
+
+\addlinespace
+
+HE-02 &
+P4, P5 &
+Los canales de comunicación son diversos y existen
+barreras relacionadas con el desconocimiento del proceso. &
+RF01, RF02 &
+Facilitar el registro y seguimiento centralizado
+de solicitudes. \\
+
+\addlinespace
+
+HE-03 &
+P7, P9 &
+Se identifican preferencias por diferentes tipos
+y modalidades de refuerzo. &
+RF01, RF07 &
+Conservar atención individual, grupal,
+presencial y virtual. \\
+
+\addlinespace
+
+HE-04 &
+P8 &
+Siete participantes prefieren conocer la programación
+con al menos 24 horas de anticipación. &
+RF07, RF08, RF14 &
+Evaluar una anticipación recomendada y sus excepciones. \\
+
+\addlinespace
+
+HE-05 &
+P10 &
+Seis participantes prefieren elegir entre varias
+propuestas horarias del docente. &
+RF01, RF07 &
+Evaluar la selección entre propuestas de horario. \\
+
+\addlinespace
+
+HE-06 &
+P11 &
+Ocho participantes consideran necesario el retiro
+individual sin afectar a los demás estudiantes. &
+RF03, RF15 &
+Revisar las reglas de cancelación y participación. \\
+
+\addlinespace
+
+HE-07 &
+P11 &
+Cinco participantes consideran necesario solicitar
+una reprogramación al docente. &
+RF08 &
+Evaluar solicitudes de cambio iniciadas
+por el estudiante. \\
+
+\addlinespace
+
+HE-08 &
+P12 &
+Siete participantes prefieren consultar sesiones grupales
+existentes y solicitar su incorporación. &
+RF01 &
+Evaluar mecanismos de incorporación
+a refuerzos grupales. \\
+
+\addlinespace
+
+HE-09 &
+P12 &
+Cuatro participantes desean decidir si aceptan
+una invitación grupal. &
+RF01, RF15 &
+Evaluar la confirmación inicial
+de participación. \\
+
+\addlinespace
+
+HE-10 &
+P13 &
+Nueve participantes prefieren consultar
+los materiales del docente. &
+RF05, RF10 &
+Conservar la consulta y descarga
+de recursos académicos. \\
+
+\addlinespace
+
+HE-11 &
+P13 &
+Existe interés por actividades sugeridas, temas
+tratados y recomendaciones académicas. &
+RF05, RF10 &
+Evaluar la ampliación de la información
+disponible después de una sesión. \\
+
+\addlinespace
+
+HE-12 &
+P14 &
+Nueve participantes consideran muy o sumamente
+útil proporcionar retroalimentación. &
+Nuevo RF candidato &
+Evaluar un mecanismo voluntario de
+retroalimentación estudiantil. \\
+
+\end{longtable}
+
+Los identificadores HE corresponden a hallazgos obtenidos
+del levantamiento estudiantil realizado durante E2 y
+permiten diferenciarlos de los hallazgos históricos
+registrados en E1.
+
+Las acciones propuestas no representan modificaciones
+aprobadas del catálogo. Su incorporación deberá
+determinarse mediante la actividad de validación de
+requisitos, contrastando estos resultados con el
+levantamiento docente y las restricciones del proyecto.
+
+
+\subsubsection{Limitaciones del levantamiento}
+
+Los resultados corresponden a una muestra voluntaria
+no probabilística de catorce participantes y tienen
+un carácter exploratorio. Por tanto, no pueden
+generalizarse a toda la población estudiantil de
+la carrera de Software.
+
+Aunque la encuesta se dirigió principalmente a dicha
+carrera, también se recibieron respuestas de estudiantes
+de otras carreras. Al no recopilarse información sobre
+carrera, semestre o paralelo, no es posible determinar
+la distribución exacta de la muestra.
+
+Se identificaron diferencias entre las respuestas
+relacionadas con la necesidad de apoyo y la experiencia
+de solicitud. Estas diferencias se conservaron en los
+datos y los porcentajes se calcularon utilizando
+la base correspondiente a cada pregunta.
+
+Asimismo, las valoraciones de satisfacción incluyen
+percepciones de participantes que no necesariamente
+han solicitado refuerzos durante el periodo actual.
+
+El levantamiento permite identificar necesidades
+funcionales y preferencias de los estudiantes, pero
+no demuestra el cumplimiento de los requisitos ni
+constituye una evaluación de la implementación del SGRA.
+
+La revisión de los requisitos no funcionales se realizará
+en las actividades correspondientes al diseño,
+implementación y verificación del sistema.
