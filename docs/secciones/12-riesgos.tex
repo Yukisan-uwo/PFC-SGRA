@@ -1,61 +1,103 @@
 \section{Análisis de riesgos técnicos}
 
-El análisis de riesgos del SGRA considera las dependencias entre servicios, la integridad de los datos y los posibles errores durante el despliegue y la recuperación.
+La evolución del SGRA hacia una arquitectura de microservicios introduce nuevas dependencias relacionadas con la comunicación, la seguridad, la persistencia y el despliegue de sus componentes.
 
-Como antecedente se utiliza la práctica \href{https://github.com/Yukisan-uwo/FORM-AC-01-Analisis-de-Caso-Fallo-en-Sistema-Distribuido-Real} {FORM-AC-01}, en la que se analizó la caída de Cloudflare del 21 de junio de 2022.
+Como antecedente se considera la práctica \href{https://github.com/Yukisan-uwo/FORM-AC-01-Analisis-de-Caso-Fallo-en-Sistema-Distribuido-Real} {FORM-AC-01}, en la que se analizó la caída de Cloudflare del 21 de junio de 2022.
 
-El incidente se originó por una modificación incorrecta en el orden de reglas BGP. Las pruebas previas no detectaron el problema, el despliegue permitió que se propagara y algunas reversiones descoordinadas dificultaron la recuperación.
-
-Estas situaciones se utilizan como antecedentes para identificar riesgos del SGRA. No significa que el proyecto haya sufrido los mismos fallos.
+El incidente permitió identificar la importancia de verificar los cambios de configuración, controlar su propagación y coordinar las acciones de recuperación. Estas experiencias se utilizan como referencia para el análisis de riesgos del SGRA.
 
 \subsection{Escala de valoración}
 
-La probabilidad y el impacto se valoran cualitativamente mediante tres niveles:
+La probabilidad y el impacto se valoran mediante una escala cualitativa de tres niveles.
 
-\begin{itemize}
-    \item \textbf{Baja (1):} ocurrencia poco probable
-    o consecuencias limitadas.
-    \item \textbf{Media (2):} ocurrencia posible
-    durante la operación o integración, o
-    afectación importante pero recuperable.
-    \item \textbf{Alta (3):} ocurrencia probable
-    o consecuencias graves para la continuidad,
-    la integridad o el acceso al servicio.
-\end{itemize}
+\begin{table}[htbp]
+\centering
+\caption{Criterios de valoración de riesgos}
+\begin{tabularx}{\textwidth}{clXX}
+\toprule
+\textbf{Valor} &
+\textbf{Nivel} &
+\textbf{Probabilidad} &
+\textbf{Impacto}\\
+\midrule
 
-Las valoraciones corresponden a estimaciones iniciales del diseño y deben revisarse con el equipo. No representan frecuencias estadísticas ni resultados experimentales.
+1 & Baja &
+Ocurrencia poco probable. &
+Consecuencias limitadas sobre el sistema. \\
+
+2 & Media &
+Ocurrencia posible durante la operación. &
+Afectación importante, pero recuperable. \\
+
+3 & Alta &
+Ocurrencia probable bajo las condiciones previstas. &
+Consecuencias graves sobre la disponibilidad,
+seguridad o integridad. \\
+
+\bottomrule
+\end{tabularx}
+\end{table}
+
+La prioridad se obtiene mediante el producto
+de la probabilidad y el impacto:
+
+\[
+    \text{Prioridad} = P \times I
+\]
+
+\begin{table}[htbp]
+\centering
+\caption{Clasificación de la prioridad}
+\begin{tabularx}{\textwidth}{clX}
+\toprule
+\textbf{Puntuación} &
+\textbf{Prioridad} &
+\textbf{Tratamiento}\\
+\midrule
+1--2 & Baja & Seguimiento periódico. \\
+3--5 & Media & Planificación de medidas preventivas. \\
+6--9 & Alta & Atención prioritaria y comprobación
+de las medidas de mitigación. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Las valoraciones corresponden a estimaciones cualitativas del diseño y no representan frecuencias estadísticas de fallos observados.
+
 
 \subsection{Matriz de riesgos identificados}
+
+Los riesgos R1 a R5 corresponden a situaciones identificadas durante E1 que permanecen vigentes. Los riesgos R6 a R12 surgen de la incorporación de nuevos componentes y dependencias en E2.
 
 \begingroup
 \small
 \setlength{\tabcolsep}{3pt}
 \renewcommand{\arraystretch}{1.18}
 
-\begin{longtable}{@{}p{0.065\textwidth}
-p{0.36\textwidth}
-p{0.08\textwidth}
-p{0.08\textwidth}
-p{0.30\textwidth}@{}}
+\begin{longtable}{@{}p{0.06\textwidth}
+p{0.57\textwidth}
+p{0.06\textwidth}
+p{0.06\textwidth}
+p{0.15\textwidth}@{}}
 
-\caption{Matriz de riesgos técnicos del SGRA}
+\caption{Matriz de valoración de riesgos técnicos del SGRA}
 \label{tab:riesgos-sgra}\\
 
 \toprule
 \textbf{ID} &
 \textbf{Riesgo, causa y consecuencia} &
-\textbf{Prob.} &
-\textbf{Imp.} &
-\textbf{Mitigación propuesta}\\
+\textbf{P} &
+\textbf{I} &
+\textbf{Prioridad}\\
 \midrule
 \endfirsthead
 
 \toprule
 \textbf{ID} &
 \textbf{Riesgo, causa y consecuencia} &
-\textbf{Prob.} &
-\textbf{Imp.} &
-\textbf{Mitigación propuesta}\\
+\textbf{P} &
+\textbf{I} &
+\textbf{Prioridad}\\
 \midrule
 \endhead
 
@@ -63,115 +105,343 @@ p{0.30\textwidth}@{}}
 \endlastfoot
 
 R1 &
-\textbf{Configuración incorrecta entre servicios
-(FORM-AC-01).}
-Una URL, un puerto o una ruta mal configurada
-puede impedir que refuerzos consulte al
-servicio académico. El estudiante no podría
-completar la validación de su asignatura. &
-Media &
-Alta &
-Revisar los cambios de configuración por pares.
-Comprobar las rutas y ejecutar consultas HTTP
-de prueba antes de publicar una versión.\\
+\textbf{Configuración incorrecta entre servicios.}
+Una dirección, puerto o ruta incorrectos pueden
+interrumpir la comunicación entre microservicios
+e impedir la ejecución de operaciones dependientes. &
+2 & 3 & 6 -- Alta \\
 
 \addlinespace[4pt]
 
 R2 &
-\textbf{Propagación de cambios incompatibles
-(FORM-AC-01).}
-Una actualización del contrato REST sin pruebas
-de integración podría afectar simultáneamente
-a los servicios dependientes e interrumpir
-las consultas académicas. &
-Media &
-Alta &
-Probar la compatibilidad del contrato en un
-entorno controlado. Desplegar cambios por
-etapas, comprobar las respuestas y detener
-el despliegue ante errores.\\
+\textbf{Propagación de cambios incompatibles.}
+Las modificaciones de contratos REST sin pruebas
+de compatibilidad pueden afectar simultáneamente
+a varios consumidores. &
+2 & 3 & 6 -- Alta \\
 
 \addlinespace[4pt]
 
 R3 &
-\textbf{Recuperación descoordinada
-(FORM-AC-01).}
-Si varios integrantes revierten o modifican
-servicios sin coordinación, podrían restaurar
-versiones incompatibles y prolongar una
-interrupción. &
-Baja &
-Alta &
-Asignar un responsable de recuperación,
-registrar las versiones y coordinar cada
-reversión. Comprobar la comunicación después
-de restaurar los servicios.\\
+\textbf{Recuperación descoordinada.}
+La restauración de versiones incompatibles puede
+prolongar una interrupción y dificultar la
+recuperación del sistema. &
+1 & 3 & 3 -- Media \\
 
 \addlinespace[4pt]
 
 R4 &
-\textbf{Indisponibilidad del servicio académico.}
-La comunicación síncrona depende de que
-el receptor responda. Si se detiene o pierde
-conectividad, refuerzos no puede obtener
-la asignatura y devuelve HTTP 503. &
-Media &
-Alta &
-Mantener tiempos de espera y tratamiento
-explícito de errores. Informar al usuario
-sin confirmar operaciones y verificar la
-recuperación del receptor.\\
+\textbf{Indisponibilidad académica.}
+La pérdida de comunicación con Integración
+Académica o el SGA puede impedir la validación
+de solicitudes y datos institucionales. &
+2 & 3 & 6 -- Alta \\
 
 \addlinespace[4pt]
 
 R5 &
-\textbf{Confirmaciones o notificaciones
-duplicadas (FORM-AC-01).}
-Si una asignación se guarda, pero falla el
-aviso al estudiante, un reintento sin control
-podría producir duplicaciones o dejar al
-usuario sin notificación. &
-Media &
-Alta &
-Registrar la asignación y el evento pendiente
-en una transacción. Utilizar procesamiento
-idempotente y comprobar que los reintentos
-no dupliquen confirmaciones.\\
+\textbf{Notificaciones duplicadas o perdidas.}
+Una interrupción entre el registro de una operación
+y el envío de su aviso puede generar duplicaciones
+o dejar al destinatario sin notificación. &
+2 & 3 & 6 -- Alta \\
+
+\addlinespace[4pt]
+
+R6 &
+\textbf{Indisponibilidad del API Gateway.}
+La caída del punto de entrada puede impedir el acceso
+a microservicios que continúan funcionando
+internamente. &
+2 & 3 & 6 -- Alta \\
+
+\addlinespace[4pt]
+
+R7 &
+\textbf{Fallos de autenticación y autorización.}
+Una validación incorrecta de tokens o permisos
+puede permitir modificaciones no autorizadas o
+impedir el acceso de usuarios legítimos. &
+2 & 3 & 6 -- Alta \\
+
+\addlinespace[4pt]
+
+R8 &
+\textbf{Caída de la instancia PostgreSQL.}
+Aunque los servicios disponen de bases privadas,
+comparten una instancia de PostgreSQL.
+Su indisponibilidad puede afectar simultáneamente
+a las operaciones que requieren persistencia. &
+2 & 3 & 6 -- Alta \\
+
+\addlinespace[4pt]
+
+R9 &
+\textbf{Acceso indebido a bases privadas.}
+Una configuración incorrecta de permisos o
+la exposición de credenciales puede vulnerar
+la propiedad de los datos de cada servicio. &
+2 & 3 & 6 -- Alta \\
+
+\addlinespace[4pt]
+
+R10 &
+\textbf{Inconsistencia entre sesiones y reservas.}
+Los fallos durante la programación, cancelación
+o liberación de espacios pueden generar reservas
+obsoletas o estados contradictorios. &
+2 & 3 & 6 -- Alta \\
+
+\addlinespace[4pt]
+
+R11 &
+\textbf{Sobrecarga por reintentos.}
+La repetición simultánea de llamadas hacia una
+dependencia saturada puede aumentar su carga,
+prolongar la interrupción y afectar a otros servicios. &
+2 & 3 & 6 -- Alta \\
+
+\addlinespace[4pt]
+
+R12 &
+\textbf{Arranque incorrecto de contenedores.}
+Un servicio puede iniciar antes de que sus
+dependencias estén disponibles, provocando errores
+durante la inicialización o las primeras operaciones. &
+2 & 2 & 4 -- Media \\
 
 \end{longtable}
 \endgroup
 
+
+\subsection{Estrategias de mitigación y comprobación}
+
+Las medidas de mitigación se establecen considerando las decisiones de comunicación, propiedad de datos, contenerización y resiliencia del SGRA.
+
+La responsabilidad principal se distribuye entre los roles de Arquitectura, Desarrollo y Calidad, de acuerdo con la naturaleza de cada riesgo.
+
+\begingroup
+\small
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{1.18}
+
+\begin{longtable}{@{}p{0.06\textwidth}
+p{0.36\textwidth}
+p{0.34\textwidth}
+p{0.16\textwidth}@{}}
+
+\caption{Medidas de mitigación y mecanismos de comprobación}
+\label{tab:mitigacion-riesgos}\\
+
+\toprule
+\textbf{ID} &
+\textbf{Mitigación} &
+\textbf{Comprobación} &
+\textbf{Responsable}\\
+\midrule
+\endfirsthead
+
+\toprule
+\textbf{ID} &
+\textbf{Mitigación} &
+\textbf{Comprobación} &
+\textbf{Responsable}\\
+\midrule
+\endhead
+
+\bottomrule
+\endlastfoot
+
+R1 &
+Externalizar direcciones mediante variables de entorno
+y utilizar nombres de servicio dentro de Docker. &
+Validar Compose y comprobar la comunicación HTTP
+entre contenedores. &
+Calidad \\
+
+\addlinespace[4pt]
+
+R2 &
+Mantener contratos OpenAPI y verificar su
+compatibilidad antes de integrar cambios. &
+Validar la especificación y contrastar las
+respuestas de la implementación. &
+Desarrollo y Calidad \\
+
+\addlinespace[4pt]
+
+R3 &
+Registrar las versiones desplegadas y coordinar
+las acciones de restauración. &
+Reproducir una versión conocida y comprobar
+su funcionamiento después de recuperarla. &
+Desarrollo \\
+
+\addlinespace[4pt]
+
+R4 &
+Limitar los tiempos de espera y evitar confirmar
+operaciones que requieran datos no disponibles. &
+Detener el receptor, comprobar la respuesta
+del consumidor y verificar la recuperación. &
+Desarrollo y Calidad \\
+
+\addlinespace[4pt]
+
+R5 &
+Utilizar Transactional Outbox y procesamiento
+idempotente de notificaciones. &
+Simular la interrupción del consumidor y
+la recepción repetida de un evento. &
+Arquitectura y Desarrollo \\
+
+\addlinespace[4pt]
+
+R6 &
+Supervisar el estado del Gateway y establecer
+límites de espera para sus dependencias. &
+Simular su indisponibilidad y comprobar
+la recuperación del acceso al sistema. &
+Desarrollo \\
+
+\addlinespace[4pt]
+
+R7 &
+Validar la firma, vigencia y permisos asociados
+a los tokens. Mantener la autorización en
+las operaciones de cada dominio. &
+Ejecutar solicitudes con tokens válidos,
+ausentes, vencidos y sin permisos suficientes. &
+Desarrollo y Calidad \\
+
+\addlinespace[4pt]
+
+R8 &
+Conservar los datos mediante volúmenes persistentes.
+Establecer respaldos y procedimientos de restauración. &
+Recrear PostgreSQL, verificar los registros
+y realizar pruebas de restauración. &
+Arquitectura y Calidad \\
+
+\addlinespace[4pt]
+
+R9 &
+Asignar credenciales y permisos independientes
+a cada servicio. Restringir la exposición de
+PostgreSQL y proteger las variables sensibles. &
+Consultar los privilegios e intentar acceder
+a una base con una cuenta no autorizada. &
+Calidad \\
+
+\addlinespace[4pt]
+
+R10 &
+Aplicar transacciones locales, identificadores de
+operación, versiones de programación y
+compensaciones mediante Saga. &
+Simular reservas concurrentes, respuestas tardías
+y fallos durante la liberación de espacios. &
+Arquitectura y Desarrollo \\
+
+\addlinespace[4pt]
+
+R11 &
+Limitar los reintentos, utilizar tiempos de espera
+y establecer circuit breakers por dependencia. &
+Generar fallos repetidos y comprobar la apertura,
+recuperación y cantidad de llamadas realizadas. &
+Desarrollo y Calidad \\
+
+\addlinespace[4pt]
+
+R12 &
+Utilizar healthchecks y condiciones de arranque
+basadas en el estado de las dependencias. &
+Comprobar el inicio de los contenedores y
+consultar los endpoints de salud. &
+Calidad \\
+
+\end{longtable}
+\endgroup
+
+
 \subsection{Relación con el incidente FORM-AC-01}
 
-Los riesgos R1, R2 y R3 se relacionan directamente con las causas y dificultades de recuperación identificadas en la práctica FORM-AC-01.
+Los riesgos R1, R2 y R3 se relacionan con las dificultades de configuración, propagación y recuperación identificadas en el incidente analizado.
 
-\begin{itemize}
-    \item \textbf{R1:} el cambio incorrecto en el orden de reglas BGP de Cloudflare demuestra cómo una configuración defectuosa puede interrumpir la comunicación. En el SGRA, una situación análoga podría producirse al modificar direcciones o rutas de servicios.
+En el SGRA, una modificación incorrecta de las direcciones internas o los contratos de comunicación puede producir efectos similares sobre los servicios dependientes. La revisión de configuraciones y la comprobación de versiones contribuyen a reducir la propagación de estos fallos.
 
-    \item \textbf{R2:} las pruebas previas y el despliegue escalonado del incidente no detectaron ni contuvieron adecuadamente el problema. Para el SGRA, esta lección justifica verificar los contratos antes de propagar cambios entre componentes.
+El riesgo R5 retoma la necesidad de conservar la coherencia entre una operación confirmada y sus notificaciones posteriores. El patrón \emph{Transactional Outbox} permite registrar el cambio y el evento pendiente dentro de una misma transacción local~\cite{microsoft-transactional-outbox}.
 
-    \item \textbf{R3:} durante la recuperación de Cloudflare, algunas reversiones interfirieron con correcciones anteriores. En el SGRA se propone coordinar las acciones de recuperación y comprobar la compatibilidad de las versiones.
-\end{itemize}
+El procesamiento idempotente reduce la duplicación de registros de notificación, aunque no garantiza por sí mismo que un proveedor externo de correo entregue cada mensaje una sola vez.
 
-Adicionalmente, R5 retoma la lección específica para el SGRA documentada en FORM-AC-01: una interrupción entre el registro de un refuerzo y el envío de su notificación puede provocar inconsistencias o duplicaciones.
 
-Como medida de diseño se propone registrar de forma transaccional la operación y el evento pendiente de notificación. El envío posterior debe controlar los reintentos para evitar efectos duplicados.
+\subsection{Relación con las decisiones arquitectónicas}
 
-\subsection{Relación con la implementación E1}
+El ADR-003 establece la separación de responsabilidades y datos entre los cinco microservicios del SGRA.
 
-El riesgo R4 se relaciona con la comunicación síncrona REST/HTTP implementada durante E1.
+Esta separación reduce el acoplamiento entre dominios, pero introduce riesgos de coordinación cuando una operación requiere la participación de varios servicios.
 
-Las pruebas manuales demostraron que, al detener el servicio académico, el servicio de refuerzos respondió con HTTP 503 y el código \texttt{SERVICIO\_ACADEMICO\_NO\_DISPONIBLE}.
+Para recuperar operaciones distribuidas se plantea el uso de transacciones locales y compensaciones mediante el patrón Saga~\cite{daraghmi2022-saga}.
 
-Después de reiniciar el receptor, la consulta volvió a responder con HTTP 200 sin reiniciar el emisor.
+Por otra parte, el ADR-005 establece la estrategia de contenerización, las redes internas, la configuración externa y las bases privadas sobre una instancia PostgreSQL.
 
-El cliente HTTP incorpora tiempos de espera de un segundo para conexión y un segundo para lectura. Sin embargo, estas configuraciones no garantizan alta disponibilidad ni eliminan la dependencia entre los servicios.
+La separación lógica de las bases protege la propiedad de los datos, pero no elimina la dependencia respecto de la infraestructura compartida.
 
-Las medidas de despliegue escalonado, recuperación coordinada y notificaciones idempotentes son propuestas para las siguientes etapas del SGRA. No se consideran implementadas ni verificadas en el esqueleto de E1.
+Las políticas de resiliencia de la Tabla~\ref{tab:politicas-resiliencia} complementan estas decisiones mediante límites de espera, reintentos controlados y mecanismos de protección frente a dependencias no disponibles.
+
+
+\subsection{Medidas implementadas y alcance de las pruebas}
+
+Durante la adaptación del esqueleto de E1 se comprobaron algunas de las medidas de mitigación relacionadas con la comunicación y el despliegue.
+
+\begin{table}[htbp]
+\centering
+\caption{Comprobaciones realizadas sobre riesgos técnicos}
+\begin{tabularx}{\textwidth}{cXX}
+\toprule
+\textbf{Riesgo} &
+\textbf{Medida comprobada} &
+\textbf{Alcance}\\
+\midrule
+
+R1 &
+Configuración externa y comunicación mediante
+Docker Compose. &
+Comunicación entre los dos servicios existentes. \\
+
+R4 &
+Respuesta HTTP 503 y recuperación mediante
+HTTP 200. &
+Indisponibilidad del servicio académico. \\
+
+R8 &
+Conservación de dos registros después de
+recrear PostgreSQL. &
+Persistencia del volumen, sin comprobar
+respaldos ni restauración. \\
+
+R9 &
+Verificación de 25 privilegios CONNECT
+y rechazo de una conexión no autorizada. &
+Aislamiento lógico de las cinco bases privadas. \\
+
+R12 &
+Healthchecks y dependencias de arranque. &
+Tres contenedores saludables, sin comprobar
+todavía la integración JDBC. \\
+
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Los resultados muestran que la configuración actual permite reducir algunos riesgos de comunicación, acceso a datos y arranque de contenedores.
+
+Las medidas relacionadas con el Gateway, la autenticación, las compensaciones distribuidas, los reintentos y las notificaciones requieren comprobaciones adicionales sobre la implementación funcional.
 
 \subsection{Seguimiento de los riesgos}
 
-Antes de ampliar la implementación, el equipo deberá revisar las valoraciones y mitigaciones con el arquitecto y el líder de desarrollo.
+La valoración de los riesgos debe considerar la evolución de las dependencias, los resultados de las pruebas de integración y las condiciones de operación del sistema.
 
-La validación incluirá pruebas de integración, revisión de configuraciones, comprobaciones de recuperación y pruebas de duplicación de operaciones cuando se implementen las funcionalidades correspondientes.
-
+La prioridad inicial orienta la selección de las medidas preventivas, especialmente en las operaciones que pueden comprometer la integridad de los datos o la continuidad del servicio.

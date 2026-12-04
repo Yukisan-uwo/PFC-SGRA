@@ -1,21 +1,238 @@
+
 \section{Resiliencia}
 % Responsable: Mario
-% Issue: R09
+% Issues: R09, R09.1 y R09.2
 
 \subsection{Llamadas críticas}
-\pendiente{Mario: identificar las llamadas críticas.}
+
+La descomposición del SGRA en microservicios introduce dependencias cuya indisponibilidad puede afectar el registro de solicitudes, la programación de sesiones, las reservas y la autorización de operaciones.
+
+A partir de las interacciones definidas en la Tabla~\ref{tab:e2-interacciones-microservicios}, se establecen políticas iniciales de resiliencia para las llamadas síncronas.
+
+\begingroup
+\small
+\setlength{\tabcolsep}{4pt}
+
+\begin{longtable}{@{}p{0.22\textwidth}
+p{0.12\textwidth}
+p{0.15\textwidth}
+p{0.41\textwidth}@{}}
+
+\caption{Políticas propuestas por llamada crítica}
+\label{tab:politicas-resiliencia}\\
+
+\toprule
+\textbf{Interacción} &
+\textbf{Límite total} &
+\textbf{Reintentos} &
+\textbf{Respuesta ante fallo}\\
+\midrule
+\endfirsthead
+
+\toprule
+\textbf{Interacción} &
+\textbf{Límite total} &
+\textbf{Reintentos} &
+\textbf{Respuesta ante fallo}\\
+\midrule
+\endhead
+
+\bottomrule
+\endlastfoot
+
+Gateway a microservicios &
+4,5 s &
+0 &
+Informar indisponibilidad o agotamiento del tiempo
+de respuesta. \\
+
+MS01 a MS05 &
+3 s &
+0 &
+No confirmar solicitudes cuya información académica
+no pueda verificarse. \\
+
+MS05 al SGA &
+1,8 s &
+1 &
+Reintentar únicamente consultas seguras. Utilizar
+caché solo cuando el dato admita desfase. \\
+
+MS02 a MS05 &
+3 s &
+0 &
+No confirmar una reserva si la información
+institucional requerida no está disponible. \\
+
+MS01 a MS02 &
+2 s &
+0 &
+Mantener la reserva pendiente y consultar su estado
+antes de repetir una modificación. \\
+
+MS02 a MS01 &
+2 s &
+0 &
+Recuperar resultados pendientes mediante el
+identificador de operación y la versión de programación. \\
+
+MS03 a MS05 &
+3 s &
+0 &
+No confirmar una vinculación institucional que
+requiera datos no disponibles. \\
+
+MS04 a MS03 &
+1,5 s &
+1 &
+Mantener el aviso pendiente si no se puede
+resolver el destinatario. \\
+
+MS01 y MS04 a MS03 &
+1,5 s &
+1 &
+Informar la falta de configuración requerida,
+sin inventar datos ni modificar el negocio. \\
+
+MS03 a otros servicios &
+2 s &
+1 &
+Identificar las fuentes de auditoría no disponibles,
+sin presentar un resultado incompleto como definitivo. \\
+
+\end{longtable}
+\endgroup
+
+Los valores constituyen límites propuestos para cada llamada, incluyendo sus reintentos cuando correspondan. Las interacciones asíncronas y las integraciones externas de almacenamiento y correo requieren políticas específicas según sus respectivos contratos.
 
 \subsection{Timeout}
-\pendiente{Mario: documentar y justificar los tiempos de espera.}
+
+El esqueleto de E1 configura un segundo de espera para la conexión HTTP y un segundo para la lectura de la respuesta del servicio académico.
+
+Durante E2 se propone establecer límites globales por llamada para evitar esperas prolongadas y conservar tiempo suficiente para el procesamiento local.
+
+El límite de 4,5 segundos en el Gateway toma como referencia la meta de 5 segundos establecida en RNF01. El tiempo restante se reserva para otras tareas de procesamiento y comunicación.
+
+Cada consumidor deberá considerar el tiempo disponible de la solicitud original. Las llamadas anidadas no recibirán nuevamente el presupuesto completo de tiempo.
+
+Las mediciones de PE-U1~\cite{peu1-2026-resultados} aportan antecedentes sobre comunicación entre procesos mediante TCP y gRPC. Sin embargo, estos resultados no permiten establecer directamente los tiempos de respuesta de la arquitectura REST del SGRA.
+
+Los límites propuestos deberán ajustarse con pruebas de carga y mediciones de latencia de la implementación definitiva.
+
 
 \subsection{Reintentos}
-\pendiente{Mario: documentar la política de reintentos.}
+
+Los reintentos se limitan a fallos transitorios, como la pérdida temporal de conectividad o la indisponibilidad del servicio receptor.
+
+Para consultas seguras se permite un reintento adicional, siempre que exista tiempo suficiente dentro del límite establecido. Se propone una espera aleatoria de entre 100 y 200 milisegundos para evitar que varios consumidores repitan simultáneamente sus solicitudes.
+
+Los reintentos se concentran en una sola capa de cada recorrido para evitar la multiplicación de llamadas.
+
+No se reintentan automáticamente errores de validación, autenticación, autorización, recursos inexistentes o conflictos de negocio.
+
+En las operaciones que modifican solicitudes, reservas o sesiones, un fallo de comunicación no implica que la operación no haya sido ejecutada. Antes de repetirla se deberá consultar su estado o utilizar mecanismos de idempotencia que permitan reconocer operaciones repetidas.
+
+La recuperación de notificaciones pendientes se realizará según la estrategia de comunicación y persistencia establecida para el dominio.
 
 \subsection{Circuit breaker}
-\pendiente{Mario: documentar el mecanismo de disyuntor.}
+
+Se propone incorporar el patrón \emph{Circuit Breaker} en las comunicaciones síncronas hacia dependencias críticas.
+
+El mecanismo mantiene tres estados:
+
+\begin{itemize}
+    \item \textbf{Cerrado:} permite las llamadas y registra
+    sus resultados.
+
+    \item \textbf{Abierto:} rechaza temporalmente nuevas
+    llamadas para reducir la presión sobre la dependencia
+    afectada.
+
+    \item \textbf{Semiabierto:} permite solicitudes
+    controladas para comprobar si la dependencia
+    recuperó su funcionamiento.
+\end{itemize}
+
+\begin{table}[htbp]
+\centering
+\caption{Configuración inicial propuesta del circuit breaker}
+\label{tab:circuit-breaker-sgra}
+\begin{tabularx}{\textwidth}{Xl}
+\toprule
+\textbf{Parámetro} & \textbf{Valor propuesto}\\
+\midrule
+Ventana de evaluación & 10 llamadas \\
+Mínimo de llamadas evaluadas & 10 \\
+Umbral de fallos & 50\,\% \\
+Tiempo en estado abierto & 15 segundos \\
+Llamadas de recuperación & 2 consecutivas \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Al alcanzar el umbral de fallos, el circuito pasa al estado abierto. Después de 15 segundos permite dos llamadas controladas de comprobación.
+
+Si ambas son satisfactorias, el circuito vuelve al estado cerrado. Si alguna falla, regresa al estado abierto.
+
+Los circuitos se gestionarán independientemente por dependencia y grupo de operaciones. Los errores de negocio no se contabilizarán como fallos técnicos.
+
+Esta configuración es una propuesta inicial y no representa un mecanismo actualmente implementado en el esqueleto.
 
 \subsection{Respuesta al usuario}
-\pendiente{Mario: documentar la respuesta ante fallos.}
+
+Las respuestas ante fallos deberán distinguir los errores de negocio de los problemas de infraestructura, siguiendo las convenciones del contrato OpenAPI de E2.
+
+\begin{table}[htbp]
+\centering
+\caption{Tratamiento de fallos de infraestructura}
+\begin{tabularx}{\textwidth}{cXX}
+\toprule
+\textbf{HTTP} &
+\textbf{Condición} &
+\textbf{Comportamiento}\\
+\midrule
+502 & Respuesta inválida de una dependencia &
+Informar el fallo de comunicación. \\
+
+503 & Servicio no disponible o circuito abierto &
+Informar indisponibilidad temporal. \\
+
+504 & Timeout del Gateway &
+Informar que se agotó el tiempo de espera. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+En operaciones críticas no se presentarán datos desactualizados como vigentes ni se confirmarán modificaciones cuyo resultado sea incierto.
+
+Las respuestas no deberán exponer credenciales, direcciones internas ni detalles sensibles de la infraestructura.
 
 \subsection{Comprobación ante fallos}
-\pendiente{Mario: incorporar las pruebas realizadas y sus resultados reales.}
+
+El 3 de diciembre de 2026 se realizaron pruebas preliminares sobre los servicios académico y de refuerzos desplegados mediante Docker Compose.
+
+\begin{table}[htbp]
+\centering
+\caption{Comprobación inicial de indisponibilidad y recuperación}
+\label{tab:resiliencia-inicial-e2}
+\begin{tabularx}{\textwidth}{Xccc}
+\toprule
+\textbf{Escenario} &
+\textbf{Esperado} &
+\textbf{Obtenido} &
+\textbf{Estado}\\
+\midrule
+Consulta con receptor activo & 200 & 200 & Conforme \\
+Detención del receptor & 503 & 503 & Conforme \\
+Reinicio del receptor & 200 & 200 & Conforme \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Durante la detención del servicio académico, el servicio de refuerzos permaneció activo y devolvió el código \texttt{SERVICIO\_ACADEMICO\_NO\_DISPONIBLE}.
+
+Después del reinicio del receptor se recuperó la comunicación sin reiniciar el consumidor.
+
+Las evidencias se encuentran en \path{evidencias/E2/contenerizacion/}, archivos 05, 06 y 07.
+
+Los resultados obtenidos muestran que el servicio de refuerzos responde de forma controlada ante la indisponibilidad del servicio académico y recupera la comunicación cuando este vuelve a estar disponible. La eficacia de los mecanismos de reintento y circuit breaker deberá evaluarse una vez incorporados al sistema.
