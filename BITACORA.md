@@ -1845,3 +1845,36 @@ Posteriormente, se detuvo y reinició el servicio académico para comprobar la r
 ### Tiempo dedicado
 
 3 horas.
+
+## 3 de diciembre de 2026 — Propiedad de datos e interacciones entre microservicios (issues #103 y #101)
+
+**Integrante participante:** Bryan Lombeida.
+
+### Actividades realizadas
+
+- Amplié la sección 9.6 con la evolución del modelo de datos original, la comparación de alternativas de persistencia y las matrices de propiedad e interacciones. Propuse cinco bases privadas en una instancia PostgreSQL para desarrollo y pruebas.
+- Documenté el control de reservas concurrentes, la recuperación de resultados pendientes y el tratamiento de confirmaciones tardías mediante la versión de programación. Incorporé escenarios de verificación para reservas, avisos, archivos, auditoría y restauración.
+- Actualicé el catálogo de MS04 en la sección 9.4 para indicar que la contraseña SMTP, modificable desde el panel administrativo, se almacena cifrada con AES-256-GCM y que la clave se suministra como secreto externo.
+- Incorporé dos guías de Microsoft Learn para respaldar la persistencia privada por servicio y el patrón Transactional Outbox.
+
+### Problemas y comportamientos observados
+
+El catálogo de MS04 describía las credenciales del proveedor como secretos externos, mientras que el diseño de RF13.5 prevé actualizar la contraseña SMTP desde el panel administrativo. Además, sigue pendiente confirmar si el contrato del SGA simulado permite consultar la ocupación institucional de los espacios.
+
+### Solución y recuperación
+
+Unifiqué ambos apartados: MS04 conserva la contraseña cifrada y recibe la clave por separado. También distinguí el control de concurrencia de las reservas del SGRA de la consulta de ocupación institucional. Cuando esta consulta sea necesaria y no pueda verificarse, MS02 no confirma la asignación.
+
+### Resultados obtenidos
+
+- La sección 9.6 identifica los propietarios, las referencias entre dominios y el comportamiento esperado ante fallos parciales. La topología se documentó como propuesta y los escenarios como verificaciones previstas.
+- El informe se recompiló con pdfLaTeX y Biber: 108 páginas, sin referencias sin resolver.
+
+### Evidencias
+
+- **Issues:** [#103](https://github.com/Yukisan-uwo/PFC-SGRA/issues/103) y [#101](https://github.com/Yukisan-uwo/PFC-SGRA/issues/101).
+- **Documentación:** [Secciones 9.4 y 9.6](docs/secciones/08-arquitectura.tex), [referencias](docs/referencias/referencias.bib) e [informe compilado](docs/main.pdf).
+
+### Tiempo dedicado
+
+4 horas.

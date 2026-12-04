@@ -114,7 +114,7 @@ Atiende RF12 y los tipos de espacio y jurisdicciones de RF13.2. Recibe de MS01 l
 Atiende RF13.1 e incluye módulos diferenciados para la consulta administrativa de auditoría, la coordinación de respaldos y la identidad visual (RF13.3, RF13.4 y RF13.6). Administra cuentas, credenciales, roles y permisos locales, y consulta MS05 si necesita comprobar una vinculación institucional. Se integra con el API Gateway para el acceso autenticado; cada servicio conserva la autorización específica de su dominio. Los servicios registran sus propias acciones de auditoría. MS03 consolida su consulta y autoriza las operaciones de respaldo y restauración que ejecuta la infraestructura. No asume reglas de refuerzos, reservas ni envío de correo.
 
 \paragraph{MS04. Notificaciones (\texttt{servicio-notificaciones}).}
-Atiende RF14 y la configuración del correo de salida (RF13.5). Recibe de Refuerzos y Espacios los cambios confirmados y los datos necesarios para identificar a sus destinatarios, consulta las cuentas locales cuando haga falta resolver su correo registrado y realiza los envíos mediante Gmail por SMTP. Registra resultados y conserva pendientes de reintento; un fallo de envío no deshace el cambio que dio origen al aviso. No modifica estados del refuerzo o de la reserva. Las credenciales del proveedor se suministran como secretos externos.
+Atiende RF14 y la configuración del correo de salida (RF13.5). Recibe de Refuerzos y Espacios los cambios confirmados y los datos necesarios para identificar a sus destinatarios, consulta las cuentas locales cuando haga falta resolver su correo registrado y realiza los envíos mediante Gmail por SMTP. Registra resultados y conserva pendientes de reintento; un fallo de envío no deshace el cambio que dio origen al aviso. No modifica estados del refuerzo o de la reserva. La contraseña de aplicación del proveedor SMTP se almacena mediante cifrado autenticado AES-256-GCM en la persistencia privada del servicio. La clave de cifrado se suministra mediante un mecanismo externo de gestión de secretos, conforme a las decisiones de propiedad de datos y seguridad establecidas en la Sección~\ref{sec:e2-propiedad-datos}.
 
 \paragraph{MS05. Integración académica (\texttt{servicio-integracion-academica}).}
 Apoya las validaciones de RF01 y RF07, los filtros académicos de RF11, las consultas institucionales de RF12 y, cuando corresponda, la vinculación de cuentas de RF13.1. Encapsula la API del SGA simulado y adapta identificadores, matrículas, asignaturas, períodos y horarios a un contrato interno para MS01, MS02 y MS03. El catálogo y la ocupación institucional de aulas y laboratorios quedan sujetos a confirmar la cobertura del contrato del SGA. MS05 no es el propietario de los catálogos ni decide qué solicitudes, horarios o reservas son válidos. Notificaciones no depende de consultar el SGA para cada envío.
@@ -133,10 +133,61 @@ La interfaz unificada conserva los flujos de usuario evaluados en RNF03 y deber�
 
 \subsection{Propiedad de datos}
 \label{sec:e2-propiedad-datos}
-Se propone una base de datos privada por servicio, con credenciales propias y sin consultas directas a bases ajenas. Los servicios obtienen datos por contratos y guardan identificadores de referencia o copias derivadas cuando el caso lo requiere. El estudio de Kazanavičius y colaboradores ilustra cómo exponer datos existentes mediante servicios~\cite{kazanavicius2022-database}; para el SGRA, se distingue explícitamente entre quién mantiene cada dato y cómo lo consultan los demás.
+Esta sección amplía los límites de la Sección~\ref{sec:e2-descomposicion}: identifica los datos de cada servicio, sus referencias e interacciones y el comportamiento ante fallos parciales. Las entidades y los nombres de las bases son conceptuales; el diseño físico y la normalización se definirán más adelante.
+
+\subsubsection{Evolución del modelo original}
+
+La base principal del SGRA original agrupaba los datos en cuatro esquemas PostgreSQL; la base académica auxiliar se distinguía de la principal~\cite{SGRA-documentacion-original}. La distribución de E2 se guía por los requisitos vigentes y por el propietario de cada dato.
+
+\begin{longtable}{@{}p{0.18\textwidth}p{0.30\textwidth}p{0.42\textwidth}@{}}
+\caption{Evolución de los esquemas de datos del SGRA.}
+\label{tab:e2-evolucion-datos}\\
+\toprule
+\textbf{Esquema original} & \textbf{Información} & \textbf{Distribución propuesta para E2} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Esquema original} & \textbf{Información} & \textbf{Distribución propuesta para E2} \\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+Seguridad & Accesos y credenciales. & MS03 administra cuentas y acceso local. \\
+General & Datos comunes. & La configuración global queda en MS03; los parámetros específicos quedan en el servicio de su dominio. \\
+Académico & Asignaturas, ciclos y relaciones docente--asignatura. & El SGA simulado es la fuente institucional y MS05 adapta sus consultas. \\
+Reforzamiento & Solicitudes, sesiones y propuestas. & MS01 mantiene el ciclo del refuerzo. En E2, MS02 administra las reservas asociadas. \\
+\end{longtable}
+
+La evolución no supone trasladar todas las tablas del SGRA original. En particular, el SGRA no administra una réplica maestra de los datos institucionales. El estudio de Kazanavičius y colaboradores aporta un antecedente de acceso a datos existentes mediante servicios~\cite{kazanavicius2022-database}; en el SGRA, MS05 adapta el contrato y el SGA conserva la autoridad sobre sus registros.
+
+\subsubsection{Alternativas de persistencia}
+
+El patrón \emph{Database per Service} asigna a cada servicio un almacén privado. Otros servicios acceden mediante contratos y conservan identificadores o copias derivadas cuando lo necesitan, sin claves foráneas físicas ni consultas directas entre bases. Una misma instancia puede alojar almacenes privados~\cite{microsoft-microservices-data}; esta separación lógica no aísla sus recursos ni sus fallos.
+
+\begin{longtable}{@{}p{0.24\textwidth}p{0.32\textwidth}p{0.34\textwidth}@{}}
+\caption{Alternativas de distribución de la persistencia del SGRA.}
+\label{tab:e2-alternativas-persistencia}\\
+\toprule
+\textbf{Alternativa} & \textbf{Ventaja} & \textbf{Limitación} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Alternativa} & \textbf{Ventaja} & \textbf{Limitación} \\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+Base compartida & Simplifica las consultas y transacciones entre dominios. & Acopla los servicios al mismo modelo de datos. \\
+Bases privadas en una instancia & Mantiene la separación lógica con menor costo operativo para desarrollo y pruebas. & Comparte recursos y un punto de fallo. \\
+Instancias independientes & Aumenta el aislamiento de recursos y fallos. & Aumenta los recursos y el trabajo de administración. \\
+\end{longtable}
+
+Se propone alojar cinco bases privadas en una instancia PostgreSQL para desarrollo y pruebas, en línea con el estado \emph{Propuesto} del ADR-003. Cada cuenta de aplicación tendrá acceso únicamente a su base y privilegios limitados; las cuentas de infraestructura se gestionarán por separado. Esta separación permite migrar las bases a instancias independientes sin redefinir la propiedad. Una caída de la instancia puede afectar a los cinco servicios; el despliegue y la recuperación se concretarán en contenerización y resiliencia.
+
+\subsubsection{Bases y matriz de propiedad}
 
 \begin{longtable}{@{}p{0.17\textwidth}p{0.38\textwidth}p{0.35\textwidth}@{}}
-\caption{Propiedad de datos propuesta para E2.}
+\caption{Bases y propiedad de datos propuestas para E2.}
 \label{tab:e2-propiedad-datos}\\
 \toprule
 \textbf{Propietario} & \textbf{Datos propios} & \textbf{Acceso desde otros servicios} \\
@@ -148,15 +199,97 @@ Se propone una base de datos privada por servicio, con credenciales propias y si
 \endhead
 \bottomrule
 \endlastfoot
-MS01 & Solicitudes, sesiones, programación y estados, participantes, asistencia, resultados, metadatos de recursos, tipos de sesión y modalidades. & Expone el detalle y las operaciones del refuerzo por contrato. Gestiona los archivos a través de Azure Blob Storage. \\
-MS02 & Reservas, asignaciones, historial de reservas, jurisdicciones y configuración local de tipos de espacio. & Expone disponibilidad y resultados de las reservas; MS01 conserva la referencia de la reserva asociada. \\
-MS03 & Cuentas, credenciales, roles, permisos y configuración global, incluida la identidad visual. & Proporciona autenticación y consultas autorizadas de identidad o configuración. La auditoría de origen queda en cada servicio. \\
-MS04 & Configuración no secreta del correo, mensajes, destinatarios, estados de envío e historial de reintentos. & Recibe avisos de cambios confirmados y expone el resultado de entrega mediante su contrato. \\
-MS05 & Configuración y registros técnicos de integración. Las entradas de caché son copias temporales. & Expone consultas académicas adaptadas. El SGA es el propietario de los registros institucionales de origen. \\
+MS01\newline \texttt{db\_refuerzos} & Solicitudes y estados, sesiones, versiones de programación, participantes y respuestas, asistencia, resultados, metadatos de recursos, tipos de sesión y modalidades. & Expone operaciones del refuerzo, historial y reportes autorizados. Gestiona los archivos en Azure Blob Storage. \\
+MS02\newline \texttt{db\_espacios} & Reservas, asignaciones y su historial, jurisdicciones y tipos de espacio locales. & Expone disponibilidad y resultados de reserva. MS01 conserva la referencia de la reserva asociada. \\
+MS03\newline \texttt{db\_identidad} & Cuentas, credenciales de autenticación, roles, permisos, configuración global e identidad visual, solicitudes e historial de respaldos y restauraciones. & Expone identidad y configuración autorizadas, sin devolver credenciales. Coordina respaldos con infraestructura y consolida consultas de auditoría. \\
+MS04\newline \texttt{db\_\allowbreak notifica\allowbreak ciones} & Avisos, destinatarios, estados e intentos de envío, configuración SMTP y contraseña de aplicación cifrada. & Recibe avisos confirmados y expone resultados autorizados. El contrato de consulta no devuelve la contraseña. \\
+MS05\newline \texttt{db\_\allowbreak integracion} & Configuración y registros técnicos de integración. Las entradas de caché son copias temporales y pueden alojarse fuera de PostgreSQL. & Adapta consultas institucionales. Conserva solo los datos técnicos necesarios para monitoreo y recuperación. \\
+SGA simulado & Estudiantes, docentes, asignaturas, matrículas, períodos y horarios. El catálogo y la ocupación de espacios quedan sujetos a la cobertura del contrato. & Los consumidores consultan mediante MS05 y conservan las referencias necesarias. \\
+Servicio de origen & Auditoría de las acciones de su dominio. & MS03 ofrece consulta consolidada mediante contratos autorizados. \\
 \end{longtable}
 
-\paragraph{Asignación entre Refuerzos y Espacios.}
-MS01 conserva el refuerzo \emph{En espera de espacio} mientras MS02 no confirme una asignación válida para la programación vigente. MS02 controla en su base las asignaciones concurrentes del SGRA; verificar la disponibilidad institucional permite consultar la ocupación conocida, pero no garantiza exclusión frente a escrituras externas que el contrato del SGA no coordine. Al reprogramar, la respuesta de reserva debe corresponder a la nueva programación para que una confirmación tardía no se aplique al horario sustituido. Si se rechaza la reserva, el refuerzo sigue \emph{En espera de espacio}. Si el gestor solicita cancelar el refuerzo completo, MS02 canaliza la acción por el contrato de MS01. MS01 valida la transición de RF12 y confirma la cancelación del refuerzo; MS02 aplica la liberación de la reserva. Debe poder reintentarse una liberación pendiente sin repetir la transición del refuerzo.
+\subsubsection{Interacciones y referencias entre dominios}
+
+La Tabla~\ref{tab:e2-interacciones-microservicios} identifica las dependencias para OpenAPI y para el ADR-004. Los mecanismos de transporte se concretarán en ese ADR. Tanto las consultas como las operaciones internas requieren autenticación y autorización.
+
+\begin{longtable}{@{}p{0.22\textwidth}p{0.55\textwidth}p{0.13\textwidth}@{}}
+\caption{Interacciones de datos entre servicios y dependencias externas.}
+\label{tab:e2-interacciones-microservicios}\\
+\toprule
+\textbf{Origen / destino} & \textbf{Operación y referencias} & \textbf{Requisito} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Origen / destino} & \textbf{Operación y referencias} & \textbf{Requisito} \\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+MS01 a MS05 & Consulta referencias de estudiante, docente, asignatura, matrícula y período para validar solicitudes, y datos institucionales cuando sean necesarios para programar o para el seguimiento. MS01 verifica los solapamientos entre sus propias sesiones. & RF01, RF07, RF08, RF11 \\
+MS03 a MS05 & Consulta el identificador institucional cuando una cuenta local requiera vinculación académica. & RF13.1 \\
+MS01 a MS02 & Solicita, consulta, revalida o libera una reserva. Identifica sesión, versión de programación y, cuando existe, reserva; para asignar indica horario, duración, tipo de espacio y cupo. & RF04, RF07, RF08, RF12, RF15 \\
+MS02 a MS01 & Comunica el resultado de reserva por sesión y versión, o solicita la cancelación del refuerzo por el gestor autenticado. & RF12 \\
+MS02 a MS05 & Consulta catálogo, capacidad y ocupación institucional por identificador de espacio si el contrato del SGA lo permite. & RF12 \\
+MS01 y MS02 a MS04 & Remiten cambios confirmados con identificador del evento, referencias del refuerzo o reserva y destinatarios autorizados. & RF12, RF14, RF15 \\
+MS04 a MS03 & Resuelve el correo registrado por identificador de cuenta, cuando se requiera. & RF14 \\
+MS01 y MS04 a MS03 & Consultan la configuración de identidad visual para reportes y correos nuevos. & RF13.6 \\
+MS03 a MS01--MS05 & Consulta la auditoría mediante contratos; los registros de MS03 se consultan localmente. & RF13.3 \\
+MS03 a infraestructura & Coordina la ejecución autorizada de respaldos y restauraciones. & RF13.4 \\
+MS05 al SGA simulado & Consulta datos institucionales mediante el contrato de integración. & Transversal \\
+MS01 a Groq y Azure Blob Storage & Usa Groq como apoyo al formulario de solicitud y Blob Storage para guardar y recuperar adjuntos vinculados por sus metadatos. & RF01, RF05, RF10 \\
+MS04 a Gmail & Envía por SMTP y registra el resultado de la operación de envío. & RF14 \\
+\end{longtable}
+
+\subsubsection{Seguridad, auditoría y respaldos}
+
+En RF13.5, un administrador autorizado puede modificar la configuración SMTP desde el panel y probar la conexión. MS04 almacena la contraseña de aplicación cifrada con AES-256-GCM y recibe la clave por un mecanismo externo de gestión de secretos. La contraseña no se devuelve en consultas ni se incluye en registros, correos o reportes. Las contraseñas de autenticación de MS03 se protegen con un hash de contraseña, porque ese servicio no necesita recuperar el valor original. Para el entorno local se propone suministrar la clave a MS04 mediante secretos de Docker Compose, fuera del repositorio y de las imágenes. La configuración de secretos y el manejo de claves se detallarán en las secciones de contenerización y seguridad.
+
+En RF13.3 y RNF05, cada servicio conserva la auditoría de sus cambios críticos: actor obtenido del contexto autenticado, acción, recurso, instante y resultado, con un identificador de correlación cuando intervienen varios servicios. El cambio crítico y su evidencia se conservan de forma coherente. MS03 consolida las consultas sin modificar los registros de origen.
+
+En RF13.4, MS03 coordina la autorización, programación, consulta y seguimiento de respaldos y restauraciones. La infraestructura los ejecuta con credenciales administrativas separadas. La restauración requiere un punto de recuperación coherente o reconciliación posterior de sesiones, reservas y avisos. Si el destino no dispone de la clave correspondiente a la contraseña SMTP cifrada, se debe volver a configurar la credencial. La clave se custodia por separado del respaldo.
+
+\subsubsection{Coherencia y recuperación}
+
+\paragraph{Solicitudes y programación.}
+MS01 verifica los datos académicos necesarios antes de registrar una solicitud en estado \emph{Pendiente} mediante una transacción local. Si MS05 o el SGA no permiten verificar un dato crítico vigente, MS01 no confirma la operación. Las sesiones virtuales no generan reservas. En una sesión presencial, MS01 mantiene el refuerzo \emph{En espera de espacio} hasta recibir una asignación válida para la programación vigente; si se rechaza la reserva, conserva ese estado. MS02 controla las asignaciones concurrentes del SGRA en su propia base. Cuando se requiera comprobar la ocupación institucional y no pueda verificarse, MS02 no confirma la asignación. La consulta de ocupación conocida no impide por sí sola escrituras concurrentes de sistemas externos, como se distingue en la Tabla~\ref{tab:cap-datos}.
+
+\paragraph{Reprogramación, reasignación y cancelación.}
+En RF08, si existe un conflicto de horario, MS01 rechaza el cambio y conserva la programación anterior. Si el nuevo horario es válido pero no puede mantenerse ni obtenerse espacio, el refuerzo queda \emph{En espera de espacio} y se coordina la liberación de la reserva anterior. En RF12, una reasignación de espacio conserva el horario; si no hay reemplazo inmediato, se libera el espacio afectado y el refuerzo vuelve a \emph{En espera de espacio}. MS01 aplica las confirmaciones de reserva solo a la versión vigente; una asignación tardía para un horario sustituido se reconcilia y se libera si ya no corresponde.
+
+Si el gestor solicita cancelar el refuerzo completo, MS02 canaliza la acción por el contrato de MS01. MS01 valida la autorización y el estado, confirma la cancelación e impide la ejecución; MS02 libera la reserva. Si falla la comunicación después de confirmar la cancelación, la liberación queda pendiente y puede reintentarse sin repetir la transición del refuerzo.
+
+\paragraph{Participación, asistencia, cierre y recursos.}
+Las respuestas se conservan por versión de programación; el silencio no cuenta como rechazo. Si todos rechazan el horario vigente, MS01 registra el estado \emph{Rechazada}, coordina la liberación de la reserva si corresponde e informa el cambio a MS04. Para una reprogramación, solo se registra asistencia de quienes aceptaron la versión vigente, y el cierre requiere al menos una aceptación. Si la sesión es presencial, la ejecución requiere espacio confirmado. El cierre y sus datos se validan en MS01 según RF09, RF10 y RF15. Los adjuntos se publican solo cuando se verifica el archivo en Azure Blob Storage y su asociación persistida; si no se puede publicar un adjunto opcional, RF10 permite cerrar sin él cuando se cumplen las demás condiciones.
 
 \paragraph{Notificación de cambios confirmados.}
-MS01 y MS02 deben poder recuperar un aviso que todavía no llegó a MS04 después de confirmar un cambio. En MS04, repetir una entrega debe reutilizar el registro del aviso por cambio y destinatario. El mecanismo de comunicación se definirá en el ADR-004; esta propuesta diferencia la consistencia del estado de negocio del resultado del correo.
+Para recuperar avisos cuando MS04 no esté disponible, se propone \emph{Transactional Outbox}: el servicio de origen conserva el cambio y el aviso pendiente en la misma transacción local y reintenta la entrega hasta que MS04 lo registre~\cite{microsoft-transactional-outbox}. MS04 identifica cada aviso por evento y destinatario para evitar duplicar el registro. Si Gmail falla, MS04 mantiene el envío pendiente sin revertir el cambio de negocio. Si Gmail acepta el correo pero se pierde su respuesta, un reintento puede duplicar el envío aun cuando exista un solo registro de notificación.
+
+La coordinación de refuerzos y reservas puede aplicar los principios de \emph{Saga}: transacciones locales y compensaciones de negocio, como liberar una asignación obsoleta~\cite{daraghmi2022-saga}. Los identificadores de operación permiten recuperar resultados inciertos sin crear otra reserva. La consistencia eventual se aplica a la propagación y recuperación de cambios, mientras que disponibilidad, estado vigente y permisos se verifican antes de confirmar la operación crítica. El ADR-004 concretará el mecanismo de comunicación.
+
+\subsubsection{Escenarios de verificación previstos}
+
+\begin{longtable}{@{}p{0.39\textwidth}p{0.51\textwidth}@{}}
+\caption{Escenarios de verificación de la propiedad y coherencia de los datos.}
+\label{tab:e2-fallos-datos}\\
+\toprule
+\textbf{Escenario} & \textbf{Resultado esperado} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Escenario} & \textbf{Resultado esperado} \\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+Acceso a una base ajena con una cuenta de aplicación. & Se rechaza el acceso directo; el intercambio autorizado se realiza por contrato. \\
+MS05 o SGA no disponible durante una validación crítica. & La operación que requiere datos vigentes no se confirma. Las lecturas informativas se rigen por la política de caché de la Sección~\ref{sec:e2-descomposicion}. \\
+MS02 no disponible o solicitudes concurrentes para el mismo espacio e intervalo. & Se recupera la solicitud pendiente cuando MS02 vuelve; MS02 no confirma asignaciones incompatibles dentro del SGRA. \\
+Respuesta de reserva perdida, duplicada o tardía. & Se recupera por identificador sin crear otra reserva; una respuesta obsoleta no confirma el horario vigente. \\
+Fallo al liberar una reserva después de cancelar el refuerzo. & El refuerzo sigue cancelado; se recupera la liberación pendiente sin repetir la transición. \\
+MS04 o Gmail no disponible, o evento entregado más de una vez. & Se conserva el cambio de negocio y se recupera el aviso pendiente; se mantiene un registro lógico por evento y destinatario. \\
+Fallo al guardar un archivo o vincular sus metadatos. & El adjunto no se anuncia como disponible; se verifica o recupera su asociación. \\
+Actualización o consulta de configuración SMTP. & La actualización autorizada persiste el secreto cifrado y registra actor, instante y resultado; las consultas y la auditoría no exponen el secreto. \\
+Caída de PostgreSQL o restauración de bases en puntos incompatibles. & No se confirman modificaciones sin persistencia; tras la recuperación se comprueba la coherencia y se reconcilian las operaciones pendientes. \\
+\end{longtable}
+
+Estos escenarios complementan las condiciones de disponibilidad, auditoría e integridad de RNF02, RNF05 y RNF06. La medición de rendimiento de MS05 se mantiene en la Sección~\ref{sec:e2-descomposicion}. Los escenarios describen resultados esperados de la propuesta.
