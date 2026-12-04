@@ -1,3 +1,15 @@
 % Responsable: Mario
 % Issue: R12.3
-\pendiente{Mario: incorporar el resumen de ADR-005 sin atribuir decisiones ni estados no confirmados.}
+
+Se propone utilizar Dockerfiles multi-stage y Docker Compose para disponer de un entorno reproducible de construcción y ejecución del SGRA.
+
+La persistencia sigue el patrón \emph{Database per Service}, mediante cinco bases privadas alojadas en una instancia PostgreSQL 17. Esta alternativa reduce el consumo de recursos, aunque mantiene un punto común de fallo.
+
+Se incorporaron redes diferenciadas, un volumen persistente, credenciales independientes y comprobaciones de salud mediante Spring Boot Actuator y \texttt{pg\_isready}.
+
+Las pruebas iniciales de contenerización, aislamiento y persistencia fueron satisfactorias.
+
+La integración JDBC, el Gateway y la autenticación del recorrido funcional permanecen pendientes.
+
+Archivo fuente:
+\path{docs/adr/ADR-005-contenerizacion.md}.

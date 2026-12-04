@@ -28,6 +28,10 @@ COPY --from=build /app/target/*.jar app.jar
 
 ENV SERVER_ADDRESS=0.0.0.0
 
+RUN apt-get update \
+    && apt-get install -y --no-install-recommends curl \
+    && rm -rf /var/lib/apt/lists/*
+
 USER sgra
 
 EXPOSE 8081

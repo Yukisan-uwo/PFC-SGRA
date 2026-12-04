@@ -32,9 +32,33 @@ Los puertos publicados son temporales y se utilizan para las pruebas locales de 
 
 \subsection{Redes y volúmenes}
 
-Se configuró una red de tipo bridge denominada \texttt{sgra-interna}, que permite la comunicación entre los contenedores mediante sus nombres de servicio.
+La red \texttt{sgra-interna} permite la comunicación entre los servicios mediante sus nombres DNS.
 
-La configuración inicial todavía no incorpora bases de datos ni volúmenes persistentes. Estos componentes se integrarán junto con la implementación de E2.
+Para la persistencia se incorporó la red privada \texttt{sgra-datos}, sin publicar el puerto de PostgreSQL al equipo anfitrión.
+
+Se aplica el patrón \emph{Database per Service} mediante cinco bases privadas en una instancia PostgreSQL 17, conforme a la propuesta de propiedad de datos del ADR-003.
+
+\begin{table}[htbp]
+\centering
+\caption{Distribución de las bases privadas del SGRA}
+\begin{tabularx}{\textwidth}{XX}
+\toprule
+\textbf{Microservicio} & \textbf{Base de datos} \\
+\midrule
+Refuerzos & \texttt{db\_refuerzos} \\
+Espacios & \texttt{db\_espacios} \\
+Identidad & \texttt{db\_identidad} \\
+Notificaciones & \texttt{db\_notificaciones} \\
+Integración académica & \texttt{db\_integracion} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Cada cuenta de aplicación dispone de permisos de conexión únicamente a su base correspondiente.
+
+El volumen nombrado \texttt{datos-postgres} conserva la información después de recrear el contenedor.
+
+La instancia compartida simplifica el despliegue, pero su indisponibilidad puede afectar a todos los servicios.
 
 \subsection{Variables de entorno}
 
@@ -44,11 +68,19 @@ Para resolver este problema se externalizó la dirección del receptor mediante 
 
 La configuración de Docker Compose utiliza como destino \url{http://servicio-academico:8082}, conservando la dirección local como valor predeterminado para la ejecución fuera de Docker.
 
+Las credenciales de PostgreSQL se suministran mediante variables definidas en el archivo local \texttt{.env}, excluido del control de versiones.
+
+El repositorio incorpora \texttt{.env.example} con valores de ejemplo y un script SQL de inicialización para crear las bases y configurar los permisos correspondientes.
+
 \subsection{Healthchecks y orden de arranque}
 
-Se estableció el orden inicial de arranque mediante \texttt{depends\_on}. Esta configuración no garantiza por sí sola que una dependencia esté preparada para recibir solicitudes.
+Se configuraron comprobaciones de salud mediante \texttt{pg\_isready} para PostgreSQL y Spring Boot Actuator para las aplicaciones Java.
 
-\pendiente{Incorporar healthchecks y condiciones de arranque para los servicios y sus bases de datos.}
+Las condiciones de arranque utilizan \texttt{service\_healthy}, de modo que los servicios esperen la disponibilidad inicial de sus dependencias.
+
+El 4 de diciembre de 2026 se comprobó que los tres contenedores existentes alcanzaron el estado \texttt{healthy}. Los endpoints \texttt{/actuator/health} de ambas aplicaciones devolvieron el estado \texttt{UP}.
+
+Estas comprobaciones todavía no incluyen la conexión JDBC de las aplicaciones a PostgreSQL.
 
 \subsection{Resultados de la integración inicial}
 
@@ -77,3 +109,26 @@ Las evidencias se encuentran disponibles en
 {el registro de contenerización del repositorio}.
 
 Estas pruebas corresponden a la adaptación del esqueleto de E1 y no representan todavía la prueba de concepto completa de E2.
+
+\subsection{Verificación de aislamiento y persistencia}
+
+\begin{table}[htbp]
+\centering
+\caption{Resultados de las pruebas de infraestructura}
+\begin{tabularx}{\textwidth}{Xcc}
+\toprule
+\textbf{Comprobación} & \textbf{Resultado} &
+\textbf{Estado} \\
+\midrule
+Creación de bases privadas & 5/5 & Conforme \\
+Privilegios CONNECT & 25/25 & Conforme \\
+Conexión a base ajena & Rechazada & Conforme \\
+Registros recuperados & 2/2 & Conforme \\
+Contenedores saludables & 3/3 & Conforme \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Se introdujeron registros sintéticos en las bases de refuerzos e integración académica. Después de recrear el contenedor PostgreSQL, ambos registros permanecieron disponibles.
+
+Las pruebas permiten comprobar el aislamiento lógico y la persistencia del volumen, sin acreditar todavía la persistencia funcional de los microservicios.
