@@ -1676,3 +1676,43 @@ completar la integración documental y los anexos del
 levantamiento actual mediante L01.4 (#97).
 
 
+### 2026-12-03 — R01: Actualización de la portada del informe
+
+- **Responsable:** Belinda Betzabeth Toaquiza Zambrano.
+- **Rol:** Responsable de documentación.
+- **Tiempo dedicado:** 30 min.
+- **Issue:** [#39](https://github.com/Yukisan-uwo/PFC-SGRA/issues/39).
+
+**Trabajo realizado:**
+
+Actualicé la portada del informe acumulativo para identificar
+la segunda entrega del Proyecto Fin de Curso, correspondiente
+a la versión 2.0 del SGRA.
+
+Modifiqué las macros compartidas de identificación para
+diferenciar las fechas, versiones y títulos de E1 y E2,
+conservando la identificación histórica de la primera entrega.
+
+**Resultados y decisiones:**
+
+- Actualización de la identificación del informe a E2,
+  versión 2.0.
+- Actualización de la fecha de entrega al 5 de diciembre
+  de 2026.
+- Conservación de los datos institucionales y la URL
+  completa del repositorio.
+- Se mantienen los integrantes y roles oficiales de E1,
+  debido a que no se han acordado modificaciones.
+- Conservación de la identificación histórica de la
+  carátula de E1.
+- Regeneración del informe acumulativo.
+
+
+**Evidencias:**
+
+- **Commit:** [`83a2454`](https://github.com/Yukisan-uwo/PFC-SGRA/commit/83a24546415a3db92fe88828c9f43474068cc561).
+- **Archivos modificados:** `docs/datos-portada.tex`,
+  `docs/portada.tex`, `docs/caratula-e1.tex`
+  y `docs/main.pdf`.
+- **Informe actualizado:** [main.pdf](docs/main.pdf).
+
