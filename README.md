@@ -32,6 +32,17 @@
 - `evidencias/`: acta o encuesta, sesiones de diseño, capturas y demás evidencias auténticas.
 - `BITACORA.md`: registro de sesiones reales, decisiones y problemas del equipo.
 
+## Semana 6 — GA-TL-03-SUM: OpenAPI 3
+
+Contratos API REST elaborados individualmente por los integrantes del equipo.
+
+| Integrante | Carpeta individual |
+|---|---|
+| Zambrano Parraga Luis Mario | [GA-TL-03-SUM](docs/api/mario-zambrano/semana-06-ga-tl-03-sum/) |
+| Lombeida Escaleras Bryan Humberto | Pendiente |
+| Coronel Gomez Khriz Alexander | Pendiente |
+| Toaquiza Zambrano Belinda Betzabeth | Pendiente |
+
 ## Compilar el documento
 
 Requiere una distribución LaTeX con `pdflatex` y `biber`. Desde la carpeta `docs/`:

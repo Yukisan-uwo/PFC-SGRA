@@ -1,0 +1,191 @@
+
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[spanish,es-tabla]{babel}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{tabularx}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{float}
+\usepackage{titlesec}
+\usepackage{xurl}
+\usepackage[hidelinks]{hyperref}
+
+\usepackage[backend=biber,style=ieee]{biblatex}
+\addbibresource{referencias/referencias.bib}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3pt}
+\renewcommand{\arraystretch}{1.2}
+
+\titlespacing*{\section}{0pt}{1.5ex}{0.8ex}
+
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+
+\begin{document}
+
+\begin{center}
+    \textbf{UNIVERSIDAD TÉCNICA ESTATAL DE QUEVEDO}\\
+    Facultad de Ciencias de la Computación\\
+    Carrera de Ingeniería de Software\\
+    Aplicaciones Distribuidas -- ISR-701\\[0.25cm]
+
+    {\large\textbf{GA-TL-03 -- Taller de diseño y documentación
+    del API REST con OpenAPI 3}}\\[0.2cm]
+
+    Zambrano Parraga Luis Mario\\
+    Séptimo semestre -- Paralelo A\\
+    Diciembre de 2026
+\end{center}
+
+\section{Descripción del contrato}
+
+Para este taller se trabajó con el microservicio Refuerzos
+del Sistema de Gestión de Refuerzos Académicos (SGRA).
+Se seleccionaron cinco operaciones del PFC que permiten
+registrar solicitudes, consultar su estado, programar sesiones
+y modificar su horario.
+
+El contrato se definió mediante OpenAPI 3.0.3, especificando
+los métodos HTTP, parámetros, esquemas de datos, seguridad
+y respuestas esperadas antes de implementar las operaciones
+del servicio \cite{openapi2020}.
+
+\section{Justificación de las decisiones de diseño}
+
+Se utilizaron dos recursos principales: \texttt{solicitudes}
+y \texttt{sesiones}. Sus nombres están en plural y no
+contienen verbos, puesto que la acción se determina mediante
+el método HTTP. El prefijo \texttt{/api/v1} identifica la
+primera versión del API.
+
+Para registrar una solicitud o programar una sesión se
+utilizó POST, con respuesta 201 cuando se crea el recurso.
+Las consultas emplean GET y devuelven 200, incluso cuando
+no existen solicitudes que coincidan con los filtros.
+Se eligió PATCH para la reprogramación porque permite
+modificar la fecha y el horario sin reemplazar los demás
+datos de la sesión \cite{fielding2022,dusseault2010}.
+
+Los códigos 400, 401, 403, 404 y 500 representan datos
+inválidos, falta de autenticación, acceso denegado, recursos
+no encontrados y errores internos, respectivamente.
+También se incorporó el código 409 para casos como el
+solapamiento de horarios durante la programación.
+
+Las respuestas de error comparten una estructura JSON con
+los campos \texttt{status}, \texttt{codigo}, \texttt{mensaje}
+y \texttt{timestamp}. Esto permite mantener un mismo formato
+independientemente de la operación que produzca el error.
+
+El contrato establece autenticación Bearer JWT y restricciones
+según el rol. Por ejemplo, únicamente el docente asignado
+puede reprogramar su sesión. Para consultar solicitudes
+se definió una paginación de 20 registros por defecto,
+con filtros por estado, asignatura y tipo de refuerzo.
+
+\section{Trazabilidad con los requisitos funcionales}
+\begin{table}[H]
+\centering
+\caption{Correspondencia entre endpoints y requisitos del SGRA.}
+\small
+\begin{tabularx}{\textwidth}{@{}l l Y l@{}}
+\toprule
+\textbf{Método} & \textbf{Ruta} & \textbf{Operación} & \textbf{RF} \\
+\midrule
+
+POST & \texttt{/api/v1/solicitudes}
+& Registrar solicitud
+& RF01 \\
+
+GET & \texttt{/api/v1/solicitudes}
+& Consultar solicitudes
+& RF02, RF06 \\
+
+POST & \texttt{/api/v1/sesiones}
+& Aceptar y programar sesión
+& RF06, RF07 \\
+
+GET & \texttt{/api/v1/sesiones/\{id\}}
+& Consultar detalle
+& RF04 \\
+
+PATCH & \texttt{/api/v1/sesiones/\{id\}}
+& Reprogramar sesión
+& RF08 \\
+
+\bottomrule
+\end{tabularx}
+\end{table}
+El RF06 se cubre parcialmente mediante la revisión y
+aceptación de solicitudes. El rechazo y las demás
+funcionalidades del sistema no forman parte del alcance
+seleccionado para este taller.
+
+\section{Validación del contrato}
+
+Se verificó el archivo \texttt{openapi.yaml} en Swagger
+Editor, obteniendo una validación sin errores. El contrato
+se importó posteriormente en Postman, donde se comprobaron
+las cinco solicitudes HTTP y sus 32 ejemplos de respuesta.
+
+La colección utiliza el entorno SGRA-Local, cuya variable
+\texttt{baseUrl} contiene la dirección local del microservicio
+(\url{http://127.0.0.1:8081}). La variable \texttt{token}
+se dejó vacía para evitar almacenar credenciales en el
+repositorio.
+
+\begin{table}[H]
+\centering
+\caption{Archivos y evidencias de la validación.}
+\small
+\begin{tabularx}{\textwidth}{@{}l Y@{}}
+\toprule
+\textbf{Elemento} & \textbf{Resultado} \\
+\midrule
+Contrato OpenAPI & Cinco operaciones documentadas sin errores en Swagger. \\
+Colección Postman & Cinco solicitudes y 32 ejemplos de respuesta. \\
+Entorno Postman & Variables de conexión y autenticación configuradas. \\
+Evidencias & Una captura de Swagger y cuatro de Postman. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+El contrato y los archivos JSON exportados se encuentran
+en \texttt{docs/api/}, mientras que las capturas se
+almacenaron en \texttt{evidencias/}.
+
+En esta actividad se validó el diseño del contrato.
+Las respuestas almacenadas en Postman son ejemplos
+documentados y no resultados de ejecución contra un
+servicio implementado.
+
+\section{Contribución individual}
+
+\begin{table}[H]
+\centering
+\caption{Actividades desarrolladas durante el taller.}
+\small
+\begin{tabularx}{\textwidth}{@{}p{4.5cm} Y@{}}
+\toprule
+\textbf{Responsable} & \textbf{Contribución} \\
+\midrule
+Zambrano Parraga Luis Mario
+& Revisión de requisitos del PFC, preparación del contrato,
+validación en Swagger, configuración y exportación de Postman,
+recopilación de evidencias y documentación del API. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Declaración de uso de inteligencia artificial}
+
+Se utilizó ChatGPT (GPT-6.2) para apoyar con la revisión del contrato OpenAPI y la redacción de algunos párrafos. El contenido se contrastó con los requisitos del PFC, las fuentes oficiales, la validación en Swagger Editor y los ejemplos importados en Postman.
+
+\printbibliography[title={Referencias}]
+
+\end{document}
