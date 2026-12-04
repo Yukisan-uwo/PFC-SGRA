@@ -1926,3 +1926,45 @@ La integración JDBC y el Gateway permanecen pendientes.
 ### Tiempo dedicado
 
 4 horas.
+
+
+## 4 de diciembre de 2026 — Políticas de resiliencia y actualización de riesgos (issues #64 y #72)
+
+**Integrante participante:** ZAMBRANO PARRAGA LUIS MARIO.
+
+### Actividades realizadas
+
+- Revisión de las interacciones entre microservicios y los requisitos no funcionales.
+- Definición de políticas de timeout, reintentos y circuit breaker.
+- Actualización de la matriz de riesgos técnicos respecto de E1.
+- Incorporación de prioridades, responsables, medidas de mitigación y mecanismos de comprobación.
+- Actualización y compilación del informe.
+
+### Problemas y comportamientos observados
+
+La distribución del SGRA introduce nuevas dependencias que pueden afectar la disponibilidad y la integridad de los datos. Los reintentos sin control también pueden generar sobrecarga o duplicar operaciones.
+
+### Solución propuesta
+
+Se establecieron límites de espera por llamada, reintentos controlados para consultas seguras y condiciones de apertura y recuperación del circuit breaker.
+Se ampliaron los riesgos considerando la arquitectura de microservicios, el Gateway, la persistencia y la contenerización.
+
+### Resultados obtenidos
+
+- Matriz de políticas para diez grupos de interacciones.
+- Doce riesgos técnicos identificados.
+- Diez riesgos de prioridad alta y dos de prioridad media.
+- Medidas de mitigación y comprobación documentadas.
+- Diferenciación entre las medidas propuestas y las verificadas experimentalmente.
+
+### Evidencias
+
+- **Commit:** [1f13773](https://github.com/Yukisan-uwo/PFC-SGRA/commit/1f1377321d3fb88069abe32dbd7dbeae59b91e81).
+- **Resiliencia:** [e2-resiliencia.tex](docs/secciones/e2-resiliencia.tex).
+- **Riesgos:** [12-riesgos.tex](docs/secciones/12-riesgos.tex).
+- **Issues:** #64 y #72.
+
+### Tiempo dedicado
+
+1 hora.
+
