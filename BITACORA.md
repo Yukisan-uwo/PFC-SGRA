@@ -1878,3 +1878,51 @@ Unifiqué ambos apartados: MS04 conserva la contraseña cifrada y recibe la clav
 ### Tiempo dedicado
 
 4 horas.
+
+## 4 de diciembre de 2026 — Persistencia, healthchecks y ADR-005 (issues #62, #107 y #108)
+
+**Integrante participante:** ZAMBRANO PARRAGA LUIS MARIO.
+
+### Actividades realizadas
+
+- Configuración de PostgreSQL 17 siguiendo el patrón Database per Service.
+- Creación de cinco bases privadas con usuarios independientes.
+- Configuración de variables de entorno y permisos de conexión.
+- Pruebas de aislamiento y persistencia del volumen.
+- Incorporación de Spring Boot Actuator.
+- Configuración de healthchecks y dependencias de arranque.
+- Elaboración del ADR-005.
+- Actualización del informe y del registro individual de cambios.
+
+### Problemas y comportamientos observados
+
+La utilización de una instancia PostgreSQL compartida requiere restringir los permisos de cada usuario para evitar el acceso directo a bases de otros servicios.
+La instancia también representa un punto común de fallo para los microservicios.
+
+### Solución y recuperación
+
+Se configuraron permisos independientes mediante un script SQL de inicialización. Se incorporó un volumen persistente y comprobaciones de salud para PostgreSQL y las aplicaciones Java.
+Se recreó el contenedor PostgreSQL para verificar la conservación de los registros de prueba.
+
+### Resultados obtenidos
+
+- Cinco bases privadas creadas.
+- 25 privilegios de conexión conformes.
+- Acceso a una base ajena rechazado.
+- Dos registros recuperados después de recrear PostgreSQL.
+- Tres contenedores en estado healthy.
+- Siete capturas adicionales.
+- ADR-005 documentado.
+
+La integración JDBC y el Gateway permanecen pendientes.
+
+### Evidencias
+
+- **Commit:** [5c1e38d](https://github.com/Yukisan-uwo/PFC-SGRA/commit/5c1e38d47a4442ce614c5c59bc8f3517d230e59f).
+- **Capturas:** [Contenerización](evidencias/E2/contenerizacion/).
+- **ADR:** [ADR-005](docs/adr/ADR-005-contenerizacion.md).
+- **Issues:** #62, #107, #108 y #40.
+
+### Tiempo dedicado
+
+4 horas.
