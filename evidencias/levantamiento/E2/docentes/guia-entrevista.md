@@ -8,7 +8,7 @@
 | Entrega | E2 — Diseño de arquitectura distribuida |
 | Actividad | L01.2 — Levantamiento de información y restricciones del dominio |
 | Fecha de aplicación | D01: 4 de diciembre de 2026; D02: 4 de diciembre de 2026 |
-| Modalidad | D01: presencial; D02: por confirmar |
+| Modalidad | D01: presencial; D02: virtual |
 | Participantes | Dos docentes (D01 y D02) |
 | Responsable | Arquitecto del equipo SGRA |
 | Técnica | Entrevista semiestructurada |

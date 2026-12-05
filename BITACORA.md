@@ -2691,3 +2691,35 @@ El issue #102 se había avanzado con las vistas de componentes, pero el informe 
 ### Tiempo dedicado
 
 15 minutos.
+
+## 5 de diciembre de 2026 — Análisis del levantamiento docente (issue #95)
+
+**Integrante participante:** Bryan Lombeida.
+
+### Actividades realizadas
+
+- Redacté el apartado «Levantamiento actual con docentes» siguiendo la estructura del apartado estudiantil: metodología, proceso actual, trazabilidad de hallazgos, expectativas y limitaciones.
+- Adapté el tratamiento a dos entrevistas cualitativas. En lugar de porcentajes y gráficos, incluí una matriz que relaciona cada hallazgo con sus requisitos y con las responsabilidades de MS01, MS02, MS04 y MS05.
+- Separé el refuerzo por dificultades de comprensión de la recuperación de clases por ausencia docente, y dejé explícito que una actividad de apoyo dentro de clase no se registra automáticamente como solicitud.
+- Distinguí los tiempos de 20–30 minutos y 45 minutos o más declarados por D01 como coordinación manual, no como rendimiento del SGRA. Traté la disponibilidad ampliada, los recordatorios y el acceso desde varios dispositivos como propuestas, sin modificar los requisitos vigentes.
+- Unifiqué la modalidad de D02 como virtual en el análisis consolidado y en la guía de entrevista.
+
+### Problemas y comportamientos observados
+
+El apartado docente seguía con el marcador pendiente, aunque los instrumentos y registros ya estaban en el informe. El análisis consolidado mantenía la modalidad de D02 como «por confirmar», en contraste con su ficha. El cierre del issue exige verificar el consentimiento y el acta firmada o audio autorizado de al menos una entrevista.
+
+### Resultados obtenidos
+
+- El levantamiento docente cuenta con hallazgos analizados y vinculados con los requisitos y la descomposición en microservicios.
+- Las limitaciones del registro automático de D02 y el carácter exploratorio de la muestra quedaron documentados.
+- Verifiqué la compilación con pdfLaTeX y Biber en un directorio temporal: 160 páginas, sin referencias sin resolver. `git diff --check` no reportó errores.
+
+### Evidencias
+
+- **Issue:** [#95 — Entrevistas a docentes y restricciones del dominio](https://github.com/Yukisan-uwo/PFC-SGRA/issues/95).
+- **Documentación:** [Levantamiento con docentes](docs/secciones/e2/contexto-docentes.tex) y [registros de entrevistas](docs/secciones/e2-levantamiento.tex).
+- **Respaldo:** [análisis consolidado](evidencias/levantamiento/E2/docentes/analisis-resultados.md) y [guía de entrevista](evidencias/levantamiento/E2/docentes/guia-entrevista.md).
+
+### Tiempo dedicado
+
+15 minutos.

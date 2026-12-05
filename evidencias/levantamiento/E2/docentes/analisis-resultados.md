@@ -8,7 +8,7 @@
 | Actividad | L01.2 |
 | Fuentes | [D01](entrevista-docente-01.md) y [D02](entrevista-docente-02.md) |
 | Fecha | D01: 4 de diciembre de 2026; D02: 4 de diciembre de 2026 |
-| Modalidad | D01: presencial; D02: por confirmar |
+| Modalidad | D01: presencial; D02: virtual |
 | Participantes | Dos docentes (D01 y D02) |
 | Responsable del análisis | Arquitecto del equipo SGRA |
 

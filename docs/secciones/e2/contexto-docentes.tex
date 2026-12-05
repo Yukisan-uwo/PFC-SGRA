@@ -1,3 +1,46 @@
 % Responsable: Bryan
 % Issue: L01.2
-\pendiente{Bryan: incorporar los hallazgos del levantamiento actual con docentes.}
+\label{sec:e2-contexto-docentes}
+
+\subsubsection{Metodología del levantamiento}
+
+El 4 de diciembre de 2026 se realizaron dos entrevistas semiestructuradas a docentes, identificadas como D01 y D02, para conocer cómo se coordinan los refuerzos y qué dificultades debería atender el SGRA. D01 se realizó de manera presencial y se documentó mediante el registro de ocho preguntas y respuestas facilitado por el entrevistador, sin cotejo con una grabación. D02 se realizó de manera virtual y se analizó a partir de una transcripción automática de cinco preguntas principales y de la conversación de cierre. Los instrumentos y registros se presentan en la Sección~\ref{sec:e2-entrevistas-docentes}.
+
+Las respuestas se organizaron por temas y se vincularon con los requisitos y responsabilidades de los servicios. La guía, las fichas y el análisis consolidado se encuentran en el \href{https://github.com/Yukisan-uwo/PFC-SGRA/tree/main/evidencias/levantamiento/E2/docentes}{directorio de evidencias docentes de E2}. Las implicaciones de diseño que se presentan a continuación se derivan del análisis del equipo.
+
+\subsubsection{Proceso actual y dificultades}
+
+D01 recibe solicitudes por WhatsApp o verbalmente, las registra en un cuaderno o en Excel, revisa su disponibilidad y confirma la sesión con el estudiante. Para las sesiones presenciales, el estudiante consulta por aulas libres con coordinación o secretaría. Los cambios se comunican por el mismo canal. La docente señaló cruces de horarios, escasez de aulas, duplicidad de solicitudes y dificultades para coordinar cambios de última hora.
+
+D02 describió una práctica distinta: reforzar contenidos durante las horas de clase cuando es difícil reunir a los estudiantes fuera de ellas. También distinguió el refuerzo motivado por una dificultad de comprensión de la recuperación de una clase por ausencia docente. Estas prácticas delimitan el alcance del SGRA: una actividad de apoyo durante la clase no se registra automáticamente como una solicitud formal de refuerzo.
+
+\subsubsection{Restricciones y trazabilidad de los hallazgos}
+
+\begin{longtable}{@{}p{0.16\linewidth}p{0.30\linewidth}p{0.15\linewidth}p{0.30\linewidth}@{}}
+\caption{Trazabilidad de hallazgos de las entrevistas docentes de E2.}
+\label{tab:e2-hallazgos-docentes}\\
+\toprule
+\textbf{Fuente} & \textbf{Hallazgo} & \textbf{Requisitos} & \textbf{Implicación para el SGRA} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Fuente} & \textbf{Hallazgo} & \textbf{Requisitos} & \textbf{Implicación para el SGRA} \\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+D01-P01, P03 & El registro está disperso y se necesita identificar al estudiante, el contexto académico, el tema y el tipo de refuerzo antes de decidir. & RF01, RF02, RF06 & Centralizar la solicitud y su seguimiento en MS01; consultar el contexto institucional mediante MS05. \\
+D01-P02, P04, P07 & Los cruces de horario y la falta de aulas dificultan confirmar la sesión. & RF07, RF08, RF12 & Validar la programación en MS01 y conservar la asignación de espacios en MS02. Una sesión presencial requiere una asignación válida antes de confirmarse definitivamente. \\
+D01-P02 & Una misma necesidad puede generar solicitudes duplicadas. & RF01 & Evaluar criterios de detección y decidir si se advierte o se impide el registro. Es una cuestión del dominio distinta de los duplicados técnicos por reintentos. \\
+D01-P02, P05, P07 & Los cambios de última hora se comunican por el canal de coordinación original. & RF03, RF08, RF14, RF15 & MS01 gestiona el cambio y MS04 avisa a los participantes. Si hay reserva física, MS02 gestiona su revalidación o liberación cuando corresponde. \\
+D01-P06, P07 & Para el seguimiento se requiere conservar asistencia, inasistencias, tema, resultados y observaciones. & RF05, RF09, RF10 & Conservar en MS01 la asistencia y el cierre; aplicar las reglas vigentes sobre campos obligatorios y acceso al historial. \\
+D02-P02--P05 & Se valora consultar con rapidez, acceder fuera del horario habitual y recibir avisos anticipados. También se mencionó el acceso desde distintos dispositivos. & RF14; RNF01--RNF04 & Evaluar agenda y recordatorios como propuestas. Distinguir disponibilidad técnica de horario de atención y mantener el alcance vigente de compatibilidad en escritorio. \\
+\end{longtable}
+
+\subsubsection{Expectativas y limitaciones}
+
+D01 estimó entre 20 y 30 minutos de gestión manual por solicitud habitual y 45 minutos o más cuando intervienen reprogramaciones o varias personas. Son estimaciones del proceso actual, no mediciones del tiempo de respuesta del software ni tiempos de atención comprometidos. D02 no cuantificó el tiempo de trámite; su expectativa de poder consultar fuera del horario habitual no implica que el docente deba atender en ese horario. Las referencias a calendarios, recordatorios y dispositivos orientan posibles mejoras sin modificar las metas vigentes de calidad.
+
+Las dos entrevistas aportan evidencia exploratoria y no representan a toda la población docente. El registro automático de D02 puede contener errores de reconocimiento. Los resultados sustentan el contraste con el levantamiento estudiantil, pero las modificaciones acordadas al catálogo se documentan en el apartado de validación de requisitos.
+
+Para el cierre de L01.2 debe quedar verificada la correspondencia entre la entrevista, el consentimiento y el acta firmada o audio autorizado de al menos una participante. La existencia de una fotografía, transcripción o archivo de audio por sí sola no acredita ese respaldo. También queda por confirmar el registro de la comunicación de las restricciones al equipo.
