@@ -63,14 +63,23 @@ public class RateLimitFilter extends OncePerRequestFilter {
 
         long espera = 0;
 
+        boolean consulta =
+                "GET".equals(metodo)
+                && (ruta.startsWith("/api/v1/demo/asignaturas/")
+                || ruta.equals("/api/v1/solicitudes")
+                || ruta.startsWith("/api/v1/solicitudes/"));
+
+        boolean registro =
+                "POST".equals(metodo)
+                && ruta.equals("/api/v1/solicitudes");
+
         if ("POST".equals(metodo)
                 && "/api/v1/sesiones".equals(ruta)) {
 
             espera = comprobar(
                     "login:" + request.getRemoteAddr(), 5);
 
-        } else if ("GET".equals(metodo)
-                && ruta.startsWith("/api/v1/demo/asignaturas/")
+        } else if ((consulta || registro)
                 && auth instanceof JwtAuthenticationToken
                 && auth.isAuthenticated()) {
 

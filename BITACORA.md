@@ -3003,3 +3003,42 @@ El daemon de Docker devolvió `permission denied`. Validé la configuración de 
 ### Tiempo dedicado
 
 3 horas.
+
+## 5 de diciembre de 2026 — Integración del recorrido funcional (issue #78)
+
+**Integrante participante:** Khriz Coronel.
+
+### Actividades realizadas
+
+- Elaboración del ADR-004.
+- Incorporación de las rutas de solicitudes al Gateway.
+- Configuración de autenticación y autorización.
+- Integración del registro multipart.
+- Verificación de persistencia en PostgreSQL.
+- Ampliación del filtro de limitación de solicitudes.
+- Pruebas de integración mediante Docker Compose.
+
+### Resultados obtenidos
+
+- Cuatro contenedores saludables.
+- Registro de solicitudes mediante HTTP 201.
+- Consultas autenticadas mediante HTTP 200.
+- Rechazo de solicitudes sin token mediante HTTP 401.
+- Persistencia comprobada en db_refuerzos y db_integracion.
+- Registro del evento SolicitudRegistrada en Outbox.
+- Conservación de la solicitud después del reinicio.
+- 60 respuestas HTTP 200 y 5 respuestas HTTP 429
+  en una prueba de 65 solicitudes.
+
+La publicación de eventos mediante RabbitMQ continúa
+fuera del recorrido comprobado.
+
+### Evidencias
+
+- ADR-004.
+- Capturas 20 a 30 de evidencias/E2/gateway/.
+- Issues #75 y #78.
+
+### Tiempo dedicado
+
+3 horas.

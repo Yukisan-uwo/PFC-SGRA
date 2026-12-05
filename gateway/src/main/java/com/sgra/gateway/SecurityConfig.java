@@ -81,7 +81,12 @@ public class SecurityConfig {
                 .requestMatchers(HttpMethod.POST,
                     "/api/v1/sesiones").permitAll()
                 .requestMatchers(HttpMethod.GET,
-                    "/api/v1/demo/asignaturas/*")
+                    "/api/v1/demo/asignaturas/*",
+                    "/api/v1/solicitudes",
+                    "/api/v1/solicitudes/*")
+                    .hasRole("ESTUDIANTE")
+                .requestMatchers(HttpMethod.POST,
+                    "/api/v1/solicitudes")
                     .hasRole("ESTUDIANTE")
                 .anyRequest().denyAll())
             .oauth2ResourceServer(oauth -> oauth
