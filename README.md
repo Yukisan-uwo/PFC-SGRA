@@ -1,6 +1,6 @@
 # SGRA — Proyecto Fin de Curso, Aplicaciones Distribuidas
 
-**Estado:** E2 en curso. E1 dejó un informe integrado, un video de presentación y un esqueleto funcional de dos servicios con pruebas de integración registradas.
+**Estado:** E2 en curso. Se dispone de dos servicios comunicados mediante REST, un API Gateway con autenticación JWT, limitación de solicitudes, manejo de errores y despliegue mediante Docker Compose. La persistencia funcional de los microservicios se encuentra en desarrollo.
 
 **Proyecto:** Sistema de Gestión de Refuerzo Académico (SGRA).  
 **Equipo:** Lombeida Escaleras Bryan Humberto; Coronel Gomez Khriz Alexander; Zambrano Parraga Luis Mario; Toaquiza Zambrano Belinda Betzabeth.
@@ -30,6 +30,11 @@
 - `docs/figuras/`: exportaciones de los diagramas C4 incluidas en el informe.
 - `src/`: código de los dos servicios implementados y comunicados para el esqueleto E1.
 - `evidencias/`: acta o encuesta, sesiones de diseño, capturas y demás evidencias auténticas.
+- `gateway/`: API Gateway, autenticación JWT, enrutamiento y políticas de acceso.
+- `api/`: contrato OpenAPI 3, operaciones por dominio y componentes reutilizables.
+- `docker/`: configuración e inicialización de PostgreSQL.
+- `docker-compose.yml`: despliegue de servicios, redes, volúmenes y healthchecks.
+- `.env.example`: variables necesarias para configurar el entorno local.
 - `BITACORA.md`: registro de sesiones reales, decisiones y problemas del equipo.
 
 ## Semana 6 — GA-TL-03-SUM: OpenAPI 3
@@ -56,7 +61,177 @@ pdflatex -interaction=nonstopmode -halt-on-error main.tex
 
 Al finalizar se genera `docs/main.pdf`. El [informe compilado de E1](docs/main.pdf) está versionado. En Overleaf, seleccionar `docs/main.tex` como archivo principal y usar pdfLaTeX/Biber.
 
-## Ejecución del esqueleto
+
+## Ejecución de E2 mediante Docker Compose
+
+### Requisitos
+
+- Git.
+- Docker Engine o Docker Desktop con Docker Compose.
+- PowerShell 7.
+- Conexión a Internet para la primera construcción de las imágenes.
+
+Java 21 y Maven se encuentran incluidos en las etapas de construcción de los Dockerfiles.
+
+### Preparar el entorno
+
+Clonar el repositorio:
+
+```powershell
+git clone https://github.com/Yukisan-uwo/PFC-SGRA.git
+cd PFC-SGRA
+```
+
+Generar las variables locales a partir de `.env.example`. Si ya existe un archivo `.env`, se conservan las credenciales configuradas y se añaden únicamente las variables faltantes.
+
+```powershell
+if (-not (Test-Path .env)) {
+    New-Item -ItemType File .env | Out-Null
+}
+
+foreach ($linea in (Get-Content .env.example)) {
+    if ($linea -notmatch '^[A-Z_]+=') {
+        continue
+    }
+
+    $nombre = ($linea -split '=', 2)[0]
+
+    if (-not (Get-Content .env | Where-Object {
+        $_ -match "^$nombre="
+    })) {
+        if ($nombre -eq "SGRA_JWT_SECRET") {
+            $valor = [Convert]::ToBase64String(
+                [System.Security.Cryptography.RandomNumberGenerator]::GetBytes(32)
+            )
+        }
+        else {
+            $valor = [guid]::NewGuid().ToString("N")
+        }
+
+        Add-Content .env "$nombre=$valor"
+    }
+}
+```
+
+No publicar el archivo `.env` ni modificar las contraseñas de PostgreSQL sin considerar las credenciales almacenadas en el volumen existente.
+
+### Iniciar los contenedores
+
+Desde la raíz del repositorio:
+
+```powershell
+docker compose config --quiet
+docker compose up -d --build --wait
+docker compose ps
+```
+
+Se espera que los cuatro contenedores se encuentren saludables.
+
+| Componente | Puerto | Acceso |
+|---|---:|---|
+| API Gateway | 8080 | Local |
+| Refuerzos | 8081 | Red interna |
+| Académico | 8082 | Red interna |
+| PostgreSQL | 5432 | Red de datos |
+
+### Comprobar el Gateway
+
+```powershell
+curl.exe -i http://127.0.0.1:8080/actuator/health
+```
+
+Resultado esperado: HTTP 200 y estado UP.
+
+### Iniciar sesión
+
+La cuenta estudiante.demo corresponde exclusivamente a la demostración.
+
+```powershell
+$password = (Get-Content .env | Where-Object {
+    $_ -match '^SGRA_DEMO_PASSWORD='
+}) -replace '^SGRA_DEMO_PASSWORD=', ''
+
+$body = @{
+    usuario = "estudiante.demo"
+    contrasena = $password
+} | ConvertTo-Json
+
+$sesion = Invoke-RestMethod `
+    -Method Post `
+    -Uri "http://127.0.0.1:8080/api/v1/sesiones" `
+    -ContentType "application/json" `
+    -Body $body
+
+$token = $sesion.accessToken
+
+$sesion | Select-Object tokenType, expiresIn
+```
+
+El token tiene una vigencia de 900 segundos.
+
+### Consultar una asignatura
+
+```powershell
+curl.exe -i -H "Authorization: Bearer $token" http://127.0.0.1:8080/api/v1/demo/asignaturas/1
+```
+
+Resultado esperado: HTTP 200.
+
+### Comprobar el rechazo sin autenticación
+
+```powershell
+curl.exe -i http://127.0.0.1:8080/api/v1/demo/asignaturas/1
+```
+
+Resultado esperado: HTTP 401.
+
+### Resultados de las pruebas
+
+| Escenario | HTTP obtenido |
+|---|---:|
+| Consulta autenticada | 200 |
+| Token ausente, inválido o expirado | 401 |
+| Permisos insuficientes | 403 |
+| Límite de solicitudes alcanzado | 429 |
+| Respuesta HTTP inválida | 502 |
+| Servicio no disponible | 503 |
+| Tiempo de espera agotado | 504 |
+| Recuperación del servicio | 200 |
+
+El Gateway permite cinco solicitudes de inicio de sesión por minuto y 60 consultas autenticadas por minuto.
+
+### Contrato OpenAPI
+
+- [Contrato modular](api/openapi-root.yaml).
+- [Contrato consolidado](api/openapi.yaml).
+
+Para validar y regenerar el contrato se requiere Node.js y NPM.
+
+```powershell
+npx --yes @redocly/cli@2.87.0 lint api/openapi-root.yaml --extends=spec
+npx --yes @redocly/cli@2.87.0 bundle api/openapi-root.yaml -o api/openapi.yaml
+npx --yes @redocly/cli@2.87.0 lint api/openapi.yaml --extends=spec
+```
+
+### Evidencias de E2
+
+- [Contenerización y PostgreSQL](evidencias/E2/contenerizacion/).
+- [Gateway, seguridad y OpenAPI](evidencias/E2/gateway/).
+- [Bitácora de actividades](BITACORA.md).
+
+### Detener el entorno
+
+```powershell
+docker compose down
+```
+
+Este comando elimina los contenedores y las redes del proyecto, conservando el volumen de PostgreSQL. No utilizar la opción `-v` si se desea conservar los datos.
+
+### Alcance actual
+
+El recorrido inicial utiliza datos sintéticos y demuestra la comunicación autenticada entre los componentes. Las cinco bases privadas se encuentran configuradas, pero la persistencia funcional de los microservicios todavía requiere completar su integración.
+
+## Ejecución del esqueleto de E1 (registro histórico)
 
 ### Descripción
 
