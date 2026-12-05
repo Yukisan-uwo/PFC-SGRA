@@ -1,31 +1,30 @@
 \section{Seguridad entre servicios}
 % Responsable: Khriz Coronel
-% Issue: R07
+% Issues: R07, R07.1 y R07.2
+
 \subsection{Emisión y renovación de JWT}
 
-La autenticación y la autorización constituyen responsabilidades necesarias para proteger las operaciones expuestas por una arquitectura de microservicios~\cite{almeida2022-authentication, berardi2022-security}.
+La autenticación y la autorización constituyen responsabilidades necesarias para proteger las operaciones expuestas por una arquitectura de microservicios~\cite{almeida2022-authentication,berardi2022-security}.
 
 En la arquitectura del SGRA, el microservicio de Identidad y Acceso (MS03) será responsable de administrar las cuentas, credenciales, roles y permisos.
 
-Para la prueba de concepto, la emisión de tokens se implementó provisionalmente en el API Gateway, utilizando una cuenta de demostración.
+Para la prueba de concepto, la emisión de tokens se implementó provisionalmente en el API Gateway mediante una cuenta de demostración.
 
-El inicio de sesión se realiza mediante \path{POST /api/v1/sesiones}. Después de validar las credenciales, el componente genera un JWT firmado mediante HMAC-SHA256.
+El inicio de sesión se realiza mediante \path{POST /api/v1/sesiones}. Después de validar las credenciales, el Gateway genera un JWT firmado mediante HMAC-SHA256.
 
 \begin{table}[htbp]
 \centering
-\caption{Información contenida en el JWT}
-\begin{tabularx}{\textwidth}{lX}
+\small
+\caption{Información contenida en el JWT externo}
+\begin{tabularx}{\linewidth}{@{}lX@{}}
 \toprule
-\textbf{Claim} &
-\textbf{Descripción}\\
+\textbf{Claim} & \textbf{Descripción} \\
 \midrule
-
 \texttt{iss} & Emisor del token: sgra-e2. \\
 \texttt{sub} & Identificador del usuario autenticado. \\
 \texttt{iat} & Instante de emisión. \\
 \texttt{exp} & Instante de expiración. \\
 \texttt{roles} & Roles asignados al usuario. \\
-
 \bottomrule
 \end{tabularx}
 \end{table}
@@ -34,114 +33,115 @@ Los tokens emitidos tienen una vigencia de 900 segundos, equivalentes a 15 minut
 
 El Gateway verifica la firma, el emisor y las condiciones temporales del token antes de permitir el acceso a las operaciones protegidas.
 
-En la implementación actual, una vez expirado el token, el usuario debe autenticarse nuevamente.
+En las operaciones funcionales de solicitudes, MS01 realiza una validación independiente del token y exige la presencia del atributo de expiración.
 
-Para la arquitectura definitiva se propone que MS03 administre la renovación mediante tokens de renovación revocables y rotatorios. Este mecanismo todavía no se encuentra implementado.
+Una vez expirado el token, el usuario debe autenticarse nuevamente.
+
+Para la arquitectura definitiva se propone que MS03 administre la renovación mediante tokens de renovación revocables y rotatorios. Este mecanismo todavía no está implementado.
 
 \subsection{Autorización}
 
 La autenticación permite identificar al usuario, mientras que la autorización determina las operaciones que puede realizar.
 
-El acceso basado en tokens permite transportar información sobre los permisos del usuario entre los componentes del sistema \cite{venckauskas2023-token-access}.
-
-La autorización del SGRA considera los roles establecidos en los requisitos funcionales.
+El acceso basado en tokens permite transportar información sobre los permisos del usuario entre los componentes del sistema~\cite{venckauskas2023-token-access}.
 
 \begin{table}[htbp]
 \centering
 \small
 \caption{Responsabilidades de acceso por rol}
-\begin{tabularx}{\textwidth}{lX}
+\begin{tabularx}{\linewidth}{@{}lX@{}}
 \toprule
-\textbf{Rol} &
-\textbf{Operaciones autorizadas en el diseño}\\
+\textbf{Rol} & \textbf{Operaciones autorizadas en el diseño} \\
 \midrule
-
-Estudiante &
-Registrar y consultar solicitudes, sesiones
-y participación propia. \\
-
-Docente &
-Gestionar solicitudes asignadas, programar sesiones
-y registrar resultados. \\
-
-Coordinador académico &
-Consultar el seguimiento dentro de su ámbito
-académico autorizado. \\
-
-Gestor de espacios &
-Administrar reservas y asignaciones de espacios
-de su jurisdicción. \\
-
-Administrador &
-Gestionar cuentas, permisos y configuración
-autorizada del sistema. \\
-
+Estudiante & Registrar y consultar solicitudes, sesiones y participación propia. \\
+Docente & Gestionar solicitudes asignadas, programar sesiones y registrar resultados. \\
+Coordinador académico & Consultar el seguimiento dentro de su ámbito autorizado. \\
+Gestor de espacios & Administrar reservas y asignaciones de espacios de su jurisdicción. \\
+Administrador & Gestionar cuentas, permisos y configuración autorizada. \\
 \bottomrule
 \end{tabularx}
 \end{table}
 
-En la prueba de concepto se implementó la restricción de la consulta de asignaturas al rol ESTUDIANTE.
+En la prueba de concepto se restringieron las operaciones habilitadas de Refuerzos al rol ESTUDIANTE.
 
-Las pruebas con tokens firmados específicamente para la verificación permitieron comprobar el rechazo de un token expirado mediante HTTP 401 y de un token válido con el rol DOCENTE mediante HTTP 403.
+MS01 comprueba adicionalmente la identidad local del estudiante y la propiedad de las solicitudes consultadas.
 
-La autorización de recursos particulares, como la pertenencia de una solicitud a un estudiante o su asignación a un docente, corresponde al microservicio propietario del dominio.
+Las pruebas iniciales del Gateway permitieron verificar el rechazo de un token expirado mediante HTTP 401 y de un token válido con el rol DOCENTE mediante HTTP 403.
+
+La revisión individual de MS01 también comprobó el rechazo de una consulta perteneciente a otra cuenta.
+
+Las operaciones de los demás roles permanecen planificadas.
 
 \subsection{Protección de las comunicaciones internas}
 
 El despliegue de E2 utiliza redes Docker para separar la comunicación entre servicios del acceso a PostgreSQL.
 
-El Gateway constituye el único componente con un puerto publicado en la configuración integrada de Docker Compose. Los servicios de refuerzos y académico se comunican mediante sus nombres dentro de la red interna.
-
-El Gateway no pertenece a la red destinada al acceso a las bases de datos.
+El Gateway es el único componente con un puerto publicado en el anfitrión y no pertenece a la red de datos.
 
 El aislamiento de red reduce la exposición de los componentes, pero no garantiza por sí mismo la autenticidad de las comunicaciones internas.
 
-En la arquitectura definitiva, los servicios deberán comprobar la identidad y los permisos asociados a las operaciones recibidas.
+Para las operaciones funcionales entre MS01 y MS05 se implementó un JWT interno firmado con una clave independiente de la utilizada para los usuarios.
 
-Se propone utilizar tokens verificables para la propagación de identidad y credenciales específicas para las comunicaciones entre servicios.
+\begin{table}[htbp]
+\centering
+\small
+\caption{Configuración del JWT interno}
+\begin{tabularx}{\linewidth}{@{}lX@{}}
+\toprule
+\textbf{Claim} & \textbf{Descripción} \\
+\midrule
+\texttt{iss} & sgra-e2-interno. \\
+\texttt{sub} & MS01, servicio consumidor. \\
+\texttt{aud} & MS05, servicio destinatario. \\
+\texttt{iat} & Instante de emisión. \\
+\texttt{exp} & Expiración del token. \\
+\bottomrule
+\end{tabularx}
+\end{table}
 
-También se contempla TLS para proteger la confidencialidad de las comunicaciones en entornos de despliegue.
+Los tokens internos emitidos por MS01 tienen una vigencia de 30 segundos.
 
-La configuración local de E2 utiliza HTTP y no implementa todavía autenticación mutua ni validación independiente de JWT en cada microservicio.
+MS05 verifica la firma, el emisor, las condiciones temporales, la presencia de expiración, el sujeto autorizado y la audiencia correspondiente antes de permitir las consultas internas.
+
+La ruta histórica de demostración de E1 se conserva dentro de la red interna. La autenticación entre servicios se aplica al nuevo recorrido funcional.
+
+El entorno local utiliza HTTP. La incorporación de TLS, autenticación mutua y gestión centralizada de identidades de servicio se mantiene como parte del diseño posterior.
 
 \subsection{Credenciales y secretos}
 
-Las contraseñas de los usuarios serán administradas por MS03 y protegidas mediante funciones de hash de contraseñas, sin conservar su valor original en la base de datos.
+Las contraseñas de los usuarios serán administradas por MS03 y protegidas mediante funciones de hash.
 
 En la autenticación provisional del Gateway se utiliza BCrypt para generar y comprobar el hash de la contraseña de demostración durante la ejecución.
 
-La clave de firma JWT se genera externamente y contiene al menos 256 bits.
+Las claves de firma JWT externa e interna se generan fuera del repositorio, con al menos 32 bytes codificados en Base64.
 
-Las credenciales y claves utilizadas en el despliegue local se suministran mediante variables de entorno.
+MS01 comprueba que ambas claves sean distintas.
 
 \begin{table}[htbp]
 \centering
 \small
 \caption{Gestión de valores sensibles en el SGRA}
-\begin{tabularx}{\textwidth}{XX}
+\begin{tabularx}{\linewidth}{@{}XX@{}}
 \toprule
-\textbf{Valor sensible} &
-\textbf{Mecanismo de protección}\\
+\textbf{Valor sensible} & \textbf{Mecanismo de protección} \\
 \midrule
-
-Contraseñas de usuarios &
-Hash de contraseñas bajo responsabilidad de MS03. \\
-
-Clave de firma JWT &
-Configuración externa al código y al repositorio. \\
-
-Credenciales PostgreSQL &
-Usuarios independientes y permisos restringidos
-por base de datos. \\
-
-Credenciales SMTP &
-Cifrado AES-256-GCM en MS04 y clave externa,
-según el diseño propuesto. \\
-
+Contraseña de demostración & Variable de entorno y comprobación mediante BCrypt. \\
+Clave JWT externa & Variable \texttt{SGRA\_JWT\_SECRET}. \\
+Clave JWT interna & Variable \texttt{SGRA\_INTERNO\_JWT\_SECRET}. \\
+Credenciales PostgreSQL & Usuarios independientes y permisos restringidos por base de datos. \\
+Credenciales SMTP & Cifrado AES-256-GCM y clave externa, según el diseño de MS04. \\
 \bottomrule
 \end{tabularx}
 \end{table}
 
-El archivo \texttt{.env.example} indica las variables necesarias para ejecutar el sistema. Las contraseñas y la clave JWT se configuran en el archivo \texttt{.env}, el cual no se sube al repositorio.
+El archivo \texttt{.env.example} identifica las variables necesarias para ejecutar el sistema.
 
-Para E2 se utilizó esta configuración en el entorno local de Docker Compose. La gestión y rotación de secretos en producción se contempla como una mejora posterior.
+Las credenciales reales y las claves se configuran en el archivo \texttt{.env}, excluido del repositorio.
+
+La gestión y rotación de secretos en producción se contempla como una mejora posterior.
+
+Las pruebas de autenticación y autorización se documentan en:
+
+\path{evidencias/E2/gateway/}
+
+\path{evidencias/E2/recorrido-ms01-ms05/}.

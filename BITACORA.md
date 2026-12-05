@@ -3019,6 +3019,10 @@ El daemon de Docker devolvió `permission denied`. Validé la configuración de 
 - Pruebas de integración mediante Docker Compose.
 - Documentación del procedimiento de ejecución, resultados
   de integración, persistencia y alcance funcional de E2.
+- Corrección de los apartados de Gateway y seguridad
+  conforme al recorrido funcional definitivo.
+- Actualización de los aportes individuales,
+  declaración de IA y registro de cambios.
 
 ### Resultados obtenidos
 
@@ -3049,8 +3053,8 @@ fuera del recorrido comprobado.
 - ADR-004.
 - Capturas 20 a 31 de evidencias/E2/gateway/.
 - Documentación de la prueba de concepto en LaTeX.
-- Issues #75, #78, #104 y #79.
+- Issues #75, #78, #79, #80, #85, #104, #118 y #121.
 
 ### Tiempo dedicado
 
-3 horas.
+5 horas.

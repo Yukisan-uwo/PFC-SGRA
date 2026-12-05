@@ -15,8 +15,47 @@ y denegado. &
 No aplica \\
 
 El manejo de errores estaba limitado a la
-comunicación entre los dos servicios. &
+comunicación entre dos servicios. &
 Pruebas de fallos durante E2. &
 Se incorporaron límites de solicitudes y respuestas
 HTTP 429, 502, 503 y 504 en el Gateway. &
 ADR-002 \\
+
+La comunicación de E1 era exclusivamente síncrona. &
+Evaluación multicriterio de los mecanismos
+de comunicación. &
+Se formalizó la estrategia REST y RabbitMQ
+con Transactional Outbox. &
+ADR-004 \\
+
+El Gateway únicamente exponía la consulta
+de demostración. &
+Integración del recorrido funcional de MS01 y MS05. &
+Se habilitaron cuatro operaciones adicionales
+de solicitudes con autenticación y autorización. &
+ADR-003; ADR-004 \\
+
+El límite de solicitudes solo cubría
+la consulta de demostración. &
+Ampliación del recorrido funcional. &
+Se extendió el límite compartido de 60 solicitudes
+por minuto a las operaciones habilitadas.
+Se comprobaron 60 respuestas HTTP 200
+y cinco HTTP 429. &
+No aplica \\
+
+Las operaciones funcionales figuraban como
+planificadas en OpenAPI. &
+Resultados del recorrido ejecutado mediante
+Docker Compose. &
+Se actualizaron cuatro operaciones externas
+y tres internas, delimitando el alcance de la PoC. &
+ADR-003 \\
+
+La documentación describía el estado inicial
+de seguridad y enrutamiento. &
+Revisión interna de coherencia del 5 de diciembre. &
+Se actualizaron los apartados de Gateway,
+seguridad, implementación y README conforme
+al funcionamiento comprobado. &
+ADR-004; ADR-005 \\
