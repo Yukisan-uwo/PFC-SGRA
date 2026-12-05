@@ -2305,6 +2305,7 @@ Queda pendiente incorporar las operaciones del recorrido funcional definitivo.
 ### Tiempo dedicado
 
 10 minutos.
+
 ## 4 de diciembre de 2026 — Mecanismos de comunicación entre microservicios (issue #51)
 
 **Integrante participante:** Bryan Lombeida.
@@ -2442,3 +2443,35 @@ Actualización de los trabajos relacionados y los fundamentos
 teóricos, integración del sustento bibliográfico de las
 decisiones arquitectónicas y publicación del informe
 consolidado en el repositorio.
+
+## 5 de diciembre de 2026 — Validación y actualización de requisitos (issue #96)
+
+**Integrante participante:** ZAMBRANO PARRAGA LUIS MARIO.
+
+### Actividades realizadas
+
+- Revisión de las dos entrevistas docentes.
+- Comparación con las 14 respuestas estudiantiles.
+- Evaluación de las 11 propuestas de modificación.
+- Coordinación con el equipo sobre los cambios.
+- Actualización de los requisitos y criterios de aceptación.
+- Revisión de los requisitos no funcionales.
+
+### Resultados obtenidos
+
+- Cinco propuestas aceptadas con ajustes.
+- Tres propuestas diferidas.
+- Dos propuestas pendientes de información.
+- Una propuesta que conserva el alcance actual.
+- Se mantienen los 15 RF y los seis RNF.
+
+### Evidencias
+
+- **Commit:** [8788551](https://github.com/Yukisan-uwo/PFC-SGRA/commit/87885511e34c1610471b55eceebb26c1940d9c1f).
+- **Issue:** #96.
+- **Documentación:** [Requisitos](docs/secciones/06-requisitos.tex).
+- **Validación:** [Matriz de requisitos](docs/secciones/e2/validacion-requisitos.tex).
+
+### Tiempo dedicado
+
+2 horas.
