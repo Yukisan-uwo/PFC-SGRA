@@ -3739,3 +3739,118 @@ Se actualizaron los apartados correspondientes sin ampliar el alcance funcional 
 ### Tiempo dedicado
 
 20 minutos.
+
+## 5 de diciembre de 2026 — Revisión documental, aportes individuales y declaración de IA
+
+**Integrante:** Belinda Betzabeth Toaquiza Zambrano.
+
+**Rol:** Responsable de documentación.
+
+### Actividades realizadas
+
+- Revisión general de la coherencia del repositorio
+  respecto de la rúbrica y los criterios de aceptación
+  de los issues de E2.
+- Identificación y distribución de observaciones
+  documentales y técnicas según las responsabilidades
+  de cada integrante.
+- Actualización del resumen ejecutivo conforme a la
+  arquitectura vigente y al alcance de la prueba
+  de concepto.
+- Incorporación del registro individual de cambios
+  respecto de E1.
+- Consolidación de los aportes individuales de E2.
+- Identificación de commits significativos e issues
+  asociados a las actividades realizadas.
+- Elaboración de la declaración individual del uso
+  de herramientas de inteligencia artificial.
+- Integración de los apartados actualizados en el
+  informe acumulativo.
+
+### Problemas identificados
+
+El resumen ejecutivo todavía describía principalmente
+la arquitectura y los resultados correspondientes
+a E1.
+
+El registro individual de cambios, los aportes de E2
+y la declaración de uso de IA permanecían pendientes
+de completar.
+
+También se identificaron inconsistencias documentales
+y evidencias pendientes correspondientes a otros
+responsables del proyecto.
+
+### Descripción de solución y recuperación
+
+Se actualizó el resumen ejecutivo para representar
+la arquitectura de cinco microservicios, el contrato
+OpenAPI consolidado y el alcance funcional comprobado
+de la prueba de concepto.
+
+Se incorporaron las modificaciones relevantes
+respecto de E1, indicando su origen, justificación
+y relación con las decisiones arquitectónicas.
+
+Para los aportes individuales se consultó el historial
+de GitHub y se seleccionaron commits representativos
+de las actividades de planificación, levantamiento,
+bibliografía, contratos OpenAPI, trazabilidad e
+integración documental.
+
+Se documentaron las herramientas de IA utilizadas,
+diferenciando la búsqueda bibliográfica, la revisión,
+la generación de contenido, la modificación directa
+de archivos y las comprobaciones asistidas.
+
+### Resultados obtenidos
+
+- Resumen ejecutivo actualizado.
+- Nueve registros individuales de cambios respecto de E1.
+- Diecisiete commits representativos vinculados
+  con los aportes individuales.
+- Veintidós issues asignados de E2, de los cuales
+  dieciséis se encontraban cerrados al momento
+  de la consulta.
+- Actividad registrada durante cuatro días distintos:
+  2, 3, 4 y 5 de diciembre de 2026.
+- Contribución individual del #80 incorporada.
+- Declaración individual del #85 incorporada.
+- Observaciones de coherencia identificadas para
+  su atención mediante los issues #119 y #121.
+
+### Herramientas de apoyo
+
+Se utilizó ChatGPT (GPT-6.2) para identificar inconsistencias,
+organizar las observaciones y asistir en la redacción formalizada
+de los apartados documentales.
+
+### Evidencias
+
+- `docs/secciones/02-resumen.tex`
+- `docs/secciones/e2/cambios-belinda.tex`
+- `docs/secciones/e2/aportes-belinda.tex`
+- `docs/secciones/e2/ia-belinda.tex`
+- `docs/main.pdf`
+
+**Commits:**
+
+- [`970434b`](https://github.com/Yukisan-uwo/PFC-SGRA/commit/970434b1fc0cb9498bae1da778b843eca587014c):
+  Actualización del resumen ejecutivo y registro
+  de cambios respecto de E1.
+- [`fd89518`](https://github.com/Yukisan-uwo/PFC-SGRA/commit/fd89518a3b9e6a380391c03a6d90d3c8d6fc5d94):
+  Registro de aportes individuales y declaración
+  de uso de IA de Belinda en E2.
+
+### Estado de las actividades
+
+- #80: contribución individual completada.
+- #85: declaración individual completada.
+- #113: en proceso de verificación final.
+- #119: en proceso de integración final.
+- #121: observaciones identificadas y distribuidas
+  según las responsabilidades del equipo.
+
+### Tiempo dedicado
+
+30 min.
