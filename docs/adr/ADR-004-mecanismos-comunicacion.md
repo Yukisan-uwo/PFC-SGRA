@@ -39,21 +39,14 @@ Estos resultados corresponden a una evaluación cualitativa y no a mediciones ex
 
 El equipo acuerda adoptar una estrategia híbrida:
 
-- REST sobre HTTP con JSON para operaciones que
-  requieren respuesta inmediata.
-- RabbitMQ mediante AMQP 0-9-1 para comandos y
-  eventos que admiten procesamiento diferido.
-- Transactional Outbox para conservar los cambios
-  de negocio y los mensajes pendientes dentro de
-  una misma transacción local.
-- Consumidores idempotentes para evitar efectos
-  duplicados durante la recuperación de mensajes.
+- REST sobre HTTP con JSON para operaciones que requieren respuesta inmediata.
+- RabbitMQ mediante AMQP 0-9-1 para comandos y eventos que admiten procesamiento diferido.
+- Transactional Outbox para conservar los cambios de negocio y los mensajes pendientes dentro de una misma transacción local.
+- Consumidores idempotentes para evitar efectos duplicados durante la recuperación de mensajes.
 
-REST conserva la compatibilidad con Spring Boot,
-OpenAPI y los servicios desarrollados durante E1.
+REST conserva la compatibilidad con Spring Boot, OpenAPI y los servicios desarrollados durante E1.
 
-RabbitMQ permite separar el procesamiento de reservas
-y notificaciones de las solicitudes inmediatas.
+RabbitMQ permite separar el procesamiento de reservas y notificaciones de las solicitudes inmediatas.
 
 ## 4. Distribución de responsabilidades
 
@@ -65,8 +58,7 @@ y notificaciones de las solicitudes inmediatas.
 | MS04 — Notificaciones | REST y consumidor de eventos |
 | MS05 — Integración Académica | REST |
 
-Las operaciones síncronas utilizan contratos explícitos,
-autenticación, autorización y tiempos de espera limitados.
+Las operaciones síncronas utilizan contratos explícitos, autenticación, autorización y tiempos de espera limitados.
 
 Las operaciones asíncronas contemplan colas durables, confirmaciones de publicación, reconocimiento de entregas, reintentos controlados y colas de mensajes fallidos.
 
@@ -86,8 +78,7 @@ La comunicación se diseña para admitir entregas repetidas, sin garantizar proc
 
 - Separación de operaciones inmediatas y diferidas.
 - Reutilización de los contratos REST existentes.
-- Menor acoplamiento temporal entre productores
-  y consumidores de eventos.
+- Menor acoplamiento temporal entre productores y consumidores de eventos.
 - Recuperación de publicaciones pendientes.
 - Trazabilidad mediante identificadores de correlación.
 
@@ -97,23 +88,54 @@ La comunicación se diseña para admitir entregas repetidas, sin garantizar proc
 - Consistencia eventual en determinados procesos.
 - Necesidad de controlar mensajes duplicados.
 - Dependencia de la disponibilidad del broker.
-- Una sola instancia de RabbitMQ no garantiza
-  alta disponibilidad.
+- Una sola instancia de RabbitMQ no garantiza alta disponibilidad.
 
 ## 7. Alcance implementado en E2
 
-La prueba de concepto implementa la comunicación REST entre Refuerzos e Integración Académica, utilizando persistencia independiente y autenticación mediante JWT.
+La prueba de concepto implementa la comunicación REST entre Refuerzos e Integración Académica, utilizando persistencia independiente en PostgreSQL y autenticación mediante JWT.
+
+El acceso externo se realiza mediante el API Gateway, mientras que las consultas internas del recorrido funcional utilizan un JWT independiente.
 
 El registro de solicitudes incorpora la persistencia transaccional del evento SolicitudRegistrada en el Outbox.
 
-La publicación efectiva mediante RabbitMQ y el procesamiento de eventos por los consumidores todavía no han sido verificados.
+El entorno Docker Compose integra cinco contenedores:
 
-La integración definitiva mediante API Gateway y Docker Compose deberá comprobarse antes de cerrar la prueba de concepto.
+- API Gateway.
+- Servicio de Refuerzos.
+- Servicio de Integración Académica.
+- PostgreSQL 17.
+- RabbitMQ 4.4.1.
 
-## 8. Artefactos relacionados
+Se comprobó el funcionamiento del broker mediante sus verificaciones de salud y la conservación de su configuración persistente.
+
+## 8. Verificación de la decisión
+
+El recorrido funcional fue comprobado mediante las pruebas de desarrollo y la verificación independiente realizada por el responsable de calidad.
+
+| Comprobación | Resultado |
+|---|---|
+| Despliegue mediante Docker Compose | Cinco contenedores saludables |
+| Comunicación REST autenticada | HTTP 200 |
+| Consulta sin autenticación | HTTP 401 |
+| Registro de solicitud | HTTP 201 |
+| Consulta individual y listado | HTTP 200 |
+| Indisponibilidad del servicio académico | HTTP 503 |
+| Recuperación de la comunicación | HTTP 200 |
+| Persistencia del evento Outbox | Comprobada |
+| Conservación de datos tras reinicio | Comprobada |
+| Reproducción desde un clon limpio | Satisfactoria |
+
+Estos resultados acreditan la integración del recorrido funcional definido para E2.
+
+La publicación efectiva de eventos mediante RabbitMQ, los consumidores idempotentes y la recuperación distribuida de mensajes permanecen planificados para las siguientes etapas.
+
+## 9. Artefactos relacionados
 
 - [ADR-003](ADR-003-descomposicion-microservicios.md).
 - [ADR-005](ADR-005-contenerizacion.md).
 - [Mecanismos de comunicación](../secciones/09-comunicacion.tex).
 - [Contrato OpenAPI](../../api/openapi.yaml).
 - [Evidencias del recorrido MS01-MS05](../../evidencias/E2/recorrido-ms01-ms05/).
+- [Evidencias del Gateway](../../evidencias/E2/gateway/).
+- [Verificación independiente](../../evidencias/E2/ejecucion/).
+- [Issue #109](https://github.com/Yukisan-uwo/PFC-SGRA/issues/109).

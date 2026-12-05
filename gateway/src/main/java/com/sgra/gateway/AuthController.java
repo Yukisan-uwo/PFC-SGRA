@@ -8,6 +8,7 @@ import java.util.Map;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
+import org.springframework.http.converter.HttpMessageNotReadableException;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.security.oauth2.jose.jws.MacAlgorithm;
 import org.springframework.security.oauth2.jwt.*;
@@ -35,9 +36,16 @@ public class AuthController {
     public ResponseEntity<?> iniciarSesion(
             @RequestBody Credenciales credenciales) {
 
+        if (credenciales == null
+                || credenciales.usuario() == null
+                || credenciales.contrasena() == null) {
+
+            return solicitudInvalida(
+                    "Los campos usuario y contrasena son obligatorios");
+        }
+
         boolean passwordValida =
-                credenciales.contrasena() != null
-                && passwordEncoder.matches(
+                passwordEncoder.matches(
                     credenciales.contrasena(), passwordHash);
 
         if (!"estudiante.demo".equals(credenciales.usuario())
@@ -76,6 +84,26 @@ public class AuthController {
                     "accessToken", token,
                     "tokenType", "Bearer",
                     "expiresIn", 900));
+    }
+
+    @ExceptionHandler(HttpMessageNotReadableException.class)
+    public ResponseEntity<?> manejarJsonInvalido(
+            HttpMessageNotReadableException exception) {
+
+        return solicitudInvalida(
+                "El cuerpo de la solicitud esta ausente o contiene JSON invalido");
+    }
+
+    private ResponseEntity<?> solicitudInvalida(String detalle) {
+
+        return ResponseEntity.badRequest()
+                .contentType(MediaType.APPLICATION_PROBLEM_JSON)
+                .body(Map.of(
+                    "type", "about:blank",
+                    "title", "Bad Request",
+                    "status", 400,
+                    "detail", detalle,
+                    "codigo", "SOLICITUD_INVALIDA"));
     }
 
     public record Credenciales(

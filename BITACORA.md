@@ -3648,3 +3648,46 @@ inconsistencias.
 ### Tiempo dedicado
 
 1 hora.
+
+## 5 de diciembre de 2026 — Correcciones finales de desarrollo (issues #75, #104 y #121)
+
+**Integrante participante:** Khriz Coronel.
+
+### Actividades realizadas
+
+- Actualicé el ADR-004 conforme al alcance implementado y las pruebas independientes.
+- Identifiqué y corregí el tratamiento de solicitudes de autenticación inválidas.
+- Diferencié las respuestas HTTP 400 y 401 en el controlador de autenticación.
+- Reconstruí la imagen del Gateway y repetí las pruebas negativas.
+- Comprobé el inicio de sesión válido y el acceso a las operaciones protegidas.
+- Actualicé los códigos de error y regeneré el contrato OpenAPI.
+- Actualicé la documentación de seguridad y el registro de cambios.
+
+### Resultados obtenidos
+
+- Cuatro escenarios de entrada inválida respondieron HTTP 400.
+- Las credenciales incorrectas conservaron HTTP 401.
+- Inicio de sesión válido: HTTP 200.
+- Consulta autenticada: HTTP 200.
+- Consulta sin token: HTTP 401.
+- Validación satisfactoria de los tres contratos OpenAPI.
+
+### Problemas identificados y resueltos
+
+- Variable de RabbitMQ ausente en la configuración local.
+- Desactualización de las credenciales persistidas del broker.
+- Tratamiento incorrecto de entradas inválidas durante el inicio de sesión.
+- Activación del límite de intentos de autenticación durante las pruebas.
+- Respuesta HTTP 504 transitoria, seguida de una consulta satisfactoria HTTP 200.
+
+### Evidencias
+
+- `evidencias/E2/gateway/`, capturas 32 a 35.
+- `gateway/src/main/java/com/sgra/gateway/AuthController.java`.
+- `api/components/responses.yaml`.
+- `api/paths/identidad.yaml`.
+- `docs/adr/ADR-004-mecanismos-comunicacion.md`.
+
+### Tiempo dedicado
+
+1 hora.

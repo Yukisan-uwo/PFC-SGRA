@@ -59,3 +59,29 @@ Se actualizaron los apartados de Gateway,
 seguridad, implementación y README conforme
 al funcionamiento comprobado. &
 ADR-004; ADR-005 \\
+
+El inicio de sesión devolvía HTTP 401 ante
+entradas incompletas o JSON inválido. &
+Pruebas negativas realizadas durante la
+revisión interna del 5 de diciembre de 2026. &
+Se corrigió el controlador para diferenciar
+HTTP 400 de HTTP 401 y se comprobó que la
+autenticación válida continuara funcionando. &
+No aplica \\
+
+Los ejemplos de errores de OpenAPI no coincidían
+completamente con las respuestas del Gateway. &
+Contraste entre el contrato y las respuestas
+HTTP obtenidas durante las pruebas. &
+Se actualizaron los códigos de error y se
+validaron los tres contratos OpenAPI. &
+No aplica \\
+
+El ADR-004 mantenía pendiente la integración
+mediante Gateway y Docker Compose. &
+Resultados de la verificación independiente
+desde un clon limpio, issue \#109. &
+Se actualizó el alcance implementado y se
+diferenciaron las capacidades comprobadas
+de las funcionalidades asíncronas planificadas. &
+ADR-004 \\

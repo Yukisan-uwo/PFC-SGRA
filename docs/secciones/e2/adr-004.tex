@@ -1,9 +1,9 @@
 % Responsable: Khriz
-% Issue: R12.2
+% Issue: R12.2 - #75
 
 El ADR-004 establece una estrategia de comunicación híbrida para los microservicios del SGRA. Su estado es \textbf{Aceptado}, conforme al acuerdo del equipo del 5 de diciembre de 2026.
 
-Para las operaciones síncronas se selecciona REST sobre HTTP con JSON, mientras que para las operaciones asíncronas se propone RabbitMQ mediante AMQP 0-9-1.
+Para las operaciones síncronas se selecciona REST sobre HTTP con JSON, mientras que para las operaciones asíncronas se establece RabbitMQ mediante AMQP 0-9-1.
 
 La selección considera las evaluaciones multicriterio presentadas en la Sección~\ref{sec:e2-mecanismos-comunicacion}.
 
@@ -11,9 +11,13 @@ Se contempla el patrón \emph{Transactional Outbox} para conservar los cambios d
 
 Asimismo, se plantean consumidores idempotentes, confirmaciones de entrega y mecanismos de recuperación ante fallos~\cite{rabbitmq-reliability,rabbitmq-confirms}.
 
-La prueba de concepto de E2 incorpora comunicación REST entre Refuerzos e Integración Académica, persistencia independiente y el registro transaccional del evento de creación de solicitudes.
+La prueba de concepto de E2 incorpora comunicación REST entre Refuerzos e Integración Académica, autenticación externa e interna mediante JWT, persistencia independiente y el registro transaccional del evento de creación de solicitudes.
 
-La publicación mediante RabbitMQ y el procesamiento de mensajes por los consumidores todavía no han sido verificados.
+La integración mediante el API Gateway y Docker Compose fue comprobada durante las pruebas de desarrollo y la verificación independiente desde un clon limpio.
+
+Los cinco contenedores alcanzaron el estado saludable. Se verificaron la comunicación autenticada, la persistencia de solicitudes y la conservación del evento Outbox después del reinicio.
+
+RabbitMQ se encuentra operativo como infraestructura de mensajería. La publicación efectiva de eventos, su procesamiento por los consumidores y la recuperación distribuida de mensajes permanecen planificados.
 
 La especificación de mensajes se desarrolla en la Sección~\ref{sec:e2-comunicacion-asincrona}.
 

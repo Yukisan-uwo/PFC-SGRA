@@ -61,7 +61,17 @@ paths:
                 tokenType: Bearer
                 expiresIn: 900
         '400':
-          description: Cuerpo de solicitud ausente o JSON ilegible.
+          description: Cuerpo ausente, JSON inválido o campos obligatorios ausentes.
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/ProblemaHttp'
+              example:
+                type: about:blank
+                title: Bad Request
+                status: 400
+                detail: Los campos usuario y contrasena son obligatorios
+                codigo: SOLICITUD_INVALIDA
         '401':
           description: Credenciales incorrectas.
           content:
@@ -5428,7 +5438,7 @@ components:
             title: Unauthorized
             status: 401
             detail: Se requiere autenticación válida.
-            codigo: AUTENTICACION_REQUERIDA
+            codigo: NO_AUTENTICADO
     AccesoDenegado:
       description: Permisos insuficientes para realizar la operación.
       content:
@@ -5567,7 +5577,7 @@ components:
             title: Gateway Timeout
             status: 504
             detail: No se obtuvo respuesta dentro del tiempo permitido.
-            codigo: TIEMPO_ESPERA_AGOTADO
+            codigo: TIMEOUT_GATEWAY
     DescargaReporte:
       description: Reporte generado con los filtros autorizados.
       headers:

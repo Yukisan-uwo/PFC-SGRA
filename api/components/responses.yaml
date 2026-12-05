@@ -30,7 +30,7 @@ NoAutenticado:
         title: Unauthorized
         status: 401
         detail: Se requiere autenticación válida.
-        codigo: AUTENTICACION_REQUERIDA
+        codigo: NO_AUTENTICADO
 
 AccesoDenegado:
   description: Permisos insuficientes para realizar la operación.
@@ -180,7 +180,7 @@ TiempoEsperaAgotado:
         title: Gateway Timeout
         status: 504
         detail: No se obtuvo respuesta dentro del tiempo permitido.
-        codigo: TIEMPO_ESPERA_AGOTADO
+        codigo: TIMEOUT_GATEWAY
 
 # ============================================================
 # Respuestas binarias

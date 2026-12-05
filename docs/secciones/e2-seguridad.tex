@@ -145,3 +145,41 @@ Las pruebas de autenticación y autorización se documentan en:
 \path{evidencias/E2/gateway/}
 
 \path{evidencias/E2/recorrido-ms01-ms05/}.
+
+\subsection{Validación de entradas y pruebas de regresión}
+
+Durante la revisión del 5 de diciembre de 2026 se identificó que el Gateway devolvía HTTP 401 ante solicitudes de autenticación incompletas o con un cuerpo JSON inválido.
+
+Se corrigió el controlador de autenticación para diferenciar los errores de entrada de las credenciales incorrectas, conservando las políticas de seguridad existentes.
+
+\begin{table}[htbp]
+\centering
+\small
+\caption{Validación de solicitudes de autenticación}
+\begin{tabularx}{\linewidth}{Xccc}
+\toprule
+\textbf{Escenario} &
+\textbf{Antes} &
+\textbf{Después} &
+\textbf{Esperado} \\
+\midrule
+Objeto JSON vacío & 401 & 400 & 400 \\
+Usuario ausente & 401 & 400 & 400 \\
+Contraseña ausente & 401 & 400 & 400 \\
+JSON inválido & 401 & 400 & 400 \\
+Credenciales incorrectas & 401 & 401 & 401 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Las entradas inválidas devuelven el código \texttt{SOLICITUD\_INVALIDA}, mientras que las credenciales incorrectas conservan \texttt{CREDENCIALES\_INVALIDAS}.
+
+Las pruebas posteriores permitieron comprobar el inicio de sesión mediante HTTP 200, la vigencia del JWT de 900 segundos y el rechazo de consultas sin autenticación mediante HTTP 401.
+
+Durante la primera consulta autenticada se obtuvo HTTP 504. Al repetir la consulta se recuperó la comunicación y se obtuvo HTTP 200. No se determinó la causa exacta del fallo transitorio.
+
+Se actualizaron los ejemplos de errores de OpenAPI para reflejar los códigos reales \texttt{NO\_AUTENTICADO} y \texttt{TIMEOUT\_GATEWAY}.
+
+Los contratos modular, consolidado e interno superaron la validación estructural mediante Redocly CLI 2.87.0.
+
+Las evidencias se encuentran en \path{evidencias/E2/gateway/}, capturas 32 a 35.

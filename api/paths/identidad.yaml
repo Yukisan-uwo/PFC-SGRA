@@ -46,7 +46,17 @@
               expiresIn: 900
 
       '400':
-        description: Cuerpo de solicitud ausente o JSON ilegible.
+        description: Cuerpo ausente, JSON inválido o campos obligatorios ausentes.
+        content:
+          application/problem+json:
+            schema:
+              $ref: '../components/schemas.yaml#/ProblemaHttp'
+            example:
+              type: about:blank
+              title: Bad Request
+              status: 400
+              detail: Los campos usuario y contrasena son obligatorios
+              codigo: SOLICITUD_INVALIDA
 
       '401':
         description: Credenciales incorrectas.
