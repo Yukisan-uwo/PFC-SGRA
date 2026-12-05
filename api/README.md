@@ -1,12 +1,21 @@
-# Contrato REST SGRA — R05.1
+# Contrato REST del SGRA
 
-Estado: propuesta inicial de documentación, pendiente de acuerdo del equipo y validación local. Referencia: [#47](https://github.com/Yukisan-uwo/PFC-SGRA/issues/47) y [ADR-003](../docs/adr/ADR-003-descomposicion-microservicios.md).
+Especificación modular OpenAPI 3.0.3 del contrato REST
+del SGRA, versión 1.0.0.
+
+Referencias: [#47](https://github.com/Yukisan-uwo/PFC-SGRA/issues/47),
+[#48](https://github.com/Yukisan-uwo/PFC-SGRA/issues/48)
+y [ADR-003](../docs/adr/ADR-003-descomposicion-microservicios.md).
+
+El contrato distingue las operaciones implementadas en la
+prueba de concepto de aquellas correspondientes al diseño
+de la arquitectura distribuida.
 
 ## Organización
 
 - `openapi-root.yaml`: fuente modular; registra cada ruta y componente mediante `$ref`.
 - `paths/`: un mapa de Path Items por dominio. Los mapas inicialmente vacíos no representan endpoints.
-- `components/`: modelos compartidos. Los modelos de negocio se completan en #48.
+- `components/`: modelos compartidos.
 - `internal/`: contratos REST no expuestos al Gateway.
 - `openapi.yaml`: resultado consolidado autónomo, no editar manualmente.
 
@@ -99,3 +108,79 @@ Estos resultados corresponden exclusivamente a R05.1
 concordancia con la implementación corresponden
 a R05.6 (#106).
 
+
+## Componentes reutilizables — R05.2 (#48)
+
+Los componentes representan los modelos de intercambio
+del API y no las estructuras internas de persistencia.
+
+| Archivo | Componentes |
+| --- | ---: |
+| `components/schemas.yaml` | 124 |
+| `components/parameters.yaml` | 35 |
+| `components/responses.yaml` | 18 |
+| `components/examples.yaml` | 9 |
+| `components/security-schemes.yaml` | 1 |
+| **Total** | **187** |
+
+### Distribución por dominio
+
+- MS01: solicitudes, programación, participación,
+  asistencia, cierre, recursos, historial y seguimiento.
+- MS02: espacios, reservas, asignaciones y jurisdicciones.
+- MS03: cuentas, roles, permisos, autenticación, auditoría,
+  respaldos e identidad visual.
+- MS04: registros de notificaciones, intentos de envío
+  y configuración SMTP.
+- MS05: referencias académicas adaptadas, matrículas,
+  asignaciones docentes, horarios y ocupación institucional.
+
+### Decisiones de representación
+
+- Identificadores locales: enteros positivos de 64 bits.
+- Identificadores académicos: representación adaptada
+  mediante MS05, independiente del contrato externo del SGA.
+- Estados independientes para refuerzos, reservas,
+  participación, respuestas, asistencia y notificaciones.
+- Versiones de programación para asociar reservas y
+  respuestas individuales al horario correspondiente.
+- Paginación reutilizable mediante composición `allOf`.
+- Separación de modelos de entrada y salida.
+- Transferencia de archivos mediante multipart y
+  respuestas binarias para descargas.
+- Credenciales de entrada mediante propiedades `writeOnly`.
+- Errores planificados conforme a RFC 9457, preservando
+  las particularidades de la prueba de concepto.
+- Ejemplos construidos exclusivamente con datos sintéticos.
+
+Las restricciones que dependen del estado vigente,
+la identidad autenticada, la disponibilidad, las relaciones
+entre recursos y el contenido efectivo de los archivos
+deben verificarse en los servicios propietarios.
+
+Los modelos institucionales de MS05 están sujetos a
+la cobertura del contrato del SGA. Su definición no
+acredita la disponibilidad efectiva de dichos datos.
+
+### Validación de R05.2
+
+Fecha: 5 de diciembre de 2026.
+
+Herramienta: Redocly CLI 2.87.0.
+
+```bash
+npx @redocly/cli@2.87.0 lint --extends spec api/openapi-root.yaml
+npx @redocly/cli@2.87.0 bundle api/openapi-root.yaml --output api/openapi.yaml
+npx @redocly/cli@2.87.0 lint --extends spec api/openapi.yaml
+```
+
+Resultado: contrato consolidado válido, con una
+comprobación final de 75 ms.
+
+La comprobación adicional de nombres superiores no
+detectó componentes duplicados en los cinco archivos.
+
+La validación estructural no acredita la implementación
+de los modelos ni su concordancia definitiva con las
+operaciones de negocio. Estas comprobaciones continúan
+en R05.5 (#105) y R05.6 (#106).

@@ -30,6 +30,378 @@ components:
   schemas:
     ProblemaHttp:
       $ref: ./components/schemas.yaml#/ProblemaHttp
+
+    
+    IdentificadorAcademico:
+      $ref: ./components/schemas.yaml#/IdentificadorAcademico
+
+    PeriodoAcademico:
+      $ref: ./components/schemas.yaml#/PeriodoAcademico
+
+    AsignaturaAcademica:
+      $ref: ./components/schemas.yaml#/AsignaturaAcademica
+
+    PersonaAcademica:
+      $ref: ./components/schemas.yaml#/PersonaAcademica
+
+    ContextoAsignatura:
+      $ref: ./components/schemas.yaml#/ContextoAsignatura
+
+    MatriculaAcademica:
+      $ref: ./components/schemas.yaml#/MatriculaAcademica
+
+    AsignacionDocente:
+      $ref: ./components/schemas.yaml#/AsignacionDocente
+
+    ContextoAcademicoEstudiante:
+      $ref: ./components/schemas.yaml#/ContextoAcademicoEstudiante
+
+    IntervaloAcademico:
+      $ref: ./components/schemas.yaml#/IntervaloAcademico
+
+    HorarioAcademico:
+      $ref: ./components/schemas.yaml#/HorarioAcademico
+
+    EspacioInstitucional:
+      $ref: ./components/schemas.yaml#/EspacioInstitucional
+
+    IntervaloOcupacionInstitucional:
+      $ref: ./components/schemas.yaml#/IntervaloOcupacionInstitucional
+
+    OcupacionInstitucional:
+      $ref: ./components/schemas.yaml#/OcupacionInstitucional
+
+    OrigenDatosAcademicos:
+      $ref: ./components/schemas.yaml#/OrigenDatosAcademicos
+
+    MetadatosConsultaAcademica:
+      $ref: ./components/schemas.yaml#/MetadatosConsultaAcademica
+
+    ConsultaContextoAcademico:
+      $ref: ./components/schemas.yaml#/ConsultaContextoAcademico
+
+
+    EstadoNotificacion:
+      $ref: ./components/schemas.yaml#/EstadoNotificacion
+
+    Notificacion:
+      $ref: ./components/schemas.yaml#/Notificacion
+
+    PaginaNotificaciones:
+      $ref: ./components/schemas.yaml#/PaginaNotificaciones
+
+    ResultadoIntentoEnvio:
+      $ref: ./components/schemas.yaml#/ResultadoIntentoEnvio
+
+    IntentoEnvioNotificacion:
+      $ref: ./components/schemas.yaml#/IntentoEnvioNotificacion
+
+    HistorialEnvioNotificacion:
+      $ref: ./components/schemas.yaml#/HistorialEnvioNotificacion
+
+    ConfigurarCorreoSalida:
+      $ref: ./components/schemas.yaml#/ConfigurarCorreoSalida
+
+    ConfiguracionCorreoSalida:
+      $ref: ./components/schemas.yaml#/ConfiguracionCorreoSalida
+
+    ResultadoPruebaCorreo:
+      $ref: ./components/schemas.yaml#/ResultadoPruebaCorreo
+
+    CredencialesInicioSesion:
+      $ref: ./components/schemas.yaml#/CredencialesInicioSesion
+
+    TokenAcceso:
+      $ref: ./components/schemas.yaml#/TokenAcceso
+
+    RenovarToken:
+      $ref: ./components/schemas.yaml#/RenovarToken
+
+    TokensSesion:
+      $ref: ./components/schemas.yaml#/TokensSesion
+
+    CodigoRol:
+      $ref: ./components/schemas.yaml#/CodigoRol
+
+    Permiso:
+      $ref: ./components/schemas.yaml#/Permiso
+
+    Rol:
+      $ref: ./components/schemas.yaml#/Rol
+
+    CrearCuenta:
+      $ref: ./components/schemas.yaml#/CrearCuenta
+
+    ActualizarCuenta:
+      $ref: ./components/schemas.yaml#/ActualizarCuenta
+
+    Cuenta:
+      $ref: ./components/schemas.yaml#/Cuenta
+
+    PaginaCuentas:
+      $ref: ./components/schemas.yaml#/PaginaCuentas
+
+    CambiarEstadoCuenta:
+      $ref: ./components/schemas.yaml#/CambiarEstadoCuenta
+
+    ActualizarRolesCuenta:
+      $ref: ./components/schemas.yaml#/ActualizarRolesCuenta
+
+    ActualizarPermisosRol:
+      $ref: ./components/schemas.yaml#/ActualizarPermisosRol
+
+    PaginaRoles:
+      $ref: ./components/schemas.yaml#/PaginaRoles
+
+    PaginaPermisos:
+      $ref: ./components/schemas.yaml#/PaginaPermisos
+
+    CodigoMicroservicio:
+      $ref: ./components/schemas.yaml#/CodigoMicroservicio
+
+    ResultadoAccionAuditada:
+      $ref: ./components/schemas.yaml#/ResultadoAccionAuditada
+
+    RegistroAuditoria:
+      $ref: ./components/schemas.yaml#/RegistroAuditoria
+
+    PaginaAuditoria:
+      $ref: ./components/schemas.yaml#/PaginaAuditoria
+
+    ResumenAuditoria:
+      $ref: ./components/schemas.yaml#/ResumenAuditoria
+
+    EstadoOperacionAdministrativa:
+      $ref: ./components/schemas.yaml#/EstadoOperacionAdministrativa
+
+    OrigenRespaldo:
+      $ref: ./components/schemas.yaml#/OrigenRespaldo
+
+    FrecuenciaRespaldo:
+      $ref: ./components/schemas.yaml#/FrecuenciaRespaldo
+
+    SolicitarRespaldo:
+      $ref: ./components/schemas.yaml#/SolicitarRespaldo
+
+    Respaldo:
+      $ref: ./components/schemas.yaml#/Respaldo
+
+    PaginaRespaldos:
+      $ref: ./components/schemas.yaml#/PaginaRespaldos
+
+    ConfigurarProgramacionRespaldo:
+      $ref: ./components/schemas.yaml#/ConfigurarProgramacionRespaldo
+
+    ProgramacionRespaldo:
+      $ref: ./components/schemas.yaml#/ProgramacionRespaldo
+
+    SolicitarRestauracion:
+      $ref: ./components/schemas.yaml#/SolicitarRestauracion
+
+    Restauracion:
+      $ref: ./components/schemas.yaml#/Restauracion
+
+    PaginaRestauraciones:
+      $ref: ./components/schemas.yaml#/PaginaRestauraciones
+
+    CargarLogoInstitucional:
+      $ref: ./components/schemas.yaml#/CargarLogoInstitucional
+
+    LogoInstitucional:
+      $ref: ./components/schemas.yaml#/LogoInstitucional
+
+    ConfiguracionIdentidadVisual:
+      $ref: ./components/schemas.yaml#/ConfiguracionIdentidadVisual
+
+    EstadoReserva:
+      $ref: ./components/schemas.yaml#/EstadoReserva
+
+    EspacioFisico:
+      $ref: ./components/schemas.yaml#/EspacioFisico
+
+    EspacioDisponible:
+      $ref: ./components/schemas.yaml#/EspacioDisponible
+
+    PaginaEspacios:
+      $ref: ./components/schemas.yaml#/PaginaEspacios
+
+    PaginaEspaciosDisponibles:
+      $ref: ./components/schemas.yaml#/PaginaEspaciosDisponibles
+
+    ReservaEspacio:
+      $ref: ./components/schemas.yaml#/ReservaEspacio
+
+    PaginaReservas:
+      $ref: ./components/schemas.yaml#/PaginaReservas
+
+    AsignarEspacio:
+      $ref: ./components/schemas.yaml#/AsignarEspacio
+
+    RechazarReserva:
+      $ref: ./components/schemas.yaml#/RechazarReserva
+
+    ReasignarEspacio:
+      $ref: ./components/schemas.yaml#/ReasignarEspacio
+
+    CancelarRefuerzoPorGestor:
+      $ref: ./components/schemas.yaml#/CancelarRefuerzoPorGestor
+
+    ConfiguracionTipoEspacio:
+      $ref: ./components/schemas.yaml#/ConfiguracionTipoEspacio
+
+    AsignarJurisdiccionGestor:
+      $ref: ./components/schemas.yaml#/AsignarJurisdiccionGestor
+
+    JurisdiccionGestor:
+      $ref: ./components/schemas.yaml#/JurisdiccionGestor
+
+    PaginaJurisdicciones:
+      $ref: ./components/schemas.yaml#/PaginaJurisdicciones
+
+    Identificador:
+      $ref: ./components/schemas.yaml#/Identificador
+
+    Fecha:
+      $ref: ./components/schemas.yaml#/Fecha
+
+    Instante:
+      $ref: ./components/schemas.yaml#/Instante
+
+    HoraLocal:
+      $ref: ./components/schemas.yaml#/HoraLocal
+
+    DuracionMinutos:
+      $ref: ./components/schemas.yaml#/DuracionMinutos
+
+    MetadatosPaginacion:
+      $ref: ./components/schemas.yaml#/MetadatosPaginacion
+
+    EstadoRefuerzo:
+      $ref: ./components/schemas.yaml#/EstadoRefuerzo
+
+    TipoSesion:
+      $ref: ./components/schemas.yaml#/TipoSesion
+
+    ModalidadPreferida:
+      $ref: ./components/schemas.yaml#/ModalidadPreferida
+
+    ModalidadSesion:
+      $ref: ./components/schemas.yaml#/ModalidadSesion
+
+    TipoEspacio:
+      $ref: ./components/schemas.yaml#/TipoEspacio
+
+    EstadoParticipacion:
+      $ref: ./components/schemas.yaml#/EstadoParticipacion
+
+    EstadoRespuestaReprogramacion:
+      $ref: ./components/schemas.yaml#/EstadoRespuestaReprogramacion
+
+    DecisionReprogramacion:
+      $ref: ./components/schemas.yaml#/DecisionReprogramacion
+
+    EstadoAsistencia:
+      $ref: ./components/schemas.yaml#/EstadoAsistencia
+
+    FranjaHoraria:
+      $ref: ./components/schemas.yaml#/FranjaHoraria
+
+    CrearSolicitudRefuerzo:
+      $ref: ./components/schemas.yaml#/CrearSolicitudRefuerzo
+
+    SolicitudRefuerzo:
+      $ref: ./components/schemas.yaml#/SolicitudRefuerzo
+
+    PaginaSolicitudes:
+      $ref: ./components/schemas.yaml#/PaginaSolicitudes
+
+    RechazarSolicitud:
+      $ref: ./components/schemas.yaml#/RechazarSolicitud
+
+    ProgramarSesion:
+      $ref: ./components/schemas.yaml#/ProgramarSesion
+
+    SesionRefuerzo:
+      $ref: ./components/schemas.yaml#/SesionRefuerzo
+
+    ReprogramarSesion:
+      $ref: ./components/schemas.yaml#/ReprogramarSesion
+
+    SolicitarReprogramacion:
+      $ref: ./components/schemas.yaml#/SolicitarReprogramacion
+
+    RespuestaReprogramacion:
+      $ref: ./components/schemas.yaml#/RespuestaReprogramacion
+
+    ParticipacionSesion:
+      $ref: ./components/schemas.yaml#/ParticipacionSesion
+
+    ResponderReprogramacion:
+      $ref: ./components/schemas.yaml#/ResponderReprogramacion
+
+    SolicitudReprogramacion:
+      $ref: ./components/schemas.yaml#/SolicitudReprogramacion
+
+    MarcaAsistencia:
+      $ref: ./components/schemas.yaml#/MarcaAsistencia
+
+    RegistrarAsistencia:
+      $ref: ./components/schemas.yaml#/RegistrarAsistencia
+
+    RegistroAsistencia:
+      $ref: ./components/schemas.yaml#/RegistroAsistencia
+
+    CrearSolicitudRefuerzoMultipart:
+      $ref: ./components/schemas.yaml#/CrearSolicitudRefuerzoMultipart
+
+    ArchivoApoyoSolicitud:
+      $ref: ./components/schemas.yaml#/ArchivoApoyoSolicitud
+
+    CargarRecursoSesion:
+      $ref: ./components/schemas.yaml#/CargarRecursoSesion
+
+    RecursoSesion:
+      $ref: ./components/schemas.yaml#/RecursoSesion
+
+    ObservacionIndividual:
+      $ref: ./components/schemas.yaml#/ObservacionIndividual
+
+    CerrarSesion:
+      $ref: ./components/schemas.yaml#/CerrarSesion
+
+    ResultadoCierreSesion:
+      $ref: ./components/schemas.yaml#/ResultadoCierreSesion
+
+    HistorialSesion:
+      $ref: ./components/schemas.yaml#/HistorialSesion
+
+    PaginaHistorialSesiones:
+      $ref: ./components/schemas.yaml#/PaginaHistorialSesiones
+
+    TotalesPorEstado:
+      $ref: ./components/schemas.yaml#/TotalesPorEstado
+
+    RegistroSeguimiento:
+      $ref: ./components/schemas.yaml#/RegistroSeguimiento
+
+    PaginaSeguimiento:
+      $ref: ./components/schemas.yaml#/PaginaSeguimiento
+
+    ResumenSeguimiento:
+      $ref: ./components/schemas.yaml#/ResumenSeguimiento
+
+    FormatoReporte:
+      $ref: ./components/schemas.yaml#/FormatoReporte
+
+    ActualizarParametroRefuerzo:
+      $ref: ./components/schemas.yaml#/ActualizarParametroRefuerzo
+
+    ConfiguracionTipoSesion:
+      $ref: ./components/schemas.yaml#/ConfiguracionTipoSesion
+
+    ConfiguracionModalidadSesion:
+      $ref: ./components/schemas.yaml#/ConfiguracionModalidadSesion
+
   parameters:
     Pagina:
       $ref: ./components/parameters.yaml#/Pagina
@@ -37,9 +409,129 @@ components:
       $ref: ./components/parameters.yaml#/TamanoPagina
     Orden:
       $ref: ./components/parameters.yaml#/Orden
+    IdRuta:
+      $ref: ./components/parameters.yaml#/IdRuta
+    IdAcademicoRuta:
+      $ref: ./components/parameters.yaml#/IdAcademicoRuta
+    SesionIdRuta:
+      $ref: ./components/parameters.yaml#/SesionIdRuta
+    SolicitudIdRuta:
+      $ref: ./components/parameters.yaml#/SolicitudIdRuta
+    ReservaIdRuta:
+      $ref: ./components/parameters.yaml#/ReservaIdRuta
+    RecursoIdRuta:
+      $ref: ./components/parameters.yaml#/RecursoIdRuta
+    FiltroAsignatura:
+      $ref: ./components/parameters.yaml#/FiltroAsignatura
+    FiltroDocente:
+      $ref: ./components/parameters.yaml#/FiltroDocente
+    FiltroPeriodo:
+      $ref: ./components/parameters.yaml#/FiltroPeriodo
+    FiltroEstudiante:
+      $ref: ./components/parameters.yaml#/FiltroEstudiante
+    FiltroEstadoRefuerzo:
+      $ref: ./components/parameters.yaml#/FiltroEstadoRefuerzo
+    FiltroTipoSesion:
+      $ref: ./components/parameters.yaml#/FiltroTipoSesion
+    FiltroModalidad:
+      $ref: ./components/parameters.yaml#/FiltroModalidad
+    FiltroFechaDesde:
+      $ref: ./components/parameters.yaml#/FiltroFechaDesde
+    FiltroFechaHasta:
+      $ref: ./components/parameters.yaml#/FiltroFechaHasta
+    FiltroEstadoReserva:
+      $ref: ./components/parameters.yaml#/FiltroEstadoReserva
+    FiltroTipoEspacio:
+      $ref: ./components/parameters.yaml#/FiltroTipoEspacio
+    FechaDisponibilidad:
+      $ref: ./components/parameters.yaml#/FechaDisponibilidad
+    HoraInicioDisponibilidad:
+      $ref: ./components/parameters.yaml#/HoraInicioDisponibilidad
+    DuracionDisponibilidad:
+      $ref: ./components/parameters.yaml#/DuracionDisponibilidad
+    CupoRequerido:
+      $ref: ./components/parameters.yaml#/CupoRequerido
+    FiltroActivo:
+      $ref: ./components/parameters.yaml#/FiltroActivo
+    FiltroRol:
+      $ref: ./components/parameters.yaml#/FiltroRol
+    FiltroUsuario:
+      $ref: ./components/parameters.yaml#/FiltroUsuario
+    FiltroAccionAuditoria:
+      $ref: ./components/parameters.yaml#/FiltroAccionAuditoria
+    FiltroMicroservicio:
+      $ref: ./components/parameters.yaml#/FiltroMicroservicio
+    FiltroResultadoAuditoria:
+      $ref: ./components/parameters.yaml#/FiltroResultadoAuditoria
+    FiltroEstadoOperacionAdministrativa:
+      $ref: ./components/parameters.yaml#/FiltroEstadoOperacionAdministrativa
+    FiltroEstadoNotificacion:
+      $ref: ./components/parameters.yaml#/FiltroEstadoNotificacion
+    FiltroEvento:
+      $ref: ./components/parameters.yaml#/FiltroEvento
+    FiltroDestinatario:
+      $ref: ./components/parameters.yaml#/FiltroDestinatario
+    FormatoExportacion:
+      $ref: ./components/parameters.yaml#/FormatoExportacion
+  
   responses:
+    SinContenido:
+      $ref: ./components/responses.yaml#/SinContenido
+    SolicitudInvalida:
+      $ref: ./components/responses.yaml#/SolicitudInvalida
+    NoAutenticado:
+      $ref: ./components/responses.yaml#/NoAutenticado
+    AccesoDenegado:
+      $ref: ./components/responses.yaml#/AccesoDenegado
+    RecursoNoEncontrado:
+      $ref: ./components/responses.yaml#/RecursoNoEncontrado
     Conflicto:
       $ref: ./components/responses.yaml#/Conflicto
+    ReglaNegocioIncumplida:
+      $ref: ./components/responses.yaml#/ReglaNegocioIncumplida
+    ArchivoDemasiadoGrande:
+      $ref: ./components/responses.yaml#/ArchivoDemasiadoGrande
+    TipoContenidoNoSoportado:
+      $ref: ./components/responses.yaml#/TipoContenidoNoSoportado
+    LimiteSolicitudes:
+      $ref: ./components/responses.yaml#/LimiteSolicitudes
+    ErrorInterno:
+      $ref: ./components/responses.yaml#/ErrorInterno
+    RespuestaDependenciaInvalida:
+      $ref: ./components/responses.yaml#/RespuestaDependenciaInvalida
+    ServicioNoDisponible:
+      $ref: ./components/responses.yaml#/ServicioNoDisponible
+    TiempoEsperaAgotado:
+      $ref: ./components/responses.yaml#/TiempoEsperaAgotado
+    DescargaReporte:
+      $ref: ./components/responses.yaml#/DescargaReporte
+    DescargaRecurso:
+      $ref: ./components/responses.yaml#/DescargaRecurso
+    DescargaRespaldo:
+      $ref: ./components/responses.yaml#/DescargaRespaldo
+    ImagenInstitucional:
+      $ref: ./components/responses.yaml#/ImagenInstitucional
+
+  examples:
+    SolicitudIndividualEjemplo:
+      $ref: ./components/examples.yaml#/SolicitudIndividualEjemplo
+    SolicitudGrupalEjemplo:
+      $ref: ./components/examples.yaml#/SolicitudGrupalEjemplo
+    ProgramacionPresencialEjemplo:
+      $ref: ./components/examples.yaml#/ProgramacionPresencialEjemplo
+    ProgramacionVirtualEjemplo:
+      $ref: ./components/examples.yaml#/ProgramacionVirtualEjemplo
+    RespuestaReprogramacionEjemplo:
+      $ref: ./components/examples.yaml#/RespuestaReprogramacionEjemplo
+    AsignacionEspacioEjemplo:
+      $ref: ./components/examples.yaml#/AsignacionEspacioEjemplo
+    ConflictoHorarioEjemplo:
+      $ref: ./components/examples.yaml#/ConflictoHorarioEjemplo
+    VersionProgramacionObsoletaEjemplo:
+      $ref: ./components/examples.yaml#/VersionProgramacionObsoletaEjemplo
+    PaginaSolicitudesVaciaEjemplo:
+      $ref: ./components/examples.yaml#/PaginaSolicitudesVaciaEjemplo
+
   securitySchemes:
     bearerAuth:
       $ref: ./components/security-schemes.yaml#/bearerAuth

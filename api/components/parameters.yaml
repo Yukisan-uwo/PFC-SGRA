@@ -22,3 +22,217 @@ Orden:
   schema:
     type: string
   example: fechaSolicitud,desc
+
+IdRuta:
+  name: id
+  in: path
+  required: true
+  description: Identificador del recurso solicitado.
+  schema:
+    $ref: './schemas.yaml#/Identificador'
+
+IdAcademicoRuta:
+  name: id
+  in: path
+  required: true
+  description: Identificador académico adaptado mediante MS05.
+  schema:
+    $ref: './schemas.yaml#/IdentificadorAcademico'
+
+SesionIdRuta:
+  name: sesionId
+  in: path
+  required: true
+  schema:
+    $ref: './schemas.yaml#/Identificador'
+
+SolicitudIdRuta:
+  name: solicitudId
+  in: path
+  required: true
+  schema:
+    $ref: './schemas.yaml#/Identificador'
+
+ReservaIdRuta:
+  name: reservaId
+  in: path
+  required: true
+  schema:
+    $ref: './schemas.yaml#/Identificador'
+
+RecursoIdRuta:
+  name: recursoId
+  in: path
+  required: true
+  schema:
+    $ref: './schemas.yaml#/Identificador'
+
+FiltroAsignatura:
+  name: asignaturaId
+  in: query
+  schema:
+    $ref: './schemas.yaml#/IdentificadorAcademico'
+
+FiltroDocente:
+  name: docenteId
+  in: query
+  schema:
+    $ref: './schemas.yaml#/Identificador'
+
+FiltroPeriodo:
+  name: periodoId
+  in: query
+  schema:
+    $ref: './schemas.yaml#/IdentificadorAcademico'
+
+FiltroEstudiante:
+  name: estudianteId
+  in: query
+  description: Limitado al ámbito autorizado del consumidor.
+  schema:
+    $ref: './schemas.yaml#/Identificador'
+
+FiltroEstadoRefuerzo:
+  name: estado
+  in: query
+  schema:
+    $ref: './schemas.yaml#/EstadoRefuerzo'
+
+FiltroTipoSesion:
+  name: tipoSesion
+  in: query
+  schema:
+    $ref: './schemas.yaml#/TipoSesion'
+
+FiltroModalidad:
+  name: modalidad
+  in: query
+  schema:
+    $ref: './schemas.yaml#/ModalidadSesion'
+
+FiltroFechaDesde:
+  name: fechaDesde
+  in: query
+  description: Fecha inicial inclusiva del intervalo.
+  schema:
+    $ref: './schemas.yaml#/Fecha'
+
+FiltroFechaHasta:
+  name: fechaHasta
+  in: query
+  description: Fecha final inclusiva del intervalo.
+  schema:
+    $ref: './schemas.yaml#/Fecha'
+
+FiltroEstadoReserva:
+  name: estado
+  in: query
+  schema:
+    $ref: './schemas.yaml#/EstadoReserva'
+
+FiltroTipoEspacio:
+  name: tipoEspacio
+  in: query
+  schema:
+    $ref: './schemas.yaml#/TipoEspacio'
+
+FechaDisponibilidad:
+  name: fecha
+  in: query
+  required: true
+  schema:
+    $ref: './schemas.yaml#/Fecha'
+
+HoraInicioDisponibilidad:
+  name: horaInicio
+  in: query
+  required: true
+  schema:
+    $ref: './schemas.yaml#/HoraLocal'
+
+DuracionDisponibilidad:
+  name: duracionMinutos
+  in: query
+  required: true
+  schema:
+    $ref: './schemas.yaml#/DuracionMinutos'
+
+CupoRequerido:
+  name: cupoRequerido
+  in: query
+  required: true
+  schema:
+    type: integer
+    minimum: 1
+  example: 3
+
+FiltroActivo:
+  name: activo
+  in: query
+  schema:
+    type: boolean
+
+FiltroRol:
+  name: rol
+  in: query
+  schema:
+    $ref: './schemas.yaml#/CodigoRol'
+
+FiltroUsuario:
+  name: usuarioId
+  in: query
+  schema:
+    $ref: './schemas.yaml#/Identificador'
+
+FiltroAccionAuditoria:
+  name: accion
+  in: query
+  schema:
+    type: string
+    minLength: 1
+
+FiltroMicroservicio:
+  name: microservicio
+  in: query
+  schema:
+    $ref: './schemas.yaml#/CodigoMicroservicio'
+
+FiltroResultadoAuditoria:
+  name: resultado
+  in: query
+  schema:
+    $ref: './schemas.yaml#/ResultadoAccionAuditada'
+
+FiltroEstadoOperacionAdministrativa:
+  name: estado
+  in: query
+  schema:
+    $ref: './schemas.yaml#/EstadoOperacionAdministrativa'
+
+FiltroEstadoNotificacion:
+  name: estado
+  in: query
+  schema:
+    $ref: './schemas.yaml#/EstadoNotificacion'
+
+FiltroEvento:
+  name: eventoId
+  in: query
+  schema:
+    type: string
+    minLength: 1
+
+FiltroDestinatario:
+  name: destinatarioId
+  in: query
+  description: Disponible únicamente para consultas autorizadas.
+  schema:
+    $ref: './schemas.yaml#/Identificador'
+
+FormatoExportacion:
+  name: formato
+  in: query
+  required: true
+  schema:
+    $ref: './schemas.yaml#/FormatoReporte'
+

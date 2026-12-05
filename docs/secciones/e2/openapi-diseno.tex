@@ -145,9 +145,158 @@ sustituye la comprobación de su correspondencia
 con el comportamiento de las operaciones
 implementadas.
 
+
 \subsubsection{Componentes reutilizables}
 
-\pendiente{Belinda: completar los esquemas y componentes de R05.2.}
+La especificación OpenAPI permite centralizar
+definiciones reutilizables y referenciarlas desde
+distintas operaciones del contrato
+~\cite{openapi2020-oas303}.
+
+Para el SGRA se organizaron los modelos de intercambio
+en cinco archivos de componentes, diferenciando las
+estructuras de solicitud y respuesta, los parámetros,
+los errores, los ejemplos y los mecanismos de
+autenticación.
+
+\begin{table}[htbp]
+\centering
+\caption{Componentes reutilizables del contrato OpenAPI}
+\label{tab:componentes-openapi}
+\small
+\begin{tabularx}{\textwidth}{@{}lXr@{}}
+\toprule
+\textbf{Archivo} & \textbf{Contenido} &
+\textbf{Cantidad} \\
+\midrule
+\texttt{schemas.yaml} &
+Modelos de intercambio, enumeraciones y tipos comunes. & 124 \\
+
+\texttt{parameters.yaml} &
+Identificadores de ruta, filtros y paginación. & 35 \\
+
+\texttt{responses.yaml} &
+Respuestas HTTP, errores y descargas binarias. & 18 \\
+
+\texttt{examples.yaml} &
+Ejemplos reutilizables con datos sintéticos. & 9 \\
+
+\texttt{security-schemes.yaml} &
+Autenticación JWT Bearer. & 1 \\
+\midrule
+\textbf{Total} & & \textbf{187} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\paragraph{Distribución por dominio.}
+
+\begin{longtable}{@{}p{0.23\textwidth}
+p{0.43\textwidth}p{0.24\textwidth}@{}}
+\caption{Correspondencia de los modelos con los dominios del SGRA}
+\label{tab:modelos-dominios-openapi}\\
+\toprule
+\textbf{Microservicio} &
+\textbf{Modelos principales} &
+\textbf{Requisitos} \\
+\midrule
+\endfirsthead
+
+\toprule
+\textbf{Microservicio} &
+\textbf{Modelos principales} &
+\textbf{Requisitos} \\
+\midrule
+\endhead
+
+MS01 -- Refuerzos &
+Solicitudes, sesiones, participación, asistencia,
+resultados, recursos, historial y seguimiento. &
+RF01--RF11, RF13.2 y RF15. \\
+
+MS02 -- Espacios &
+Disponibilidad, reservas, asignaciones,
+reasignaciones y jurisdicciones. &
+RF12 y RF13.2. \\
+
+MS03 -- Identidad &
+Autenticación, cuentas, roles, permisos, auditoría,
+respaldos e identidad visual. &
+RF13.1, RF13.3, RF13.4 y RF13.6. \\
+
+MS04 -- Notificaciones &
+Avisos, intentos de envío, resultados y
+configuración del correo de salida. &
+RF14 y RF13.5. \\
+
+MS05 -- Integración académica &
+Referencias institucionales, matrículas,
+asignaciones docentes, horarios y ocupación. &
+Apoyo a RF01, RF07, RF08, RF11, RF12 y RF13.1. \\
+
+\bottomrule
+\end{longtable}
+
+\paragraph{Representación y restricciones.}
+
+Los identificadores locales se representan mediante
+enteros positivos de 64 bits. Las referencias
+institucionales utilizan un tipo diferenciado,
+adaptado por MS05 sin imponer dicha representación
+al SGA externo.
+
+Los modelos incorporan restricciones de obligatoriedad,
+longitud, cardinalidad, formato y enumeraciones.
+Las estructuras paginadas reutilizan metadatos
+comunes mediante composición \texttt{allOf}.
+
+Se distinguen los estados del refuerzo, la reserva,
+la participación individual, las respuestas a
+reprogramaciones y la asistencia. Las versiones
+de programación permiten relacionar las reservas
+y las respuestas individuales con el horario
+correspondiente.
+
+Las restricciones dependientes de información
+persistida, permisos, disponibilidad y transiciones
+de estado deben comprobarse mediante las reglas
+de negocio de cada servicio propietario.
+
+\paragraph{Seguridad y transferencia de archivos.}
+
+Los modelos de entrada y salida se mantienen
+separados para evitar devolver credenciales.
+Las contraseñas se representan como propiedades
+\texttt{writeOnly} en las solicitudes correspondientes.
+
+La transferencia de archivos se representa mediante
+cuerpos multipart y respuestas binarias, respetando
+las restricciones de formato y tamaño establecidas
+en los requisitos.
+
+Las respuestas de error reutilizan el formato
+Problem Details~\cite{rfc9457-problem-details}.
+Los ejemplos del contrato contienen únicamente
+datos sintéticos.
+
+\paragraph{Comprobación estructural.}
+
+El 5 de diciembre de 2026 se realizó la consolidación
+del contrato mediante Redocly CLI 2.87.0 y su
+comprobación con el conjunto de reglas
+\texttt{spec}~\cite{redocly-lint-bundle}.
+
+La validación del archivo consolidado
+\nolinkurl{api/openapi.yaml} finalizó correctamente
+en 75 ms. La comprobación adicional de nombres
+superiores no detectó componentes duplicados.
+
+Estos resultados acreditan la validación estructural
+del contrato, pero no la implementación de todas
+las operaciones previstas. La concordancia definitiva
+entre modelos, operaciones y comportamiento del
+sistema se comprobará durante la integración y
+validación del API.
 
 \subsubsection{Tres endpoints representativos}
 
