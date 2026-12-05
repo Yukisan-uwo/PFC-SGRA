@@ -115,5 +115,164 @@ Los CSV de intentos y lotes, los metadatos del equipo y los resúmenes están di
 \subsection{Comprobación y cierre}
 El esqueleto implementa ambos servicios con Spring Boot 4.0.10, Java 21 y Maven. Las pruebas de integración locales verificaron la consulta correcta (\texttt{200}), el ID inválido (\texttt{400}), la asignatura inexistente (\texttt{404}), el receptor detenido (\texttt{503}) y la recuperación posterior (\texttt{200}), sin reintentos automáticos. La reproducción técnica asistida desde un clon limpio está registrada en las evidencias de integración; queda por confirmar su reproducción por un segundo integrante. Los resultados de PE-U1 fundamentan la comparación con los límites descritos, y las pruebas del esqueleto respaldan la consulta HTTP implementada.
 
+\subsection{Mecanismos de comunicación de E2}
+\label{sec:e2-mecanismos-comunicacion}
+
+Para E2 se propone combinar REST para operaciones que requieren una respuesta inmediata y RabbitMQ para operaciones que admiten procesamiento diferido. La clasificación parte del inventario de la Tabla~\ref{tab:e2-interacciones-microservicios} y conserva los límites de propiedad de la Sección~\ref{sec:e2-propiedad-datos}. La propuesta amplía el uso de REST/HTTP con JSON registrado en el ADR-002 para E1 y queda sujeta al acuerdo del equipo en el ADR-004.
+
+\subsubsection{Clasificación de las interacciones}
+
+Una interacción es síncrona cuando el flujo necesita el resultado de otra operación para continuar o responder. En una interacción asíncrona, el productor conserva la operación pendiente y el destinatario la procesa después. Se distingue entre \emph{comandos}, que solicitan una acción a un propietario, y \emph{eventos}, que comunican un resultado o cambio ya confirmado.
+
+\begin{longtable}{@{}p{0.22\textwidth}p{0.42\textwidth}p{0.26\textwidth}@{}}
+\caption{Inventario y clasificación de las interacciones del SGRA.}
+\label{tab:e2-mecanismos-comunicacion}\\
+\toprule
+\textbf{Origen / destino} & \textbf{Operación} & \textbf{Comunicación} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Origen / destino} & \textbf{Operación} & \textbf{Comunicación} \\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+MS01 a MS05 & Consultar contexto académico, matrículas, períodos y horarios para validar solicitudes, programar sesiones y realizar seguimiento. & Síncrona (REST). \\
+MS03 a MS05 & Consultar la identidad institucional para vincular cuentas locales. & Síncrona (REST). \\
+MS02 a MS05 & Consultar catálogo, capacidad y ocupación institucional de espacios, según la cobertura del contrato del SGA. & Síncrona (REST). \\
+MS01 a MS02 & Consultar disponibilidad, viabilidad, detalle o estado de una reserva sin modificar la asignación. & Síncrona (REST). \\
+MS01 a MS02 & Solicitar, revalidar para un nuevo horario o liberar una asignación. & Asíncrona (comandos por RabbitMQ). \\
+MS02 a MS01 & Comunicar confirmación, rechazo, reasignación o liberación de una reserva. & Asíncrona (eventos por RabbitMQ). \\
+MS02 a MS01 & Solicitar la cancelación completa del refuerzo por el gestor autorizado y conocer la decisión de MS01. & Síncrona (REST). \\
+MS01 y MS02 a MS04 & Comunicar cambios confirmados que requieren un aviso. & Asíncrona (eventos por RabbitMQ). \\
+MS04 a MS03 & Consultar el correo registrado de una cuenta cuando sea necesario. & Síncrona (REST). \\
+MS01 y MS04 a MS03 & Consultar la configuración de identidad visual para reportes y correos. & Síncrona (REST). \\
+MS03 a MS01, MS02, MS04 y MS05 & Consultar los registros de auditoría para consolidarlos; MS03 consulta los propios localmente. & Síncrona (REST). \\
+MS03 a infraestructura & Coordinar respaldos y restauraciones autorizadas. & Ejecución diferida; mecanismo por definir en infraestructura. \\
+MS05 al SGA simulado & Consultar los datos institucionales. & Síncrona, según el contrato externo. \\
+MS01 a Groq & Obtener apoyo para validar el formulario de solicitud. & Síncrona (API HTTP). \\
+MS01 a Azure Blob Storage & Guardar, verificar y recuperar archivos asociados a los refuerzos. & Síncrona (SDK o API HTTP). \\
+MS04 a Gmail & Enviar el correo y registrar el resultado. & SMTP dentro del procesamiento diferido del aviso. \\
+\end{longtable}
+
+Una consulta favorable no reserva el espacio. MS02 valida y persiste la asignación al procesar el comando; MS01 solo aplica el resultado a la versión de programación correspondiente. Cuando el gestor cancela el refuerzo, MS01 confirma la transición y conserva la orden de liberar la reserva para su procesamiento diferido. Si vence el tiempo de espera de la llamada, MS02 puede consultar el resultado o repetir la solicitud con el mismo identificador de operación. RabbitMQ se propone para la mensajería interna; los sistemas externos conservan sus propios contratos.
+
+\subsubsection{Alternativas de comunicación síncrona}
+
+\begin{longtable}{@{}p{0.18\textwidth}p{0.36\textwidth}p{0.36\textwidth}@{}}
+\caption{Comparación de alternativas de comunicación síncrona.}
+\label{tab:e2-alternativas-sincronas}\\
+\toprule
+\textbf{Alternativa} & \textbf{Ventajas} & \textbf{Limitaciones} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Alternativa} & \textbf{Ventajas} & \textbf{Limitaciones} \\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+REST & Reutiliza HTTP y JSON, se integra con Spring y facilita las pruebas y la depuración. & JSON puede ocupar más que un formato binario; los fallos de llamadas remotas requieren tratamiento explícito. \\
+Java RMI & Permite invocaciones remotas mediante interfaces Java. & Acopla los consumidores a interfaces Java y requiere configurar el registro, la red y la seguridad. \\
+gRPC & Ofrece contratos tipados, serialización binaria e interoperabilidad. & Requiere mantener contratos Protocol Buffers, generar código y adaptar clientes, servidores y pruebas. \\
+\end{longtable}
+
+El SGRA necesita principalmente consultas, validaciones y operaciones sobre recursos. Para esta carga no se ha demostrado la necesidad de transmisión continua o de intercambios binarios intensivos. Los resultados publicados sobre REST y gRPC dependen de la carga y del entorno experimental~\cite{kazanavicius2023-communication}; no son mediciones del SGRA.
+
+\subsubsection{Alternativas de comunicación asíncrona}
+
+\begin{longtable}{@{}p{0.22\textwidth}p{0.34\textwidth}p{0.34\textwidth}@{}}
+\caption{Comparación de alternativas de comunicación asíncrona.}
+\label{tab:e2-alternativas-asincronas}\\
+\toprule
+\textbf{Alternativa} & \textbf{Ventajas} & \textbf{Limitaciones} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Alternativa} & \textbf{Ventajas} & \textbf{Limitaciones} \\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+Outbox + HTTP & Reutiliza PostgreSQL y HTTP sin operar un broker. & La aplicación debe gestionar el despacho, el seguimiento por destinatario y la recuperación de entregas. \\
+Outbox + RabbitMQ & Ofrece colas, enrutamiento, confirmaciones y entrega diferida. & Añade un broker que requiere configuración, persistencia, monitoreo y recuperación. \\
+Outbox + Kafka & Conserva eventos para su reprocesamiento y permite escalar mediante particiones. & Añade complejidad operativa para capacidades de retención y procesamiento que la carga prevista del SGRA no exige. \\
+\end{longtable}
+
+\emph{Transactional Outbox} conserva el cambio de negocio y la comunicación pendiente en la misma transacción local~\cite{microsoft-transactional-outbox}. En las tres alternativas el productor conserva ese registro; cambia el mecanismo de entrega posterior. La comparación publicada de colas muestra que la latencia y la capacidad dependen de las cargas evaluadas~\cite{maharjan2023-queues}; la elección del SGRA se apoya en las necesidades de coordinación y el costo de operación.
+
+\subsubsection{Evaluación multicriterio}
+
+Se propone una escala cualitativa de 1 (poco favorable) a 5 (muy favorable). Se priorizan la facilidad de implementación y la adecuación al SGRA. La facilidad de recuperación valora el esfuerzo de incorporar mecanismos de recuperación, sin atribuir garantías al protocolo. Para una alternativa \(a\), el resultado es \(P(a)=\sum_{i=1}^{6} w_i v_{a,i}\), donde \(w_i\) es el peso del criterio, \(\sum_{i=1}^{6} w_i=1\) y \(v_{a,i}\) es la valoración. Los puntajes no corresponden a pruebas experimentales.
+
+\begin{table}[htbp]
+\centering
+\small
+\caption{Evaluación de alternativas de comunicación síncrona.}
+\label{tab:e2-evaluacion-sincrona}
+\begin{tabularx}{\linewidth}{@{}Xcccc@{}}
+\toprule
+\textbf{Criterio} & \textbf{Peso} & \textbf{REST} & \textbf{RMI} & \textbf{gRPC} \\
+\midrule
+Facilidad de implementación & 25\% & 5 & 3 & 3 \\
+Adecuación al SGRA & 25\% & 5 & 4 & 5 \\
+Facilidad de recuperación ante fallos & 15\% & 4 & 3 & 4 \\
+Mantenibilidad y acoplamiento & 15\% & 5 & 2 & 4 \\
+Rendimiento potencial & 10\% & 4 & 4 & 5 \\
+Docker y pruebas & 10\% & 5 & 2 & 3 \\
+\midrule
+\textbf{Resultado} & 100\% & \textbf{4,75} & 3,10 & 4,00 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\small
+\caption{Evaluación de alternativas asíncronas con Transactional Outbox.}
+\label{tab:e2-evaluacion-asincrona}
+\begin{tabularx}{\linewidth}{@{}Xcccc@{}}
+\toprule
+\textbf{Criterio} & \textbf{Peso} & \textbf{HTTP} & \textbf{RabbitMQ} & \textbf{Kafka} \\
+\midrule
+Facilidad de implementación & 25\% & 4 & 4 & 2 \\
+Adecuación al SGRA & 25\% & 5 & 5 & 3 \\
+Facilidad de recuperación ante fallos & 15\% & 3 & 4 & 4 \\
+Mantenibilidad y acoplamiento & 15\% & 3 & 4 & 3 \\
+Rendimiento potencial & 10\% & 4 & 4 & 5 \\
+Docker y pruebas & 10\% & 5 & 4 & 2 \\
+\midrule
+\textbf{Resultado} & 100\% & 4,05 & \textbf{4,25} & 3,00 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+REST obtiene la mayor valoración para operaciones síncronas. En las asíncronas, RabbitMQ supera a Outbox + HTTP por 0,20 puntos: sus colas, enrutamiento y confirmaciones reducen el trabajo de desarrollar y mantener la entrega diferida, aunque HTTP sin broker resulta más simple de desplegar. La alternativa con Kafka aporta capacidades de retención y reprocesamiento que no se han identificado como necesarias para estos flujos.
+
+\subsubsection{Selección de la comunicación síncrona}
+
+Se propone REST sobre HTTP con JSON en los servicios. El esqueleto de Refuerzos ya emplea \texttt{RestClient}, el cliente HTTP síncrono de Spring Framework~\cite{spring-framework-rest-clients-7}. Las llamadas internas usarán contratos explícitos y versionados, autenticación y autorización, tiempos de espera limitados e identificadores de correlación. Los reintentos se restringen a operaciones seguras o idempotentes; se distinguirán rechazos de negocio, fallos de comunicación y resultados inciertos. La aplicación de \emph{Circuit Breaker} a dependencias críticas se detallará en resiliencia.
+
+RNF01 fija cinco segundos para las operaciones principales bajo las condiciones definidas, con hasta 100 usuarios concurrentes y 10\,000 solicitudes registradas. La elección de REST no acredita ese resultado. Para un flujo diferido se distinguirán el tiempo de respuesta inicial al usuario y el tiempo hasta conocer el resultado definitivo de la reserva.
+
+\subsubsection{Selección de la comunicación asíncrona}
+
+Se propone RabbitMQ con AMQP 0-9-1, Spring AMQP y mensajes JSON para comandos de reserva y eventos de resultado o aviso. Cada productor conserva el mensaje en el \emph{Outbox} de su base privada dentro de la transacción que confirma el cambio de negocio. Se plantean colas durables y mensajes persistentes~\cite{rabbitmq-reliability}.
+
+El productor distingue la confirmación de publicación del resultado del enrutamiento. Un mensaje publicado con \texttt{mandatory} se devuelve si no encuentra ninguna cola, incluso si el broker confirma que procesó la publicación~\cite{rabbitmq-confirms,rabbitmq-publishers}. El productor conserva como pendiente una publicación rechazada, devuelta o sin confirmación. Si se pierde la confirmación, puede volver a publicar un mensaje ya encolado. El consumidor registra el resultado local de forma idempotente antes de reconocer la entrega~\cite{rabbitmq-confirms,rabbitmq-reliability}. Una confirmación del broker no demuestra que se haya asignado el espacio ni enviado el correo.
+
+Para desarrollo y pruebas se propone un contenedor RabbitMQ en Docker Compose, con volumen persistente y credenciales fuera del código. Una sola instancia introduce un punto de fallo: el \emph{Outbox} conserva las publicaciones pendientes durante una caída del broker, pero la pérdida de mensajes ya encolados junto con el volumen requiere una estrategia de recuperación distinta.
+
+\subsubsection{Consecuencias y decisión propuesta}
+
+\begin{itemize}
+    \item \textbf{Rendimiento y disponibilidad:} las validaciones inmediatas dependen de la respuesta del servicio propietario; los trabajos diferidos pueden recuperarse sin bloquear la respuesta inicial. Una dependencia síncrona indisponible impide confirmar las operaciones que requieren su resultado.
+    \item \textbf{Consistencia:} la propagación puede ser eventual, mientras cada propietario mantiene sus invariantes locales. MS02 controla las reservas incompatibles y MS01 verifica la versión de programación antes de aplicar el resultado.
+    \item \textbf{Auditoría e integridad:} los servicios correlacionan las operaciones, conservan su propia auditoría y controlan los efectos duplicados, en apoyo de RNF05 y RNF06.
+    \item \textbf{Complejidad:} RabbitMQ añade configuración, monitoreo y recuperación de infraestructura, a cambio de reutilizar sus mecanismos de enrutamiento y entrega diferida.
+\end{itemize}
+
+La propuesta de REST y RabbitMQ con \emph{Transactional Outbox} y consumidores idempotentes deberá acordarse en el ADR-004 y coordinarse con los responsables de implementación, seguridad y contenerización.
+
 \subsection{Comunicación asincrónica de E2}
 \pendiente{Bryan: documentar el modelo de comunicación asincrónica y mensajería, de acuerdo con las decisiones verificadas del equipo.}

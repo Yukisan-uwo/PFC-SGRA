@@ -2305,3 +2305,37 @@ Queda pendiente incorporar las operaciones del recorrido funcional definitivo.
 ### Tiempo dedicado
 
 10 minutos.
+## 4 de diciembre de 2026 — Mecanismos de comunicación entre microservicios (issue #51)
+
+**Integrante participante:** Bryan Lombeida.
+
+### Actividades realizadas
+
+- Revisé la tabla de interacciones entre microservicios y clasifiqué cada una según requiriera respuesta inmediata o admitiera procesamiento diferido. Distinguí los comandos, que solicitan una acción al servicio propietario, de los eventos, que comunican un resultado ya confirmado.
+- Incorporé la subsección «Mecanismos de comunicación de E2» en «Modelo de comunicación entre servicios», después de la comprobación de E1. Añadí el inventario de interacciones, la comparación de alternativas síncronas (REST, Java RMI y gRPC) y asíncronas (Outbox con HTTP, RabbitMQ o Kafka), la evaluación multicriterio ponderada y la justificación de la propuesta.
+- Separé la consulta de disponibilidad, que no reserva el espacio, de la revalidación que modifica una asignación. La cancelación iniciada por el gestor se resolvió por REST para conocer la decisión de MS01; la liberación de la reserva queda como operación diferida.
+- Precisé que la confirmación del broker no acredita que MS02 haya asignado un aula ni que MS04 haya enviado el correo. Diferencié la publicación con `mandatory` sin ruta, la confirmación del publicador y el reconocimiento del consumidor tras persistir su resultado local.
+- Añadí tres guías oficiales de RabbitMQ y una de Spring Framework a la bibliografía, y reutilicé la referencia de Transactional Outbox y los estudios comparativos de comunicación y colas.
+
+### Problemas y comportamientos observados
+
+La propuesta inicial usaba «HTTP» como etiqueta de una alternativa asíncrona cuando en realidad se trataba de Outbox con entrega HTTP. La evaluación multicriterio debía comprobar la suma de pesos y el recálculo de las puntuaciones. Además, el ADR-004 aún se esta editando: la decisión formal corresponde a Khriz en el issue #75, y el diseño de mensajes al issue #52.
+
+### Solución y recuperación
+
+Renombré la alternativa como «Outbox + HTTP». Dejé la decisión como propuesta sujeta al acuerdo del equipo en el ADR-004 del cual se esta por subir por Khriz, y aclaré que una sola instancia de RabbitMQ constituye un punto de fallo.
+
+### Resultados obtenidos
+
+- La subsección justifica REST para las operaciones que requieren respuesta inmediata y RabbitMQ con Transactional Outbox para las diferidas, con consumidores idempotentes.
+- La propuesta distingue los tiempos de respuesta inicial y de resultado definitivo, y no atribuye a REST ni a RabbitMQ resultados experimentales que no se han medido.
+- Verifiqué la compilación con pdfLaTeX y Biber en un directorio temporal: 127 páginas, sin referencias sin resolver. `git diff --check` no reportó errores.
+
+### Evidencias
+
+- **Issue:** [#51 — Interacciones y mecanismos de comunicación](https://github.com/Yukisan-uwo/PFC-SGRA/issues/51).
+- **Documentación:** [modelo de comunicación entre servicios](docs/secciones/09-comunicacion.tex) y [referencias](docs/referencias/referencias.bib).
+
+### Tiempo dedicado
+
+2 horas.

@@ -210,7 +210,7 @@ Servicio de origen & Auditoría de las acciones de su dominio. & MS03 ofrece con
 
 \subsubsection{Interacciones y referencias entre dominios}
 
-La Tabla~\ref{tab:e2-interacciones-microservicios} identifica las dependencias para OpenAPI y para el ADR-004. Los mecanismos de transporte se concretarán en ese ADR. Tanto las consultas como las operaciones internas requieren autenticación y autorización.
+La Tabla~\ref{tab:e2-interacciones-microservicios} identifica las dependencias para OpenAPI y para el ADR-004. La Sección~\ref{sec:e2-mecanismos-comunicacion} presenta los mecanismos de transporte propuestos. Tanto las consultas como las operaciones internas requieren autenticación y autorización.
 
 \begin{longtable}{@{}p{0.22\textwidth}p{0.55\textwidth}p{0.13\textwidth}@{}}
 \caption{Interacciones de datos entre servicios y dependencias externas.}
@@ -262,7 +262,7 @@ Si el gestor solicita cancelar el refuerzo completo, MS02 canaliza la acción po
 Las respuestas se conservan por versión de programación; el silencio no cuenta como rechazo. Si todos rechazan el horario vigente, MS01 registra el estado \emph{Rechazada}, coordina la liberación de la reserva si corresponde e informa el cambio a MS04. Para una reprogramación, solo se registra asistencia de quienes aceptaron la versión vigente, y el cierre requiere al menos una aceptación. Si la sesión es presencial, la ejecución requiere espacio confirmado. El cierre y sus datos se validan en MS01 según RF09, RF10 y RF15. Los adjuntos se publican solo cuando se verifica el archivo en Azure Blob Storage y su asociación persistida; si no se puede publicar un adjunto opcional, RF10 permite cerrar sin él cuando se cumplen las demás condiciones.
 
 \paragraph{Notificación de cambios confirmados.}
-Para recuperar avisos cuando MS04 no esté disponible, se propone \emph{Transactional Outbox}: el servicio de origen conserva el cambio y el aviso pendiente en la misma transacción local y reintenta la entrega hasta que MS04 lo registre~\cite{microsoft-transactional-outbox}. MS04 identifica cada aviso por evento y destinatario para evitar duplicar el registro. Si Gmail falla, MS04 mantiene el envío pendiente sin revertir el cambio de negocio. Si Gmail acepta el correo pero se pierde su respuesta, un reintento puede duplicar el envío aun cuando exista un solo registro de notificación.
+Para recuperar avisos cuando MS04 no esté disponible, se propone \emph{Transactional Outbox}: el servicio de origen conserva el cambio y el aviso pendiente en la misma transacción local~\cite{microsoft-transactional-outbox}. La Sección~\ref{sec:e2-mecanismos-comunicacion} distingue la publicación en el broker del procesamiento posterior en MS04. MS04 identifica cada aviso por evento y destinatario para evitar duplicar el registro. Si Gmail falla, MS04 mantiene el envío pendiente sin revertir el cambio de negocio. Si Gmail acepta el correo pero se pierde su respuesta, un reintento puede duplicar el envío aun cuando exista un solo registro de notificación.
 
 La coordinación de refuerzos y reservas puede aplicar los principios de \emph{Saga}: transacciones locales y compensaciones de negocio, como liberar una asignación obsoleta~\cite{daraghmi2022-saga}. Los identificadores de operación permiten recuperar resultados inciertos sin crear otra reserva. La consistencia eventual se aplica a la propagación y recuperación de cambios, mientras que disponibilidad, estado vigente y permisos se verifican antes de confirmar la operación crítica. El ADR-004 concretará el mecanismo de comunicación.
 
