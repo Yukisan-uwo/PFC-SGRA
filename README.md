@@ -46,6 +46,9 @@ RabbitMQ se encuentra operativo como infraestructura de mensajería. Actualmente
 |---|---|
 | `src/servicio-refuerzos/` | Microservicio de refuerzos académicos |
 | `src/servicio-academico/` | Microservicio de integración académica |
+| `src/servicio-espacios/` | Plantilla de contenerización de MS02 |
+| `src/servicio-identidad/` | Plantilla de contenerización de MS03 |
+| `src/servicio-notificaciones/` | Plantilla de contenerización de MS04 |
 | `gateway/` | Gateway, autenticación y enrutamiento |
 | `api/` | Contratos OpenAPI externos e internos |
 | `docker/` | Configuración e inicialización de infraestructura |

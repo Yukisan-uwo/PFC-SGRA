@@ -3144,3 +3144,36 @@ La publicación y el consumo de eventos mediante RabbitMQ permanecen fuera del a
 ### Tiempo dedicado
 
 10 minutos.
+
+## 5 de diciembre de 2026 — Verificación de Dockerfiles multi-stage (issue #61)
+
+**Integrante participante:** Mario Zambrano.
+
+### Actividades realizadas
+
+- Revisé los Dockerfiles de los dos microservicios funcionales y del API Gateway.
+- Realicé la construcción de las tres imágenes sin utilizar la caché de Docker.
+- Verifiqué el usuario de ejecución de las imágenes.
+- Preparé las plantillas Dockerfile y los archivos `.dockerignore` de Espacios, Identidad y Notificaciones.
+- Documenté el estado de los microservicios planificados.
+- Actualicé el informe LaTeX, el README y las evidencias.
+
+### Resultados obtenidos
+
+- Tres imágenes construidas correctamente.
+- Código de salida 0.
+- Usuario `sgra` con UID 999 en las tres imágenes.
+- Seis Dockerfiles disponibles, de los cuales tres corresponden a componentes funcionales y tres a plantillas.
+- Dos nuevas capturas incorporadas al informe.
+
+Las plantillas de los microservicios planificados quedan pendientes de construcción hasta disponer de su implementación.
+
+### Evidencias
+
+- Issue #61.
+- `evidencias/E2/ejecucion/10-construccion-imagenes.png`
+- `evidencias/E2/ejecucion/11-verificacion-imagenes.png`
+
+### Tiempo dedicado
+
+17 minutos.

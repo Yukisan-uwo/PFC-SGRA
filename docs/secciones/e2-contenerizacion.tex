@@ -6,9 +6,50 @@
 
 Para la construcción de las imágenes se utilizaron Dockerfiles de dos etapas. La primera utiliza Java JDK 21 y Maven Wrapper para compilar el código, ejecutar las pruebas y generar el archivo JAR.
 
-La segunda etapa utiliza Java JRE 21 e incorpora únicamente el artefacto generado. La aplicación se ejecuta mediante un usuario sin privilegios de root.
+La segunda etapa utiliza Java JRE 21 e incorpora el artefacto generado, junto con las dependencias necesarias para su ejecución y las comprobaciones de salud.
 
-Inicialmente se construyeron las imágenes de los servicios académico y de refuerzos, reutilizando los proyectos desarrollados durante E1.
+Las aplicaciones se ejecutan mediante el usuario \texttt{sgra}, sin privilegios de root. Cada contexto de construcción dispone de un archivo \texttt{.dockerignore} para excluir archivos temporales y credenciales locales.
+
+\begin{table}[htbp]
+\centering
+\caption{Estado de los Dockerfiles de E2}
+\begin{tabularx}{\textwidth}{XXc}
+\toprule
+\textbf{Componente} & \textbf{Dockerfile} &
+\textbf{Construcción} \\
+\midrule
+MS01 -- Refuerzos & Funcional & Verificada \\
+MS02 -- Espacios & Plantilla & Pendiente \\
+MS03 -- Identidad & Plantilla & Pendiente \\
+MS04 -- Notificaciones & Plantilla & Pendiente \\
+MS05 -- Académico & Funcional & Verificada \\
+API Gateway & Funcional & Verificada \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+El 5 de diciembre de 2026 se construyeron nuevamente las tres imágenes funcionales sin utilizar la caché de Docker. El proceso finalizó con código de salida cero.
+
+\begin{table}[htbp]
+\centering
+\caption{Resultados de la construcción de imágenes}
+\begin{tabularx}{\textwidth}{Xccc}
+\toprule
+\textbf{Componente} & \textbf{Uso en disco} &
+\textbf{Usuario} & \textbf{UID} \\
+\midrule
+API Gateway & 480 MB & sgra & 999 \\
+Académico & 468 MB & sgra & 999 \\
+Refuerzos & 468 MB & sgra & 999 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Se comprobó mediante la ejecución del comando \texttt{id} que las tres imágenes utilizan un usuario sin privilegios de root.
+
+Para los microservicios de Espacios, Identidad y Notificaciones se prepararon plantillas Dockerfile multi-stage, archivos de exclusión y documentación individual.
+
+Estos tres componentes todavía no disponen de código ejecutable, por lo que sus imágenes no se han construido y no forman parte del despliegue funcional de E2.
 
 \subsection{Docker Compose}
 

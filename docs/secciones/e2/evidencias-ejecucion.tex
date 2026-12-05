@@ -85,6 +85,18 @@ Se verificó que Docker Compose respetaba las condiciones de arranque establecid
 {Verificación de los healthchecks y dependencias de arranque.}
 
 \clearpage
+
+\subsubsection{Construcción y verificación de imágenes}
+
+Se realizó la construcción de las imágenes funcionales sin utilizar la caché de Docker. Posteriormente se comprobaron las imágenes generadas, su tamaño y el usuario configurado para su ejecución.
+
+\capturaEII{10-construccion-imagenes.png}
+{Construcción de las tres imágenes funcionales sin caché.}
+
+\capturaEII{11-verificacion-imagenes.png}
+{Verificación de imágenes y ejecución sin privilegios de root.}
+
+\clearpage
 \endgroup
 
 \subsubsection{Evidencias complementarias}
