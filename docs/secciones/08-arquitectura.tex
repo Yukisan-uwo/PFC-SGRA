@@ -34,6 +34,17 @@ La Figura~\ref{fig:c4-contexto} delimita el SGRA y sus relaciones con personas y
 \end{center}
 
 \clearpage
+\subsubsection{Actualización del contexto para E2}
+
+La Figura~\ref{fig:c4-e2-contexto} muestra que la evolución hacia microservicios conserva el límite funcional del SGRA y sus cinco perfiles institucionales: estudiantes, docentes, coordinadores académicos, administradores y gestores de áreas de trabajo. El SGA simulado sigue siendo la fuente de datos institucionales; Gmail presta el servicio de correo mediante SMTP, Azure Blob Storage almacena los adjuntos y Groq apoya la validación del formulario. La descomposición interna se detalla en la vista de contenedores.
+
+\begin{center}
+  \includegraphics[width=\linewidth,height=9.8cm,keepaspectratio]{E2/c4-e2-nivel-1-contexto.pdf}
+  \captionof{figure}{Diagrama C4 nivel 1: contexto del SGRA en E2.}
+  \label{fig:c4-e2-contexto}
+\end{center}
+
+\clearpage
 \subsection{C4 nivel 2: contenedores}
 La Figura~\ref{fig:c4-contenedores} distingue la aplicación web Angular, la API Spring Boot y PostgreSQL dentro del límite del SGRA. La SPA usa HTTP/JSON y sesión HTTP; la API accede a PostgreSQL mediante JPA/JDBC. Los módulos Java pertenecen a un mismo backend desplegable. La API consultaría al SGA simulado por HTTP/JSON, sin acceso directo a sus tablas, y se comunicaría con SMTP, Azure Blob Storage y Groq para las funciones de apoyo indicadas.
 
@@ -41,6 +52,19 @@ La Figura~\ref{fig:c4-contenedores} distingue la aplicación web Angular, la API
   \includegraphics[width=\linewidth,height=9.8cm,keepaspectratio]{c4-nivel-2-contenedores-formal.pdf}
   \captionof{figure}{Contenedores propuestos del SGRA, dependencias externas y, en un recuadro separado, la demostración local implementada para E1.}
   \label{fig:c4-contenedores}
+\end{center}
+
+\clearpage
+\subsubsection{Actualización de contenedores para E2}
+
+La Figura~\ref{fig:c4-e2-contenedores} muestra la evolución desde el backend modular de E1 hacia cinco microservicios: Refuerzos, Espacios, Identidad y Acceso, Notificaciones e Integración Académica. Angular accede a las API a través del API Gateway. Cada servicio es propietario de su base PostgreSQL; para desarrollo y pruebas, las cinco bases son lógicamente independientes y pueden compartir una sola instancia.
+
+Se propone REST sobre HTTP para las operaciones síncronas y RabbitMQ mediante AMQP 0-9-1 para los comandos y resultados de reserva y los eventos que generan avisos. La vista representa contenedores lógicos, no una topología física de despliegue. Sigue la descomposición, la propiedad de datos y los mecanismos propuestos en las Secciones~\ref{sec:e2-descomposicion}, \ref{sec:e2-propiedad-datos} y~\ref{sec:e2-mecanismos-comunicacion}.
+
+\begin{center}
+  \includegraphics[width=\linewidth,height=9.8cm,keepaspectratio]{E2/c4-e2-nivel-2-contenedores.pdf}
+  \captionof{figure}{Diagrama C4 nivel 2: contenedores del SGRA en E2.}
+  \label{fig:c4-e2-contenedores}
 \end{center}
 \end{landscape}
 
@@ -191,7 +215,7 @@ La Figura~\ref{fig:c4-e2-ms05} muestra el adaptador que traduce el contrato del 
 \end{landscape}
 \subsubsection{Consistencia entre las vistas arquitectónicas}
 
-Las cinco vistas detallan los microservicios de la vista de contenedores de E2, cuyo fuente se conserva en \path{docs/diagramas/E2/c4-e2-nivel-2-contenedores.drawio}. La Figura~\ref{fig:c4-contenedores} documenta el punto de partida de E1. En E2, cada microservicio conserva los límites de la Sección~\ref{sec:e2-descomposicion} y la propiedad de datos de la Sección~\ref{sec:e2-propiedad-datos}. Sus relaciones siguen la propuesta de las Secciones~\ref{sec:e2-mecanismos-comunicacion} y~\ref{sec:e2-comunicacion-asincrona}. Las figuras representan el diseño propuesto, incluida la validación de acceso en los servicios y la mensajería; no acreditan su implementación en la prueba de concepto.
+Las cinco vistas detallan los microservicios de la Figura~\ref{fig:c4-e2-contenedores}, dentro del límite del SGRA mostrado en la Figura~\ref{fig:c4-e2-contexto}. La Figura~\ref{fig:c4-contenedores} documenta el punto de partida de E1. En E2, cada microservicio conserva los límites de la Sección~\ref{sec:e2-descomposicion} y la propiedad de datos de la Sección~\ref{sec:e2-propiedad-datos}. Sus relaciones siguen la propuesta de las Secciones~\ref{sec:e2-mecanismos-comunicacion} y~\ref{sec:e2-comunicacion-asincrona}. Las figuras representan el diseño propuesto, incluida la validación de acceso en los servicios y la mensajería; no acreditan su implementación en la prueba de concepto.
 
 \subsection{Propiedad de datos}
 \label{sec:e2-propiedad-datos}

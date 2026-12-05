@@ -2659,3 +2659,35 @@ Utilicé ChatGPT (GPT-6.2) como apoyo para:
 Catálogo de 187 componentes reutilizables incorporado
 al contrato OpenAPI del SGRA, con validación estructural
 satisfactoria y publicación en el repositorio principal.
+
+## 5 de diciembre de 2026 — Actualización de las vistas C4 de E2 (issue #102)
+
+**Integrante participante:** Bryan Lombeida.
+
+### Actividades realizadas
+
+- Revisé los diagramas editables de contexto y contenedores de E2 y completé la parte que faltaba para cerrar el issue: las figuras de los niveles 1 y 2 todavía no estaban incorporadas al informe.
+- Exporté ambas vistas a PDF con el mismo procedimiento utilizado para los componentes y las guardé en `docs/figuras/E2/`.
+- Añadí «Actualización del contexto para E2» con la explicación de los cinco perfiles institucionales y las integraciones con el SGA, Gmail, Azure Blob Storage y Groq.
+- Añadí «Actualización de contenedores para E2» con la transición al API Gateway, los cinco microservicios y sus bases privadas, además de la comunicación propuesta con REST y RabbitMQ.
+- Actualicé el apartado de consistencia del nivel 3 para que las vistas de componentes remitan a las nuevas figuras de E2, conservando las de E1 como antecedente.
+
+### Problemas y comportamientos observados
+
+El issue #102 se había avanzado con las vistas de componentes, pero el informe seguía mostrando el contexto y los contenedores de E1. Faltaba explicar la actualización de ambos niveles y enlazar las nuevas figuras con el resto de la arquitectura.
+
+### Resultados obtenidos
+
+- Los tres niveles C4 cuentan con figura y explicación propia: contexto, contenedores y componentes.
+- Las vistas de E2 mantienen nombres, límites y relaciones coherentes con la descomposición, la propiedad de datos y los mecanismos de comunicación.
+- Verifiqué la compilación con pdfLaTeX y Biber en un directorio temporal: 157 páginas, sin referencias sin resolver. `git diff --check` no reportó errores.
+
+### Evidencias
+
+- **Issue:** [#102 — Diagramas C4 y actualización de la arquitectura](https://github.com/Yukisan-uwo/PFC-SGRA/issues/102).
+- **Documentación:** [Arquitectura](docs/secciones/08-arquitectura.tex).
+- **Figuras:** [contexto](docs/figuras/E2/c4-e2-nivel-1-contexto.pdf) y [contenedores](docs/figuras/E2/c4-e2-nivel-2-contenedores.pdf) de E2.
+
+### Tiempo dedicado
+
+15 minutos.
