@@ -104,15 +104,16 @@ paths:
           $ref: ../components/responses.yaml#/ReglaNegocioIncumplida
         '503':
           $ref: ../components/responses.yaml#/ServicioNoDisponible
-  /reservas/{reservaId}:
+  /reservas/{solicitudReservaId}:
     parameters:
-    - $ref: ../components/parameters.yaml#/ReservaIdRuta
+    - $ref: ../components/parameters.yaml#/SolicitudReservaIdRuta
     get:
       tags:
       - Espacios
       summary: Consultar el estado autoritativo de una reserva
-      description: 'Consumidores autorizados: MS01. Solo para reservas vinculadas al flujo de MS01. Devuelve
-        estado y versión para consulta o reconciliación.'
+      description: 'Consumidores autorizados: MS01. Consulta por UUID una solicitud vinculada a su flujo,
+        incluso sin reserva efectiva. Devuelve estado, versión de programación y, cuando exista,
+        revisión de reserva para reconciliación.'
       operationId: consultarEstadoReservaInterna
       x-microservicio: MS02
       x-requisitos:
@@ -146,8 +147,8 @@ paths:
       tags:
       - Espacios
       summary: Consultar reservas por sesión y versión
-      description: 'Consumidores autorizados: MS01. Recupera el resultado incluso si MS01 todavía no conoce
-        el identificador de la reserva. Una página vacía no confirma una asignación.'
+      description: 'Consumidores autorizados: MS01. Recupera el resultado por sesión y versión incluso si
+        no se conoce el UUID de solicitud. Una página vacía no confirma una asignación.'
       operationId: consultarReservasPorProgramacion
       x-microservicio: MS02
       x-requisitos:

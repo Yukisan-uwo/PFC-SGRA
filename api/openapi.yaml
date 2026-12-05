@@ -1240,14 +1240,14 @@ paths:
           $ref: '#/components/responses/AccesoDenegado'
         '422':
           $ref: '#/components/responses/ReglaNegocioIncumplida'
-  /reservas/{reservaId}:
+  /reservas/{solicitudReservaId}:
     parameters:
-      - $ref: '#/components/parameters/ReservaIdRuta'
+      - $ref: '#/components/parameters/SolicitudReservaIdRuta'
     get:
       tags:
         - Espacios
       summary: Consultar el detalle de una reserva
-      description: Solo el gestor de la jurisdicción. El resultado distingue la solicitud pendiente de una asignación efectiva.
+      description: Solo el gestor de la jurisdicción. Consulta por UUID de solicitud, incluso si reservaId es nulo porque todavía no existe una asignación efectiva.
       operationId: consultarReservaEspacio
       x-microservicio: MS02
       x-requisitos:
@@ -1268,14 +1268,14 @@ paths:
           $ref: '#/components/responses/AccesoDenegado'
         '404':
           $ref: '#/components/responses/RecursoNoEncontrado'
-  /reservas/{reservaId}/asignaciones:
+  /reservas/{solicitudReservaId}/asignaciones:
     parameters:
-      - $ref: '#/components/parameters/ReservaIdRuta'
+      - $ref: '#/components/parameters/SolicitudReservaIdRuta'
     post:
       tags:
         - Espacios
       summary: Asignar un espacio a una reserva
-      description: Solo el gestor autorizado para esa jurisdicción. Comprueba versión vigente, tipo, capacidad, disponibilidad y concurrencia; si falta ocupación institucional crítica, no confirma. La confirmación corresponde a MS02; el resultado llega a MS01 por mensajería.
+      description: Resuelve por UUID una solicitud pendiente, sin exigir reservaId previo. Solo el gestor autorizado para esa jurisdicción. Comprueba versión vigente, tipo, capacidad, disponibilidad y concurrencia; si falta ocupación institucional crítica, no confirma. La confirmación corresponde a MS02; el resultado llega a MS01 por mensajería.
       operationId: asignarEspacioReserva
       x-microservicio: MS02
       x-requisitos:
@@ -1309,14 +1309,14 @@ paths:
           $ref: '#/components/responses/ReglaNegocioIncumplida'
         '503':
           $ref: '#/components/responses/ServicioNoDisponible'
-  /reservas/{reservaId}/rechazos:
+  /reservas/{solicitudReservaId}/rechazos:
     parameters:
-      - $ref: '#/components/parameters/ReservaIdRuta'
+      - $ref: '#/components/parameters/SolicitudReservaIdRuta'
     post:
       tags:
         - Espacios
       summary: Rechazar una solicitud de reserva
-      description: Solo gestor autorizado y versión vigente. El motivo es opcional y la decisión no rechaza el refuerzo completo.
+      description: Solo gestor autorizado y versión vigente. La solicitud se identifica por su UUID aunque no exista reserva efectiva. El motivo es opcional y la decisión no rechaza el refuerzo completo.
       operationId: rechazarReservaEspacio
       x-microservicio: MS02
       x-requisitos:
@@ -1348,14 +1348,14 @@ paths:
           $ref: '#/components/responses/Conflicto'
         '422':
           $ref: '#/components/responses/ReglaNegocioIncumplida'
-  /reservas/{reservaId}/reasignaciones:
+  /reservas/{solicitudReservaId}/reasignaciones:
     parameters:
-      - $ref: '#/components/parameters/ReservaIdRuta'
+      - $ref: '#/components/parameters/SolicitudReservaIdRuta'
     post:
       tags:
         - Espacios
       summary: Reasignar o liberar el espacio afectado
-      description: Solo gestor de la jurisdicción y versión vigente. Conserva el horario. Si hay reemplazo válido, lo asigna y libera el espacio anterior. Si no hay reemplazo, libera el espacio y publica el resultado para que MS01 mantenga el refuerzo en espera.
+      description: Solo gestor de la jurisdicción y versión vigente. El UUID identifica la solicitud; MS02 resuelve su asignación efectiva y conserva el horario. Si hay reemplazo válido, lo asigna y libera el espacio anterior. Si no hay reemplazo, libera el espacio y publica el resultado para que MS01 mantenga el refuerzo en espera.
       operationId: reasignarReservaEspacio
       x-microservicio: MS02
       x-requisitos:
@@ -1389,14 +1389,14 @@ paths:
           $ref: '#/components/responses/ReglaNegocioIncumplida'
         '503':
           $ref: '#/components/responses/ServicioNoDisponible'
-  /reservas/{reservaId}/cancelaciones-refuerzo:
+  /reservas/{solicitudReservaId}/cancelaciones-refuerzo:
     parameters:
-      - $ref: '#/components/parameters/ReservaIdRuta'
+      - $ref: '#/components/parameters/SolicitudReservaIdRuta'
     post:
       tags:
         - Espacios
       summary: Cancelar el refuerzo completo desde su reserva
-      description: El gestor confirma la acción y MS02 verifica su jurisdicción. MS01 valida la versión y el estado antes de confirmar la cancelación. El 200 confirma la cancelación del refuerzo; la liberación posterior se coordina por mensajería. Tras un resultado incierto se consulta el estado antes de repetir.
+      description: El UUID identifica tanto una solicitud pendiente de asignación como una reserva confirmada. El gestor confirma la acción y MS02 verifica su jurisdicción. MS01 valida la versión y el estado antes de confirmar la cancelación. El 200 confirma la cancelación del refuerzo; la liberación posterior se coordina por mensajería. Tras un resultado incierto se consulta el estado antes de repetir.
       operationId: solicitarCancelacionRefuerzoPorGestor
       x-microservicio: MS02
       x-requisitos:
@@ -2439,7 +2439,6 @@ paths:
       x-microservicio: MS04
       x-requisitos:
         - RF14
-        - RF13.5
       x-estado-implementacion: planificado
       responses:
         '200':
@@ -5123,10 +5122,11 @@ components:
       in: path
       required: true
       description: |
-        UUID de una solicitud de reserva, con o sin asignación efectiva. Su registro no define ni publica una ruta REST.
+        UUID de una solicitud de reserva, con o sin asignación efectiva.
       schema:
         type: string
         format: uuid
+      example: 7126a20c-ff28-4295-ad91-dd216c9b5f9d
     RecursoIdRuta:
       name: recursoId
       in: path

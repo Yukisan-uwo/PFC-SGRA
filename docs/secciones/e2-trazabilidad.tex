@@ -3,7 +3,293 @@
 % Issue: R10
 
 \subsection{Matriz RF--microservicio--endpoint/evento}
-\pendiente{Belinda: incorporar la matriz de trazabilidad.}
+\label{sec:e2-matriz-rf}
+
+\subsubsection{Convenciones}
+
+El responsable decide y conserva los datos de negocio; los colaboradores
+validan, suministran información o ejecutan acciones complementarias
+según la Sección~\ref{sec:e2-propiedad-datos}. Las operaciones
+\texttt{E} son externas (base \nolinkurl{/api/v1}); las \texttt{I}
+son internas (base \nolinkurl{/api/v1/interno} en el servicio propietario,
+no en el Gateway). \textbf{D} indica una operación directa para el RF y
+\textbf{A}, apoyo o antecedente, no cumplimiento por sí solo.
+Los comandos (CMD) solicitan acciones y los eventos (EVT) comunican
+hechos persistidos. Un guion indica que no aplica una relación específica.
+
+Las tablas REST listan los RF declarados por cada operación. La matriz
+también relaciona apoyos derivados de su comportamiento y del flujo
+arquitectónico: por ejemplo, el cierre alimenta el seguimiento y el
+envío de un aviso no se acredita consultando su registro.
+\textbf{P} significa planificado; \textbf{C}, implementado y comprobado
+en el recorrido acotado de la PoC según la
+Tabla~\ref{tab:pruebas-gateway-e2}. La comprobación del contrato
+no equivale a una prueba funcional. La autenticación y auditoría son
+transversales; se muestran cuando aportan una relación específica.
+
+\subsubsection{Requisitos funcionales}
+
+\begingroup
+\small
+\setlength{\tabcolsep}{3pt}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.11\linewidth}
+                     >{\raggedright\arraybackslash}p{0.17\linewidth}
+                     >{\raggedright\arraybackslash}p{0.35\linewidth}
+                     >{\raggedright\arraybackslash}p{0.16\linewidth}
+                     >{\raggedright\arraybackslash}p{0.14\linewidth}@{}}
+\caption{Correspondencia de requisitos, servicios, operaciones y mensajes.}
+\label{tab:e2-rf-servicio-operacion}\\
+\toprule
+\textbf{RF} & \textbf{Responsable / apoyo} & \textbf{REST (directo / apoyo)} &
+\textbf{Mensajes} & \textbf{Alcance actual} \\
+\midrule\endfirsthead
+\toprule
+\textbf{RF} & \textbf{Responsable / apoyo} & \textbf{REST (directo / apoyo)} &
+\textbf{Mensajes} & \textbf{Alcance actual} \\
+\midrule\endhead
+\bottomrule\endlastfoot
+RF01 & MS01 / MS05, MS04 & D: E07, E09. A: E01, E25, E27, I12--I17. &
+EVT01 & P; E01 solo consulta sintética. \\
+RF02 & MS01 / --- & D: E06, E08. A: E13. & --- & P \\
+RF03 & MS01 / MS04 & D: E10. A: E08. & EVT02 & P \\
+RF04 & MS01 / MS02 & D: E08, E13. A: I04, I05. & EVT03 (apoyo) & P \\
+RF05 & MS01 / --- & D: E18, E19, E21. A: E17. & --- & P \\
+RF06 & MS01 / MS02, MS04, MS05 & D: E06, E08, E11, E12. A: I03, I14--I15, I18--I19. &
+EVT02; CMD01, EVT03 (si presencial) & P \\
+RF07 & MS01 / MS02, MS05, MS04 & D: E11, E13. A: E25, E27, E29, E36, I03--I05, I14--I15, I18--I19. &
+CMD01, EVT02, EVT03 & P \\
+RF08 & MS01 / MS02, MS05, MS04 & D: E02--E04. A: E13, E29, I03--I05, I18--I19. &
+CMD01--CMD02, EVT02, EVT03, EVT05 & P \\
+RF09 & MS01 / --- & D: E15, E16. A: E05, E14. & --- & P \\
+RF10 & MS01 / MS04 & D: E17, E20. A: E15, E16, E19, E21. & EVT02 & P \\
+RF11 & MS01 / MS05, MS03 & D: E22--E24. A: E16, E17, I08, I09, I13--I16. & --- & P \\
+RF12 & MS02 / MS01, MS05, MS04 & D: E29--E35, I03--I05. A: E04, E05, E11, E14, E36, E38, I01, I20--I21. &
+CMD01--CMD02, EVT03; EVT02 al cambiar el refuerzo & P \\
+RF13 & Agrupador: MS03; propietarios por sub-RF & Véanse RF13.1--RF13.6. & --- & No se evalúa como acción autónoma. \\
+RF13.1 & MS03 / MS05 & D: E41--E50. A: E40, I12--I13. & --- & P; E40 solo autentica en la PoC. \\
+RF13.2 & MS01 y MS02 / MS05 & D: E25--E28, E36--E39. A: I20. & --- & P \\
+RF13.3 & MS03 / MS01, MS02, MS04, MS05 & D: E51, E52. A: I02, I06, I10, I11. & --- & P \\
+RF13.4 & MS03 / infraestructura & D: E53--E61. & --- & P; ejecución diferida por acordar. \\
+RF13.5 & MS04 / SMTP externo & D: E68--E70. & --- & P \\
+RF13.6 & MS03 / MS01, MS04 & D: E62--E64. A: I08, I09, E24, E52 (consumo en reportes). &
+--- & P \\
+RF14 & MS04 / MS01, MS02, MS03 & D: E65--E67 (consulta). A: E02, E04, E05, E07, E10--E12, E14, E17, E32--E35, I01, I07--I09. &
+EVT01--EVT06 & P; entrega por eventos y SMTP. \\
+RF15 & MS01 / MS02, MS04 & D: E02, E05, E14. A: E04, E13, E15--E17, I04--I05. &
+EVT04--EVT06; EVT02 y CMD02 si procede transición global y liberación & P \\
+\end{longtable}
+
+\subsubsection{Operaciones REST externas}
+
+Rutas relativas a \nolinkurl{/api/v1}. Los consumidores son los
+clientes autorizados del Gateway; su rol y ámbito dependen de la
+operación. MS05 no publica operaciones externas en este contrato.
+
+\begin{longtable}{@{}l
+                     >{\raggedright\arraybackslash}p{0.33\linewidth}
+                     >{\raggedright\arraybackslash}p{0.30\linewidth}
+                     >{\raggedright\arraybackslash}p{0.21\linewidth}c@{}}
+\caption{Inventario REST externo por dominio.}
+\label{tab:e2-trazabilidad-rest-externo}\\
+\toprule
+\textbf{Ref.} & \textbf{Método y ruta} & \textbf{Identificador de operación} &
+\textbf{RF declarados} & \textbf{Est.} \\
+\midrule\endfirsthead
+\toprule
+\textbf{Ref.} & \textbf{Método y ruta} & \textbf{Identificador de operación} &
+\textbf{RF declarados} & \textbf{Est.} \\
+\midrule\endhead
+\bottomrule\endlastfoot
+\multicolumn{5}{@{}l}{\textbf{MS01 --- Refuerzos}}\\*
+E01 & GET \nolinkurl{/demo/asignaturas/{id}} & \nolinkurl{consultarAsignaturaDemo} & RF01 & C \\
+E02 & POST \nolinkurl{/sesiones/{sesionId}/solicitudes-reprogramacion} & \nolinkurl{solicitarReprogramacion} & RF08, RF14, RF15 & P \\
+E03 & GET \nolinkurl{/sesiones/{sesionId}/solicitudes-reprogramacion} & \nolinkurl{listarSolicitudesReprogramacion} & RF08 & P \\
+E04 & POST \nolinkurl{/sesiones/{sesionId}/reprogramacion} & \nolinkurl{reprogramarSesion} & RF08, RF12, RF14, RF15 & P \\
+E05 & PUT \nolinkurl{/sesiones/{sesionId}/participacion-propia/retiro} & \nolinkurl{retirarParticipacionPropia} & RF12, RF14, RF15 & P \\
+E06 & GET \nolinkurl{/solicitudes} & \nolinkurl{listarSolicitudes} & RF02, RF06 & P \\
+E07 & POST \nolinkurl{/solicitudes} & \nolinkurl{crearSolicitudRefuerzo} & RF01, RF14 & P \\
+E08 & GET \nolinkurl{/solicitudes/{solicitudId}} & \nolinkurl{consultarSolicitudRefuerzo} & RF02, RF04, RF06 & P \\
+E09 & GET \nolinkurl{/solicitudes/opciones-academicas} & \nolinkurl{listarOpcionesAcademicasSolicitud} & RF01 & P \\
+E10 & POST \nolinkurl{/solicitudes/{solicitudId}/cancelaciones} & \nolinkurl{cancelarSolicitudPendiente} & RF03, RF14 & P \\
+E11 & POST \nolinkurl{/solicitudes/{solicitudId}/aceptaciones} & \nolinkurl{aceptarSolicitudYProgramar} & RF06, RF07, RF12, RF14 & P \\
+E12 & POST \nolinkurl{/solicitudes/{solicitudId}/rechazos} & \nolinkurl{rechazarSolicitudRefuerzo} & RF06, RF14 & P \\
+E13 & GET \nolinkurl{/sesiones/{sesionId}} & \nolinkurl{consultarSesionRefuerzo} & RF04, RF07, RF08 & P \\
+E14 & PUT \nolinkurl{/sesiones/{sesionId}/participacion-propia/respuesta} & \nolinkurl{responderHorarioReprogramado} & RF14, RF15 & P \\
+E15 & GET \nolinkurl{/sesiones/{sesionId}/asistencia} & \nolinkurl{consultarAsistencia} & RF09, RF15 & P \\
+E16 & PUT \nolinkurl{/sesiones/{sesionId}/asistencia} & \nolinkurl{registrarAsistencia} & RF09, RF15 & P \\
+E17 & POST \nolinkurl{/sesiones/{sesionId}/cierres} & \nolinkurl{cerrarSesionRefuerzo} & RF05, RF10, RF14, RF15 & P \\
+E18 & GET \nolinkurl{/historial-sesiones} & \nolinkurl{listarHistorialSesiones} & RF05 & P \\
+E19 & GET \nolinkurl{/sesiones/{sesionId}/recursos} & \nolinkurl{listarRecursosSesion} & RF05, RF10 & P \\
+E20 & POST \nolinkurl{/sesiones/{sesionId}/recursos} & \nolinkurl{adjuntarRecursoSesion} & RF10 & P \\
+E21 & GET \nolinkurl{/sesiones/{sesionId}/recursos/{recursoId}/archivo} & \nolinkurl{descargarRecursoSesion} & RF05, RF10 & P \\
+E22 & GET \nolinkurl{/seguimiento-refuerzos} & \nolinkurl{listarSeguimientoRefuerzos} & RF11 & P \\
+E23 & GET \nolinkurl{/seguimiento-refuerzos/resumen} & \nolinkurl{resumirSeguimientoRefuerzos} & RF11 & P \\
+E24 & GET \nolinkurl{/seguimiento-refuerzos/exportaciones} & \nolinkurl{exportarSeguimientoRefuerzos} & RF11 & P \\
+E25 & GET \nolinkurl{/tipos-sesion} & \nolinkurl{listarParametrosTipoSesion} & RF01, RF07, RF13.2 & P \\
+E26 & PATCH \nolinkurl{/tipos-sesion/{codigo}} & \nolinkurl{actualizarParametroTipoSesion} & RF13.2 & P \\
+E27 & GET \nolinkurl{/modalidades} & \nolinkurl{listarParametrosModalidadSesion} & RF01, RF07, RF13.2 & P \\
+E28 & PATCH \nolinkurl{/modalidades/{codigo}} & \nolinkurl{actualizarParametroModalidadSesion} & RF13.2 & P \\
+\midrule
+\multicolumn{5}{@{}l}{\textbf{MS02 --- Espacios}}\\*
+E29 & GET \nolinkurl{/espacios/disponibilidad} & \nolinkurl{consultarDisponibilidadEspacios} & RF07, RF08, RF12 & P \\
+E30 & GET \nolinkurl{/reservas} & \nolinkurl{listarReservasEspacio} & RF12 & P \\
+E31 & GET \nolinkurl{/reservas/{solicitudReservaId}} & \nolinkurl{consultarReservaEspacio} & RF12 & P \\
+E32 & POST \nolinkurl{/reservas/{solicitudReservaId}/asignaciones} & \nolinkurl{asignarEspacioReserva} & RF12, RF14 & P \\
+E33 & POST \nolinkurl{/reservas/{solicitudReservaId}/rechazos} & \nolinkurl{rechazarReservaEspacio} & RF12, RF14 & P \\
+E34 & POST \nolinkurl{/reservas/{solicitudReservaId}/reasignaciones} & \nolinkurl{reasignarReservaEspacio} & RF12, RF14 & P \\
+E35 & POST \nolinkurl{/reservas/{solicitudReservaId}/cancelaciones-refuerzo} & \nolinkurl{solicitarCancelacionRefuerzoPorGestor} & RF12, RF14 & P \\
+E36 & GET \nolinkurl{/tipos-espacio} & \nolinkurl{listarTiposEspacio} & RF07, RF12, RF13.2 & P \\
+E37 & PATCH \nolinkurl{/tipos-espacio/{codigo}} & \nolinkurl{actualizarTipoEspacio} & RF13.2 & P \\
+E38 & GET \nolinkurl{/jurisdicciones} & \nolinkurl{listarJurisdiccionesGestores} & RF12, RF13.2 & P \\
+E39 & PUT \nolinkurl{/jurisdicciones/{id}} & \nolinkurl{asignarJurisdiccionGestor} & RF13.2 & P \\
+\midrule
+\multicolumn{5}{@{}l}{\textbf{MS03 --- Identidad y acceso}}\\*
+E40 & POST \nolinkurl{/sesiones} & \nolinkurl{iniciarSesion} & RF13.1 & C \\
+E41 & GET \nolinkurl{/cuentas} & \nolinkurl{listarCuentas} & RF13.1 & P \\
+E42 & POST \nolinkurl{/cuentas} & \nolinkurl{crearCuenta} & RF13.1 & P \\
+E43 & GET \nolinkurl{/cuentas/{id}} & \nolinkurl{consultarCuenta} & RF13.1 & P \\
+E44 & PATCH \nolinkurl{/cuentas/{id}} & \nolinkurl{actualizarCuenta} & RF13.1 & P \\
+E45 & PUT \nolinkurl{/cuentas/{id}/estado} & \nolinkurl{cambiarEstadoCuenta} & RF13.1 & P \\
+E46 & PUT \nolinkurl{/cuentas/{id}/roles} & \nolinkurl{actualizarRolesCuenta} & RF13.1 & P \\
+E47 & PUT \nolinkurl{/cuentas/{id}/credencial} & \nolinkurl{actualizarCredencialCuenta} & RF13.1 & P \\
+E48 & GET \nolinkurl{/roles} & \nolinkurl{listarRoles} & RF13.1 & P \\
+E49 & GET \nolinkurl{/permisos} & \nolinkurl{listarPermisos} & RF13.1 & P \\
+E50 & PUT \nolinkurl{/roles/{id}/permisos} & \nolinkurl{actualizarPermisosRol} & RF13.1 & P \\
+E51 & GET \nolinkurl{/auditoria} & \nolinkurl{listarAuditoriaConsolidada} & RF13.3 & P \\
+E52 & GET \nolinkurl{/auditoria/exportaciones} & \nolinkurl{exportarAuditoriaConsolidada} & RF13.3 & P \\
+E53 & GET \nolinkurl{/respaldos} & \nolinkurl{listarRespaldos} & RF13.4 & P \\
+E54 & POST \nolinkurl{/respaldos} & \nolinkurl{solicitarRespaldoManual} & RF13.4 & P \\
+E55 & GET \nolinkurl{/respaldos/{id}} & \nolinkurl{consultarRespaldo} & RF13.4 & P \\
+E56 & GET \nolinkurl{/respaldos/{id}/archivo} & \nolinkurl{descargarRespaldo} & RF13.4 & P \\
+E57 & GET \nolinkurl{/programacion-respaldos} & \nolinkurl{consultarProgramacionRespaldos} & RF13.4 & P \\
+E58 & PUT \nolinkurl{/programacion-respaldos} & \nolinkurl{configurarProgramacionRespaldos} & RF13.4 & P \\
+E59 & POST \nolinkurl{/respaldos/{id}/restauraciones} & \nolinkurl{solicitarRestauracion} & RF13.4 & P \\
+E60 & GET \nolinkurl{/restauraciones} & \nolinkurl{listarRestauraciones} & RF13.4 & P \\
+E61 & GET \nolinkurl{/restauraciones/{id}} & \nolinkurl{consultarRestauracion} & RF13.4 & P \\
+E62 & GET \nolinkurl{/identidad-visual} & \nolinkurl{consultarIdentidadVisual} & RF13.6 & P \\
+E63 & PUT \nolinkurl{/identidad-visual/logo} & \nolinkurl{actualizarLogoInstitucional} & RF13.6 & P \\
+E64 & GET \nolinkurl{/identidad-visual/logo/archivo} & \nolinkurl{visualizarLogoInstitucional} & RF13.6 & P \\
+\midrule
+\multicolumn{5}{@{}l}{\textbf{MS04 --- Notificaciones}}\\*
+E65 & GET \nolinkurl{/notificaciones} & \nolinkurl{listarNotificaciones} & RF14 & P \\
+E66 & GET \nolinkurl{/notificaciones/{id}} & \nolinkurl{consultarNotificacion} & RF14 & P \\
+E67 & GET \nolinkurl{/notificaciones/{id}/intentos-envio} & \nolinkurl{consultarIntentosEnvio} & RF14 & P \\
+E68 & GET \nolinkurl{/correo-salida} & \nolinkurl{consultarCorreoSalida} & RF13.5 & P \\
+E69 & PUT \nolinkurl{/correo-salida} & \nolinkurl{configurarCorreoSalida} & RF13.5 & P \\
+E70 & POST \nolinkurl{/correo-salida/pruebas-conexion} & \nolinkurl{probarConexionCorreoSalida} & RF13.5 & P \\
+\end{longtable}
+
+E40 se ejecuta en el Gateway, no en un MS03 desplegado. E01 demuestra
+una lectura sintética entre los dos servicios del esqueleto, no la
+validación institucional de RF01. Véase la
+Tabla~\ref{tab:e2-openapi-distribucion} para los conteos integrados.
+
+\subsubsection{Operaciones REST internas}
+
+Todas están planificadas. Rutas relativas a \nolinkurl{/api/v1/interno}
+del propietario. Las llamadas directas del esqueleto usan otras rutas
+(\nolinkurl{/api/demo/asignaturas/{id}} y
+\nolinkurl{/api/asignaturas/{id}}); no acreditan ninguna de estas
+operaciones internas.
+
+\begin{longtable}{@{}l
+                     >{\raggedright\arraybackslash}p{0.31\linewidth}
+                     >{\raggedright\arraybackslash}p{0.27\linewidth}
+                     >{\raggedright\arraybackslash}p{0.17\linewidth}
+                     >{\raggedright\arraybackslash}p{0.11\linewidth}@{}}
+\caption{Inventario REST interno por propietario y consumidor autorizado.}
+\label{tab:e2-trazabilidad-rest-interno}\\
+\toprule
+\textbf{Ref.} & \textbf{Método y ruta} & \textbf{Identificador de operación} &
+\textbf{RF declarados} & \textbf{Consume} \\
+\midrule\endfirsthead
+\toprule
+\textbf{Ref.} & \textbf{Método y ruta} & \textbf{Identificador de operación} &
+\textbf{RF declarados} & \textbf{Consume} \\
+\midrule\endhead
+\bottomrule\endlastfoot
+\multicolumn{5}{@{}l}{\textbf{MS01 --- Refuerzos}}\\*
+I01 & POST \nolinkurl{/sesiones/{sesionId}/cancelaciones-por-gestor} & \nolinkurl{cancelarRefuerzoPorGestor} & RF12, RF14 & MS02 \\
+I02 & GET \nolinkurl{/auditoria/refuerzos} & \nolinkurl{consultarAuditoriaLocalRefuerzos} & RF13.3 & MS03 \\
+\midrule
+\multicolumn{5}{@{}l}{\textbf{MS02 --- Espacios}}\\*
+I03 & GET \nolinkurl{/espacios/disponibilidad} & \nolinkurl{consultarDisponibilidadInterna} & RF07, RF08, RF12 & MS01 \\
+I04 & GET \nolinkurl{/reservas/{solicitudReservaId}} & \nolinkurl{consultarEstadoReservaInterna} & RF04, RF07, RF08, RF12, RF15 & MS01 \\
+I05 & GET \nolinkurl{/sesiones/{sesionId}/reservas} & \nolinkurl{consultarReservasPorProgramacion} & RF04, RF07, RF08, RF12, RF15 & MS01 \\
+I06 & GET \nolinkurl{/auditoria/espacios} & \nolinkurl{consultarAuditoriaLocalEspacios} & RF13.3 & MS03 \\
+\midrule
+\multicolumn{5}{@{}l}{\textbf{MS03 --- Identidad y acceso}}\\*
+I07 & GET \nolinkurl{/cuentas/{id}/correo} & \nolinkurl{resolverCorreoCuenta} & RF14 & MS04 \\
+I08 & GET \nolinkurl{/identidad-visual} & \nolinkurl{consultarIdentidadVisualInterna} & RF13.6 & MS01, MS04 \\
+I09 & GET \nolinkurl{/identidad-visual/logo/archivo} & \nolinkurl{obtenerLogoInstitucionalInterno} & RF13.6 & MS01, MS04 \\
+\midrule
+\multicolumn{5}{@{}l}{\textbf{MS04 --- Notificaciones}}\\*
+I10 & GET \nolinkurl{/auditoria/notificaciones} & \nolinkurl{consultarAuditoriaLocalNotificaciones} & RF13.3 & MS03 \\
+\midrule
+\multicolumn{5}{@{}l}{\textbf{MS05 --- Integración académica}}\\*
+I11 & GET \nolinkurl{/auditoria/integracion-academica} & \nolinkurl{consultarAuditoriaLocalIntegracionAcademica} & RF13.3 & MS03 \\
+I12 & GET \nolinkurl{/estudiantes/{academicoId}} & \nolinkurl{consultarEstudianteInstitucional} & RF01, RF13.1 & MS01, MS03 \\
+I13 & GET \nolinkurl{/docentes/{academicoId}} & \nolinkurl{consultarDocenteInstitucional} & RF01, RF11, RF13.1 & MS01, MS03 \\
+I14 & GET \nolinkurl{/asignaturas/{academicoId}} & \nolinkurl{consultarAsignaturaInstitucional} & RF01, RF07, RF11 & MS01 \\
+I15 & GET \nolinkurl{/periodos-academicos} & \nolinkurl{listarPeriodosInstitucionales} & RF01, RF07, RF11 & MS01 \\
+I16 & GET \nolinkurl{/estudiantes/{academicoId}/matriculas} & \nolinkurl{consultarMatriculasEstudiante} & RF01, RF11 & MS01 \\
+I17 & GET \nolinkurl{/estudiantes/{academicoId}/contexto-academico} & \nolinkurl{consultarContextoEstudiante} & RF01 & MS01 \\
+I18 & GET \nolinkurl{/estudiantes/{academicoId}/horarios} & \nolinkurl{consultarHorarioInstitucionalEstudiante} & RF07, RF08 & MS01 \\
+I19 & GET \nolinkurl{/docentes/{academicoId}/horarios} & \nolinkurl{consultarHorarioInstitucionalDocente} & RF07, RF08 & MS01 \\
+I20 & GET \nolinkurl{/espacios-institucionales} & \nolinkurl{listarEspaciosInstitucionales} & RF12, RF13.2 & MS02 \\
+I21 & GET \nolinkurl{/espacios-institucionales/{academicoId}/ocupacion} & \nolinkurl{consultarOcupacionInstitucional} & RF12 & MS02 \\
+\end{longtable}
+
+\subsubsection{Mensajes asíncronos}
+
+Los ocho mensajes son de diseño (estado P, sin ejecución comprobada).
+Se usan el catálogo y las condiciones de publicación de la
+Tabla~\ref{tab:e2-catalogo-mensajes}; los RF de apoyo no cambian el
+contrato de cada mensaje.
+
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.26\linewidth}
+                     >{\raggedright\arraybackslash}p{0.15\linewidth}
+                     >{\raggedright\arraybackslash}p{0.17\linewidth}
+                     >{\raggedright\arraybackslash}p{0.31\linewidth}c@{}}
+\caption{Correspondencia con los comandos y eventos de E2.}
+\label{tab:e2-trazabilidad-mensajes}\\
+\toprule
+\textbf{Mensaje} & \textbf{Origen / destino} & \textbf{RF del catálogo} &
+\textbf{Finalidad} & \textbf{Est.} \\
+\midrule\endfirsthead
+\toprule
+\textbf{Mensaje} & \textbf{Origen / destino} & \textbf{RF del catálogo} &
+\textbf{Finalidad} & \textbf{Est.} \\
+\midrule\endhead
+\bottomrule\endlastfoot
+CMD01 \nolinkurl{SolicitarReserva} & MS01 / MS02 & RF07, RF08, RF12 &
+Solicitar o revalidar el espacio para una programación presencial válida. & P \\
+CMD02 \nolinkurl{LiberarReserva} & MS01 / MS02 & RF08, RF12, RF15 &
+Liberar o invalidar la solicitud o asignación cuando corresponde por cancelación, rechazo total o sustitución. & P \\
+EVT01 \nolinkurl{SolicitudRegistrada} & MS01 / MS04 & RF01, RF14 &
+Avisar el registro válido de la solicitud pendiente. & P \\
+EVT02 \nolinkurl{RefuerzoActualizado} & MS01 / MS04 & RF03, RF06--RF08, RF10, RF12, RF14, RF15 &
+Avisar un cambio confirmado de estado o de programación. & P \\
+EVT03 \nolinkurl{ReservaActualizada} & MS02 / MS01, MS04 & RF12, RF14 &
+Comunicar la confirmación, rechazo, reasignación o liberación para coordinación y aviso. & P \\
+EVT04 \nolinkurl{ParticipacionRespondida} & MS01 / MS04 & RF14, RF15 &
+Avisar la respuesta individual al horario vigente, restringiendo el motivo privado. & P \\
+EVT05 \nolinkurl{ReprogramacionSolicitada} & MS01 / MS04 & RF08, RF14, RF15 &
+Avisar al docente asignado de una petición estudiantil sin cambiar la programación. & P \\
+EVT06 \nolinkurl{ParticipacionRetirada} & MS01 / MS04 & RF14, RF15 &
+Avisar al docente del retiro individual, aun si no cambia el estado global. & P \\
+\end{longtable}
+\endgroup
+
+\subsubsection{Continuidad de requisitos}
+
+Los antecedentes y sus criterios de aceptación se conservan en la
+Tabla~\ref{tab:trazabilidad-rf}; el desglose administrativo está en la
+Tabla~\ref{tab:rf-administracion}. La
+Tabla~\ref{tab:decisiones-requisitos-e2} distingue las propuestas de
+cambio acordadas de las diferidas. La matriz usa los RF resultantes,
+sin introducir funcionalidades por el solo hecho de haber sido propuestas
+durante el levantamiento.
 
 \subsection{Verificación de cobertura}
 \pendiente{Belinda: verificar la cobertura de los requisitos.}

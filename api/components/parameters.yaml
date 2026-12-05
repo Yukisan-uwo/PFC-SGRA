@@ -67,10 +67,10 @@ SolicitudReservaIdRuta:
   required: true
   description: >
     UUID de una solicitud de reserva, con o sin asignación efectiva.
-    Su registro no define ni publica una ruta REST.
   schema:
     type: string
     format: uuid
+  example: 7126a20c-ff28-4295-ad91-dd216c9b5f9d
 
 RecursoIdRuta:
   name: recursoId

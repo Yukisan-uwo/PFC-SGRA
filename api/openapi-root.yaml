@@ -76,16 +76,16 @@ paths:
     $ref: './paths/espacios.yaml#/~1espacios~1disponibilidad'
   /reservas:
     $ref: './paths/espacios.yaml#/~1reservas'
-  /reservas/{reservaId}:
-    $ref: './paths/espacios.yaml#/~1reservas~1{reservaId}'
-  /reservas/{reservaId}/asignaciones:
-    $ref: './paths/espacios.yaml#/~1reservas~1{reservaId}~1asignaciones'
-  /reservas/{reservaId}/rechazos:
-    $ref: './paths/espacios.yaml#/~1reservas~1{reservaId}~1rechazos'
-  /reservas/{reservaId}/reasignaciones:
-    $ref: './paths/espacios.yaml#/~1reservas~1{reservaId}~1reasignaciones'
-  /reservas/{reservaId}/cancelaciones-refuerzo:
-    $ref: './paths/espacios.yaml#/~1reservas~1{reservaId}~1cancelaciones-refuerzo'
+  /reservas/{solicitudReservaId}:
+    $ref: './paths/espacios.yaml#/~1reservas~1{solicitudReservaId}'
+  /reservas/{solicitudReservaId}/asignaciones:
+    $ref: './paths/espacios.yaml#/~1reservas~1{solicitudReservaId}~1asignaciones'
+  /reservas/{solicitudReservaId}/rechazos:
+    $ref: './paths/espacios.yaml#/~1reservas~1{solicitudReservaId}~1rechazos'
+  /reservas/{solicitudReservaId}/reasignaciones:
+    $ref: './paths/espacios.yaml#/~1reservas~1{solicitudReservaId}~1reasignaciones'
+  /reservas/{solicitudReservaId}/cancelaciones-refuerzo:
+    $ref: './paths/espacios.yaml#/~1reservas~1{solicitudReservaId}~1cancelaciones-refuerzo'
   /tipos-espacio:
     $ref: './paths/espacios.yaml#/~1tipos-espacio'
   /tipos-espacio/{codigo}:

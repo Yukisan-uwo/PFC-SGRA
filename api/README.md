@@ -14,7 +14,7 @@ operación implementada ni la aprobación de las decisiones arquitectónicas.
 - `openapi-root.yaml`: fuente modular; registra rutas y componentes mediante `$ref`.
 - `paths/`: Path Items por dominio; los mapas vacíos no representan endpoints.
 - `components/`: esquemas, parámetros, respuestas, ejemplos y seguridad.
-- `internal/`: reservado para contratos REST no expuestos al Gateway.
+- `internal/openapi.yaml`: fuente del contrato REST interno; su consolidado se genera fuera del repositorio.
 - `openapi.yaml`: contrato consolidado autónomo; regenerar, no editar manualmente.
 
 ## Convenciones propuestas
@@ -54,11 +54,18 @@ Base pública: `/api/v1`.
 | POST `/sesiones` | `iniciarSesion` | Implementada provisionalmente en el Gateway; acceso público |
 | GET `/demo/asignaturas/{id}` | `consultarAsignaturaDemo` | Implementada; JWT y rol ESTUDIANTE |
 
-El contrato incorpora además 68 operaciones externas planificadas
-(64 nuevas de dominio y 4 preexistentes de Refuerzos) y 21 operaciones
-internas planificadas en `internal/openapi.yaml`. Solo las dos filas
-anteriores están implementadas. Las rutas planificadas se especifican
-para el Gateway, pero no implican que ya estén configuradas en él.
+| Propietario | Externas planificadas | Externas implementadas | Internas planificadas | Internas implementadas |
+| --- | ---: | ---: | ---: | ---: |
+| MS01 | 27 | 1 | 2 | 0 |
+| MS02 | 11 | 0 | 4 | 0 |
+| MS03 | 24 | 1 | 3 | 0 |
+| MS04 | 6 | 0 | 1 | 0 |
+| MS05 | 0 | 0 | 11 | 0 |
+| **Total** | **68** | **2** | **21** | **0** |
+
+En total hay 70 operaciones externas y 21 internas. Solo las dos operaciones
+externas de la PoC tienen evidencias de ejecución. Las rutas planificadas
+no implican que ya estén configuradas en el Gateway.
 Los diseños individuales de `docs/api/` no forman parte de esta raíz E2.
 
 La PoC devuelve JSON `{codigo}` en los errores 400/404 del servicio y en
@@ -79,6 +86,11 @@ Son modelos de intercambio, no estructuras internas de persistencia.
 | `components/security-schemes.yaml` | 1 |
 | **Total** | **202** |
 
+El inventario cuenta archivos fuente compartidos. La raíz externa registra
+133 esquemas y el consolidado incorpora 134 al resolver una dependencia
+transitiva. Los otros cuatro esquemas compartidos se usan solo desde el
+contrato interno.
+
 ### Distribución por dominio
 
 - MS01: solicitudes, programación, participación, asistencia, cierre,
@@ -95,7 +107,10 @@ Son modelos de intercambio, no estructuras internas de persistencia.
   académicos son adaptados por MS05 y no imponen el tipo externo del SGA.
 - `ReservaEspacio` distingue `solicitudReservaId` (UUID obligatorio) de
   `reservaId` (int64 positivo, obligatorio pero anulable si no existe reserva
-  efectiva). No define un alias `id`.
+  efectiva). Las consultas y acciones de MS02 bajo
+  `/reservas/{solicitudReservaId}` usan el UUID tanto en la solicitud
+  pendiente como después de asignar un espacio. No se redefine `reservaId`
+  ni se declara un alias `id`.
 - `EstadoReserva`: PENDIENTE, CONFIRMADA, RECHAZADA y LIBERADA, conforme
   al diseño de EVT03. Es independiente de `EstadoRefuerzo`.
 - `versionProgramacion` identifica el horario; `revisionReserva` es opcional,
