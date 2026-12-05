@@ -1,0 +1,147 @@
+\documentclass[10pt,a4paper]{article}
+
+\usepackage{cmap}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[spanish,es-tabla]{babel}
+\usepackage[style=english]{csquotes}
+\usepackage[expansion=false]{microtype}
+\usepackage[margin=2.25cm]{geometry}
+\usepackage{booktabs,tabularx}
+\usepackage{xurl}
+\usepackage[backend=biber,style=ieee,sorting=none]{biblatex}
+\DeclareLanguageMapping{spanish}{english}
+\DefineBibliographyStrings{spanish}{
+  url     = {[Online]\adddot\addspace Available},
+  urlseen = {Accessed\addcolon}
+}
+\addbibresource{referencias/referencias.bib}
+\AtBeginBibliography{\raggedright}
+\usepackage[hidelinks]{hyperref}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3pt}
+\renewcommand{\arraystretch}{1.18}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\newcommand{\ruta}[1]{\nolinkurl{#1}}
+\newcommand{\commitref}[2]{\href{https://github.com/Yukisan-uwo/PFC-SGRA/commit/#2}{\texttt{#1}}}
+
+\begin{document}
+
+\begin{center}
+  \textbf{Universidad Técnica Estatal de Quevedo}\\
+  Facultad de Ciencias de la Computación · Ingeniería de Software\\
+  Aplicaciones Distribuidas (ISR-701) · Séptimo semestre, paralelo A\\[0.3em]
+  {\large\textbf{GA-TL-03: Diseño y documentación de la API de refuerzos}}\\
+  Bryan Humberto Lombeida Escaleras · Diciembre de 2026
+\end{center}
+
+\section{Alcance y decisiones de diseño}
+
+OpenAPI permite describir rutas, parámetros, cuerpos, respuestas y
+requisitos de seguridad con independencia de la implementación
+\cite{oas304}. En el taller, el contrato de MS01 declara la versión 3.0.3
+y describe cinco operaciones: registro, listado, consulta, cancelación y
+decisión del docente.
+
+\textbf{Recursos y métodos.} Las guías de diseño REST recomiendan nombres
+en plural para las colecciones y describen el versionado por URI y la
+paginación de listados \cite{azureRest}. Se adoptó \ruta{/api/v1},
+\ruta{/solicitudes} para la colección y \ruta{/solicitudes/{id}} para
+identificar un registro. GET recupera una representación y POST pide que
+el recurso procese los datos enviados \cite{rfc9110}.
+PATCH permite modificar parcialmente un recurso \cite{mdnPatch}; aquí
+registra la decisión del docente. La cancelación se confirma con POST
+sobre el subrecurso \ruta{/solicitudes/{id}/cancelaciones} y conserva
+la solicitud en el historial. El listado empieza en la página 0, con
+20 registros por defecto y un máximo de 100.
+
+\textbf{Códigos y seguridad.} HTTP distingue el éxito general
+(\texttt{200}) de la creación (\texttt{201}), para la cual
+\texttt{Location} puede identificar el recurso creado
+\cite{rfc9110}. Por eso, el registro devuelve
+\texttt{201} con \texttt{Location}; las consultas y los cambios de estado
+devuelven \texttt{200}, incluido el listado sin coincidencias. Para los
+errores se adoptaron \texttt{400} (entrada inválida), \texttt{401}
+(credenciales ausentes o inválidas), \texttt{403} (permisos
+insuficientes), \texttt{404} (recurso inexistente o cuya existencia no se
+revela) y \texttt{500} (error inesperado). El contrato usa \texttt{409}
+cuando el estado cambió antes de la decisión o la cancelación, o cuando
+hay un solapamiento de horario \cite{rfc9110}. La
+autenticación se declara como esquema HTTP Bearer con formato JWT
+\cite{oas304}.
+
+\textbf{Errores.} RFC 9457 define \texttt{application/problem+json}
+para describir errores HTTP de forma legible por máquinas y permite
+agregar campos específicos \cite{rfc9457}. El contrato
+reutiliza el esquema \texttt{ProblemaHttp} en las cinco operaciones:
+exige \texttt{type}, \texttt{title}, \texttt{status} y la extensión
+\texttt{codigo}, y deja \texttt{detail} e \texttt{instance} como
+opcionales.
+
+\section{Trazabilidad funcional}
+
+La tabla relaciona las operaciones diseñadas en el taller con los
+requisitos funcionales que atiende cada una.
+
+\begin{tabularx}{\textwidth}{@{}l l Y >{\raggedright\arraybackslash}p{2.85cm}@{}}
+  \toprule
+  \textbf{Método} & \textbf{Ruta tras \ruta{/api/v1}} & \textbf{Operación} & \textbf{Requisito} \\
+  \midrule
+  POST & \ruta{/solicitudes} & Registrar una solicitud. & RF01 \\
+  GET & \ruta{/solicitudes} & Listar y filtrar solicitudes visibles. & RF02, RF06 \\
+  GET & \ruta{/solicitudes/{id}} & Consultar el estado y la sesión vigente, si existe. & RF02, RF04, RF06 \\
+  POST & \ruta{/solicitudes/{id}/cancelaciones} & Cancelar una solicitud pendiente. & RF03 \\
+  PATCH & \ruta{/solicitudes/{id}} & Aceptar con programación válida o rechazar. & RF06, RF07 \\
+  \bottomrule
+\end{tabularx}
+
+\section{Validación y evidencias}
+
+La captura final de Swagger Editor muestra las cinco operaciones y el
+reloj del sistema (4 de diciembre, 01:59), sin errores visibles. La
+validación técnica del YAML con Redocly también concluyó sin errores
+según las reglas de la especificación.
+
+En Postman Web se importaron la colección (cinco operaciones y 34
+ejemplos de respuesta) y el entorno \texttt{SGRA-Local}. Las capturas
+muestran la configuración de \texttt{baseUrl}, \texttt{token} vacío,
+la autenticación Bearer y un ejemplo guardado de aceptación con
+\texttt{200 OK}. Se verificó el diseño: no se enviaron peticiones
+contra el servicio.
+
+\newpage
+\section{Aportes individuales}
+
+\textbf{Autor:} Bryan Humberto Lombeida Escaleras.
+La tabla resume los commits de esta entrega publicados en el repositorio.
+Cada código enlaza directamente a su commit.
+
+\begin{tabularx}{\textwidth}{@{}l Y@{}}
+  \toprule
+  \textbf{Commit} & \textbf{Trabajo realizado} \\
+  \midrule
+  \commitref{904ddcb}{904ddcbc7ff25de3d23d20a86d85c7a415f5e0cc} &
+  Incorporó el contrato OpenAPI de cinco operaciones, las tres capturas
+  de Swagger Editor (dos de avance y una final) y la entrada de bitácora. \\
+  \commitref{1a3d228}{1a3d22874ff1c86e744793e63fc361ff94a3e35e} &
+  Actualizó la bitácora para dejar constancia de que faltaban la colección
+  de Postman y el informe breve. \\
+  \commitref{8380037}{838003728e2f71207e37f04989f4668022273c98} &
+  Fusionó en \texttt{main} la rama temporal con el contrato, las capturas de
+  Swagger Editor y la bitácora del taller. \\
+  \commitref{1b5b084}{1b5b084c3b05bef811d67a4a13dc4c562c6dd6bc} &
+  Añadió la colección con 34 ejemplos de respuesta, el entorno
+  \texttt{SGRA-Local} y cuatro capturas de Postman Web; actualizó la bitácora. \\
+  \bottomrule
+\end{tabularx}
+
+\section{Declaración de uso de inteligencia artificial}
+
+Se utilizó OpenCode con GPT-6.2 Sol para apoyar la revisión del contrato,
+la preparación y verificación de los archivos de Postman y la redacción
+del informe.
+
+\printbibliography[title={Referencias}]
+
+\end{document}

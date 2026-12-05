@@ -41,7 +41,7 @@ Se utilizó OpenCode con GPT-6.2 Sol como apoyo la revisión que todo este corre
 ### Resultados y pendientes
 
 - Los JSON y cuatro capturas de Postman quedaron incorporados a la carpeta del taller. Las respuestas son ejemplos del contrato; no se ejecutaron peticiones contra el servicio.
-- Queda pendiente el informe breve en LaTeX y su PDF compilado.
+- Al cierre de esta etapa quedaba pendiente el informe breve en LaTeX y su PDF compilado.
 
 ### Uso de IA
 
@@ -55,3 +55,26 @@ Se utilizó OpenCode con GPT-6.2 Sol como apoyo para preparar y verificar los JS
 ### Tiempo dedicado
 
 1 hora.
+
+## 4 de diciembre de 2026 — Informe breve y README del taller
+
+**Integrante participante:** Bryan Lombeida.
+
+### Actividades y resultados
+
+- Se redactó el informe con las decisiones de diseño REST, la tabla de las cinco operaciones y sus requisitos, los aportes individuales y la declaración de uso de IA. La tabla de aportes resume el trabajo de cada commit publicado y enlaza directamente a él. Se contrastaron las decisiones técnicas con cinco fuentes externas de 2022 a 2026 y se incorporaron citas en formato IEEE.
+- Se compiló el informe con pdfLaTeX y Biber y se comprobó que el PDF tiene dos páginas y que las citas se resuelven.
+- Se añadió el README con el inventario de la entrega, la compilación del informe y la revisión de los ejemplos en Postman Web.
+
+### Uso de IA
+
+Se utilizó OpenCode con GPT-6.2 Sol como apoyo para contrastar las afirmaciones con los archivos de la entrega y apoyar la redacción y revisión del informe y del README.
+
+### Evidencias
+
+- **Informe:** [fuente LaTeX](docs/main.tex), [bibliografía](docs/referencias/referencias.bib) y [PDF compilado](docs/main.pdf).
+- **Guía de la entrega:** [README](README.md).
+
+### Tiempo dedicado
+
+45 minutos.
