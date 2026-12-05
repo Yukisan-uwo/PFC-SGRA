@@ -1,15 +1,53 @@
-% Responsable: Mario
-% Issue: R12.3
+% Responsable: Mario Zambrano
+% Issue: R12.3 (#108)
 
-Se propone utilizar Dockerfiles multi-stage y Docker Compose para disponer de un entorno reproducible de construcción y ejecución del SGRA.
+El ADR-005 establece la estrategia de construcción y despliegue local del SGRA mediante Dockerfiles multi-stage y Docker Compose.
 
-La persistencia sigue el patrón \emph{Database per Service}, mediante cinco bases privadas alojadas en una instancia PostgreSQL 17. Esta alternativa reduce el consumo de recursos, aunque mantiene un punto común de fallo.
+Su estado es \textbf{Aceptado}, conforme al acuerdo del equipo del 5 de diciembre de 2026 y a los resultados obtenidos durante la integración y verificación de la prueba de concepto.
 
-Se incorporaron redes diferenciadas, un volumen persistente, credenciales independientes y comprobaciones de salud mediante Spring Boot Actuator y \texttt{pg\_isready}.
+Se consideraron la ejecución local, los Dockerfiles de una etapa y la construcción mediante múltiples etapas. Se seleccionó esta última alternativa por su capacidad de separar la compilación de la ejecución y facilitar la reproducción del entorno.
 
-Las pruebas iniciales de contenerización, aislamiento y persistencia fueron satisfactorias.
+La persistencia sigue el patrón \emph{Database per Service}, mediante cinco bases privadas alojadas en una instancia PostgreSQL 17. Esta alternativa conserva la propiedad lógica de los datos y reduce el consumo de recursos, aunque mantiene un punto común de fallo.
 
-La integración JDBC, el Gateway y la autenticación del recorrido funcional permanecen pendientes.
+\begin{table}[htbp]
+\centering
+\small
+\caption{Configuración seleccionada para la contenerización}
+\label{tab:adr005-configuracion}
+\begin{tabularx}{\linewidth}{@{}lX@{}}
+\toprule
+\textbf{Elemento} &
+\textbf{Decisión técnica}\\
+\midrule
+Construcción & Dockerfiles multi-stage. \\
+Ejecución & Java JRE 21 y usuario sin privilegios de root. \\
+Orquestación & Docker Compose. \\
+Persistencia & PostgreSQL 17 con cinco bases privadas. \\
+Mensajería & RabbitMQ 4.4.1. \\
+Redes & Tres redes diferenciadas. \\
+Volúmenes & Dos volúmenes persistentes. \\
+Configuración & Variables de entorno y credenciales independientes. \\
+Disponibilidad inicial & Healthchecks y dependencias de arranque. \\
+\bottomrule
+\end{tabularx}
+\end{table}
 
+Las comprobaciones iniciales realizadas durante el 3 y 4 de diciembre permitieron verificar la comunicación REST, la conservación de datos, el aislamiento de las bases privadas y el arranque de tres contenedores.
+
+El 5 de diciembre se completó la integración del API Gateway, los microservicios MS01 y MS05, PostgreSQL y RabbitMQ.
+
+Se comprobó la persistencia JDBC, la autenticación mediante JWT, el arranque de cinco contenedores saludables y la conservación de los datos mediante dos volúmenes persistentes.
+
+Los tres Dockerfiles correspondientes a las aplicaciones ejecutables fueron construidos y verificados. Para MS02, MS03 y MS04 se prepararon plantillas de construcción que se utilizarán cuando estos servicios dispongan de implementación funcional.
+
+La verificación independiente desde un clon limpio, correspondiente a la issue \#109, confirmó la reproducibilidad del recorrido funcional de E2.
+
+RabbitMQ se encuentra operativo como infraestructura de mensajería. La publicación y el consumo de eventos de negocio permanecen planificados, aunque el registro transaccional mediante Outbox ya forma parte de MS01.
+
+La estrategia facilita la reproducción del sistema y la separación lógica de los componentes, pero no garantiza alta disponibilidad, replicación ni recuperación automática.
+
+Los resultados detallados se presentan en el apartado de contenerización y en las evidencias de ejecución.
+
+\noindent
 Archivo fuente:
 \path{docs/adr/ADR-005-contenerizacion.md}.

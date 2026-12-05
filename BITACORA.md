@@ -3854,3 +3854,49 @@ de los apartados documentales.
 ### Tiempo dedicado
 
 30 min.
+
+## 5 de diciembre de 2026 — Revisión de riesgos, resiliencia y contenerización de E2
+
+**Integrante participante:** Mario Zambrano.
+
+### Actividades realizadas
+
+- Revisé los cambios finales incorporados por el responsable de desarrollo.
+- Actualicé el análisis de los doce riesgos técnicos conforme a las evidencias obtenidas durante E2.
+- Diferencié las medidas de mitigación comprobadas de aquellas previstas para las siguientes etapas.
+- Actualicé el ADR-005 en Markdown y LaTeX conforme a la configuración definitiva de Docker Compose.
+- Contrasté los tiempos de espera documentados con la configuración del Gateway y del cliente académico.
+- Actualicé el registro de cambios respecto de E1.
+- Comuniqué a los responsables de arquitectura y documentación las observaciones identificadas durante la revisión.
+
+### Decisiones y acuerdos
+
+El equipo confirmó la aceptación del ADR-005, correspondiente a la estrategia de contenerización del SGRA.
+
+Se mantiene el alcance funcional de E2 con dos microservicios implementados, un API Gateway, PostgreSQL y RabbitMQ.
+
+### Resultados
+
+Se armonizó la documentación con las comprobaciones de infraestructura, autenticación, persistencia, aislamiento de datos y recuperación ante fallos.
+
+Se conservaron los resultados iniciales como antecedentes y se identificaron las limitaciones de la prueba de concepto, sin atribuir funcionalidades que todavía no se encuentran implementadas.
+
+### Archivos modificados
+
+- `docs/secciones/12-riesgos.tex`.
+- `docs/adr/ADR-005-contenerizacion.md`.
+- `docs/secciones/e2/adr-005.tex`.
+- `docs/secciones/e2-resiliencia.tex`.
+- `docs/secciones/e2/cambios-mario.tex`.
+
+### Issues relacionadas
+
+- #65: Resiliencia.
+- #72: Riesgos técnicos.
+- #108: ADR de contenerización.
+- #120: Revisión final de calidad.
+- #121: Correcciones finales.
+
+### Tiempo dedicado
+
+2 horas.

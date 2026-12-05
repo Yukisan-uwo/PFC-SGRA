@@ -394,54 +394,144 @@ Las políticas de resiliencia de la Tabla~\ref{tab:politicas-resiliencia} comple
 
 \subsection{Medidas implementadas y alcance de las pruebas}
 
-Durante la adaptación del esqueleto de E1 se comprobaron algunas de las medidas de mitigación relacionadas con la comunicación y el despliegue.
+Durante la adaptación del esqueleto de E1 se comprobaron inicialmente la comunicación entre servicios mediante Docker Compose, el aislamiento lógico de cinco bases privadas, la conservación de registros en PostgreSQL y el arranque saludable de tres contenedores.
 
-\begin{table}[htbp]
-\centering
-\caption{Comprobaciones realizadas sobre riesgos técnicos}
-\begin{tabularx}{\textwidth}{cXX}
+Estas comprobaciones constituyeron el punto de partida para integrar el Gateway, la autenticación y la persistencia del recorrido funcional de E2.
+
+El 5 de diciembre de 2026 se amplió la evaluación mediante las pruebas de integración, las comprobaciones de infraestructura y la reproducción independiente desde un clon limpio.
+
+\begingroup
+\small
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.15}
+
+\begin{longtable}{@{}p{0.07\textwidth}
+p{0.43\textwidth}
+p{0.42\textwidth}@{}}
+
+\caption{Evaluación final de las medidas de mitigación de E2}
+\label{tab:verificacion-riesgos-e2}\\
+
 \toprule
-\textbf{Riesgo} &
+\textbf{ID} &
 \textbf{Medida comprobada} &
-\textbf{Alcance}\\
+\textbf{Alcance y limitaciones}\\
 \midrule
+\endfirsthead
 
-R1 &
-Configuración externa y comunicación mediante
-Docker Compose. &
-Comunicación entre los dos servicios existentes. \\
-
-R4 &
-Respuesta HTTP 503 y recuperación mediante
-HTTP 200. &
-Indisponibilidad del servicio académico. \\
-
-R8 &
-Conservación de dos registros después de
-recrear PostgreSQL. &
-Persistencia del volumen, sin comprobar
-respaldos ni restauración. \\
-
-R9 &
-Verificación de 25 privilegios CONNECT
-y rechazo de una conexión no autorizada. &
-Aislamiento lógico de las cinco bases privadas. \\
-
-R12 &
-Healthchecks y dependencias de arranque. &
-Tres contenedores saludables, sin comprobar
-todavía la integración JDBC. \\
+\toprule
+\textbf{ID} &
+\textbf{Medida comprobada} &
+\textbf{Alcance y limitaciones}\\
+\midrule
+\endhead
 
 \bottomrule
-\end{tabularx}
-\end{table}
+\endlastfoot
 
-Los resultados muestran que la configuración actual permite reducir algunos riesgos de comunicación, acceso a datos y arranque de contenedores.
+R1 &
+Configuración externa de direcciones y comunicación
+mediante los nombres de servicio de Docker. &
+Comunicación REST comprobada entre Gateway, MS01 y MS05. \\
 
-Las medidas relacionadas con el Gateway, la autenticación, las compensaciones distribuidas, los reintentos y las notificaciones requieren comprobaciones adicionales sobre la implementación funcional.
+R2 &
+Validación estructural de los contratos OpenAPI y
+contraste con las operaciones ejecutadas. &
+Se comprobó el recorrido implementado. Las operaciones
+planificadas se revisaron documentalmente. \\
+
+R3 &
+Reproducción independiente del sistema desde un
+clon limpio. &
+Se comprobó la reproducibilidad del despliegue,
+sin ejecutar una restauración de versiones anteriores. \\
+
+R4 &
+Respuesta HTTP 503 ante la indisponibilidad del
+servicio académico y recuperación mediante HTTP 200. &
+Recuperación comprobada sin reiniciar el Gateway
+ni el servicio consumidor. \\
+
+R5 &
+Registro de la solicitud y del evento correspondiente
+dentro de una misma transacción local mediante Outbox. &
+Persistencia del evento comprobada. La publicación,
+el consumo y la deduplicación permanecen planificados. \\
+
+R6 &
+Supervisión del Gateway mediante Actuator y
+tratamiento de errores HTTP 502, 503 y 504. &
+Disponibilidad y manejo de fallos de sus dependencias.
+No se comprobó alta disponibilidad del Gateway. \\
+
+R7 &
+Autenticación JWT, autorización por roles, rechazo
+sin token y validación de entradas de autenticación. &
+Se comprobaron respuestas HTTP 200, 400, 401 y 403,
+así como la separación del JWT externo e interno. \\
+
+R8 &
+Conservación de registros y solicitudes mediante
+persistencia en PostgreSQL. &
+Se comprobó la conservación de datos después de
+recrear PostgreSQL y reiniciar los microservicios.
+No se realizaron pruebas de restauración de respaldos. \\
+
+R9 &
+Verificación de 25 privilegios de conexión,
+credenciales independientes y rechazo de acceso
+a una base ajena. &
+Aislamiento lógico de las cinco bases privadas.
+No constituye aislamiento físico de PostgreSQL. \\
+
+R10 &
+Revisión de contratos, versiones de programación
+y mecanismos de compensación. &
+Comprobación documental. Los flujos distribuidos
+de programación y reserva permanecen planificados. \\
+
+R11 &
+Tiempos de espera y limitación de solicitudes
+en el Gateway. &
+Se obtuvieron 60 respuestas HTTP 200 y cinco
+HTTP 429 en 65 consultas consecutivas.
+No se implementaron reintentos automáticos
+ni circuit breaker. \\
+
+R12 &
+Healthchecks, dependencias de arranque y
+verificación de Docker Compose. &
+Cinco contenedores saludables, tres redes y dos
+volúmenes persistentes comprobados. \\
+
+\end{longtable}
+\endgroup
+
+\subsubsection{Alcance de las medidas pendientes}
+
+La infraestructura de RabbitMQ se encuentra operativa. Se comprobó la disponibilidad del broker, su puerto AMQP y la conservación de la configuración después de recrear el contenedor.
+
+Estos resultados no acreditan todavía la publicación, entrega, consumo ni recuperación de mensajes de negocio.
+
+Los mecanismos de circuit breaker, reintentos automáticos, compensaciones distribuidas y consumidores idempotentes permanecen definidos como estrategias para las siguientes etapas del proyecto.
+
+Asimismo, la existencia de volúmenes persistentes no sustituye la implementación de respaldos, restauración, replicación ni mecanismos de alta disponibilidad.
+
+Las evidencias de las comprobaciones se encuentran en:
+
+\begin{itemize}
+    \item \path{evidencias/E2/contenerizacion/}
+    \item \path{evidencias/E2/ejecucion/}
+    \item \path{evidencias/E2/gateway/}
+    \item \path{evidencias/E2/recorrido-ms01-ms05/}
+\end{itemize}
 
 \subsection{Seguimiento de los riesgos}
 
-La valoración de los riesgos debe considerar la evolución de las dependencias, los resultados de las pruebas de integración y las condiciones de operación del sistema.
+La valoración inicial de los riesgos se mantiene como referencia para las siguientes etapas del proyecto.
 
-La prioridad inicial orienta la selección de las medidas preventivas, especialmente en las operaciones que pueden comprometer la integridad de los datos o la continuidad del servicio.
+Las pruebas realizadas permiten comprobar determinadas medidas de mitigación dentro del alcance de la prueba de concepto, pero no justifican reducir automáticamente la probabilidad o el impacto de los riesgos identificados.
+
+Se deberá revisar su valoración conforme se incorporen los microservicios restantes, la integración institucional y los mecanismos de comunicación asíncrona.
+
+El seguimiento priorizará la integridad de los datos, la seguridad de las operaciones y la recuperación ante fallos de las dependencias críticas.

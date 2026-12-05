@@ -107,17 +107,34 @@ Los valores constituyen límites propuestos para cada llamada, incluyendo sus re
 
 \subsection{Timeout}
 
-El esqueleto de E1 configura un segundo de espera para la conexión HTTP y un segundo para la lectura de la respuesta del servicio académico.
+En E1 se configuraron tiempos de espera de un segundo para la conexión HTTP y un segundo para la lectura de la respuesta del servicio académico.
 
-Durante E2 se propone establecer límites globales por llamada para evitar esperas prolongadas y conservar tiempo suficiente para el procesamiento local.
+Con la incorporación del API Gateway y la persistencia en E2, se ajustaron estos valores para atender las operaciones del recorrido funcional.
 
-El límite de 4,5 segundos en el Gateway toma como referencia la meta de 5 segundos establecida en RNF01. El tiempo restante se reserva para otras tareas de procesamiento y comunicación.
+\begin{table}[htbp]
+\centering
+\small
+\caption{Tiempos de espera configurados en la PoC de E2}
+\label{tab:timeout-implementado-e2}
+\begin{tabularx}{\linewidth}{@{}Xcc@{}}
+\toprule
+\textbf{Interacción} &
+\textbf{Conexión} &
+\textbf{Lectura}\\
+\midrule
+Gateway a MS01 & 1 s & 3,5 s \\
+MS01 a MS05 & 1 s & 2 s \\
+\bottomrule
+\end{tabularx}
+\end{table}
 
-Cada consumidor deberá considerar el tiempo disponible de la solicitud original. Las llamadas anidadas no recibirán nuevamente el presupuesto completo de tiempo.
+La selección de estos tiempos considera la meta de cinco segundos establecida en RNF01 y la necesidad de evitar esperas prolongadas cuando un servicio no se encuentra disponible.
 
-Las mediciones de PE-U1~\cite{peu1-2026-resultados} aportan antecedentes sobre comunicación entre procesos mediante TCP y gRPC. Sin embargo, estos resultados no permiten establecer directamente los tiempos de respuesta de la arquitectura REST del SGRA.
+Durante las pruebas del Gateway se obtuvo una respuesta HTTP 504 al suspender temporalmente el servicio de refuerzos, lo que permitió comprobar el funcionamiento del límite de espera configurado.
 
-Los límites propuestos deberán ajustarse con pruebas de carga y mediciones de latencia de la implementación definitiva.
+Los resultados de PE-U1~\cite{peu1-2026-resultados} sirvieron como antecedente para analizar la comunicación entre procesos mediante TCP y gRPC. No obstante, las diferencias entre estos protocolos y REST impiden trasladar directamente sus tiempos de respuesta al SGRA.
+
+Las pruebas de E2 se centraron en el comportamiento del sistema ante fallos de comunicación. La evaluación del rendimiento bajo distintas condiciones de carga se contempla para las siguientes etapas, donde se podrá determinar el cumplimiento de RNF01.
 
 
 \subsection{Reintentos}

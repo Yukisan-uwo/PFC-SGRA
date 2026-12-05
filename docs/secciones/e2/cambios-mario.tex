@@ -3,18 +3,58 @@
 
 La reproducción del esqueleto de E1 contó con asistencia de IA. &
 Observación del docente sobre la comprobación independiente. &
-Se ejecutaron personalmente siete escenarios de prueba desde un clon limpio, obteniendo los resultados esperados. &
+Se ejecutaron personalmente siete escenarios de prueba desde
+un clon limpio, obteniendo los resultados esperados. &
 ADR-002 \\
 
 La verificación independiente permanecía pendiente en el informe. &
 Resultados de las pruebas del 2 de diciembre de 2026, issue \#100. &
-Se actualizó el apartado del esqueleto funcional y se incorporaron ocho capturas junto con el registro técnico. &
+Se actualizó el apartado del esqueleto funcional y se incorporaron
+ocho capturas junto con el registro técnico. &
 No aplica \\
 
 Los servicios estaban configurados para su ejecución local. &
 Revisión técnica del esqueleto durante E2. &
 Se incorporaron Docker Compose, configuración externa,
 cinco bases privadas, almacenamiento persistente y
-comprobaciones de salud. La integración funcional
-permanece pendiente. &
+comprobaciones de salud. &
 ADR-002; ADR-005 \\
+
+El entorno inicial únicamente disponía de tres contenedores. &
+Evolución de la arquitectura y del recorrido funcional de E2. &
+Se verificó el despliegue de cinco contenedores saludables,
+tres redes y dos volúmenes persistentes. &
+ADR-004; ADR-005 \\
+
+La persistencia del recorrido funcional permanecía pendiente. &
+Integración de MS01 y MS05 con el Gateway. &
+Se comprobó el almacenamiento de solicitudes, el registro
+transaccional en Outbox y la conservación de los datos
+después del reinicio. &
+ADR-003; ADR-005 \\
+
+Las estrategias de resiliencia se encontraban definidas
+principalmente a nivel de diseño. &
+Pruebas de indisponibilidad y recuperación del servicio académico. &
+Se verificaron las respuestas HTTP 503 y 200 mediante el
+recorrido autenticado. Se diferenciaron los mecanismos
+implementados de los reintentos y circuit breaker planificados. &
+ADR-004 \\
+
+La reproducibilidad del entorno completo no había sido
+comprobada independientemente. &
+Criterios de aceptación de la issue \#109. &
+Se reprodujo el despliegue desde un clon limpio y se
+comprobaron la autenticación, persistencia y comunicación
+entre los componentes de la PoC. &
+ADR-005 \\
+
+El análisis de riesgos y el ADR-005 conservaban resultados
+correspondientes al despliegue inicial. &
+Revisión final de coherencia técnica del 5 de diciembre de 2026,
+issue \#121. &
+Se actualizaron las medidas comprobadas, el alcance de la
+contenerización y los tiempos de espera configurados,
+conservando los resultados históricos y las limitaciones
+de la implementación. &
+ADR-005 \\
