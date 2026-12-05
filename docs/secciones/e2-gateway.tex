@@ -43,6 +43,45 @@ Para el registro multipart se deshabilitó el procesamiento de archivos en el Ga
 
 Las operaciones internas de MS05 no se publican mediante el Gateway. Las demás operaciones del contrato OpenAPI permanecen planificadas.
 
+\subsubsection{Distribución de rutas en la arquitectura definitiva}
+
+El contrato externo contempla 70 operaciones REST, de las cuales seis están implementadas en la prueba de concepto y 64 permanecen planificadas.
+
+La distribución de las rutas se establece según el microservicio propietario de cada operación, como se detalla en la Tabla~\ref{tab:e2-trazabilidad-rest-externo}.
+
+\begin{table}[htbp]
+\centering
+\small
+\caption{Distribución de operaciones externas por microservicio}
+\begin{tabularx}{\linewidth}{@{}lXcc@{}}
+\toprule
+\textbf{Servicio} &
+\textbf{Recursos principales} &
+\textbf{PoC} &
+\textbf{Planificadas} \\
+\midrule
+MS01 & Solicitudes, sesiones, participación,
+asistencia y recursos. & 5 & 23 \\
+MS02 & Espacios, reservas y asignaciones. & 0 & 11 \\
+MS03 & Autenticación, cuentas, roles,
+permisos y administración. & 1 & 24 \\
+MS04 & Notificaciones y configuración
+del correo. & 0 & 6 \\
+MS05 & Sin rutas externas propias. & 0 & 0 \\
+\midrule
+\textbf{Total} & & \textbf{6} & \textbf{64} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+La operación de autenticación pertenece al dominio de MS03, aunque en E2 se ejecuta provisionalmente en el Gateway.
+
+Las operaciones internas de MS05 se consumen directamente mediante la red interna y utilizan autenticación independiente.
+
+El enrutamiento definitivo deberá considerar el método HTTP, la ruta, los permisos y el microservicio propietario de cada operación. Las rutas planificadas no se encuentran habilitadas actualmente.
+
+La comprobación de salud del Gateway constituye una operación de infraestructura y no forma parte de las 70 operaciones externas del contrato.
+
 \subsection{Autenticación de solicitudes}
 
 Spring Security permite verificar los tokens JWT presentados mediante el encabezado Authorization con el esquema Bearer~\cite{spring-security-jwt}.

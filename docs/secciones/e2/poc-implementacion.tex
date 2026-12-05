@@ -20,6 +20,8 @@ API Gateway & Autenticación, autorización, enrutamiento y limitación de solic
 MS01 -- Refuerzos & Registro, consulta y persistencia de solicitudes. & 8081 \\
 MS05 -- Integración & Consulta y validación de información académica. & 8082 \\
 PostgreSQL 17 & Almacenamiento persistente de los microservicios. & 5432 \\
+RabbitMQ 4.4.1 & Infraestructura de mensajería;
+publicación y consumo pendientes. & 5672 \\
 \bottomrule
 \end{tabularx}
 \end{table}
@@ -68,7 +70,11 @@ docker compose -p sgra-khriz up -d --build --wait
 docker compose -p sgra-khriz ps
 \end{verbatim}
 
-Los cuatro contenedores alcanzaron el estado \texttt{healthy}.
+En las pruebas iniciales del recorrido funcional, cuatro contenedores alcanzaron el estado \texttt{healthy}.
+
+Tras incorporar RabbitMQ, la verificación final de infraestructura y la reproducción independiente desde un clon limpio confirmaron cinco contenedores saludables.
+
+La publicación y el consumo de eventos mediante RabbitMQ permanecen planificados.
 
 Posteriormente se realizó el inicio de sesión:
 
@@ -152,6 +158,7 @@ En nuevas ejecuciones se debe utilizar el identificador devuelto por el servidor
 \textbf{Escenario} & \textbf{Esperado} & \textbf{Obtenido} & \textbf{Evidencia} \\
 \midrule
 Arranque de contenedores & 4 saludables & 4 saludables & 20 \\
+Arranque final con RabbitMQ & 5 saludables & 5 saludables & Anexo E2 \\
 Opciones académicas con token & 200 & 200 & 21 \\
 Opciones académicas sin token & 401 & 401 & 22 \\
 Registro de solicitud & 201 & 201 & 23 \\

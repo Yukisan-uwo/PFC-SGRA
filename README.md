@@ -374,12 +374,22 @@ Durante la prueba del 5 de diciembre se obtuvieron 60 respuestas HTTP 200 y 5 re
 | Persistencia tras recrear PostgreSQL | Correcta |
 | Persistencia del vhost de prueba de RabbitMQ | Correcta |
 | Limpieza de datos temporales | Correcta |
+| Login con campos obligatorios ausentes | HTTP 400 |
+| Login con JSON inválido | HTTP 400 |
+| Login con credenciales incorrectas | HTTP 401 |
+| Regresión de autenticación válida | HTTP 200 |
 
 Las pruebas iniciales del Gateway del 4 de diciembre también incluyen respuestas HTTP 403, 502, 503 y 504 ante los escenarios correspondientes.
 
 Las pruebas de infraestructura realizadas el 5 de diciembre confirmaron la conservación de los datos de prueba de PostgreSQL y de la configuración de RabbitMQ después de recrear los contenedores.
 
-Las evidencias de estas comprobaciones se encuentran en `evidencias/E2/`.
+Durante la revisión final de autenticación del 5 de diciembre se corrigió el tratamiento de entradas inválidas. Las solicitudes incompletas o con JSON inválido devuelven `SOLICITUD_INVALIDA` (400), mientras que las credenciales incorrectas devuelven `CREDENCIALES_INVALIDAS` (401).
+
+El Gateway distingue las respuestas `NO_AUTENTICADO` (401), `RESPUESTA_DEPENDENCIA_INVALIDA` (502), `SERVICIO_NO_DISPONIBLE` (503) y `TIMEOUT_GATEWAY` (504).
+
+Las pruebas de regresión confirmaron el funcionamiento del inicio de sesión válido y de las consultas protegidas.
+
+Las evidencias de estas comprobaciones se encuentran en `evidencias/E2/`. Las correcciones de autenticación y la validación posterior de OpenAPI corresponden a las capturas 32 a 35 de `evidencias/E2/gateway/`.
 
 ## Contrato OpenAPI
 
