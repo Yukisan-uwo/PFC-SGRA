@@ -2,8 +2,111 @@
 % Responsables: Belinda, Bryan y Mario
 % Issue: L01
 
+
+\section{Instrumentos y evidencias del levantamiento actual}
+\label{anexo:levantamiento-actual}
+
+% Responsables: Belinda, Bryan y Mario
+% Issues: L01.1--L01.4
+
+Este anexo reúne las referencias a los instrumentos
+y registros del levantamiento efectuado durante
+diciembre de 2026. Las evidencias históricas
+de junio de 2025 se mantienen diferenciadas
+en el Anexo~\ref{anexo:evidencias}.
+
 \subsection{Instrumento y resultados de encuesta}
-\pendiente{Belinda: incorporar el instrumento y los resultados reales de la encuesta.}
+\label{anexo:instrumento-encuesta-actual}
+
+La encuesta estudiantil fue aplicada el
+3 de diciembre de 2026 mediante Microsoft Forms,
+utilizando un cuestionario de quince preguntas
+que obtuvo catorce respuestas.
+
+El instrumento, las respuestas anonimizadas,
+los resultados descriptivos y las representaciones
+gráficas se organizan en el directorio:
+
+\begin{center}
+\href{https://github.com/Yukisan-uwo/PFC-SGRA/tree/main/evidencias/levantamiento/E2/estudiantes}
+{\nolinkurl{evidencias/levantamiento/E2/estudiantes/}}
+\end{center}
+
+\begin{table}[htbp]
+\centering
+\caption{Inventario de evidencias del levantamiento estudiantil}
+\label{tab:inventario-evidencias-estudiantes}
+\small
+\begin{tabularx}{\textwidth}{@{}p{0.43\textwidth}X@{}}
+\toprule
+\textbf{Archivo o directorio} &
+\textbf{Contenido} \\
+\midrule
+
+\nolinkurl{instrumento-encuesta.pdf} &
+Cuestionario aplicado mediante Microsoft Forms. \\
+
+\nolinkurl{respuestas-anonimizadas.csv} &
+Respuestas individuales sin correos electrónicos
+ni identificadores personales directos. \\
+
+\nolinkurl{resultados-descriptivos.csv} &
+Frecuencias, porcentajes y estadísticos descriptivos. \\
+
+\nolinkurl{capturas/} &
+Evidencias de publicación y recopilación
+de las respuestas. \\
+
+\nolinkurl{graficos/} &
+Representaciones estadísticas en formatos
+PNG y PDF. \\
+
+\nolinkurl{README.md} &
+Descripción del instrumento, procesamiento,
+hallazgos y limitaciones. \\
+
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsubsection{Evidencias de aplicación}
+
+\begin{figure}[htbp]
+    \centering
+    \IfFileExists{../evidencias/levantamiento/E2/estudiantes/capturas/01-formulario-publicado.png}{
+        \includegraphics[width=0.85\textwidth]
+        {../evidencias/levantamiento/E2/estudiantes/capturas/01-formulario-publicado.png}
+    }{
+        \includegraphics[width=0.85\textwidth]
+        {evidencias/levantamiento/E2/estudiantes/capturas/01-formulario-publicado.png}
+    }
+    \caption{Publicación del instrumento de encuesta estudiantil.}
+    \label{fig:encuesta-actual-publicacion}
+\end{figure}
+
+\begin{figure}[htbp]
+    \centering
+    \IfFileExists{../evidencias/levantamiento/E2/estudiantes/capturas/02-resultados-formulario.png}{
+        \includegraphics[width=0.85\textwidth]
+        {../evidencias/levantamiento/E2/estudiantes/capturas/02-resultados-formulario.png}
+    }{
+        \includegraphics[width=0.85\textwidth]
+        {evidencias/levantamiento/E2/estudiantes/capturas/02-resultados-formulario.png}
+    }
+    \caption{Resultados recopilados mediante Microsoft Forms.}
+    \label{fig:encuesta-actual-resultados}
+\end{figure}
+
+El archivo original exportado desde Microsoft Forms
+no se incorpora al repositorio debido a que contiene
+correos electrónicos institucionales.
+
+El análisis de los resultados y su correspondencia
+con las necesidades funcionales se presenta en la
+Sección~\ref{sec:levantamiento-estudiantes-actual}.
+Por tanto, este anexo conserva las referencias a
+las evidencias sin duplicar las tablas y gráficos
+del análisis principal.
 
 \subsection{Instrumentos y registros de entrevistas}
 \label{sec:e2-entrevistas-docentes}
@@ -153,5 +256,23 @@ Claro, ya. Lid, en general de verdad que muchísimas gracias, eso sería toda la
 Muchísimas gracias Lid, gracias, chao. Ya, mismo, chao, chao.
 \end{quote}
 
-\subsection{Análisis y validación}
-\pendiente{Belinda, Bryan y Mario: incorporar el análisis y la validación del levantamiento actual.}
+\subsection{Análisis, validación y trazabilidad}
+
+El análisis del levantamiento estudiantil se
+presenta en la
+Sección~\ref{sec:levantamiento-estudiantes-actual},
+mientras que los hallazgos correspondientes a
+las entrevistas docentes se organizan en la
+Sección~\ref{sec:levantamiento-docentes-actual}.
+
+El contraste de ambas fuentes, la revisión de
+los requisitos funcionales y no funcionales
+y las decisiones sobre las propuestas de
+modificación se documentan en la
+Sección~\ref{sec:validacion-requisitos-actual}.
+
+Los instrumentos y registros conservados en
+este anexo permiten identificar la procedencia
+de los hallazgos y distinguir las necesidades
+expresadas por los participantes de las
+decisiones técnicas adoptadas por el equipo.
