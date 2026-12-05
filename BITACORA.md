@@ -2051,3 +2051,89 @@ La autenticación implementada corresponde al alcance de demostración de E2.
 ### Tiempo dedicado
 
 4 horas.
+
+
+### 2026-12-04 — R16.1: Ampliación del respaldo bibliográfico de E2
+
+- **Responsable:** Belinda Betzabeth Toaquiza Zambrano.
+- **Rol:** Responsable de documentación.
+- **Tiempo dedicado:** 1 hora.
+- **Issue:** [#110](https://github.com/Yukisan-uwo/PFC-SGRA/issues/110).
+
+**Trabajo realizado:**
+
+Revisé las referencias bibliográficas existentes de E1 y
+los avances de las secciones técnicas de E2 para identificar
+las decisiones y afirmaciones que requieren respaldo
+científico o normativo adicional.
+
+Realicé la búsqueda de nuevas fuentes considerando los
+siguientes criterios:
+
+- Publicaciones desde 2021.
+- Pertinencia respecto a las decisiones técnicas del SGRA.
+- Preferencia por artículos de revistas científicas indexadas.
+- Disponibilidad de DOI para las publicaciones científicas.
+- Disponibilidad de versiones de acceso abierto.
+- Procedencia oficial de la documentación técnica.
+
+Incorporé 25 referencias bibliográficas adicionales,
+distribuidas en:
+
+- 11 artículos de revistas científicas.
+- 2 publicaciones de congresos científicos.
+- 12 fuentes normativas y de documentación técnica oficial.
+
+Las fuentes seleccionadas abarcan el diseño de API REST,
+OpenAPI, seguridad, autenticación, autorización,
+comunicación asíncrona, contenerización, resiliencia,
+limitación de solicitudes y manejo de fallos.
+
+**Decisiones tomadas:**
+
+- Superar el mínimo de cuatro referencias nuevas solicitado
+  por la rúbrica, priorizando las necesidades de fundamentación.
+- Mantener un único archivo `referencias.bib`, debido al
+  carácter acumulativo del informe.
+- Conservar las referencias existentes de E1.
+- Diferenciar las publicaciones científicas de los estándares
+  y la documentación técnica oficial.
+- Utilizar referencias científicas para respaldar fundamentos
+  y documentación oficial para características específicas
+  de protocolos, herramientas y tecnologías.
+- Evitar utilizar citas como respaldo de resultados
+  experimentales propios o decisiones particulares que
+  todavía requieren validación.
+
+**Verificación bibliográfica:**
+
+Durante la revisión se contrastaron los DOI,
+títulos, autores, años y datos editoriales de las fuentes
+seleccionadas.
+
+Se identificaron discrepancias en algunos metadatos,
+principalmente en los nombres de autores y los datos de
+publicación, por lo que se ajustaron las entradas BibTeX
+antes de incorporarlas al repositorio.
+
+La comprobación independiente de la indexación y la revisión
+definitiva de la bibliografía deberán complementarse
+mediante R16.3 (#112).
+
+
+**Uso de IA:**
+
+Utilicé ChatGPT (GPT-6.2) y la herramienta de búsqueda
+científica SciSpace como apoyo para localizar publicaciones científicas pertinentes.
+
+**Evidencias:**
+
+- **Commit:** [`e197cb09`](https://github.com/Yukisan-uwo/PFC-SGRA/commit/e197cb09d1244f05620d24a969421eccecef9b88).
+- **Archivo actualizado:** [referencias.bib](docs/referencias/referencias.bib).
+- **Issue asociado:** [#110](https://github.com/Yukisan-uwo/PFC-SGRA/issues/110).
+
+**Actividad siguiente:**
+
+Actualizar los trabajos relacionados y coordinar la
+incorporación de las nuevas citas en los apartados
+técnicos correspondientes mediante R16.2 (#111).
