@@ -3037,7 +3037,10 @@ El daemon de Docker devolvió `permission denied`. Validé la configuración de 
   externas y tres internas implementadas en la PoC.
 - Validación de los contratos modular, interno y consolidado
   mediante Redocly CLI 2.87.0 sin errores.
-  
+- Actualización del README con las instrucciones del
+  recorrido funcional, configuración de credenciales,
+  persistencia y validación del contrato OpenAPI.
+
 La publicación de eventos mediante RabbitMQ continúa
 fuera del recorrido comprobado.
 

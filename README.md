@@ -1,88 +1,82 @@
-# SGRA — Proyecto Fin de Curso, Aplicaciones Distribuidas
+# SGRA — Proyecto Fin de Curso
 
-**Estado:** E2 en curso. Se dispone de dos servicios comunicados mediante REST, un API Gateway con autenticación JWT, limitación de solicitudes, manejo de errores y despliegue mediante Docker Compose. La persistencia funcional de los microservicios se encuentra en desarrollo.
+Sistema de Gestión de Refuerzo Académico (SGRA).
 
-**Proyecto:** Sistema de Gestión de Refuerzo Académico (SGRA).  
-**Equipo:** Lombeida Escaleras Bryan Humberto; Coronel Gomez Khriz Alexander; Zambrano Parraga Luis Mario; Toaquiza Zambrano Belinda Betzabeth.
 **Asignatura:** Aplicaciones Distribuidas.  
-**Roles oficiales:** Khriz Coronel, Líder de Desarrollo; Bryan Lombeida, Arquitecto; Belinda Toaquiza, Responsable de Documentación; Mario Zambrano, Responsable de Calidad.
+**Facultad:** Ciencias de la Computación.  
+**Carrera:** Ingeniería de Software.  
+**Curso:** Séptimo semestre, paralelo A.  
+**Período:** REGULAR 2026–2027 SPA.  
+**Entrega:** E2 — 5 de diciembre de 2026.
 
+## Integrantes
 
-**Facultad:** Facultad de Ciencias de la Computación.
-
-**Carrera y curso:** Ingeniería de Software, séptimo semestre, paralelo A.
-
-**Período académico:** REGULAR 2026–2027 SPA.
-
-**Fecha de entrega E1:** 21 de noviembre de 2026.
-
-**Repositorio:** https://github.com/Yukisan-uwo/PFC-SGRA
-
-**Carátula para el SGA:** [PDF de una página](docs/caratula-e1.pdf). Comparte datos y diseño con la portada del informe mediante `docs/datos-portada.tex` y `docs/portada.tex`. Para regenerarla desde `docs/`, ejecutar `pdflatex -interaction=nonstopmode -halt-on-error caratula-e1.tex`.
-
-## Estructura
-
-- `docs/main.tex`: portada, preámbulo, configuración y enlaces a las secciones.
-- `docs/secciones/`: apartados 2 al 17 de E1; cada integrante edita los archivos asignados.
-- `docs/referencias/referencias.bib`: referencias reales para `biblatex` + `biber`.
-- `docs/adr/`: registros de decisiones arquitectónicas en Markdown. ADR-000 está aprobado para el alcance, las tecnologías y los datos críticos del SGRA; ADR-001 continúa propuesto y ADR-002 está aceptado para la comunicación síncrona REST/HTTP JSON.
-- `docs/diagramas/`: bocetos C4 en `preliminares/` y editables de contexto y contenedores en `formales/`.
-- `docs/figuras/`: exportaciones de los diagramas C4 incluidas en el informe.
-- `src/`: código de los dos servicios implementados y comunicados para el esqueleto E1.
-- `evidencias/`: acta o encuesta, sesiones de diseño, capturas y demás evidencias auténticas.
-- `gateway/`: API Gateway, autenticación JWT, enrutamiento y políticas de acceso.
-- `api/`: contrato OpenAPI 3, operaciones por dominio y componentes reutilizables.
-- `docker/`: configuración e inicialización de PostgreSQL.
-- `docker-compose.yml`: despliegue de servicios, redes, volúmenes y healthchecks.
-- `.env.example`: variables necesarias para configurar el entorno local.
-- `BITACORA.md`: registro de sesiones reales, decisiones y problemas del equipo.
-
-## Semana 6 — GA-TL-03-SUM: OpenAPI 3
-
-Contratos API REST elaborados individualmente por los integrantes del equipo.
-
-| Integrante | Carpeta individual |
+| Integrante | Rol |
 |---|---|
-| Zambrano Parraga Luis Mario | [GA-TL-03-SUM](docs/api/mario-zambrano/semana-06-ga-tl-03-sum/) |
-| Lombeida Escaleras Bryan Humberto | [GA-TL-03-SUM](docs/api/bryan-lombeida/semana-06-ga-tl-03-sum/) |
-| Coronel Gomez Khriz Alexander | Pendiente |
-| Toaquiza Zambrano Belinda Betzabeth | [GA-TL-03-SUM](docs/api/belinda-toaquiza/semana-06-ga-tl-03-sum/) |
+| Coronel Gomez Khriz Alexander | Líder de Desarrollo |
+| Lombeida Escaleras Bryan Humberto | Arquitecto |
+| Toaquiza Zambrano Belinda Betzabeth | Responsable de Documentación |
+| Zambrano Parraga Luis Mario | Responsable de Calidad |
 
-## Compilar el documento
+## Estado del proyecto
 
-Requiere una distribución LaTeX con `pdflatex` y `biber`. Desde la carpeta `docs/`:
+La prueba de concepto de E2 cuenta con dos microservicios funcionales, un API Gateway y persistencia independiente en PostgreSQL.
 
-```bash
-pdflatex -interaction=nonstopmode -halt-on-error main.tex
-biber main
-pdflatex -interaction=nonstopmode -halt-on-error main.tex
-pdflatex -interaction=nonstopmode -halt-on-error main.tex
-```
+El recorrido permite iniciar sesión, consultar información académica, registrar solicitudes individuales de refuerzo y consultar las solicitudes almacenadas.
 
-Al finalizar se genera `docs/main.pdf`. El [informe compilado de E1](docs/main.pdf) está versionado. En Overleaf, seleccionar `docs/main.tex` como archivo principal y usar pdfLaTeX/Biber.
+La arquitectura contempla cinco microservicios. La implementación actual corresponde a Refuerzos (MS01) e Integración Académica (MS05).
 
+## Tecnologías
 
-## Ejecución de E2 mediante Docker Compose
+- Java 21.
+- Spring Boot 4.0.10.
+- Spring Cloud Gateway Server Web MVC.
+- Spring Security y JWT.
+- PostgreSQL 17 y Flyway.
+- Maven.
+- Docker y Docker Compose.
+- OpenAPI 3.0.3.
 
-### Requisitos
+RabbitMQ y Transactional Outbox forman parte de la estrategia de comunicación asíncrona. Actualmente se encuentra implementado el registro transaccional de eventos en Outbox, pero no su publicación mediante RabbitMQ.
+
+## Estructura del repositorio
+
+| Ruta | Contenido |
+|---|---|
+| `src/servicio-refuerzos/` | Microservicio de refuerzos académicos |
+| `src/servicio-academico/` | Microservicio de integración académica |
+| `gateway/` | Gateway, autenticación y enrutamiento |
+| `api/` | Contratos OpenAPI externos e internos |
+| `docker/` | Inicialización de PostgreSQL |
+| `docs/` | Informe LaTeX, diagramas y ADR |
+| `evidencias/` | Capturas y resultados de las pruebas |
+| `docker-compose.yml` | Configuración de contenedores |
+| `.env.example` | Variables de configuración |
+| `BITACORA.md` | Registro de actividades |
+
+## Ejecutar la prueba de concepto de E2
+
+### 1. Requisitos
 
 - Git.
-- Docker Engine o Docker Desktop con Docker Compose.
+- Docker Desktop o Docker Engine con Docker Compose.
 - PowerShell 7.
-- Conexión a Internet para la primera construcción de las imágenes.
+- Conexión a Internet para construir las imágenes por primera vez.
 
-Java 21 y Maven se encuentran incluidos en las etapas de construcción de los Dockerfiles.
+Los Dockerfiles incluyen Java 21 y Maven en sus etapas de construcción.
 
-### Preparar el entorno
-
-Clonar el repositorio:
+### 2. Clonar el repositorio
 
 ```powershell
 git clone https://github.com/Yukisan-uwo/PFC-SGRA.git
 cd PFC-SGRA
 ```
 
-Generar las variables locales a partir de `.env.example`. Si ya existe un archivo `.env`, se conservan las credenciales configuradas y se añaden únicamente las variables faltantes.
+En Windows se recomienda utilizar una ruta corta para evitar problemas con la longitud de los nombres de archivos.
+
+### 3. Configurar las variables de entorno
+
+Ejecutar desde la raíz del repositorio:
 
 ```powershell
 if (-not (Test-Path .env)) {
@@ -99,7 +93,10 @@ foreach ($linea in (Get-Content .env.example)) {
     if (-not (Get-Content .env | Where-Object {
         $_ -match "^$nombre="
     })) {
-        if ($nombre -eq "SGRA_JWT_SECRET") {
+        if ($nombre -in @(
+            "SGRA_JWT_SECRET",
+            "SGRA_INTERNO_JWT_SECRET"
+        )) {
             $valor = [Convert]::ToBase64String(
                 [System.Security.Cryptography.RandomNumberGenerator]::GetBytes(32)
             )
@@ -113,11 +110,15 @@ foreach ($linea in (Get-Content .env.example)) {
 }
 ```
 
-No publicar el archivo `.env` ni modificar las contraseñas de PostgreSQL sin considerar las credenciales almacenadas en el volumen existente.
+Este procedimiento conserva las variables existentes y genera únicamente las faltantes.
 
-### Iniciar los contenedores
+Si el archivo `.env` ya contiene valores de ejemplo como `CAMBIAR_JWT`, deben reemplazarse por valores válidos antes del arranque.
 
-Desde la raíz del repositorio:
+Las dos claves JWT deben ser independientes. No publicar el archivo `.env`, las contraseñas ni los tokens generados durante las pruebas.
+
+Si existe un volumen PostgreSQL previamente inicializado, conservar sus credenciales.
+
+### 4. Iniciar los contenedores
 
 ```powershell
 docker compose config --quiet
@@ -125,16 +126,18 @@ docker compose up -d --build --wait
 docker compose ps
 ```
 
-Se espera que los cuatro contenedores se encuentren saludables.
+Los cuatro contenedores deben alcanzar el estado `healthy`.
 
 | Componente | Puerto | Acceso |
 |---|---:|---|
 | API Gateway | 8080 | Local |
-| Refuerzos | 8081 | Red interna |
-| Académico | 8082 | Red interna |
+| MS01 - Refuerzos | 8081 | Red interna |
+| MS05 - Integración Académica | 8082 | Red interna |
 | PostgreSQL | 5432 | Red de datos |
 
-### Comprobar el Gateway
+Únicamente el puerto del Gateway se publica en el equipo anfitrión.
+
+### 5. Comprobar el Gateway
 
 ```powershell
 curl.exe -i http://127.0.0.1:8080/actuator/health
@@ -142,9 +145,9 @@ curl.exe -i http://127.0.0.1:8080/actuator/health
 
 Resultado esperado: HTTP 200 y estado UP.
 
-### Iniciar sesión
+### 6. Iniciar sesión
 
-La cuenta estudiante.demo corresponde exclusivamente a la demostración.
+Se utiliza la cuenta sintética `estudiante.demo`.
 
 ```powershell
 $password = (Get-Content .env | Where-Object {
@@ -156,9 +159,11 @@ $body = @{
     contrasena = $password
 } | ConvertTo-Json
 
+$base = "http://127.0.0.1:8080/api/v1"
+
 $sesion = Invoke-RestMethod `
     -Method Post `
-    -Uri "http://127.0.0.1:8080/api/v1/sesiones" `
+    -Uri "$base/sesiones" `
     -ContentType "application/json" `
     -Body $body
 
@@ -169,248 +174,279 @@ $sesion | Select-Object tokenType, expiresIn
 
 El token tiene una vigencia de 900 segundos.
 
-### Consultar una asignatura
+### 7. Consultar las opciones académicas
 
 ```powershell
-curl.exe -i -H "Authorization: Bearer $token" http://127.0.0.1:8080/api/v1/demo/asignaturas/1
+curl.exe -i `
+    -H "Authorization: Bearer $token" `
+    "$base/solicitudes/opciones-academicas"
 ```
 
-Resultado esperado: HTTP 200.
+Resultado esperado: HTTP 200 con las asignaturas disponibles y sus asignaciones docentes.
 
-### Comprobar el rechazo sin autenticación
+Para comprobar el rechazo sin autenticación:
 
 ```powershell
-curl.exe -i http://127.0.0.1:8080/api/v1/demo/asignaturas/1
+curl.exe -i "$base/solicitudes/opciones-academicas"
 ```
 
 Resultado esperado: HTTP 401.
 
-### Resultados de las pruebas
+### 8. Registrar una solicitud de refuerzo
 
-| Escenario | HTTP obtenido |
-|---|---:|
-| Consulta autenticada | 200 |
-| Token ausente, inválido o expirado | 401 |
-| Permisos insuficientes | 403 |
-| Límite de solicitudes alcanzado | 429 |
-| Respuesta HTTP inválida | 502 |
-| Servicio no disponible | 503 |
-| Tiempo de espera agotado | 504 |
-| Recuperación del servicio | 200 |
+```powershell
+$solicitud = @{
+    asignaturaId = 15
+    motivo = "Necesito reforzar conocimientos de algoritmos."
+    tipoSesion = "INDIVIDUAL"
+    modalidadPreferida = "PRESENCIAL"
+    horarioPreferencia = @{
+        fecha = (Get-Date).AddDays(1).ToString("yyyy-MM-dd")
+        horaInicio = "14:00:00"
+        horaFin = "15:00:00"
+    }
+} | ConvertTo-Json -Depth 5
 
-El Gateway permite cinco solicitudes de inicio de sesión por minuto y 60 consultas autenticadas por minuto.
+$archivo = Join-Path $env:TEMP "sgra-solicitud.json"
+$solicitud | Set-Content $archivo -Encoding utf8NoBOM
 
-### Contrato OpenAPI
+curl.exe -i -X POST `
+    -H "Authorization: Bearer $token" `
+    -F "solicitud=<$archivo;type=application/json" `
+    "$base/solicitudes"
+```
+
+Resultado esperado: HTTP 201, identificador de la solicitud y estado `PENDIENTE`.
+
+La respuesta incluye la cabecera `Location` con la ruta del recurso registrado.
+
+### 9. Consultar la solicitud
+
+Sustituir el identificador por el devuelto en el paso anterior.
+
+```powershell
+$id = 1
+
+curl.exe -i `
+    -H "Authorization: Bearer $token" `
+    "$base/solicitudes/$id"
+```
+
+Resultado esperado: HTTP 200.
+
+### 10. Consultar el listado de solicitudes
+
+```powershell
+curl.exe -i `
+    -H "Authorization: Bearer $token" `
+    "$base/solicitudes?page=0&size=20"
+```
+
+Resultado esperado: HTTP 200 con el listado paginado de solicitudes propias.
+
+Si el token ha expirado, repetir el inicio de sesión.
+
+## Persistencia
+
+Los microservicios utilizan bases privadas dentro de una misma instancia PostgreSQL.
+
+| Microservicio | Base de datos | Estado |
+|---|---|---|
+| MS01 - Refuerzos | `db_refuerzos` | Funcional |
+| MS02 - Espacios | `db_espacios` | Preparada |
+| MS03 - Identidad | `db_identidad` | Preparada |
+| MS04 - Notificaciones | `db_notificaciones` | Preparada |
+| MS05 - Integración Académica | `db_integracion` | Funcional |
+
+Cada base dispone de credenciales independientes.
+
+Para verificar la solicitud registrada:
+
+```powershell
+docker compose exec -T postgres psql `
+    -U sgra_admin -d db_refuerzos `
+    -c "SELECT id, solicitante_id, asignatura_id, docente_id, estado FROM solicitudes_refuerzo WHERE id=$id;"
+```
+
+Para consultar el evento almacenado en Outbox:
+
+```powershell
+docker compose exec -T postgres psql `
+    -U sgra_admin -d db_refuerzos `
+    -c "SELECT solicitud_id, exchange, routing_key, fecha_publicacion, correlacion_id FROM outbox_refuerzos WHERE solicitud_id=$id;"
+```
+
+La fecha de publicación permanece nula mientras no se encuentre implementado el envío mediante RabbitMQ.
+
+Estas consultas utilizan el usuario administrador únicamente para inspeccionar el entorno local de prueba.
+
+### Verificar la persistencia después del reinicio
+
+```powershell
+docker compose restart servicio-academico servicio-refuerzos
+docker compose up -d --wait
+
+curl.exe -i `
+    -H "Authorization: Bearer $token" `
+    "$base/solicitudes/$id"
+```
+
+La solicitud registrada debe permanecer disponible.
+
+## Seguridad y limitación de solicitudes
+
+El Gateway verifica los tokens JWT y exige el rol ESTUDIANTE para acceder a las operaciones implementadas de Refuerzos.
+
+La comunicación entre MS01 y MS05 utiliza un JWT interno independiente.
+
+| Operación | Límite |
+|---|---|
+| Inicio de sesión | 5 solicitudes por minuto por IP |
+| Operaciones autenticadas de Refuerzos | 60 solicitudes por minuto por usuario |
+
+El límite de 60 solicitudes es compartido entre las consultas y el registro de solicitudes.
+
+Para comprobarlo, ejecutar la siguiente prueba al inicio de una nueva ventana del limitador, sin otras consultas del mismo usuario:
+
+```powershell
+$resultados = 1..65 | ForEach-Object {
+    curl.exe -s -o NUL -w "%{http_code}" `
+        -H "Authorization: Bearer $token" `
+        "$base/solicitudes/$id"
+}
+
+$resultados | Group-Object | Select-Object Name, Count
+```
+
+Durante la prueba del 5 de diciembre se obtuvieron 60 respuestas HTTP 200 y 5 respuestas HTTP 429.
+
+## Resultados de E2
+
+| Escenario | Resultado obtenido |
+|---|---|
+| Arranque de contenedores | 4 saludables |
+| Consulta académica autenticada | HTTP 200 |
+| Consulta académica sin token | HTTP 401 |
+| Registro de solicitud | HTTP 201 |
+| Consulta individual | HTTP 200 |
+| Listado paginado | HTTP 200 |
+| Persistencia en Refuerzos | Correcta |
+| Registro en Outbox | Correcto |
+| Correlación con Integración Académica | Correcta |
+| Consulta después del reinicio | HTTP 200 |
+| Superación del límite de solicitudes | HTTP 429 |
+
+Las pruebas iniciales del Gateway del 4 de diciembre también incluyen respuestas HTTP 403, 502, 503 y 504 ante los escenarios correspondientes.
+
+Las evidencias de estas comprobaciones se encuentran en `evidencias/E2/`.
+
+## Contrato OpenAPI
 
 - [Contrato modular](api/openapi-root.yaml).
 - [Contrato consolidado](api/openapi.yaml).
+- [Contrato interno](api/internal/openapi.yaml).
+
+| Contrato | Implementadas en PoC | Planificadas |
+|---|---:|---:|
+| Externo | 6 | 64 |
+| Interno | 3 | 18 |
+| Total | 9 | 82 |
+
+Las operaciones marcadas como implementadas corresponden al alcance de la prueba de concepto, no a la funcionalidad completa del sistema.
 
 Para validar y regenerar el contrato se requiere Node.js y NPM.
 
 ```powershell
 npx --yes @redocly/cli@2.87.0 lint api/openapi-root.yaml --extends=spec
+npx --yes @redocly/cli@2.87.0 lint api/internal/openapi.yaml --extends=spec
 npx --yes @redocly/cli@2.87.0 bundle api/openapi-root.yaml -o api/openapi.yaml
 npx --yes @redocly/cli@2.87.0 lint api/openapi.yaml --extends=spec
 ```
 
-### Evidencias de E2
-
-- [Contenerización y PostgreSQL](evidencias/E2/contenerizacion/).
-- [Gateway, seguridad y OpenAPI](evidencias/E2/gateway/).
-- [Bitácora de actividades](BITACORA.md).
-
-### Detener el entorno
+## Detener el entorno
 
 ```powershell
 docker compose down
 ```
 
-Este comando elimina los contenedores y las redes del proyecto, conservando el volumen de PostgreSQL. No utilizar la opción `-v` si se desea conservar los datos.
+Este comando elimina los contenedores y redes del proyecto, conservando el volumen PostgreSQL.
 
-### Alcance actual
+No utilizar `docker compose down -v` si se desea conservar la información registrada.
 
-El recorrido inicial utiliza datos sintéticos y demuestra la comunicación autenticada entre los componentes. Las cinco bases privadas se encuentran configuradas, pero la persistencia funcional de los microservicios todavía requiere completar su integración.
+## Alcance de la prueba de concepto
 
-## Ejecución del esqueleto de E1 (registro histórico)
+La implementación actual utiliza datos sintéticos y permite comprobar la integración, autenticación, persistencia y comunicación REST entre los dos microservicios funcionales.
 
-### Descripción
+Quedan pendientes para las siguientes etapas:
 
-Para la Entrega 1 (E1) se implementaron dos servicios independientes que se comunican mediante REST/HTTP con intercambio de datos JSON.
+- Implementación funcional de los tres microservicios restantes.
+- Integración con una fuente académica institucional real.
+- Solicitudes grupales y archivos adjuntos.
+- Programación y gestión completa de refuerzos.
+- Publicación y consumo de mensajes mediante RabbitMQ.
+- Evaluación de mecanismos adicionales de resiliencia.
 
-- [`servicio-academico`](src/servicio-academico/): receptor que devuelve una asignatura sintética mediante `GET /api/asignaturas/{id}` en `127.0.0.1:8082`.
-- [`servicio-refuerzos`](src/servicio-refuerzos/): emisor que atiende `GET /api/demo/asignaturas/{id}` en `127.0.0.1:8081` y consulta al servicio académico mediante `RestClient`.
+## Documentación
 
-Esta implementación demuestra la comunicación entre procesos y el manejo de errores. No incluye base de datos, autenticación ni funcionalidades completas del SGRA.
+- [Código fuente del informe](docs/main.tex).
+- [Informe PDF versionado](docs/main.pdf).
+- [Decisiones arquitectónicas](docs/adr/).
+- [Diagramas](docs/diagramas/).
+- [Bitácora](BITACORA.md).
 
-### Requisitos para ejecutar
+### Compilar el informe
 
-- Java JDK 21. Comprobar la versión con `java -version` y, si `JAVA_HOME` está definido, apuntarlo al mismo JDK.
-- Conexión a Internet durante el primer arranque si Maven Wrapper o las dependencias aún no están en caché.
-- PowerShell en Windows, o una terminal compatible con Maven Wrapper en otro sistema operativo.
-
-En Windows, clona el repositorio en una carpeta con una ruta corta. Un destino con muchos niveles puede superar el límite de longitud al extraer algunos PDF de referencia.
-
-Ambos proyectos utilizan Spring Boot 4.0.10, Spring Web MVC y Maven.
-No es necesario instalar Maven globalmente, porque cada servicio incluye Maven Wrapper.
-
-### Configuración
-
-El archivo `application.properties` de cada servicio contiene su configuración local.
-
-**Servicio académico:**
-
-```properties
-spring.application.name=servicio-academico
-server.port=8082
-server.address=127.0.0.1
-```
-
-**Servicio de refuerzos:**
-
-```properties
-spring.application.name=servicio-refuerzos
-server.port=8081
-server.address=127.0.0.1
-```
-
-El emisor consulta al receptor mediante la dirección
-`http://127.0.0.1:8082`.
-
-Esta dirección está definida en
-`ConsultaAsignaturaController.java`.
-
-La demostración utiliza la configuración local incluida en cada servicio. Puede ejecutarse sin credenciales, variables de configuración de la aplicación ni conexión a una base de datos.
-
-### Iniciar el servicio académico
-
-Abrir una terminal de PowerShell desde la raíz del repositorio y ejecutar:
+Desde el directorio `docs/`, ejecutar:
 
 ```powershell
-cd .\src\servicio-academico
-.\mvnw.cmd spring-boot:run
+pdflatex -interaction=nonstopmode -halt-on-error main.tex
+biber main
+pdflatex -interaction=nonstopmode -halt-on-error main.tex
+pdflatex -interaction=nonstopmode -halt-on-error main.tex
 ```
 
-El proceso debe iniciar en el puerto 8082.
+En Overleaf seleccionar `docs/main.tex` como documento principal y utilizar pdfLaTeX y Biber.
 
-Mantener esta terminal abierta.
+## Semana 6 — GA-TL-03-SUM: OpenAPI 3
 
-### Iniciar el servicio de refuerzos
-
-Abrir una segunda terminal desde la raíz del repositorio y ejecutar:
-
-```powershell
-cd .\src\servicio-refuerzos
-.\mvnw.cmd spring-boot:run
-```
-
-El proceso debe iniciar en el puerto 8081.
-Mantener ambas terminales abiertas.
-
-### Comprobar la comunicación
-
-Abrir una tercera terminal y ejecutar:
-
-```powershell
-curl.exe -i http://127.0.0.1:8081/api/demo/asignaturas/1
-```
-
-El servicio de refuerzos consulta al académico y devuelve:
-
-```json
-{"id":1,"nombre":"Asignatura de demostración"}
-```
-
-El estado HTTP esperado es `200 OK`.
-
-### Comprobar errores
-
-**Identificador inválido:** `0` y los valores no numéricos producen HTTP 400.
-
-```powershell
-curl.exe -i http://127.0.0.1:8081/api/demo/asignaturas/0
-```
-
-Resultado esperado: HTTP 400.
-
-```json
-{"codigo":"ID_INVALIDO"}
-```
-
-**Asignatura inexistente:**
-
-```powershell
-curl.exe -i http://127.0.0.1:8081/api/demo/asignaturas/2
-```
-
-Resultado esperado: HTTP 404.
-
-```json
-{"codigo":"ASIGNATURA_NO_ENCONTRADA"}
-```
-
-### Comprobar la indisponibilidad del receptor
-
-1. Detener únicamente el servicio académico mediante `Ctrl + C` en su terminal.
-2. Mantener ejecutándose el servicio de refuerzos.
-3. Ejecutar:
-
-```powershell
-curl.exe -i http://127.0.0.1:8081/api/demo/asignaturas/1
-```
-
-Resultado esperado: HTTP 503.
-
-```json
-{"codigo":"SERVICIO_ACADEMICO_NO_DISPONIBLE"}
-```
-
-Reiniciar el servicio académico y repetir la consulta. El resultado esperado vuelve a ser HTTP 200, sin reiniciar el servicio de refuerzos.
-
-El cliente HTTP utiliza tiempos de espera de un segundo para conexión y un segundo para lectura. No se ha medido un límite máximo total de latencia.
-
-### Evidencias de ejecución
-
-Las capturas auténticas se encuentran en
-`evidencias/Implementacion/`.
-
-- [Evidencia 1: comunicación HTTP 200](evidencias/Implementacion/07-integracion-http-200.png).
-- [Evidencia 2: errores HTTP 400 y 404](evidencias/Implementacion/08-integracion-http-400-404.png).
-- [Evidencia 3: consulta entre servicios](evidencias/Implementacion/09-integracion-consulta-entre-servicios.png).
-- [Registro completo de la integración](evidencias/Implementacion/README-integracion.md).
-
-El registro conserva las pruebas de E1 con PowerShell y `curl.exe`, incluidas las tres capturas, las pruebas complementarias del emisor y una reproducción técnica asistida desde un clon limpio. El responsable de calidad documentó una [reproducción independiente durante E2](evidencias/E2/verificacion-inicial/), vinculada a la [issue #100](https://github.com/Yukisan-uwo/PFC-SGRA/issues/100).
-
-**Comprobación de E2 (2 de diciembre de 2026).** Para la [issue #99](https://github.com/Yukisan-uwo/PFC-SGRA/issues/99), se iniciaron los dos servicios de la revisión `d117830` con JDK 21 y sus Maven Wrapper mediante `spring-boot:run`. Se verificó HTTP 200 en las consultas directa e indirecta, HTTP 400 para `0` y `abc`, HTTP 404 para `2`, HTTP 503 al detener el receptor y HTTP 200 tras reiniciar solo el receptor. La comprobación cubrió el esqueleto de E1 durante su revisión para E2.
-
-### Base reutilizable y adaptaciones para E2
-
-Se pueden reutilizar los dos proyectos Maven, el recorrido de consulta REST, la validación de identificadores y el tratamiento de errores como base de comprobación. El catálogo y el nombre de asignatura que valida el emisor son datos sintéticos de la demostración.
-
-| Aspecto | Estado del esqueleto de E1 y adaptación para E2 |
+| Integrante | Carpeta individual |
 |---|---|
-| Persistencia | El catálogo está codificado en el receptor. El recorrido que se acuerde para E2 requiere persistencia y configuración de acceso a datos. |
-| Autenticación y autorización | Los controladores son de acceso local sin credenciales ni verificación de identidad. E2 debe aplicar el acuerdo de seguridad al recorrido. |
-| Configuración externa | Los puertos y la interfaz se configuran con Spring Boot. La URL del receptor y los tiempos de espera están en el controlador y requieren parametrización. |
-| Comunicación entre contenedores | Los servicios escuchan en `127.0.0.1` y el emisor usa esa misma dirección para el receptor. En contenedores separados, cada instancia tiene su propia interfaz de bucle local. Hay que adaptar la interfaz de escucha y resolver el destino por el nombre del servicio en la red interna. |
-| API Gateway | El cliente de E1 accede directamente a refuerzos. En E2 deben definirse las rutas públicas y de servicio interno y comprobar el recorrido a través del Gateway. |
+| Mario Zambrano | [GA-TL-03-SUM](docs/api/mario-zambrano/semana-06-ga-tl-03-sum/) |
+| Bryan Lombeida | [GA-TL-03-SUM](docs/api/bryan-lombeida/semana-06-ga-tl-03-sum/) |
+| Khriz Coronel | Pendiente de incorporar |
+| Belinda Toaquiza | [GA-TL-03-SUM](docs/api/belinda-toaquiza/semana-06-ga-tl-03-sum/) |
 
-**Versiones por alcance:** la base inicialmente prevista para la API completa del SGRA contemplaba Spring Boot 4.0.3. Los dos servicios implementados para E1, [académico](src/servicio-academico/pom.xml) y [refuerzos](src/servicio-refuerzos/pom.xml), utilizan Spring Boot 4.0.10, Java 21 y Maven. Véase [ADR-000](docs/adr/ADR-000-alcance-reutilizacion-tecnologias.md#tecnologías).
+## Evidencias
 
-## GitHub Projects y video
+- [Contenerización y PostgreSQL](evidencias/E2/contenerizacion/).
+- [Gateway y recorrido funcional](evidencias/E2/gateway/).
+- [Pruebas de MS01 y MS05](evidencias/E2/recorrido-ms01-ms05/).
+- [Verificación inicial](evidencias/E2/verificacion-inicial/).
+- [Verificación bibliográfica](evidencias/E2/bibliografia/).
+- [Levantamiento de información E1](evidencias/levantamiento/E1/README.md).
 
-- **Tablero de tareas E1/E2:** [PFC-SGRA | Aplicaciones Distribuidas](https://github.com/users/Yukisan-uwo/projects/1/views/6). El estado de las tareas debe verificarse en el tablero antes de la entrega.
-- **Video de presentación de E1:** [ver el video grupal](https://youtu.be/m74iTQC4bY4).
-- **Repositorio de E1:** https://github.com/Yukisan-uwo/PFC-SGRA. El equipo debe confirmar que esta será la URL única utilizada en las cuatro entregas.
+## Entrega 1 — Registro histórico
 
-## Código SGRA preexistente (referencia; repositorios aún no definitivos)
+En E1 se implementaron dos servicios comunicados mediante REST sobre HTTP con JSON, utilizando un catálogo sintético sin autenticación ni persistencia.
+
+El esqueleto permitió comprobar los escenarios HTTP 200, 400, 404 y 503, así como la recuperación de la comunicación después de reiniciar el servicio académico.
+
+- [Revisión histórica del esqueleto](https://github.com/Yukisan-uwo/PFC-SGRA/tree/d117830bb933bfbf14b8f8aef05af7695349b4cc).
+- [Evidencias de E1](evidencias/Implementacion/).
+- [Carátula de E1](docs/caratula-e1.pdf).
+- [Video de presentación de E1](https://youtu.be/m74iTQC4bY4).
+
+La prueba de concepto de E2 amplía este esqueleto con autenticación, Gateway y persistencia.
+
+## Código SGRA de referencia
 
 - Backend: https://github.com/BelindaTZ/SEG-INF-back-SGRA-Docker
 - Frontend: https://github.com/BelindaTZ/SEG-INF-front-SGRA-Docker
 
-Los repositorios anteriores contienen la base funcional de referencia y todavía no están incorporados aquí. El directorio `src/` de este repositorio contiene únicamente los dos servicios del esqueleto E1 descritos arriba; no contiene la API SGRA completa ni su interfaz Angular.
+Estos repositorios corresponden a la base funcional de referencia. La prueba de concepto de E2 no incorpora todavía la API completa ni la interfaz Angular.
 
-## Evidencia y autoría
+## Seguimiento del proyecto
 
-El inventario del levantamiento anterior está en [evidencias/levantamiento/E1/README.md](evidencias/levantamiento/E1/README.md). Relaciona los audios, los consentimientos firmados, las transcripciones y una fotografía de validación. El informe incorpora el anexo de evidencias y sus fuentes, vinculados a la [issue #8](https://github.com/Yukisan-uwo/PFC-SGRA/issues/8).
-
-Cada integrante debe tener al menos 4 commits significativos propios e issues asignados/cerrados; el historial debe abarcar al menos 4 días diferentes. Registrar únicamente entrevistas, capturas, pruebas, reuniones, medidas y resultados reales. Los entregables previos FORM-AC-01, FORM-TL-02 y FORM-IC-01 son requisitos para presentar E1.
+- [Repositorio principal](https://github.com/Yukisan-uwo/PFC-SGRA).
+- [GitHub Projects](https://github.com/users/Yukisan-uwo/projects/1/views/6).
+- Video de presentación E2: pendiente de publicación.
