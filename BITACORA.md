@@ -3310,3 +3310,146 @@ La prueba se realizó en el mismo equipo anfitrión, utilizando un entorno Docke
 ### Tiempo dedicado
 
 1 hora.
+
+
+## 5 de diciembre de 2026 — Consolidación del contrato OpenAPI y endpoints representativos (issue #105)
+
+**Integrante participante:** Belinda Betzabeth Toaquiza Zambrano.
+
+**Rol:** Responsable de documentación.
+
+### Actividades realizadas
+
+- Revisión e integración de las operaciones REST y los
+  componentes reutilizables del contrato OpenAPI.
+- Revisión de los resultados de la validación independiente
+  realizada por el responsable de calidad en el issue #106.
+- Consolidación de los contratos REST externos e internos.
+- Reutilización de los esquemas de credenciales y token
+  en la operación de autenticación.
+- Incorporación de ejemplos sintéticos de solicitudes
+  y respuestas compatibles con los esquemas definidos.
+- Documentación de tres endpoints representativos:
+  - POST `/api/v1/sesiones`.
+  - POST `/api/v1/solicitudes`.
+  - GET `/api/v1/solicitudes`.
+- Actualización de la matriz de trazabilidad conforme
+  al alcance funcional vigente de la prueba de concepto.
+- Actualización de los archivos README del contrato
+  externo e interno.
+- Revisión de la concordancia entre los contratos YAML,
+  los ejemplos y la documentación LaTeX.
+- Regeneración del contrato consolidado y del PDF
+  acumulativo del informe.
+
+### Problemas identificados
+
+La matriz de trazabilidad conservaba el inventario
+anterior de dos operaciones implementadas, mientras
+que el recorrido funcional actualizado incorpora
+nueve operaciones externas e internas.
+
+También se identificaron ejemplos incompletos en
+las operaciones seleccionadas y referencias
+documentales correspondientes a etapas anteriores
+de la integración del contrato.
+
+### Descripción de solución y recuperación
+
+Se actualizaron los conteos globales y los estados
+individuales de las operaciones de la matriz,
+considerando las evidencias de implementación
+y validación aportadas por los responsables
+de desarrollo y calidad.
+
+Se reutilizaron los componentes existentes y se
+completaron los ejemplos necesarios para explicar
+los tres endpoints representativos, manteniendo
+concordancia entre OpenAPI y el informe.
+
+Se diferenció la persistencia del evento
+SolicitudRegistrada mediante Transactional Outbox
+de su publicación, consumo y posterior envío de
+notificaciones, funcionalidades que todavía no
+forman parte del recorrido comprobado.
+
+### Decisiones tomadas
+
+- Seleccionar tres operaciones pertenecientes al
+  recorrido funcional implementado: autenticación,
+  registro y consulta de solicitudes.
+- Utilizar ejemplos sintéticos sin exponer
+  credenciales ni tokens reales.
+- Mantener diferenciadas las operaciones
+  planificadas e implementadas.
+- Conservar los resultados históricos y las
+  evidencias aportadas por los demás integrantes.
+- No considerar el despliegue de RabbitMQ como
+  evidencia de publicación y consumo de eventos.
+- Mantener la verificación integral de cobertura
+  como actividad correspondiente al issue #69.
+
+### Resultados obtenidos
+
+- 91 operaciones REST documentadas.
+- 70 operaciones externas y 21 internas.
+- Nueve operaciones implementadas y comprobadas
+  según las evidencias existentes.
+- 82 operaciones planificadas.
+- 202 componentes reutilizables.
+- 21 identificadores de requisitos relacionados
+  mediante la matriz de trazabilidad.
+- Ocho mensajes asíncronos documentados.
+- Tres endpoints representativos explicados
+  en el informe.
+
+Mediante las herramientas de validación se reportaron
+los siguientes resultados:
+
+- Seis comandos de Redocly CLI 2.87.0 ejecutados
+  satisfactoriamente.
+- 15 archivos YAML sin claves duplicadas.
+- 2516 referencias resueltas.
+- 246 comprobaciones de ejemplos y valores de consulta.
+- Cinco bloques de ejemplos LaTeX concordantes
+  con el contrato OpenAPI.
+- Compilación del informe de 222 páginas, sin citas
+  ni referencias indefinidas.
+
+Las comprobaciones estructurales no acreditan
+la ejecución de las operaciones planificadas.
+
+### Herramientas de apoyo
+
+Se utilizó ChatGPT (GPT-6.2) para identificar inconsistencias
+documentales.
+
+### Evidencias
+
+- **Issue:** [#105](https://github.com/Yukisan-uwo/PFC-SGRA/issues/105).
+- **Commit:** [`4e5012d`](https://github.com/Yukisan-uwo/PFC-SGRA/commit/4e5012d3553b982c866e473c5aceb5caaab88be4).
+- **Validación independiente:** [#106](https://github.com/Yukisan-uwo/PFC-SGRA/issues/106).
+- `api/openapi.yaml`
+- `api/paths/identidad.yaml`
+- `api/paths/refuerzos.yaml`
+- `api/README.md`
+- `api/internal/README.md`
+- `docs/secciones/e2/openapi-diseno.tex`
+- `docs/secciones/e2/openapi-dominios.tex`
+- `docs/secciones/e2-trazabilidad.tex`
+- `docs/secciones/e2-openapi.tex`
+- `docs/main.pdf`
+
+### Estado de la actividad
+
+Consolidación del contrato y documentación de los
+tres endpoints representativos completadas.
+
+El cierre definitivo del issue queda sujeto a
+la revisión integral de cobertura correspondiente
+al #69.
+
+### Tiempo dedicado
+
+1 hora.
+
