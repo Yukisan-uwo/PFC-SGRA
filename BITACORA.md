@@ -3177,3 +3177,40 @@ Las plantillas de los microservicios planificados quedan pendientes de construcc
 ### Tiempo dedicado
 
 17 minutos.
+
+## 5 de diciembre de 2026 — Verificación de resiliencia del recorrido funcional (issue #65)
+
+**Integrante participante:** Mario Zambrano.
+
+### Actividades realizadas
+
+- Verifiqué el acceso autenticado mediante el API Gateway.
+- Comprobé el rechazo de solicitudes sin token.
+- Simulé la indisponibilidad del servicio académico.
+- Verifiqué la respuesta del sistema ante el fallo.
+- Restablecí el servicio académico sin reiniciar los demás componentes.
+- Actualicé el apartado de resiliencia y las evidencias del informe.
+
+### Resultados obtenidos
+
+- Consulta autenticada: HTTP 200.
+- Consulta sin token: HTTP 401.
+- Servicio académico detenido: HTTP 503.
+- Código de error: ACADEMICO_NO_DISPONIBLE.
+- Servicio académico recuperado: HTTP 200.
+- Cinco contenedores saludables al finalizar.
+
+Se comprobó la recuperación de la comunicación sin reiniciar el servicio de refuerzos ni el API Gateway.
+
+Los mecanismos de Circuit Breaker y reintentos automáticos permanecen como propuestas de arquitectura.
+
+### Evidencias
+
+- Issue #65.
+- `evidencias/E2/ejecucion/12-verificacion-autenticacion.png`
+- `evidencias/E2/ejecucion/13-indisponibilidad-servicio-academico.png`
+- `evidencias/E2/ejecucion/14-recuperacion-servicio-academico.png`
+
+### Tiempo dedicado
+
+16 minutos.

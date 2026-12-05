@@ -97,6 +97,23 @@ Se realizó la construcción de las imágenes funcionales sin utilizar la caché
 {Verificación de imágenes y ejecución sin privilegios de root.}
 
 \clearpage
+
+\subsubsection{Autenticación, indisponibilidad y recuperación}
+
+Se comprobó el comportamiento del recorrido funcional ante solicitudes autenticadas, solicitudes sin token y la indisponibilidad temporal del servicio académico.
+
+\capturaEII{12-verificacion-autenticacion.png}
+{Consulta autenticada y rechazo de una solicitud sin token.}
+
+\clearpage
+
+\capturaEII{13-indisponibilidad-servicio-academico.png}
+{Respuesta HTTP 503 ante la indisponibilidad del servicio académico.}
+
+\capturaEII{14-recuperacion-servicio-academico.png}
+{Recuperación de la comunicación y respuesta HTTP 200.}
+
+\clearpage
 \endgroup
 
 \subsubsection{Evidencias complementarias}

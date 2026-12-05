@@ -211,28 +211,42 @@ Las respuestas no deberán exponer credenciales, direcciones internas ni detalle
 
 El 3 de diciembre de 2026 se realizaron pruebas preliminares sobre los servicios académico y de refuerzos desplegados mediante Docker Compose.
 
+Los resultados iniciales permitieron comprobar la respuesta HTTP 503 ante la indisponibilidad del receptor y la recuperación posterior de la comunicación.
+
+El 5 de diciembre de 2026 se repitió la prueba sobre el recorrido funcional de E2, incorporando el API Gateway, la autenticación mediante JWT y la persistencia en PostgreSQL.
+
 \begin{table}[htbp]
 \centering
-\caption{Comprobación inicial de indisponibilidad y recuperación}
+\caption{Comprobación de indisponibilidad y recuperación en E2}
 \label{tab:resiliencia-inicial-e2}
 \begin{tabularx}{\textwidth}{Xccc}
 \toprule
 \textbf{Escenario} &
 \textbf{Esperado} &
 \textbf{Obtenido} &
-\textbf{Estado}\\
+\textbf{Estado} \\
 \midrule
-Consulta con receptor activo & 200 & 200 & Conforme \\
-Detención del receptor & 503 & 503 & Conforme \\
-Reinicio del receptor & 200 & 200 & Conforme \\
+Consulta autenticada & 200 & 200 & Conforme \\
+Consulta sin token & 401 & 401 & Conforme \\
+Servicio académico detenido & 503 & 503 & Conforme \\
+Servicio académico recuperado & 200 & 200 & Conforme \\
 \bottomrule
 \end{tabularx}
 \end{table}
 
-Durante la detención del servicio académico, el servicio de refuerzos permaneció activo y devolvió el código \texttt{SERVICIO\_ACADEMICO\_NO\_DISPONIBLE}.
+Durante la prueba se detuvo únicamente el servicio académico. El servicio de refuerzos y el API Gateway permanecieron activos y saludables.
 
-Después del reinicio del receptor se recuperó la comunicación sin reiniciar el consumidor.
+La consulta realizada mediante el Gateway devolvió HTTP 503 con el código \texttt{ACADEMICO\_NO\_DISPONIBLE}, informando que no se pudo contactar al servicio de Integración Académica.
 
-Las evidencias se encuentran en \path{evidencias/E2/contenerizacion/}, archivos 05, 06 y 07.
+Posteriormente se inició el servicio académico y se esperó hasta que alcanzara el estado saludable.
+
+La misma consulta autenticada devolvió HTTP 200 sin necesidad de reiniciar el consumidor ni el Gateway.
+
+Los resultados demuestran que la prueba de concepto responde de manera controlada ante la indisponibilidad temporal de una dependencia y recupera la comunicación cuando esta vuelve a estar disponible.
+
+Las pruebas no acreditan la implementación de Circuit Breaker ni de mecanismos automáticos de reintento. Estas políticas permanecen como propuestas para las siguientes etapas del proyecto.
+
+Las evidencias se encuentran en
+\path{evidencias/E2/ejecucion/}, archivos 12, 13 y 14.
 
 Los resultados obtenidos muestran que el servicio de refuerzos responde de forma controlada ante la indisponibilidad del servicio académico y recupera la comunicación cuando este vuelve a estar disponible. La eficacia de los mecanismos de reintento y circuit breaker deberá evaluarse una vez incorporados al sistema.
