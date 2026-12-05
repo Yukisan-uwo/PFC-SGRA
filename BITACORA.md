@@ -3453,3 +3453,198 @@ al #69.
 
 1 hora.
 
+
+## 5 de diciembre de 2026 — Verificación final de cobertura, consolidación del API y actualización de anexos (issues #69, #105 y #119)
+
+**Integrante participante:** Belinda Betzabeth Toaquiza Zambrano.
+
+**Rol:** Responsable de documentación.
+
+### Actividades realizadas
+
+- Revisión bidireccional de la matriz de trazabilidad
+  entre requisitos funcionales, microservicios,
+  operaciones REST y mensajes asíncronos.
+- Identificación de inconsistencias semánticas
+  en los requisitos RF08 y RF15.
+- Armonización de los contratos OpenAPI y de
+  la documentación de comunicación asíncrona.
+- Revisión de la cobertura de los veinte requisitos
+  funcionales individuales.
+- Verificación final de los tres endpoints
+  representativos correspondientes al issue #105.
+- Justificación de los microservicios de negocio
+  y los componentes transversales de infraestructura.
+- Consolidación de los anexos históricos y actuales.
+- Incorporación del instrumento completo de
+  encuesta estudiantil.
+- Organización de los instrumentos, registros
+  y evidencias de las entrevistas docentes.
+- Incorporación de referencias a las fotografías
+  originales y respaldos del levantamiento actual.
+- Actualización de las referencias cruzadas
+  entre contexto, requisitos y anexos.
+- Regeneración del informe acumulativo.
+
+### Problemas identificados
+
+Durante la verificación de cobertura se identificó
+que el flujo de reprogramación de RF08 no distinguía
+suficientemente entre una reserva efectiva y una
+solicitud de reserva todavía pendiente.
+
+También se identificó que las operaciones de consulta
+no representaban explícitamente la confirmación
+pendiente del horario vigente exigida por RF15.
+
+En la revisión documental se encontró una sección
+redundante en los anexos, así como instrumentos y
+evidencias del levantamiento actual que todavía
+no estaban incorporados explícitamente al informe.
+
+### Descripción de solución y recuperación
+
+Para RF08 se precisó el uso de CMD01 y CMD02,
+diferenciando la revalidación de una reserva
+efectiva de la invalidación y sustitución de
+una solicitud pendiente.
+
+La solución conserva los identificadores de solicitud
+de reserva y las versiones de programación para
+evitar que resultados obsoletos afecten al horario
+vigente.
+
+Para RF15 se incorporaron los campos
+participacionPropia y confirmacionPendiente
+en el modelo DetalleSolicitudRefuerzo.
+
+Se mantuvo la separación entre las respuestas
+individuales, la confirmación general del horario
+y la disponibilidad de espacio físico.
+
+Estos ajustes corresponden al diseño de las
+funcionalidades planificadas y no modifican
+el código de la prueba de concepto.
+
+Respecto a los anexos, se eliminó la sección
+redundante y se reorganizaron las evidencias
+en cuatro apartados.
+
+Se incorporó el cuestionario aplicado a los
+estudiantes, los registros de las entrevistas
+docentes, las referencias a sus respaldos
+y las evidencias de validación disponibles.
+
+### Decisiones tomadas
+
+- Conservar los requisitos funcionales vigentes.
+- Reutilizar los comandos, eventos y modelos
+  existentes siempre que resulten suficientes.
+- Diferenciar la cobertura de diseño de la
+  implementación funcional comprobada.
+- Mantener identificadas las dependencias
+  externas y las limitaciones pendientes.
+- Conservar las evidencias históricas de 2025,
+  diferenciándolas del levantamiento actual.
+- Evitar duplicaciones de gráficos, instrumentos
+  y archivos de evidencia.
+
+### Resultados obtenidos
+
+- 21 identificadores de requisitos, incluido
+  RF13 como agrupador.
+- 20 requisitos funcionales individuales evaluados.
+- Cinco microservicios de negocio justificados.
+- 91 operaciones REST documentadas:
+  - 70 externas.
+  - 21 internas.
+  - Nueve implementadas y comprobadas según
+    las evidencias existentes.
+  - 82 planificadas.
+- 202 componentes reutilizables.
+- Ocho mensajes asíncronos documentados.
+- Tres endpoints representativos consolidados.
+- Matriz de trazabilidad actualizada.
+- Corrección documental de las brechas de
+  diseño correspondientes a RF08 y RF15.
+- Cuatro anexos organizados.
+- Instrumento de encuesta de quince preguntas
+  incorporado al informe.
+- Catorce respuestas estudiantiles anonimizadas.
+- Dos entrevistas docentes actuales documentadas.
+
+### Validaciones
+
+Durante las comprobaciones asistidas del contrato
+se reportaron los siguientes resultados:
+
+- Seis comandos de Redocly CLI 2.87.0
+  ejecutados satisfactoriamente.
+- 15 archivos YAML sin claves duplicadas.
+- 2518 referencias resueltas.
+- 247 comprobaciones de ejemplos y valores
+  de consulta.
+- Correspondencia bidireccional de la matriz.
+- Conservación de las nueve operaciones
+  implementadas.
+- Validación satisfactoria de git diff --check.
+- Compilación del informe mediante pdfLaTeX
+  y Biber.
+
+Las comprobaciones semánticas y estructurales
+no constituyen nuevas pruebas funcionales
+de los flujos planificados.
+
+### Limitaciones y seguimiento
+
+Se mantienen como aspectos pendientes la
+confirmación de la cobertura real del SGA,
+la zona horaria institucional, la ejecución
+de respaldos y restauraciones, y la ampliación
+de la autenticación entre servicios.
+
+Las precisiones de diseño de RF08 y RF15
+deben mantenerse coordinadas con los responsables
+de arquitectura, desarrollo y calidad.
+
+Asimismo, queda por confirmar la disponibilidad
+de los respaldos de consentimiento correspondientes
+al levantamiento docente y el alcance autorizado
+de difusión de los archivos originales.
+
+### Herramientas de apoyo
+
+Se utilizó ChatGPT (GPT-6.2) para identificar
+inconsistencias.
+
+### Evidencias
+
+- **Issue cerrado:** [#69](https://github.com/Yukisan-uwo/PFC-SGRA/issues/69).
+- **Issue cerrado:** [#105](https://github.com/Yukisan-uwo/PFC-SGRA/issues/105).
+- **Avance:** [#119](https://github.com/Yukisan-uwo/PFC-SGRA/issues/119).
+- **Commit:** [`cb2f67c`](https://github.com/Yukisan-uwo/PFC-SGRA/commit/cb2f67c515cfa1436f0b824989fe6847abc57d02).
+- `api/components/schemas.yaml`
+- `api/paths/refuerzos.yaml`
+- `api/openapi.yaml`
+- `api/README.md`
+- `docs/main.tex`
+- `docs/secciones/09-comunicacion.tex`
+- `docs/secciones/e2-trazabilidad.tex`
+- `docs/secciones/e2/openapi-dominios.tex`
+- `docs/secciones/18-evidencias.tex`
+- `docs/secciones/19-transcripciones.tex`
+- `docs/secciones/e2-levantamiento.tex`
+- `docs/secciones/e2/contexto-estudiantes.tex`
+- `docs/secciones/e2/contexto-docentes.tex`
+- `docs/secciones/e2/validacion-requisitos.tex`
+- `docs/main.pdf`
+
+### Estado de las actividades
+
+- #69: cerrado.
+- #105: cerrado.
+- #119: en proceso de integración final.
+
+### Tiempo dedicado
+
+1 hora.
