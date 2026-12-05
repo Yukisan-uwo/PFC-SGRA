@@ -1,3 +1,158 @@
-% Responsable: Bryan
-% Issue: R05.3
-\pendiente{Bryan: documentar las operaciones REST de los dominios.}
+\label{sec:e2-openapi-dominios}
+
+Las operaciones REST del SGRA se derivan de los requisitos vigentes, de la descomposición en microservicios y de la propiedad de los datos. El contrato modular OpenAPI 3.0.3 organiza las rutas por dominio y reutiliza esquemas, parámetros y respuestas. Cada operación identifica al servicio responsable y distingue el diseño contractual de su implementación.
+
+\subsubsection{Organización de los contratos REST}
+
+El contrato externo usa la base \texttt{/api/v1} y está destinado a consumidores autorizados a través del API Gateway. Las rutas externas planificadas se especifican para ese punto de acceso; su inclusión no implica que ya estén configuradas en el Gateway.
+
+El contrato interno usa \texttt{/api/v1/interno} como base relativa al servicio propietario. Cubre consultas, validaciones y coordinaciones síncronas entre servicios y no se incorpora al contrato externo. Los comandos y eventos de reserva y notificación conservan la estrategia de RabbitMQ descrita en la Sección~\ref{sec:e2-comunicacion-asincrona}; no se representan como rutas REST.
+
+\subsubsection{Distribución de operaciones por dominio}
+
+\begin{table}[htbp]
+\centering
+\small
+\caption{Distribución de las nuevas operaciones REST por microservicio.}
+\label{tab:e2-openapi-distribucion}
+\begin{tabularx}{\linewidth}{@{}Xccc@{}}
+\toprule
+\textbf{Microservicio} & \textbf{Externas} & \textbf{Internas} & \textbf{Total} \\
+\midrule
+MS01 -- Refuerzos & 23 & 2 & 25 \\
+MS02 -- Espacios & 11 & 4 & 15 \\
+MS03 -- Identidad & 24 & 3 & 27 \\
+MS04 -- Notificaciones & 6 & 1 & 7 \\
+MS05 -- Integración académica & 0 & 11 & 11 \\
+\midrule
+\textbf{Total} & \textbf{64} & \textbf{21} & \textbf{85} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+La Tabla~\ref{tab:e2-openapi-distribucion} contabiliza únicamente las operaciones nuevas. El total acumulado es de 91: las 85 nuevas, cuatro operaciones planificadas de Refuerzos ya especificadas (solicitar y consultar peticiones de reprogramación, confirmar un nuevo horario y retirar la participación propia) y las dos operaciones implementadas de la prueba de concepto (inicio de sesión y consulta de asignatura de demostración).
+
+\subsubsection{Cobertura funcional y decisiones por dominio}
+
+\begin{longtable}{@{}p{0.20\linewidth}p{0.45\linewidth}p{0.26\linewidth}@{}}
+\caption{Cobertura funcional de los contratos REST por dominio.}
+\label{tab:e2-openapi-cobertura}\\
+\toprule
+\textbf{Servicio} & \textbf{Responsabilidades cubiertas} & \textbf{Requisitos relacionados} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Servicio} & \textbf{Responsabilidades cubiertas} & \textbf{Requisitos relacionados} \\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+MS01 -- Refuerzos & Solicitudes, programación, participación, asistencia, resultados, cierre, recursos, seguimiento y parámetros. & RF01--RF12, RF13.2, RF13.3, RF14, RF15 \\
+\addlinespace
+MS02 -- Espacios & Disponibilidad, reservas, asignación, reasignación, cancelación de refuerzo tramitada con MS01, tipos de espacio y jurisdicciones. & RF04, RF07, RF08, RF12, RF13.2, RF13.3, RF14, RF15 \\
+\addlinespace
+MS03 -- Identidad & Cuentas, credenciales, roles, permisos, vinculación institucional, auditoría, identidad visual, respaldos y restauraciones. & RF13.1, RF13.3, RF13.4, RF13.6, RF14 \\
+\addlinespace
+MS04 -- Notificaciones & Consulta autorizada de avisos e intentos de envío, configuración SMTP y prueba de conexión. & RF13.3, RF13.5, RF14 \\
+\addlinespace
+MS05 -- Integración académica & Consultas institucionales de solo lectura y consulta de auditoría local. & RF01, RF07, RF08, RF11, RF12, RF13.1, RF13.2, RF13.3 \\
+\end{longtable}
+
+\paragraph{Refuerzos.}
+La aceptación por el docente y la programación inicial se confirman conjuntamente (RF06 y RF07). Solicitar otro horario no modifica el vigente: el docente asignado confirma el cambio, y cada estudiante vinculado responde solo por sí mismo a la versión reprogramada. El retiro individual se registra por separado de la cancelación completa. La Tabla~\ref{tab:e2-openapi-acciones-refuerzos} muestra estas diferencias en el contrato externo.
+
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.10\linewidth}
+                     >{\raggedright\arraybackslash}p{0.37\linewidth}
+                     >{\raggedright\arraybackslash}p{0.30\linewidth}
+                     >{\raggedright\arraybackslash}p{0.14\linewidth}@{}}
+\caption{Operaciones REST representativas de Refuerzos, relativas a \texttt{/api/v1}.}
+\label{tab:e2-openapi-acciones-refuerzos}\\
+\toprule
+\textbf{Método} & \textbf{Ruta} & \textbf{Identificador de operación} & \textbf{RF} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Método} & \textbf{Ruta} & \textbf{Identificador de operación} & \textbf{RF} \\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+POST & \path{/solicitudes/{solicitudId}/aceptaciones} & \texttt{aceptarSolicitud}\allowbreak\texttt{YProgramar} & RF06, RF07, RF12, RF14 \\
+POST & \path{/sesiones/{sesionId}/solicitudes-reprogramacion} & \texttt{solicitar}\allowbreak\texttt{Reprogramacion} & RF08, RF14, RF15 \\
+POST & \path{/sesiones/{sesionId}/reprogramacion} & \texttt{reprogramarSesion} & RF08, RF12, RF14, RF15 \\
+PUT & \path{/sesiones/{sesionId}/participacion-propia/respuesta} & \texttt{responderHorario}\allowbreak\texttt{Reprogramado} & RF14, RF15 \\
+PUT & \path{/sesiones/{sesionId}/participacion-propia/retiro} & \texttt{retirar}\allowbreak\texttt{ParticipacionPropia} & RF12, RF14, RF15 \\
+\end{longtable}
+
+\paragraph{Espacios.}
+REST permite consultar disponibilidad, estado y detalle, y tramitar las decisiones del gestor autorizado en su jurisdicción. Una consulta favorable no confirma una reserva. Si el gestor pide cancelar todo el refuerzo, MS02 verifica la jurisdicción y MS01 decide el cambio de estado mediante su contrato interno. Las solicitudes, revalidaciones y liberaciones originadas en MS01 mantienen los comandos asíncronos.
+
+\paragraph{Identidad.}
+MS03 consolida la auditoría mediante consultas a los servicios propietarios y coordina los respaldos y restauraciones con infraestructura, sin acceder directamente a bases de otros servicios. HTTP 202 indica que se aceptó un trabajo de respaldo o restauración; la respuesta remite al recurso donde se consulta su estado y resultado.
+
+\paragraph{Notificaciones.}
+REST permite consultar los avisos y estados de envío autorizados y administrar el correo de salida. La creación de avisos se origina en eventos del dominio. Las consultas no devuelven credenciales SMTP y los motivos privados de una respuesta individual permanecen restringidos a los destinatarios autorizados.
+
+\paragraph{Integración académica.}
+MS05 ofrece consultas internas de solo lectura; el frontend obtiene las opciones para registrar solicitudes mediante MS01. El SGA simulado conserva la autoridad sobre los datos institucionales. La consulta de catálogo y ocupación de espacios depende de la cobertura de su API.
+
+\subsubsection{Convenciones y reutilización de componentes}
+
+Los recursos se nombran en español, en minúsculas y con guiones; las propiedades JSON usan \texttt{camelCase}. Cada operación tiene un \texttt{operationId} único y documenta sus requisitos de acceso. El contrato usa Bearer JWT según la estrategia de seguridad, errores \texttt{application/problem+json} y, donde corresponde, paginación con \texttt{page}, \texttt{size} y \texttt{sort}. Las extensiones \texttt{x-microservicio}, \texttt{x-requisitos} y \texttt{x-estado-implementacion} permiten conocer el propietario, los requisitos asociados y el estado de la operación.
+
+Se reutilizaron los componentes existentes y se incorporaron 13 esquemas para colecciones, vistas de consulta, resolución interna del correo y gestión de credenciales, entre otros datos del contrato. Se amplió \texttt{ActualizarCuenta} para representar la vinculación institucional. En las cuatro operaciones preexistentes de Refuerzos se conservaron métodos y rutas; su ajuste fue usar \texttt{content} en la respuesta paginada de consulta de solicitudes de reprogramación, conforme a la convención del proyecto.
+
+\subsubsection{Archivos y trazabilidad}
+
+\begin{longtable}{@{}p{0.46\linewidth}p{0.45\linewidth}@{}}
+\caption{Organización de los contratos OpenAPI de los dominios.}
+\label{tab:e2-openapi-archivos}\\
+\toprule
+\textbf{Archivo} & \textbf{Responsabilidad} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Archivo} & \textbf{Responsabilidad} \\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+\path{api/openapi-root.yaml} & Fuente modular que referencia las operaciones externas. \\
+\path{api/paths/refuerzos.yaml} & Operaciones externas de MS01. \\
+\path{api/paths/espacios.yaml} & Operaciones externas de MS02. \\
+\path{api/paths/identidad.yaml} & Operaciones externas de MS03. \\
+\path{api/paths/notificaciones.yaml} & Operaciones externas de MS04. \\
+\path{api/paths/demo.yaml} & Consulta de asignatura de la prueba de concepto. \\
+\path{api/components/} & Esquemas, parámetros, respuestas, ejemplos y seguridad reutilizables. \\
+\path{api/internal/openapi.yaml} & Fuente independiente de los contratos REST internos de los cinco servicios. \\
+\path{api/openapi.yaml} & Contrato externo consolidado y versionado; se genera desde la fuente modular. \\
+\end{longtable}
+
+El inventario se deriva de los YAML: para cada método y ruta se comprueban el identificador, el propietario, los requisitos, la clasificación externa o interna y el estado. Se revisó la trazabilidad de RF01--RF15, con RF13 desglosado en RF13.1--RF13.6. Las responsabilidades de mensajería y procesamiento interno se contrastan con la arquitectura sin exigir una ruta HTTP independiente para cada una.
+
+\subsubsection{Consolidación y validación}
+
+Se utilizó Redocly CLI 2.87.0 con \texttt{lint} para validar las fuentes y con \texttt{bundle} para generar los consolidados. El consolidado externo se guarda en el repositorio; el interno se generó como artefacto temporal de verificación.
+
+\begin{table}[htbp]
+\centering
+\small
+\caption{Resultados de la validación de los contratos OpenAPI.}
+\label{tab:e2-openapi-validacion}
+\begin{tabularx}{\linewidth}{@{}XX@{}}
+\toprule
+\textbf{Verificación} & \textbf{Resultado} \\
+\midrule
+Validación y consolidación de fuentes externas e internas & Satisfactorias. \\
+Referencias, parámetros de ruta y ejemplos declarados & Sin errores reportados. \\
+Identificadores de operación y claves YAML duplicados & No se detectaron duplicados. \\
+Trazabilidad RF01--RF15 & Verificada en los contratos. \\
+\texttt{git diff --check} & Sin errores. \\
+Pruebas funcionales de las nuevas operaciones & No ejecutadas; las 85 operaciones nuevas están planificadas. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsubsection{Limitaciones y actividades posteriores}
+
+Queda por confirmar la cobertura efectiva del catálogo y la ocupación en la API del SGA, concretar la autenticación y delegación de identidad entre servicios, y acordar con infraestructura la ejecución de respaldos y restauraciones. Para la prueba de concepto se propone verificar el recorrido MS01--MS05: consultar el contexto académico y registrar la solicitud solo cuando puedan comprobarse la matrícula y la asignación docente. La consulta de asignatura de demostración es un antecedente de ese recorrido.

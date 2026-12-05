@@ -97,3 +97,141 @@ En condiciones normales, las operaciones críticas deberán utilizar informació
 Estas prioridades constituyen criterios de diseño y no una clasificación definitiva del SGRA como CP o AP, ya que todavía no se ha definido una arquitectura de replicación.
 
 La demostración de E1 evidencia el manejo de una dependencia no disponible mediante HTTP 503, pero no permite evaluar una partición entre réplicas ni comprobar garantías de consistencia distribuida.
+\subsection{Actualización del análisis CAP y PACELC para E2}
+\label{sec:e2-cap-pacelc}
+
+La evolución hacia cinco microservicios introduce nuevos límites de persistencia y comunicación entre dominios. Esta actualización considera la descomposición de la Sección~\ref{sec:e2-descomposicion}, la propiedad de datos de la Sección~\ref{sec:e2-propiedad-datos} y los mecanismos propuestos en la Sección~\ref{sec:e2-mecanismos-comunicacion}. Se distingue el compromiso entre consistencia y disponibilidad ante una partición de red (CAP) del compromiso entre consistencia y latencia en funcionamiento normal (PACELC)~\cite{vansteen2023-distributed,ahmed2023-consistency}.
+
+\subsubsection{Alcance y condiciones de persistencia}
+
+Cada servicio dispone de una base PostgreSQL lógicamente privada. En desarrollo y pruebas pueden alojarse en una misma instancia, con tablas y credenciales de aplicación separadas. La arquitectura inicial no define replicación distribuida: usar PostgreSQL, REST o RabbitMQ no basta para clasificar los servicios como CP o AP. Se distinguen los fallos de comunicación con otras dependencias, los compromisos que aparecerían ante una eventual replicación y el costo de verificar la vigencia en funcionamiento normal. Las transacciones locales, el control de concurrencia y la propagación eventual preservan reglas distintas de las garantías formales de CAP.
+
+\subsubsection{Análisis por microservicio y dato crítico}
+
+\paragraph{MS01 -- Refuerzos académicos.}
+MS01 es dueño de solicitudes, estados, programaciones, participación, asistencia, resultados y metadatos de recursos. Aplica las reglas del ciclo de vida en transacciones locales. Cuando se requieren datos institucionales vigentes y MS05 no puede verificarlos, la operación no se confirma. Una programación presencial permanece \emph{En espera de espacio} hasta obtener una asignación válida. El Outbox conserva las publicaciones pendientes durante fallos del broker. Las versiones evitan que un resultado de reserva o una respuesta de participación anterior modifique el horario vigente. Las lecturas informativas pueden admitir desfase si existe una copia autorizada con fecha de actualización conocida.
+
+\paragraph{MS02 -- Espacios físicos.}
+MS02 controla transaccionalmente las asignaciones locales incompatibles. Una lectura de disponibilidad no constituye una reserva. Cuando la asignación requiere comprobar ocupación institucional, no se confirma si el SGA o MS05 no proporcionan datos vigentes. El resultado persistido se propaga a MS01 mediante la mensajería propuesta; la propagación puede ser eventual, pero la exclusión de reservas incompatibles se preserva en el propietario. La liberación y revalidación identifican la asignación y su versión de programación. El control local no impide escrituras concurrentes en sistemas externos; la comprobación institucional depende de la cobertura del contrato del SGA.
+
+\paragraph{MS03 -- Identidad y acceso.}
+Las modificaciones de credenciales, roles, permisos y configuración se preservan mediante transacciones locales y controles de autorización. Las nuevas autenticaciones u operaciones administrativas no se confirman si no pueden verificarse las condiciones de seguridad que requieren. Donde la estrategia de seguridad prevea validación local de JWT, se pueden comprobar tokens vigentes con material confiable sin consultar el origen en cada petición; esto no garantiza conocer inmediatamente una revocación. Las operaciones que requieran permisos actualizados se bloquean si no se pueden verificar. La identidad visual puede admitir caché autorizada; las credenciales y permisos críticos requieren sus propios controles.
+
+\paragraph{MS04 -- Notificaciones.}
+Los cambios confirmados en Refuerzos y Espacios se mantienen durante una caída de MS04. Según la etapa, los mensajes se conservan en Outbox o en las colas durables propuestas; los consumidores idempotentes recuperan el procesamiento sin duplicar el aviso lógico. Si Gmail falla, el aviso sigue pendiente de envío. El procesamiento diferido favorece la continuidad del negocio sin clasificar a MS04 como almacén AP. La configuración SMTP, las credenciales y la autorización de destinatarios requieren controles locales de integridad.
+
+\paragraph{MS05 -- Integración académica.}
+El SGA es la fuente de autoridad sobre estudiantes, docentes, asignaturas, matrículas, períodos, horarios y catálogos institucionales. MS05 propone \emph{Cache-Aside} para catálogos y lecturas que toleran desfase~\cite{microsoft-cache-aside}; la expiración depende del tipo de dato. Durante una caída del SGA solo se atienden lecturas desde caché si la política de vigencia lo permite. Las verificaciones críticas de matrícula, asignación docente, horarios u ocupación requieren datos cuya validez pueda comprobarse; en caso contrario se informa indisponibilidad.
+
+\subsubsection{Matriz de decisiones ante fallos y particiones}
+
+\begin{longtable}{@{}p{0.10\linewidth}p{0.21\linewidth}p{0.33\linewidth}p{0.25\linewidth}@{}}
+\caption{Prioridades ante fallos de comunicación y compromisos de consistencia por servicio.}
+\label{tab:e2-cap-servicios}\\
+\toprule
+\textbf{Servicio} & \textbf{Dato u operación} & \textbf{Comportamiento ante aislamiento} & \textbf{Prioridad de diseño} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Servicio} & \textbf{Dato u operación} & \textbf{Comportamiento ante aislamiento} & \textbf{Prioridad de diseño} \\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+MS01 & Solicitudes y estados & No confirmar cambios que requieran validaciones no disponibles. & Consistencia del ciclo de vida. \\
+MS01 & Programación presencial & Mantener el estado En espera de espacio hasta verificar una reserva válida. & Consistencia de programación. \\
+MS01 & Participación, asistencia y cierre & No aplicar modificaciones sobre versiones incorrectas o estados incompatibles. & Integridad transaccional. \\
+MS01 & Recursos académicos & No mostrar archivos cuya persistencia no se haya confirmado. & Coherencia entre archivos y metadatos. \\
+MS02 & Reservas y asignaciones & No confirmar si faltan comprobaciones críticas. & Consistencia de reservas. \\
+MS02 & Resultados de reserva & Conservar eventos pendientes en Outbox. & Propagación eventual recuperable. \\
+MS03 & Identidad y permisos & Denegar operaciones que requieran validaciones de seguridad no disponibles. & Consistencia y seguridad. \\
+MS03 & Identidad visual & Usar una copia temporal solo cuando esté autorizada y tenga vigencia suficiente. & Continuidad informativa. \\
+MS04 & Notificaciones & Conservar avisos pendientes sin revertir el cambio original. & Continuidad del negocio. \\
+MS04 & Configuración SMTP & No confirmar modificaciones que no puedan persistirse. & Integridad y seguridad local. \\
+MS05 & Matrículas, horarios y ocupación & No validar operaciones críticas con datos de vigencia desconocida. & Vigencia de la información. \\
+MS05 & Catálogos informativos & Usar caché solo cuando su política de vigencia lo permita. & Disponibilidad informativa condicionada. \\
+\end{longtable}
+
+Si se incorporan réplicas, las operaciones críticas no deben confirmar cambios desde una réplica aislada incapaz de garantizar la consistencia requerida. Las lecturas informativas podrían favorecer la disponibilidad si admiten explícitamente datos anteriores y existen copias accesibles. Las garantías formales dependen del mecanismo de replicación concreto y de su verificación.
+
+\subsubsection{Análisis PACELC durante el funcionamiento normal}
+
+En ausencia de particiones, se considera cuánto tiempo agrega verificar la vigencia de los datos o coordinar una operación antes de responder.
+
+\begin{longtable}{@{}p{0.10\linewidth}p{0.27\linewidth}p{0.25\linewidth}p{0.27\linewidth}@{}}
+\caption{Compromisos de consistencia y latencia durante el funcionamiento normal.}
+\label{tab:e2-pacelc-servicios}\\
+\toprule
+\textbf{Servicio} & \textbf{Operación} & \textbf{Prioridad} & \textbf{Consecuencia} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Servicio} & \textbf{Operación} & \textbf{Prioridad} & \textbf{Consecuencia} \\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+MS01 & Validar solicitudes y cambiar estados. & Consistencia y vigencia. & Mayor tiempo por validaciones necesarias. \\
+MS01 & Consultar historial informativo. & Latencia, si existe una vista autorizada. & Respuesta con posible desfase y fecha de actualización. \\
+MS02 & Asignar o revalidar espacios. & Consistencia y concurrencia. & Espera para evitar asignaciones incompatibles. \\
+MS03 & Administrar credenciales y permisos. & Consistencia y seguridad. & Se conservan las validaciones requeridas. \\
+MS03 & Validar JWT. & Menos consultas remotas, según la política de seguridad. & Menor latencia con límites de vigencia y revocación. \\
+MS04 & Procesar avisos confirmados. & Menor tiempo de respuesta del flujo principal. & Entrega diferida de los avisos. \\
+MS05 & Ejecutar validaciones académicas críticas. & Información vigente. & Mayor latencia al consultar al origen. \\
+MS05 & Consultar catálogos informativos. & Menor latencia mediante caché. & Posible desfase controlado. \\
+\end{longtable}
+
+Estas prioridades describen el diseño operativo. La coordinación entre réplicas deberá analizarse por separado si se incorpora replicación distribuida.
+
+\subsubsection{Consecuencias para el usuario}
+
+\begin{itemize}
+    \item El estudiante recibe una indicación de indisponibilidad si no se pueden verificar los datos académicos requeridos para registrar su solicitud.
+    \item El docente distingue una programación pendiente de su asignación definitiva. Un resultado tardío de una versión anterior no cambia el horario vigente.
+    \item El gestor no puede confirmar asignaciones incompatibles aunque las solicitudes se procesen concurrentemente.
+    \item Los cambios confirmados se mantienen si falla el correo; el envío se recupera por separado.
+    \item Las operaciones administrativas requieren poder comprobar los permisos vigentes cuando la política así lo establece.
+    \item Los reportes incompletos o indisponibles no se presentan como resultados vacíos definitivos.
+\end{itemize}
+
+Un fallo de comunicación no equivale a un rechazo de negocio. Si el resultado es incierto, se consulta el estado antes de repetir la operación y se conserva el identificador de la operación para aplicar la política de idempotencia.
+
+\subsubsection{Relación con REST y RabbitMQ}
+
+La propuesta usa REST para validaciones que requieren una respuesta inmediata, con tiempos de espera limitados y sin confirmar resultados no verificados. RabbitMQ permite diferir comandos de reserva y avisos; \emph{Transactional Outbox} conserva la comunicación en la transacción local que registra el cambio o la operación pendiente~\cite{microsoft-transactional-outbox}. Los consumidores idempotentes, las versiones y las compensaciones permiten recuperar la coherencia tras fallos parciales, según la Sección~\ref{sec:e2-comunicacion-asincrona}. Durante la propagación, dos servicios pueden observar estados distintos. Estos mecanismos no constituyen una transacción distribuida global ni garantizan disponibilidad permanente.
+
+\subsubsection{Disponibilidad de la infraestructura}
+
+Una instancia de PostgreSQL compartida constituye un punto de fallo común: la propiedad exclusiva de las bases no implica aislamiento físico. Un único broker tampoco ofrece alta disponibilidad. Mientras esté disponible la persistencia del productor, el Outbox conserva los mensajes pendientes de publicación. La recuperación de los ya publicados depende de la persistencia del broker, la retención de registros de origen y la reconciliación~\cite{rabbitmq-reliability}. Los mecanismos de replicación, respaldo, restauración y conmutación deberán evaluarse con las estrategias de infraestructura y resiliencia.
+
+\subsubsection{Escenarios previstos de verificación}
+
+\begin{longtable}{@{}p{0.39\linewidth}p{0.51\linewidth}@{}}
+\caption{Escenarios de verificación derivados del análisis CAP y PACELC.}
+\label{tab:e2-cap-verificacion}\\
+\toprule
+\textbf{Escenario} & \textbf{Resultado esperado} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Escenario} & \textbf{Resultado esperado} \\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+MS05 o SGA no disponible. & No confirmar solicitudes que dependan de validaciones institucionales no verificadas. \\
+Solicitudes concurrentes para un mismo espacio e intervalo. & No registrar asignaciones locales incompatibles. \\
+Resultado de reserva para una versión anterior. & No modificar la programación vigente y coordinar la compensación que corresponda. \\
+RabbitMQ no disponible. & Conservar las comunicaciones pendientes en Outbox cuando la persistencia esté disponible. \\
+MS04 temporalmente detenido. & Mantener los cambios confirmados y recuperar después los avisos. \\
+Gmail no disponible. & Conservar pendiente la notificación para reintento. \\
+Verificación de permisos actualizados no disponible. & No autorizar operaciones que requieran esa comprobación. \\
+Caché académica vigente para una lectura informativa. & Responder con la información temporal autorizada. \\
+Caída de la instancia PostgreSQL. & Informar la indisponibilidad sin afirmar que se confirmaron cambios. \\
+\end{longtable}
+
+Los escenarios describen resultados esperados; no constituyen evidencias de ejecución ni mediciones de la prueba de concepto.
+
+\subsubsection{Conclusión del análisis actualizado}
+
+El SGRA prioriza la consistencia de los datos críticos y la integridad de las solicitudes, programaciones, reservas, operaciones de identidad y validaciones académicas. Los flujos diferidos pueden admitir propagación eventual y las lecturas informativas, un desfase controlado. Sin un diseño de replicación distribuida no se establece una clasificación global CP o AP. El cumplimiento de RNF01, RNF02, RNF05 y RNF06 deberá comprobarse mediante verificaciones de rendimiento, disponibilidad, auditoría e integridad.

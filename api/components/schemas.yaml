@@ -487,12 +487,9 @@ ReprogramarSesion:
 
 SolicitarReprogramacion:
   type: object
-  required:
-    - horariosAlternativos
   properties:
     horariosAlternativos:
       type: array
-      minItems: 1
       uniqueItems: true
       items:
         $ref: '#/FranjaHoraria'
@@ -625,7 +622,6 @@ SolicitudReprogramacion:
 
     horariosAlternativos:
       type: array
-      minItems: 1
       uniqueItems: true
       items:
         $ref: '#/FranjaHoraria'
@@ -648,6 +644,18 @@ SolicitudReprogramacion:
         horaInicio: '10:00:00'
         horaFin: '12:00:00'
     fechaSolicitud: '2026-12-05T11:00:00-05:00'
+
+PaginaSolicitudesReprogramacion:
+  allOf:
+    - $ref: '#/MetadatosPaginacion'
+    - type: object
+      required:
+        - content
+      properties:
+        content:
+          type: array
+          items:
+            $ref: '#/SolicitudReprogramacion'
 
 MarcaAsistencia:
   type: object
@@ -1801,6 +1809,9 @@ ActualizarCuenta:
     correo:
       type: string
       format: email
+
+    personaAcademicaId:
+      $ref: '#/IdentificadorAcademico'
 
   description: >
     Actualización de datos locales de una cuenta.
@@ -3091,3 +3102,101 @@ ConsultaContextoAcademico:
 
     metadatos:
       $ref: '#/MetadatosConsultaAcademica'
+
+RecursosSesion:
+  type: array
+  items:
+    $ref: '#/RecursoSesion'
+TiposSesion:
+  type: array
+  items:
+    $ref: '#/ConfiguracionTipoSesion'
+ModalidadesSesion:
+  type: array
+  items:
+    $ref: '#/ConfiguracionModalidadSesion'
+TiposEspacioConfigurados:
+  type: array
+  items:
+    $ref: '#/ConfiguracionTipoEspacio'
+PeriodosAcademicos:
+  type: array
+  items:
+    $ref: '#/PeriodoAcademico'
+RecursosInstitucionales:
+  type: array
+  items:
+    $ref: '#/EspacioInstitucional'
+MatriculasAcademicas:
+  type: array
+  items:
+    $ref: '#/MatriculaAcademica'
+CorreoCuenta:
+  type: object
+  required:
+  - correo
+  properties:
+    correo:
+      type: string
+      format: email
+      example: estudiante@example.com
+DetalleSolicitudRefuerzo:
+  type: object
+  required:
+  - solicitud
+  properties:
+    solicitud:
+      $ref: '#/SolicitudRefuerzo'
+    sesion:
+      allOf:
+      - $ref: '#/SesionRefuerzo'
+      description: Presente únicamente si existe una sesión programada.
+OpcionesAcademicasSolicitud:
+  type: array
+  items:
+    $ref: '#/ContextoAcademicoEstudiante'
+VersionConsultaProgramacion:
+  type: integer
+  minimum: 1
+  example: 2
+
+ActualizarCredencialCuenta:
+  type: object
+  required: [contrasena]
+  properties:
+    contrasena:
+      type: string
+      format: password
+      minLength: 1
+      writeOnly: true
+  additionalProperties: false
+  example:
+    contrasena: SOLO-EJEMPLO-NO-UTILIZAR
+
+ConsultaAsistenciaSesion:
+  type: object
+  required: [sesionId, versionProgramacion, participantes, marcas]
+  properties:
+    sesionId:
+      $ref: '#/Identificador'
+    versionProgramacion:
+      $ref: '#/VersionConsultaProgramacion'
+    participantes:
+      type: array
+      items:
+        $ref: '#/ParticipacionSesion'
+    marcas:
+      type: array
+      description: Marcas de la versión vigente; una lista vacía indica que aún no se han registrado.
+      items:
+        $ref: '#/MarcaAsistencia'
+  example:
+    sesionId: 30
+    versionProgramacion: 2
+    participantes:
+      - estudianteId: 102
+        estado: ACTIVA
+        respuestaReprogramacion:
+          versionProgramacion: 2
+          estado: ACEPTA
+    marcas: []

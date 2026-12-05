@@ -3,7 +3,7 @@ info:
   title: API REST del SGRA
   version: 1.0.0
   description: |
-    Contrato REST del SGRA para E2. Incluye las operaciones de autenticación y consulta de la prueba de concepto.
+    Contrato REST del SGRA para E2. Distingue las operaciones implementadas en la prueba de concepto de las planificadas.
 servers:
   - url: /api/v1
     description: Ruta base del API Gateway
@@ -227,8 +227,2395 @@ paths:
             application/problem+json:
               schema:
                 $ref: '#/components/schemas/ProblemaHttp'
+  /sesiones/{sesionId}/solicitudes-reprogramacion:
+    parameters:
+      - $ref: '#/components/parameters/SesionIdRuta'
+    post:
+      tags:
+        - Refuerzos
+      summary: Solicitar un cambio de horario
+      description: |
+        Solo un estudiante con participación activa puede solicitar un cambio en una sesión programada. MS01 vincula la solicitud a la versión vigente y genera ReprogramacionSolicitada para el docente asignado. El registro conserva el horario y la reserva. Si no se sugieren horarios alternativos, la respuesta devuelve una lista vacía.
+      operationId: solicitarReprogramacion
+      x-microservicio: MS01
+      x-requisitos:
+        - RF08
+        - RF14
+        - RF15
+      x-estado-implementacion: planificado
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/SolicitarReprogramacion'
+      responses:
+        '201':
+          description: Solicitud registrada. No implica un cambio de horario.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SolicitudReprogramacion'
+        '400':
+          $ref: '#/components/responses/SolicitudInvalida'
+        '401':
+          $ref: '#/components/responses/NoAutenticado'
+        '403':
+          $ref: '#/components/responses/AccesoDenegado'
+        '404':
+          $ref: '#/components/responses/RecursoNoEncontrado'
+        '409':
+          $ref: '#/components/responses/Conflicto'
+        '422':
+          $ref: '#/components/responses/ReglaNegocioIncumplida'
+    get:
+      tags:
+        - Refuerzos
+      summary: Consultar solicitudes de reprogramación
+      description: |
+        Solo el docente asignado puede consultar las solicitudes de la sesión. La respuesta incluye la versión a la que corresponde cada petición y se ordena por fecha de solicitud e identificador descendentes.
+      operationId: listarSolicitudesReprogramacion
+      x-microservicio: MS01
+      x-requisitos:
+        - RF08
+      x-estado-implementacion: planificado
+      parameters:
+        - $ref: '#/components/parameters/Pagina'
+        - $ref: '#/components/parameters/TamanoPagina'
+      responses:
+        '200':
+          description: Página de solicitudes. Si no existen, la lista está vacía.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginaSolicitudesReprogramacion'
+        '400':
+          $ref: '#/components/responses/SolicitudInvalida'
+        '401':
+          $ref: '#/components/responses/NoAutenticado'
+        '403':
+          $ref: '#/components/responses/AccesoDenegado'
+        '404':
+          $ref: '#/components/responses/RecursoNoEncontrado'
+  /sesiones/{sesionId}/reprogramacion:
+    parameters:
+      - $ref: '#/components/parameters/SesionIdRuta'
+    post:
+      tags:
+        - Refuerzos
+      summary: Confirmar un nuevo horario
+      description: |
+        El docente asignado decide si confirma un cambio, exista o no una petición estudiantil. Se admite en las sesiones aceptadas, reprogramadas o en espera de espacio con programación registrada. MS01 verifica los solapamientos antes de cambiar el horario. Para una sesión presencial, la asignación puede quedar pendiente mientras se resuelve la reserva. Si el docente no confirma un cambio, se conserva el horario vigente.
+      operationId: reprogramarSesion
+      x-microservicio: MS01
+      x-requisitos:
+        - RF08
+        - RF12
+        - RF14
+        - RF15
+      x-estado-implementacion: planificado
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ReprogramarSesion'
+      responses:
+        '200':
+          description: Nuevo horario registrado. El estado distingue si falta asignar espacio.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SesionRefuerzo'
+        '400':
+          $ref: '#/components/responses/SolicitudInvalida'
+        '401':
+          $ref: '#/components/responses/NoAutenticado'
+        '403':
+          $ref: '#/components/responses/AccesoDenegado'
+        '404':
+          $ref: '#/components/responses/RecursoNoEncontrado'
+        '409':
+          $ref: '#/components/responses/Conflicto'
+        '422':
+          $ref: '#/components/responses/ReglaNegocioIncumplida'
+        '503':
+          $ref: '#/components/responses/ServicioNoDisponible'
+  /sesiones/{sesionId}/participacion-propia/retiro:
+    parameters:
+      - $ref: '#/components/parameters/SesionIdRuta'
+    put:
+      tags:
+        - Refuerzos
+      summary: Retirar la participación propia
+      description: |
+        El estudiante autenticado retira únicamente su participación antes del inicio de una sesión aceptada o reprogramada. MS01 registra la fecha y el actor, y genera ParticipacionRetirada para el docente asignado. Si el retiro ya está registrado para el actor, devuelve el mismo resultado sin generar otro aviso, aunque la sesión ya haya cambiado de estado. Si todos se retiran, se cancela el refuerzo y se tramita la liberación de la reserva cuando corresponda.
+      operationId: retirarParticipacionPropia
+      x-microservicio: MS01
+      x-requisitos:
+        - RF12
+        - RF14
+        - RF15
+      x-estado-implementacion: planificado
+      responses:
+        '200':
+          description: Participación retirada, con la fecha del retiro original.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ParticipacionSesion'
+              example:
+                estudianteId: 102
+                estado: RETIRADA
+                fechaRetiro: '2026-12-05T11:00:00-05:00'
+        '400':
+          $ref: '#/components/responses/SolicitudInvalida'
+        '401':
+          $ref: '#/components/responses/NoAutenticado'
+        '403':
+          $ref: '#/components/responses/AccesoDenegado'
+        '404':
+          $ref: '#/components/responses/RecursoNoEncontrado'
+        '409':
+          $ref: '#/components/responses/Conflicto'
+  /solicitudes:
+    get:
+      tags:
+        - Refuerzos
+      summary: Consultar solicitudes visibles
+      description: El estudiante consulta las propias y las grupales a las que pertenece, incluido su estado de participación; el docente consulta las asignadas a él. Las revisiones y decisiones docentes se limitan a solicitudes pendientes. Sin coincidencias se devuelve una página vacía.
+      operationId: listarSolicitudes
+      x-microservicio: MS01
+      x-requisitos:
+        - RF02
+        - RF06
+      x-estado-implementacion: planificado
+      parameters:
+        - $ref: '#/components/parameters/Pagina'
+        - $ref: '#/components/parameters/TamanoPagina'
+        - $ref: '#/components/parameters/Orden'
+        - $ref: '#/components/parameters/FiltroEstadoRefuerzo'
+        - $ref: '#/components/parameters/FiltroAsignatura'
+        - $ref: '#/components/parameters/FiltroTipoSesion'
+      responses:
+        '200':
+          description: Operación completada.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginaSolicitudes'
+        '400':
+          $ref: '#/components/responses/SolicitudInvalida'
+        '401':
+          $ref: '#/components/responses/NoAutenticado'
+        '403':
+          $ref: '#/components/responses/AccesoDenegado'
+    post:
+      tags:
+        - Refuerzos
+      summary: Registrar una solicitud de refuerzo
+      description: El estudiante autenticado registra una solicitud para una asignatura del período vigente en la que esté matriculado. MS01 comprueba la asignación docente, la pertenencia de los participantes de grupo al mismo curso y paralelo, el motivo de al menos diez caracteres tras recortarlo y el archivo opcional (formatos admitidos y hasta 10000000 bytes). Conserva horario y modalidad preferidos sin programar la sesión.
+      operationId: crearSolicitudRefuerzo
+      x-microservicio: MS01
+      x-requisitos:
+        - RF01
+        - RF14
+      x-estado-implementacion: planificado
+      requestBody:
+        required: true
+        content:
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/CrearSolicitudRefuerzoMultipart'
+      responses:
+        '201':
+          description: Solicitud persistida en estado PENDIENTE.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SolicitudRefuerzo'
+        '400':
+          $ref: '#/components/responses/SolicitudInvalida'
+        '401':
+          $ref: '#/components/responses/NoAutenticado'
+        '403':
+          $ref: '#/components/responses/AccesoDenegado'
+        '413':
+          $ref: '#/components/responses/ArchivoDemasiadoGrande'
+        '415':
+          $ref: '#/components/responses/TipoContenidoNoSoportado'
+        '422':
+          $ref: '#/components/responses/ReglaNegocioIncumplida'
+        '503':
+          $ref: '#/components/responses/ServicioNoDisponible'
+  /solicitudes/{solicitudId}:
+    parameters:
+      - $ref: '#/components/parameters/SolicitudIdRuta'
+    get:
+      tags:
+        - Refuerzos
+      summary: Consultar solicitud y programación
+      description: Acceso del solicitante, participante vinculado o docente asignado. Incluye la programación vigente si existe; si no existe se omite sesion. Una falta de espacio o enlace no se representa como asignación confirmada. El estudiante solo recibe sus datos de participación y los datos de sesión permitidos.
+      operationId: consultarSolicitudRefuerzo
+      x-microservicio: MS01
+      x-requisitos:
+        - RF02
+        - RF04
+        - RF06
+      x-estado-implementacion: planificado
+      responses:
+        '200':
+          description: Operación completada.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/DetalleSolicitudRefuerzo'
+        '400':
+          $ref: '#/components/responses/SolicitudInvalida'
+        '401':
+          $ref: '#/components/responses/NoAutenticado'
+        '403':
+          $ref: '#/components/responses/AccesoDenegado'
+        '404':
+          $ref: '#/components/responses/RecursoNoEncontrado'
+  /solicitudes/opciones-academicas:
+    get:
+      tags:
+        - Refuerzos
+      summary: Consultar asignaturas disponibles para solicitar refuerzo
+      description: El estudiante consulta el contexto de sus matrículas del período vigente; si no hay asignación docente, la opción se muestra sin docente y la interfaz impide el envío. MS01 obtiene el contexto de MS05 y vuelve a verificarlo al registrar la solicitud.
+      operationId: listarOpcionesAcademicasSolicitud
+      x-microservicio: MS01
+      x-requisitos:
+        - RF01
+      x-estado-implementacion: planificado
+      responses:
+        '200':
+          description: Operación completada.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/OpcionesAcademicasSolicitud'
+        '401':
+          $ref: '#/components/responses/NoAutenticado'
+        '403':
+          $ref: '#/components/responses/AccesoDenegado'
+        '503':
+          $ref: '#/components/responses/ServicioNoDisponible'
+  /solicitudes/{solicitudId}/cancelaciones:
+    parameters:
+      - $ref: '#/components/parameters/SolicitudIdRuta'
+    post:
+      tags:
+        - Refuerzos
+      summary: Cancelar una solicitud pendiente
+      description: Solo el estudiante solicitante puede confirmar la cancelación y únicamente en estado PENDIENTE. Se conserva el historial y se audita la transición. No afecta al retiro individual de una sesión confirmada.
+      operationId: cancelarSolicitudPendiente
+      x-microservicio: MS01
+      x-requisitos:
+        - RF03
+        - RF14
+      x-estado-implementacion: planificado
+      responses:
+        '200':
+          description: Operación completada.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SolicitudRefuerzo'
+        '400':
+          $ref: '#/components/responses/SolicitudInvalida'
+        '401':
+          $ref: '#/components/responses/NoAutenticado'
+        '403':
+          $ref: '#/components/responses/AccesoDenegado'
+        '404':
+          $ref: '#/components/responses/RecursoNoEncontrado'
+        '409':
+          $ref: '#/components/responses/Conflicto'
+  /solicitudes/{solicitudId}/aceptaciones:
+    parameters:
+      - $ref: '#/components/parameters/SolicitudIdRuta'
+    post:
+      tags:
+        - Refuerzos
+      summary: Aceptar una solicitud y registrar la programación inicial
+      description: Solo el docente asignado puede aceptar una solicitud PENDIENTE. La aceptación y los datos de la programación inicial se validan conjuntamente; un solapamiento no modifica el estado. Una programación presencial requiere tipo de espacio y queda EN_ESPERA_DE_ESPACIO con la solicitud de reserva en Outbox. La virtual no genera reserva.
+      operationId: aceptarSolicitudYProgramar
+      x-microservicio: MS01
+      x-requisitos:
+        - RF06
+        - RF07
+        - RF12
+        - RF14
+      x-estado-implementacion: planificado
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ProgramarSesion'
+      responses:
+        '201':
+          description: Programación guardada. El estado indica si falta una asignación física.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SesionRefuerzo'
+        '400':
+          $ref: '#/components/responses/SolicitudInvalida'
+        '401':
+          $ref: '#/components/responses/NoAutenticado'
+        '403':
+          $ref: '#/components/responses/AccesoDenegado'
+        '404':
+          $ref: '#/components/responses/RecursoNoEncontrado'
+        '409':
+          $ref: '#/components/responses/Conflicto'
+        '422':
+          $ref: '#/components/responses/ReglaNegocioIncumplida'
+        '503':
+          $ref: '#/components/responses/ServicioNoDisponible'
+  /solicitudes/{solicitudId}/rechazos:
+    parameters:
+      - $ref: '#/components/parameters/SolicitudIdRuta'
+    post:
+      tags:
+        - Refuerzos
+      summary: Rechazar una solicitud pendiente
+      description: Solo el docente asignado puede rechazar una solicitud PENDIENTE. Puede registrar el motivo; el cambio confirmado se notifica a los destinatarios autorizados.
+      operationId: rechazarSolicitudRefuerzo
+      x-microservicio: MS01
+      x-requisitos:
+        - RF06
+        - RF14
+      x-estado-implementacion: planificado
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/RechazarSolicitud'
+      responses:
+        '200':
+          description: Operación completada.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SolicitudRefuerzo'
+        '400':
+          $ref: '#/components/responses/SolicitudInvalida'
+        '401':
+          $ref: '#/components/responses/NoAutenticado'
+        '403':
+          $ref: '#/components/responses/AccesoDenegado'
+        '404':
+          $ref: '#/components/responses/RecursoNoEncontrado'
+        '409':
+          $ref: '#/components/responses/Conflicto'
+        '422':
+          $ref: '#/components/responses/ReglaNegocioIncumplida'
+  /sesiones/{sesionId}:
+    parameters:
+      - $ref: '#/components/parameters/SesionIdRuta'
+    get:
+      tags:
+        - Refuerzos
+      summary: Consultar una sesión programada
+      description: Acceso del docente asignado o de un participante vinculado. Devuelve el horario vigente, enlace virtual cuando esté registrado o espacio físico cuando esté asignado. Los campos ausentes indican que el dato todavía no está disponible.
+      operationId: consultarSesionRefuerzo
+      x-microservicio: MS01
+      x-requisitos:
+        - RF04
+        - RF07
+        - RF08
+      x-estado-implementacion: planificado
+      responses:
+        '200':
+          description: Operación completada.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SesionRefuerzo'
+        '400':
+          $ref: '#/components/responses/SolicitudInvalida'
+        '401':
+          $ref: '#/components/responses/NoAutenticado'
+        '403':
+          $ref: '#/components/responses/AccesoDenegado'
+        '404':
+          $ref: '#/components/responses/RecursoNoEncontrado'
+  /sesiones/{sesionId}/participacion-propia/respuesta:
+    parameters:
+      - $ref: '#/components/parameters/SesionIdRuta'
+    put:
+      tags:
+        - Refuerzos
+      summary: Aceptar o rechazar el horario reprogramado
+      description: El estudiante vinculado y no retirado solo responde por sí mismo y para la versión vigente del horario reprogramado. La misma respuesta reiterada no genera otro aviso. La respuesta no cambia el horario. Si todos los participantes no retirados lo rechazan, se registra el rechazo global y se solicita la liberación de la reserva cuando proceda. El motivo individual solo se comunica al autor y al docente.
+      operationId: responderHorarioReprogramado
+      x-microservicio: MS01
+      x-requisitos:
+        - RF14
+        - RF15
+      x-estado-implementacion: planificado
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ResponderReprogramacion'
+      responses:
+        '200':
+          description: Operación completada.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ParticipacionSesion'
+        '400':
+          $ref: '#/components/responses/SolicitudInvalida'
+        '401':
+          $ref: '#/components/responses/NoAutenticado'
+        '403':
+          $ref: '#/components/responses/AccesoDenegado'
+        '404':
+          $ref: '#/components/responses/RecursoNoEncontrado'
+        '409':
+          $ref: '#/components/responses/Conflicto'
+        '422':
+          $ref: '#/components/responses/ReglaNegocioIncumplida'
+  /sesiones/{sesionId}/asistencia:
+    parameters:
+      - $ref: '#/components/parameters/SesionIdRuta'
+    get:
+      tags:
+        - Refuerzos
+      summary: Consultar participantes y asistencia
+      description: El docente asignado consulta las marcas registradas y los estados de los participantes; no se representa un retiro ni un rechazo como ausencia.
+      operationId: consultarAsistencia
+      x-microservicio: MS01
+      x-requisitos:
+        - RF09
+        - RF15
+      x-estado-implementacion: planificado
+      responses:
+        '200':
+          description: Operación completada.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ConsultaAsistenciaSesion'
+        '400':
+          $ref: '#/components/responses/SolicitudInvalida'
+        '401':
+          $ref: '#/components/responses/NoAutenticado'
+        '403':
+          $ref: '#/components/responses/AccesoDenegado'
+        '404':
+          $ref: '#/components/responses/RecursoNoEncontrado'
+    put:
+      tags:
+        - Refuerzos
+      summary: Registrar la asistencia de la sesión
+      description: Solo el docente asignado y para la versión vigente de una sesión aceptada o reprogramada. Excluye a retirados y, si hubo reprogramación, a quienes no aceptaron ese horario. Guardar asistencia no cierra la sesión.
+      operationId: registrarAsistencia
+      x-microservicio: MS01
+      x-requisitos:
+        - RF09
+        - RF15
+      x-estado-implementacion: planificado
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/RegistrarAsistencia'
+      responses:
+        '200':
+          description: Operación completada.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/RegistroAsistencia'
+        '400':
+          $ref: '#/components/responses/SolicitudInvalida'
+        '401':
+          $ref: '#/components/responses/NoAutenticado'
+        '403':
+          $ref: '#/components/responses/AccesoDenegado'
+        '404':
+          $ref: '#/components/responses/RecursoNoEncontrado'
+        '409':
+          $ref: '#/components/responses/Conflicto'
+        '422':
+          $ref: '#/components/responses/ReglaNegocioIncumplida'
+  /sesiones/{sesionId}/cierres:
+    parameters:
+      - $ref: '#/components/parameters/SesionIdRuta'
+    post:
+      tags:
+        - Refuerzos
+      summary: Registrar resultados y cerrar la sesión
+      description: Solo el docente asignado, con versión vigente, estado permitido, participantes activos y espacio confirmado si es presencial. En una reprogramación se requiere al menos una aceptación vigente de un participante activo. Se registran observaciones, temas y resultados obligatorios; solo se publican recursos autorizados.
+      operationId: cerrarSesionRefuerzo
+      x-microservicio: MS01
+      x-requisitos:
+        - RF05
+        - RF10
+        - RF14
+        - RF15
+      x-estado-implementacion: planificado
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CerrarSesion'
+      responses:
+        '200':
+          description: Operación completada.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ResultadoCierreSesion'
+        '400':
+          $ref: '#/components/responses/SolicitudInvalida'
+        '401':
+          $ref: '#/components/responses/NoAutenticado'
+        '403':
+          $ref: '#/components/responses/AccesoDenegado'
+        '404':
+          $ref: '#/components/responses/RecursoNoEncontrado'
+        '409':
+          $ref: '#/components/responses/Conflicto'
+        '422':
+          $ref: '#/components/responses/ReglaNegocioIncumplida'
+        '503':
+          $ref: '#/components/responses/ServicioNoDisponible'
+  /historial-sesiones:
+    get:
+      tags:
+        - Refuerzos
+      summary: Consultar el historial de refuerzos realizados
+      description: El estudiante consulta únicamente sesiones realizadas a las que está vinculado, con temas y recomendaciones publicados. Excluye observaciones privadas y resultados individuales ajenos. Los extremos del rango se incluyen.
+      operationId: listarHistorialSesiones
+      x-microservicio: MS01
+      x-requisitos:
+        - RF05
+      x-estado-implementacion: planificado
+      parameters:
+        - $ref: '#/components/parameters/Pagina'
+        - $ref: '#/components/parameters/TamanoPagina'
+        - $ref: '#/components/parameters/Orden'
+        - $ref: '#/components/parameters/FiltroAsignatura'
+        - $ref: '#/components/parameters/FiltroFechaDesde'
+        - $ref: '#/components/parameters/FiltroFechaHasta'
+      responses:
+        '200':
+          description: Operación completada.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginaHistorialSesiones'
+        '400':
+          $ref: '#/components/responses/SolicitudInvalida'
+        '401':
+          $ref: '#/components/responses/NoAutenticado'
+        '403':
+          $ref: '#/components/responses/AccesoDenegado'
+        '422':
+          $ref: '#/components/responses/ReglaNegocioIncumplida'
+  /sesiones/{sesionId}/recursos:
+    parameters:
+      - $ref: '#/components/parameters/SesionIdRuta'
+    get:
+      tags:
+        - Refuerzos
+      summary: Consultar recursos de una sesión
+      description: El docente asignado consulta sus recursos; los estudiantes vinculados solo los publicados de una sesión realizada. Que no existan recursos se expresa con una lista vacía.
+      operationId: listarRecursosSesion
+      x-microservicio: MS01
+      x-requisitos:
+        - RF05
+        - RF10
+      x-estado-implementacion: planificado
+      responses:
+        '200':
+          description: Operación completada.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/RecursosSesion'
+        '400':
+          $ref: '#/components/responses/SolicitudInvalida'
+        '401':
+          $ref: '#/components/responses/NoAutenticado'
+        '403':
+          $ref: '#/components/responses/AccesoDenegado'
+        '404':
+          $ref: '#/components/responses/RecursoNoEncontrado'
+    post:
+      tags:
+        - Refuerzos
+      summary: Adjuntar un material de apoyo
+      description: Solo el docente asignado puede adjuntar un archivo para el cierre. Se verifica el almacenamiento antes de confirmar la asociación y se aplica la política de formatos y tamaños vigente. Adjuntar no equivale a publicar ni a cerrar.
+      operationId: adjuntarRecursoSesion
+      x-microservicio: MS01
+      x-requisitos:
+        - RF10
+      x-estado-implementacion: planificado
+      requestBody:
+        required: true
+        content:
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/CargarRecursoSesion'
+      responses:
+        '201':
+          description: Archivo almacenado y asociado a la sesión.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/RecursoSesion'
+        '400':
+          $ref: '#/components/responses/SolicitudInvalida'
+        '401':
+          $ref: '#/components/responses/NoAutenticado'
+        '403':
+          $ref: '#/components/responses/AccesoDenegado'
+        '404':
+          $ref: '#/components/responses/RecursoNoEncontrado'
+        '409':
+          $ref: '#/components/responses/Conflicto'
+        '413':
+          $ref: '#/components/responses/ArchivoDemasiadoGrande'
+        '415':
+          $ref: '#/components/responses/TipoContenidoNoSoportado'
+        '422':
+          $ref: '#/components/responses/ReglaNegocioIncumplida'
+        '503':
+          $ref: '#/components/responses/ServicioNoDisponible'
+  /sesiones/{sesionId}/recursos/{recursoId}/archivo:
+    parameters:
+      - $ref: '#/components/parameters/SesionIdRuta'
+      - $ref: '#/components/parameters/RecursoIdRuta'
+    get:
+      tags:
+        - Refuerzos
+      summary: Descargar un recurso autorizado
+      description: Comprueba la pertenencia del recurso a la sesión. El estudiante vinculado solo descarga un recurso publicado; el docente asignado puede consultar el material de su sesión.
+      operationId: descargarRecursoSesion
+      x-microservicio: MS01
+      x-requisitos:
+        - RF05
+        - RF10
+      x-estado-implementacion: planificado
+      responses:
+        '200':
+          $ref: '#/components/responses/DescargaRecurso'
+        '400':
+          $ref: '#/components/responses/SolicitudInvalida'
+        '401':
+          $ref: '#/components/responses/NoAutenticado'
+        '403':
+          $ref: '#/components/responses/AccesoDenegado'
+        '404':
+          $ref: '#/components/responses/RecursoNoEncontrado'
+        '503':
+          $ref: '#/components/responses/ServicioNoDisponible'
+  /seguimiento-refuerzos:
+    get:
+      tags:
+        - Refuerzos
+      summary: Consultar el seguimiento de refuerzos
+      description: Coordinación académica consulta únicamente registros de su ámbito autorizado; los filtros se aplican antes de paginar.
+      operationId: listarSeguimientoRefuerzos
+      x-microservicio: MS01
+      x-requisitos:
+        - RF11
+      x-estado-implementacion: planificado
+      parameters:
+        - $ref: '#/components/parameters/Pagina'
+        - $ref: '#/components/parameters/TamanoPagina'
+        - $ref: '#/components/parameters/Orden'
+        - $ref: '#/components/parameters/FiltroPeriodo'
+        - $ref: '#/components/parameters/FiltroDocente'
+        - $ref: '#/components/parameters/FiltroAsignatura'
+        - $ref: '#/components/parameters/FiltroEstadoRefuerzo'
+        - $ref: '#/components/parameters/FiltroFechaDesde'
+        - $ref: '#/components/parameters/FiltroFechaHasta'
+      responses:
+        '200':
+          description: Operación completada.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginaSeguimiento'
+        '400':
+          $ref: '#/components/responses/SolicitudInvalida'
+        '401':
+          $ref: '#/components/responses/NoAutenticado'
+        '403':
+          $ref: '#/components/responses/AccesoDenegado'
+        '422':
+          $ref: '#/components/responses/ReglaNegocioIncumplida'
+        '503':
+          $ref: '#/components/responses/ServicioNoDisponible'
+  /seguimiento-refuerzos/resumen:
+    get:
+      tags:
+        - Refuerzos
+      summary: Consultar totales de seguimiento
+      description: Coordinación académica consulta los totales del mismo ámbito y filtros que el listado. Un dato indisponible no se comunica como un total definitivo de cero.
+      operationId: resumirSeguimientoRefuerzos
+      x-microservicio: MS01
+      x-requisitos:
+        - RF11
+      x-estado-implementacion: planificado
+      parameters:
+        - $ref: '#/components/parameters/FiltroPeriodo'
+        - $ref: '#/components/parameters/FiltroDocente'
+        - $ref: '#/components/parameters/FiltroAsignatura'
+        - $ref: '#/components/parameters/FiltroEstadoRefuerzo'
+        - $ref: '#/components/parameters/FiltroFechaDesde'
+        - $ref: '#/components/parameters/FiltroFechaHasta'
+      responses:
+        '200':
+          description: Operación completada.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ResumenSeguimiento'
+        '400':
+          $ref: '#/components/responses/SolicitudInvalida'
+        '401':
+          $ref: '#/components/responses/NoAutenticado'
+        '403':
+          $ref: '#/components/responses/AccesoDenegado'
+        '422':
+          $ref: '#/components/responses/ReglaNegocioIncumplida'
+        '503':
+          $ref: '#/components/responses/ServicioNoDisponible'
+  /seguimiento-refuerzos/exportaciones:
+    get:
+      tags:
+        - Refuerzos
+      summary: Exportar seguimiento en PDF o Excel
+      description: Coordinación exporta únicamente su ámbito autorizado. El documento conserva filtros, período y fecha de generación.
+      operationId: exportarSeguimientoRefuerzos
+      x-microservicio: MS01
+      x-requisitos:
+        - RF11
+      x-estado-implementacion: planificado
+      parameters:
+        - $ref: '#/components/parameters/FiltroPeriodo'
+        - $ref: '#/components/parameters/FiltroDocente'
+        - $ref: '#/components/parameters/FiltroAsignatura'
+        - $ref: '#/components/parameters/FiltroEstadoRefuerzo'
+        - $ref: '#/components/parameters/FiltroFechaDesde'
+        - $ref: '#/components/parameters/FiltroFechaHasta'
+        - $ref: '#/components/parameters/FormatoExportacion'
+      responses:
+        '200':
+          $ref: '#/components/responses/DescargaReporte'
+        '400':
+          $ref: '#/components/responses/SolicitudInvalida'
+        '401':
+          $ref: '#/components/responses/NoAutenticado'
+        '403':
+          $ref: '#/components/responses/AccesoDenegado'
+        '422':
+          $ref: '#/components/responses/ReglaNegocioIncumplida'
+        '503':
+          $ref: '#/components/responses/ServicioNoDisponible'
+  /tipos-sesion:
+    get:
+      tags:
+        - Refuerzos
+      summary: Consultar tipos de sesión
+      description: Estudiantes y docentes consultan los valores activos para sus formularios; administración puede consultar además los inactivos.
+      operationId: listarParametrosTipoSesion
+      x-microservicio: MS01
+      x-requisitos:
+        - RF01
+        - RF07
+        - RF13.2
+      x-estado-implementacion: planificado
+      parameters:
+        - $ref: '#/components/parameters/FiltroActivo'
+      responses:
+        '200':
+          description: Operación completada.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TiposSesion'
+        '400':
+          $ref: '#/components/responses/SolicitudInvalida'
+        '401':
+          $ref: '#/components/responses/NoAutenticado'
+        '403':
+          $ref: '#/components/responses/AccesoDenegado'
+  /tipos-sesion/{codigo}:
+    parameters:
+      - name: codigo
+        in: path
+        required: true
+        schema:
+          $ref: '#/components/schemas/TipoSesion'
+    patch:
+      tags:
+        - Refuerzos
+      summary: Configurar tipos de sesión
+      description: Solo administración. Actualiza nombre o activación de un valor previsto, sin alterar su identidad ni las referencias históricas. Rechaza nombres vacíos o duplicados.
+      operationId: actualizarParametroTipoSesion
+      x-microservicio: MS01
+      x-requisitos:
+        - RF13.2
+      x-estado-implementacion: planificado
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ActualizarParametroRefuerzo'
+      responses:
+        '200':
+          description: Operación completada.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ConfiguracionTipoSesion'
+        '400':
+          $ref: '#/components/responses/SolicitudInvalida'
+        '401':
+          $ref: '#/components/responses/NoAutenticado'
+        '403':
+          $ref: '#/components/responses/AccesoDenegado'
+        '404':
+          $ref: '#/components/responses/RecursoNoEncontrado'
+        '409':
+          $ref: '#/components/responses/Conflicto'
+        '422':
+          $ref: '#/components/responses/ReglaNegocioIncumplida'
+  /modalidades:
+    get:
+      tags:
+        - Refuerzos
+      summary: Consultar modalidades
+      description: Estudiantes y docentes consultan los valores activos para sus formularios; administración puede consultar además los inactivos.
+      operationId: listarParametrosModalidadSesion
+      x-microservicio: MS01
+      x-requisitos:
+        - RF01
+        - RF07
+        - RF13.2
+      x-estado-implementacion: planificado
+      parameters:
+        - $ref: '#/components/parameters/FiltroActivo'
+      responses:
+        '200':
+          description: Operación completada.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ModalidadesSesion'
+        '400':
+          $ref: '#/components/responses/SolicitudInvalida'
+        '401':
+          $ref: '#/components/responses/NoAutenticado'
+        '403':
+          $ref: '#/components/responses/AccesoDenegado'
+  /modalidades/{codigo}:
+    parameters:
+      - name: codigo
+        in: path
+        required: true
+        schema:
+          $ref: '#/components/schemas/ModalidadSesion'
+    patch:
+      tags:
+        - Refuerzos
+      summary: Configurar modalidades
+      description: Solo administración. Actualiza nombre o activación de un valor previsto, sin alterar su identidad ni las referencias históricas. Rechaza nombres vacíos o duplicados.
+      operationId: actualizarParametroModalidadSesion
+      x-microservicio: MS01
+      x-requisitos:
+        - RF13.2
+      x-estado-implementacion: planificado
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ActualizarParametroRefuerzo'
+      responses:
+        '200':
+          description: Operación completada.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ConfiguracionModalidadSesion'
+        '400':
+          $ref: '#/components/responses/SolicitudInvalida'
+        '401':
+          $ref: '#/components/responses/NoAutenticado'
+        '403':
+          $ref: '#/components/responses/AccesoDenegado'
+        '404':
+          $ref: '#/components/responses/RecursoNoEncontrado'
+        '409':
+          $ref: '#/components/responses/Conflicto'
+        '422':
+          $ref: '#/components/responses/ReglaNegocioIncumplida'
+  /espacios/disponibilidad:
+    get:
+      tags:
+        - Espacios
+      summary: Consultar espacios disponibles
+      description: El gestor consulta solo espacios de su jurisdicción. Se comprueban intervalo, cupo, tipo y estado activo; el resultado es informativo y no asegura una asignación.
+      operationId: consultarDisponibilidadEspacios
+      x-microservicio: MS02
+      x-requisitos:
+        - RF07
+        - RF08
+        - RF12
+      x-estado-implementacion: planificado
+      parameters:
+        - $ref: '#/components/parameters/Pagina'
+        - $ref: '#/components/parameters/TamanoPagina'
+        - $ref: '#/components/parameters/Orden'
+        - $ref: '#/components/parameters/FechaDisponibilidad'
+        - $ref: '#/components/parameters/HoraInicioDisponibilidad'
+        - $ref: '#/components/parameters/DuracionDisponibilidad'
+        - $ref: '#/components/parameters/CupoRequerido'
+        - $ref: '#/components/parameters/FiltroTipoEspacio'
+      responses:
+        '200':
+          description: Operación completada.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginaEspaciosDisponibles'
+        '400':
+          $ref: '#/components/responses/SolicitudInvalida'
+        '401':
+          $ref: '#/components/responses/NoAutenticado'
+        '403':
+          $ref: '#/components/responses/AccesoDenegado'
+        '422':
+          $ref: '#/components/responses/ReglaNegocioIncumplida'
+        '503':
+          $ref: '#/components/responses/ServicioNoDisponible'
+  /reservas:
+    get:
+      tags:
+        - Espacios
+      summary: Consultar reservas de la jurisdicción
+      description: El gestor solo puede ver reservas pertenecientes a su jurisdicción. Los filtros y los totales se aplican a ese ámbito.
+      operationId: listarReservasEspacio
+      x-microservicio: MS02
+      x-requisitos:
+        - RF12
+      x-estado-implementacion: planificado
+      parameters:
+        - $ref: '#/components/parameters/Pagina'
+        - $ref: '#/components/parameters/TamanoPagina'
+        - $ref: '#/components/parameters/Orden'
+        - $ref: '#/components/parameters/FiltroEstadoReserva'
+        - $ref: '#/components/parameters/FiltroTipoEspacio'
+        - $ref: '#/components/parameters/FiltroFechaDesde'
+        - $ref: '#/components/parameters/FiltroFechaHasta'
+      responses:
+        '200':
+          description: Operación completada.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginaReservas'
+        '400':
+          $ref: '#/components/responses/SolicitudInvalida'
+        '401':
+          $ref: '#/components/responses/NoAutenticado'
+        '403':
+          $ref: '#/components/responses/AccesoDenegado'
+        '422':
+          $ref: '#/components/responses/ReglaNegocioIncumplida'
+  /reservas/{reservaId}:
+    parameters:
+      - $ref: '#/components/parameters/ReservaIdRuta'
+    get:
+      tags:
+        - Espacios
+      summary: Consultar el detalle de una reserva
+      description: Solo el gestor de la jurisdicción. El resultado distingue la solicitud pendiente de una asignación efectiva.
+      operationId: consultarReservaEspacio
+      x-microservicio: MS02
+      x-requisitos:
+        - RF12
+      x-estado-implementacion: planificado
+      responses:
+        '200':
+          description: Operación completada.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ReservaEspacio'
+        '400':
+          $ref: '#/components/responses/SolicitudInvalida'
+        '401':
+          $ref: '#/components/responses/NoAutenticado'
+        '403':
+          $ref: '#/components/responses/AccesoDenegado'
+        '404':
+          $ref: '#/components/responses/RecursoNoEncontrado'
+  /reservas/{reservaId}/asignaciones:
+    parameters:
+      - $ref: '#/components/parameters/ReservaIdRuta'
+    post:
+      tags:
+        - Espacios
+      summary: Asignar un espacio a una reserva
+      description: Solo el gestor autorizado para esa jurisdicción. Comprueba versión vigente, tipo, capacidad, disponibilidad y concurrencia; si falta ocupación institucional crítica, no confirma. La confirmación corresponde a MS02; el resultado llega a MS01 por mensajería.
+      operationId: asignarEspacioReserva
+      x-microservicio: MS02
+      x-requisitos:
+        - RF12
+        - RF14
+      x-estado-implementacion: planificado
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/AsignarEspacio'
+      responses:
+        '200':
+          description: Operación completada.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ReservaEspacio'
+        '400':
+          $ref: '#/components/responses/SolicitudInvalida'
+        '401':
+          $ref: '#/components/responses/NoAutenticado'
+        '403':
+          $ref: '#/components/responses/AccesoDenegado'
+        '404':
+          $ref: '#/components/responses/RecursoNoEncontrado'
+        '409':
+          $ref: '#/components/responses/Conflicto'
+        '422':
+          $ref: '#/components/responses/ReglaNegocioIncumplida'
+        '503':
+          $ref: '#/components/responses/ServicioNoDisponible'
+  /reservas/{reservaId}/rechazos:
+    parameters:
+      - $ref: '#/components/parameters/ReservaIdRuta'
+    post:
+      tags:
+        - Espacios
+      summary: Rechazar una solicitud de reserva
+      description: Solo gestor autorizado y versión vigente. El motivo es opcional y la decisión no rechaza el refuerzo completo.
+      operationId: rechazarReservaEspacio
+      x-microservicio: MS02
+      x-requisitos:
+        - RF12
+        - RF14
+      x-estado-implementacion: planificado
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/RechazarReserva'
+      responses:
+        '200':
+          description: Operación completada.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ReservaEspacio'
+        '400':
+          $ref: '#/components/responses/SolicitudInvalida'
+        '401':
+          $ref: '#/components/responses/NoAutenticado'
+        '403':
+          $ref: '#/components/responses/AccesoDenegado'
+        '404':
+          $ref: '#/components/responses/RecursoNoEncontrado'
+        '409':
+          $ref: '#/components/responses/Conflicto'
+        '422':
+          $ref: '#/components/responses/ReglaNegocioIncumplida'
+  /reservas/{reservaId}/reasignaciones:
+    parameters:
+      - $ref: '#/components/parameters/ReservaIdRuta'
+    post:
+      tags:
+        - Espacios
+      summary: Reasignar o liberar el espacio afectado
+      description: Solo gestor de la jurisdicción y versión vigente. Conserva el horario. Si hay reemplazo válido, lo asigna y libera el espacio anterior. Si no hay reemplazo, libera el espacio y publica el resultado para que MS01 mantenga el refuerzo en espera.
+      operationId: reasignarReservaEspacio
+      x-microservicio: MS02
+      x-requisitos:
+        - RF12
+        - RF14
+      x-estado-implementacion: planificado
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ReasignarEspacio'
+      responses:
+        '200':
+          description: Operación completada.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ReservaEspacio'
+        '400':
+          $ref: '#/components/responses/SolicitudInvalida'
+        '401':
+          $ref: '#/components/responses/NoAutenticado'
+        '403':
+          $ref: '#/components/responses/AccesoDenegado'
+        '404':
+          $ref: '#/components/responses/RecursoNoEncontrado'
+        '409':
+          $ref: '#/components/responses/Conflicto'
+        '422':
+          $ref: '#/components/responses/ReglaNegocioIncumplida'
+        '503':
+          $ref: '#/components/responses/ServicioNoDisponible'
+  /reservas/{reservaId}/cancelaciones-refuerzo:
+    parameters:
+      - $ref: '#/components/parameters/ReservaIdRuta'
+    post:
+      tags:
+        - Espacios
+      summary: Cancelar el refuerzo completo desde su reserva
+      description: El gestor confirma la acción y MS02 verifica su jurisdicción. MS01 valida la versión y el estado antes de confirmar la cancelación. El 200 confirma la cancelación del refuerzo; la liberación posterior se coordina por mensajería. Tras un resultado incierto se consulta el estado antes de repetir.
+      operationId: solicitarCancelacionRefuerzoPorGestor
+      x-microservicio: MS02
+      x-requisitos:
+        - RF12
+        - RF14
+      x-estado-implementacion: planificado
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CancelarRefuerzoPorGestor'
+      responses:
+        '200':
+          description: Operación completada.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SesionRefuerzo'
+        '400':
+          $ref: '#/components/responses/SolicitudInvalida'
+        '401':
+          $ref: '#/components/responses/NoAutenticado'
+        '403':
+          $ref: '#/components/responses/AccesoDenegado'
+        '404':
+          $ref: '#/components/responses/RecursoNoEncontrado'
+        '409':
+          $ref: '#/components/responses/Conflicto'
+        '422':
+          $ref: '#/components/responses/ReglaNegocioIncumplida'
+        '503':
+          $ref: '#/components/responses/ServicioNoDisponible'
+  /tipos-espacio:
+    get:
+      tags:
+        - Espacios
+      summary: Consultar tipos de espacio
+      description: El docente consulta tipos activos para programar. Gestores y administración los consultan según sus permisos; la configuración de inactivos se limita a administración.
+      operationId: listarTiposEspacio
+      x-microservicio: MS02
+      x-requisitos:
+        - RF07
+        - RF12
+        - RF13.2
+      x-estado-implementacion: planificado
+      parameters:
+        - $ref: '#/components/parameters/FiltroActivo'
+      responses:
+        '200':
+          description: Operación completada.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TiposEspacioConfigurados'
+        '400':
+          $ref: '#/components/responses/SolicitudInvalida'
+        '401':
+          $ref: '#/components/responses/NoAutenticado'
+        '403':
+          $ref: '#/components/responses/AccesoDenegado'
+  /tipos-espacio/{codigo}:
+    parameters:
+      - name: codigo
+        in: path
+        required: true
+        schema:
+          $ref: '#/components/schemas/TipoEspacio'
+    patch:
+      tags:
+        - Espacios
+      summary: Configurar un tipo de espacio
+      description: Solo administración. Cambia nombre o activación sin eliminar el tipo ni afectar referencias históricas.
+      operationId: actualizarTipoEspacio
+      x-microservicio: MS02
+      x-requisitos:
+        - RF13.2
+      x-estado-implementacion: planificado
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ActualizarParametroRefuerzo'
+      responses:
+        '200':
+          description: Operación completada.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ConfiguracionTipoEspacio'
+        '400':
+          $ref: '#/components/responses/SolicitudInvalida'
+        '401':
+          $ref: '#/components/responses/NoAutenticado'
+        '403':
+          $ref: '#/components/responses/AccesoDenegado'
+        '404':
+          $ref: '#/components/responses/RecursoNoEncontrado'
+        '409':
+          $ref: '#/components/responses/Conflicto'
+        '422':
+          $ref: '#/components/responses/ReglaNegocioIncumplida'
+  /jurisdicciones:
+    get:
+      tags:
+        - Espacios
+      summary: Consultar jurisdicciones de gestores
+      description: Administración consulta las asignaciones; el gestor solo visualiza la propia.
+      operationId: listarJurisdiccionesGestores
+      x-microservicio: MS02
+      x-requisitos:
+        - RF12
+        - RF13.2
+      x-estado-implementacion: planificado
+      parameters:
+        - $ref: '#/components/parameters/Pagina'
+        - $ref: '#/components/parameters/TamanoPagina'
+        - $ref: '#/components/parameters/Orden'
+      responses:
+        '200':
+          description: Operación completada.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginaJurisdicciones'
+        '400':
+          $ref: '#/components/responses/SolicitudInvalida'
+        '401':
+          $ref: '#/components/responses/NoAutenticado'
+        '403':
+          $ref: '#/components/responses/AccesoDenegado'
+  /jurisdicciones/{id}:
+    parameters:
+      - $ref: '#/components/parameters/IdRuta'
+    put:
+      tags:
+        - Espacios
+      summary: Configurar la jurisdicción de un gestor
+      description: Solo administración. El identificador de ruta corresponde al gestor y debe coincidir con gestorId. Verifica tipos y espacios autorizados, sin modificar catálogos institucionales.
+      operationId: asignarJurisdiccionGestor
+      x-microservicio: MS02
+      x-requisitos:
+        - RF13.2
+      x-estado-implementacion: planificado
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/AsignarJurisdiccionGestor'
+      responses:
+        '200':
+          description: Operación completada.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/JurisdiccionGestor'
+        '400':
+          $ref: '#/components/responses/SolicitudInvalida'
+        '401':
+          $ref: '#/components/responses/NoAutenticado'
+        '403':
+          $ref: '#/components/responses/AccesoDenegado'
+        '404':
+          $ref: '#/components/responses/RecursoNoEncontrado'
+        '409':
+          $ref: '#/components/responses/Conflicto'
+        '422':
+          $ref: '#/components/responses/ReglaNegocioIncumplida'
+        '503':
+          $ref: '#/components/responses/ServicioNoDisponible'
+  /cuentas:
+    get:
+      tags:
+        - Identidad
+      summary: Consultar cuentas locales
+      description: Solo administración con permiso de consulta de cuentas. No devuelve credenciales.
+      operationId: listarCuentas
+      x-microservicio: MS03
+      x-requisitos:
+        - RF13.1
+      x-estado-implementacion: planificado
+      parameters:
+        - $ref: '#/components/parameters/Pagina'
+        - $ref: '#/components/parameters/TamanoPagina'
+        - $ref: '#/components/parameters/Orden'
+        - $ref: '#/components/parameters/FiltroActivo'
+        - $ref: '#/components/parameters/FiltroRol'
+      responses:
+        '200':
+          description: Operación completada.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginaCuentas'
+        '400':
+          $ref: '#/components/responses/SolicitudInvalida'
+        '401':
+          $ref: '#/components/responses/NoAutenticado'
+        '403':
+          $ref: '#/components/responses/AccesoDenegado'
+    post:
+      tags:
+        - Identidad
+      summary: Crear y vincular una cuenta
+      description: Solo administración. Valida identificadores duplicados y, si existe referencia institucional, verifica identidad mediante MS05 antes de vincularla. La contraseña de entrada no se devuelve ni se audita.
+      operationId: crearCuenta
+      x-microservicio: MS03
+      x-requisitos:
+        - RF13.1
+      x-estado-implementacion: planificado
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CrearCuenta'
+      responses:
+        '201':
+          description: Cuenta creada.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Cuenta'
+        '400':
+          $ref: '#/components/responses/SolicitudInvalida'
+        '401':
+          $ref: '#/components/responses/NoAutenticado'
+        '403':
+          $ref: '#/components/responses/AccesoDenegado'
+        '409':
+          $ref: '#/components/responses/Conflicto'
+        '422':
+          $ref: '#/components/responses/ReglaNegocioIncumplida'
+        '503':
+          $ref: '#/components/responses/ServicioNoDisponible'
+  /cuentas/{id}:
+    parameters:
+      - $ref: '#/components/parameters/IdRuta'
+    get:
+      tags:
+        - Identidad
+      summary: Consultar una cuenta local
+      description: Solo administración autorizada. No devuelve contraseñas ni hashes.
+      operationId: consultarCuenta
+      x-microservicio: MS03
+      x-requisitos:
+        - RF13.1
+      x-estado-implementacion: planificado
+      responses:
+        '200':
+          description: Operación completada.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Cuenta'
+        '400':
+          $ref: '#/components/responses/SolicitudInvalida'
+        '401':
+          $ref: '#/components/responses/NoAutenticado'
+        '403':
+          $ref: '#/components/responses/AccesoDenegado'
+        '404':
+          $ref: '#/components/responses/RecursoNoEncontrado'
+    patch:
+      tags:
+        - Identidad
+      summary: Actualizar una cuenta local
+      description: Solo administración. Si se cambia la vinculación institucional, verifica la identidad en MS05 y rechaza duplicados. La credencial se gestiona mediante su recurso específico.
+      operationId: actualizarCuenta
+      x-microservicio: MS03
+      x-requisitos:
+        - RF13.1
+      x-estado-implementacion: planificado
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ActualizarCuenta'
+      responses:
+        '200':
+          description: Operación completada.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Cuenta'
+        '400':
+          $ref: '#/components/responses/SolicitudInvalida'
+        '401':
+          $ref: '#/components/responses/NoAutenticado'
+        '403':
+          $ref: '#/components/responses/AccesoDenegado'
+        '404':
+          $ref: '#/components/responses/RecursoNoEncontrado'
+        '409':
+          $ref: '#/components/responses/Conflicto'
+        '422':
+          $ref: '#/components/responses/ReglaNegocioIncumplida'
+        '503':
+          $ref: '#/components/responses/ServicioNoDisponible'
+  /cuentas/{id}/estado:
+    parameters:
+      - $ref: '#/components/parameters/IdRuta'
+    put:
+      tags:
+        - Identidad
+      summary: Activar o desactivar una cuenta
+      description: Solo administración con permiso de gestión de cuentas. Conserva la identidad y los registros históricos.
+      operationId: cambiarEstadoCuenta
+      x-microservicio: MS03
+      x-requisitos:
+        - RF13.1
+      x-estado-implementacion: planificado
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CambiarEstadoCuenta'
+      responses:
+        '200':
+          description: Operación completada.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Cuenta'
+        '400':
+          $ref: '#/components/responses/SolicitudInvalida'
+        '401':
+          $ref: '#/components/responses/NoAutenticado'
+        '403':
+          $ref: '#/components/responses/AccesoDenegado'
+        '404':
+          $ref: '#/components/responses/RecursoNoEncontrado'
+        '409':
+          $ref: '#/components/responses/Conflicto'
+        '422':
+          $ref: '#/components/responses/ReglaNegocioIncumplida'
+  /cuentas/{id}/roles:
+    parameters:
+      - $ref: '#/components/parameters/IdRuta'
+    put:
+      tags:
+        - Identidad
+      summary: Asignar o revocar roles de una cuenta
+      description: Solo administración autorizada para los roles solicitados. La colección representa el conjunto final de roles; la respuesta no incluye credenciales.
+      operationId: actualizarRolesCuenta
+      x-microservicio: MS03
+      x-requisitos:
+        - RF13.1
+      x-estado-implementacion: planificado
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ActualizarRolesCuenta'
+      responses:
+        '200':
+          description: Operación completada.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Cuenta'
+        '400':
+          $ref: '#/components/responses/SolicitudInvalida'
+        '401':
+          $ref: '#/components/responses/NoAutenticado'
+        '403':
+          $ref: '#/components/responses/AccesoDenegado'
+        '404':
+          $ref: '#/components/responses/RecursoNoEncontrado'
+        '409':
+          $ref: '#/components/responses/Conflicto'
+        '422':
+          $ref: '#/components/responses/ReglaNegocioIncumplida'
+  /cuentas/{id}/credencial:
+    parameters:
+      - $ref: '#/components/parameters/IdRuta'
+    put:
+      tags:
+        - Identidad
+      summary: Sustituir la credencial local de una cuenta
+      description: |
+        Solo administración con permiso de gestión de credenciales. MS03 sustituye la contraseña local sin devolver su valor ni su hash. El registro de auditoría conserva el actor y el resultado, no la credencial.
+      operationId: actualizarCredencialCuenta
+      x-microservicio: MS03
+      x-requisitos:
+        - RF13.1
+      x-estado-implementacion: planificado
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ActualizarCredencialCuenta'
+      responses:
+        '204':
+          $ref: '#/components/responses/SinContenido'
+        '400':
+          $ref: '#/components/responses/SolicitudInvalida'
+        '401':
+          $ref: '#/components/responses/NoAutenticado'
+        '403':
+          $ref: '#/components/responses/AccesoDenegado'
+        '404':
+          $ref: '#/components/responses/RecursoNoEncontrado'
+        '422':
+          $ref: '#/components/responses/ReglaNegocioIncumplida'
+  /roles:
+    get:
+      tags:
+        - Identidad
+      summary: Consultar roles locales
+      description: Solo administración con permiso de consulta de roles.
+      operationId: listarRoles
+      x-microservicio: MS03
+      x-requisitos:
+        - RF13.1
+      x-estado-implementacion: planificado
+      parameters:
+        - $ref: '#/components/parameters/Pagina'
+        - $ref: '#/components/parameters/TamanoPagina'
+        - $ref: '#/components/parameters/Orden'
+      responses:
+        '200':
+          description: Operación completada.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginaRoles'
+        '400':
+          $ref: '#/components/responses/SolicitudInvalida'
+        '401':
+          $ref: '#/components/responses/NoAutenticado'
+        '403':
+          $ref: '#/components/responses/AccesoDenegado'
+  /permisos:
+    get:
+      tags:
+        - Identidad
+      summary: Consultar permisos locales
+      description: Solo administración con permiso de consulta de permisos.
+      operationId: listarPermisos
+      x-microservicio: MS03
+      x-requisitos:
+        - RF13.1
+      x-estado-implementacion: planificado
+      parameters:
+        - $ref: '#/components/parameters/Pagina'
+        - $ref: '#/components/parameters/TamanoPagina'
+        - $ref: '#/components/parameters/Orden'
+      responses:
+        '200':
+          description: Operación completada.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginaPermisos'
+        '400':
+          $ref: '#/components/responses/SolicitudInvalida'
+        '401':
+          $ref: '#/components/responses/NoAutenticado'
+        '403':
+          $ref: '#/components/responses/AccesoDenegado'
+  /roles/{id}/permisos:
+    parameters:
+      - $ref: '#/components/parameters/IdRuta'
+    put:
+      tags:
+        - Identidad
+      summary: Asignar o revocar permisos de un rol
+      description: Solo administración autorizada para el rol y los permisos solicitados. La colección representa el conjunto final; no se modifican los permisos de otros roles.
+      operationId: actualizarPermisosRol
+      x-microservicio: MS03
+      x-requisitos:
+        - RF13.1
+      x-estado-implementacion: planificado
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ActualizarPermisosRol'
+      responses:
+        '200':
+          description: Operación completada.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Rol'
+        '400':
+          $ref: '#/components/responses/SolicitudInvalida'
+        '401':
+          $ref: '#/components/responses/NoAutenticado'
+        '403':
+          $ref: '#/components/responses/AccesoDenegado'
+        '404':
+          $ref: '#/components/responses/RecursoNoEncontrado'
+        '409':
+          $ref: '#/components/responses/Conflicto'
+        '422':
+          $ref: '#/components/responses/ReglaNegocioIncumplida'
+  /auditoria:
+    get:
+      tags:
+        - Identidad
+      summary: Consultar auditoría consolidada
+      description: Solo administración autorizada. Consolida registros leídos de cada propietario mediante contratos internos, sin acceso a bases ajenas. Ante un origen necesario indisponible devuelve un error y no resultados definitivos parciales.
+      operationId: listarAuditoriaConsolidada
+      x-microservicio: MS03
+      x-requisitos:
+        - RF13.3
+      x-estado-implementacion: planificado
+      parameters:
+        - $ref: '#/components/parameters/Pagina'
+        - $ref: '#/components/parameters/TamanoPagina'
+        - $ref: '#/components/parameters/Orden'
+        - $ref: '#/components/parameters/FiltroUsuario'
+        - $ref: '#/components/parameters/FiltroAccionAuditoria'
+        - $ref: '#/components/parameters/FiltroResultadoAuditoria'
+        - $ref: '#/components/parameters/FiltroFechaDesde'
+        - $ref: '#/components/parameters/FiltroFechaHasta'
+        - $ref: '#/components/parameters/FiltroMicroservicio'
+      responses:
+        '200':
+          description: Operación completada.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginaAuditoria'
+        '400':
+          $ref: '#/components/responses/SolicitudInvalida'
+        '401':
+          $ref: '#/components/responses/NoAutenticado'
+        '403':
+          $ref: '#/components/responses/AccesoDenegado'
+        '422':
+          $ref: '#/components/responses/ReglaNegocioIncumplida'
+        '503':
+          $ref: '#/components/responses/ServicioNoDisponible'
+  /auditoria/exportaciones:
+    get:
+      tags:
+        - Identidad
+      summary: Exportar un reporte de auditoría
+      description: Solo administración autorizada. Aplica los mismos criterios que la consulta consolidada; identifica el alcance y no incluye credenciales.
+      operationId: exportarAuditoriaConsolidada
+      x-microservicio: MS03
+      x-requisitos:
+        - RF13.3
+      x-estado-implementacion: planificado
+      parameters:
+        - $ref: '#/components/parameters/FiltroUsuario'
+        - $ref: '#/components/parameters/FiltroAccionAuditoria'
+        - $ref: '#/components/parameters/FiltroResultadoAuditoria'
+        - $ref: '#/components/parameters/FiltroFechaDesde'
+        - $ref: '#/components/parameters/FiltroFechaHasta'
+        - $ref: '#/components/parameters/FiltroMicroservicio'
+        - $ref: '#/components/parameters/FormatoExportacion'
+      responses:
+        '200':
+          $ref: '#/components/responses/DescargaReporte'
+        '400':
+          $ref: '#/components/responses/SolicitudInvalida'
+        '401':
+          $ref: '#/components/responses/NoAutenticado'
+        '403':
+          $ref: '#/components/responses/AccesoDenegado'
+        '422':
+          $ref: '#/components/responses/ReglaNegocioIncumplida'
+        '503':
+          $ref: '#/components/responses/ServicioNoDisponible'
+  /respaldos:
+    get:
+      tags:
+        - Identidad
+      summary: Consultar historial de respaldos
+      description: Solo administración autorizada. Incluye el estado y el resultado, no rutas locales ni credenciales.
+      operationId: listarRespaldos
+      x-microservicio: MS03
+      x-requisitos:
+        - RF13.4
+      x-estado-implementacion: planificado
+      parameters:
+        - $ref: '#/components/parameters/Pagina'
+        - $ref: '#/components/parameters/TamanoPagina'
+        - $ref: '#/components/parameters/Orden'
+        - $ref: '#/components/parameters/FiltroEstadoOperacionAdministrativa'
+        - $ref: '#/components/parameters/FiltroFechaDesde'
+        - $ref: '#/components/parameters/FiltroFechaHasta'
+      responses:
+        '200':
+          description: Operación completada.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginaRespaldos'
+        '400':
+          $ref: '#/components/responses/SolicitudInvalida'
+        '401':
+          $ref: '#/components/responses/NoAutenticado'
+        '403':
+          $ref: '#/components/responses/AccesoDenegado'
+        '422':
+          $ref: '#/components/responses/ReglaNegocioIncumplida'
+    post:
+      tags:
+        - Identidad
+      summary: Solicitar un respaldo manual
+      description: Solo administración. MS03 registra el trabajo autorizado y coordina su ejecución con infraestructura. La persistencia de la solicitud no confirma el respaldo.
+      operationId: solicitarRespaldoManual
+      x-microservicio: MS03
+      x-requisitos:
+        - RF13.4
+      x-estado-implementacion: planificado
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/SolicitarRespaldo'
+      responses:
+        '202':
+          description: Trabajo de respaldo aceptado. Consultar /respaldos/{id}.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Respaldo'
+              example:
+                id: 91
+                origen: MANUAL
+                estado: PENDIENTE
+                solicitadoPor: 5
+                fechaSolicitud: '2026-12-05T08:00:00-05:00'
+                disponibleParaDescarga: false
+          headers:
+            Location:
+              description: Ruta de consulta del trabajo solicitado.
+              schema:
+                type: string
+                format: uri-reference
+              example: /api/v1/respaldos/91
+        '400':
+          $ref: '#/components/responses/SolicitudInvalida'
+        '401':
+          $ref: '#/components/responses/NoAutenticado'
+        '403':
+          $ref: '#/components/responses/AccesoDenegado'
+        '409':
+          $ref: '#/components/responses/Conflicto'
+        '422':
+          $ref: '#/components/responses/ReglaNegocioIncumplida'
+        '503':
+          $ref: '#/components/responses/ServicioNoDisponible'
+  /respaldos/{id}:
+    parameters:
+      - $ref: '#/components/parameters/IdRuta'
+    get:
+      tags:
+        - Identidad
+      summary: Consultar el estado del respaldo
+      description: Solo administración autorizada. Indica si el archivo está disponible.
+      operationId: consultarRespaldo
+      x-microservicio: MS03
+      x-requisitos:
+        - RF13.4
+      x-estado-implementacion: planificado
+      responses:
+        '200':
+          description: Operación completada.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Respaldo'
+        '400':
+          $ref: '#/components/responses/SolicitudInvalida'
+        '401':
+          $ref: '#/components/responses/NoAutenticado'
+        '403':
+          $ref: '#/components/responses/AccesoDenegado'
+        '404':
+          $ref: '#/components/responses/RecursoNoEncontrado'
+  /respaldos/{id}/archivo:
+    parameters:
+      - $ref: '#/components/parameters/IdRuta'
+    get:
+      tags:
+        - Identidad
+      summary: Descargar un respaldo autorizado
+      description: Solo administración. Descarga si el respaldo terminó y el archivo está disponible; se verifica la autorización antes de entregar el contenido.
+      operationId: descargarRespaldo
+      x-microservicio: MS03
+      x-requisitos:
+        - RF13.4
+      x-estado-implementacion: planificado
+      responses:
+        '200':
+          $ref: '#/components/responses/DescargaRespaldo'
+        '400':
+          $ref: '#/components/responses/SolicitudInvalida'
+        '401':
+          $ref: '#/components/responses/NoAutenticado'
+        '403':
+          $ref: '#/components/responses/AccesoDenegado'
+        '404':
+          $ref: '#/components/responses/RecursoNoEncontrado'
+        '409':
+          $ref: '#/components/responses/Conflicto'
+        '503':
+          $ref: '#/components/responses/ServicioNoDisponible'
+  /programacion-respaldos:
+    get:
+      tags:
+        - Identidad
+      summary: Consultar la programación de respaldos
+      description: Solo administración autorizada. Devuelve la política vigente.
+      operationId: consultarProgramacionRespaldos
+      x-microservicio: MS03
+      x-requisitos:
+        - RF13.4
+      x-estado-implementacion: planificado
+      responses:
+        '200':
+          description: Operación completada.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ProgramacionRespaldo'
+        '401':
+          $ref: '#/components/responses/NoAutenticado'
+        '403':
+          $ref: '#/components/responses/AccesoDenegado'
+        '404':
+          $ref: '#/components/responses/RecursoNoEncontrado'
+    put:
+      tags:
+        - Identidad
+      summary: Configurar respaldos programados
+      description: Solo administración autorizada. Valida la programación; no acredita la ejecución de trabajos futuros.
+      operationId: configurarProgramacionRespaldos
+      x-microservicio: MS03
+      x-requisitos:
+        - RF13.4
+      x-estado-implementacion: planificado
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ConfigurarProgramacionRespaldo'
+      responses:
+        '200':
+          description: Operación completada.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ProgramacionRespaldo'
+        '400':
+          $ref: '#/components/responses/SolicitudInvalida'
+        '401':
+          $ref: '#/components/responses/NoAutenticado'
+        '403':
+          $ref: '#/components/responses/AccesoDenegado'
+        '422':
+          $ref: '#/components/responses/ReglaNegocioIncumplida'
+        '503':
+          $ref: '#/components/responses/ServicioNoDisponible'
+  /respaldos/{id}/restauraciones:
+    parameters:
+      - $ref: '#/components/parameters/IdRuta'
+    post:
+      tags:
+        - Identidad
+      summary: Solicitar una restauración autorizada
+      description: Solo administración, con confirmación explícita y respaldo disponible. El respaldoId del cuerpo debe coincidir con id. MS03 registra el trabajo y coordina con infraestructura; no escribe en bases de otros servicios.
+      operationId: solicitarRestauracion
+      x-microservicio: MS03
+      x-requisitos:
+        - RF13.4
+      x-estado-implementacion: planificado
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/SolicitarRestauracion'
+      responses:
+        '202':
+          description: Restauración aceptada. Consultar /restauraciones/{id}.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Restauracion'
+              example:
+                id: 73
+                respaldoId: 91
+                estado: PENDIENTE
+                solicitadoPor: 5
+                fechaSolicitud: '2026-12-05T09:00:00-05:00'
+          headers:
+            Location:
+              description: Ruta de consulta del trabajo solicitado.
+              schema:
+                type: string
+                format: uri-reference
+              example: /api/v1/restauraciones/73
+        '400':
+          $ref: '#/components/responses/SolicitudInvalida'
+        '401':
+          $ref: '#/components/responses/NoAutenticado'
+        '403':
+          $ref: '#/components/responses/AccesoDenegado'
+        '404':
+          $ref: '#/components/responses/RecursoNoEncontrado'
+        '409':
+          $ref: '#/components/responses/Conflicto'
+        '422':
+          $ref: '#/components/responses/ReglaNegocioIncumplida'
+        '503':
+          $ref: '#/components/responses/ServicioNoDisponible'
+  /restauraciones:
+    get:
+      tags:
+        - Identidad
+      summary: Consultar el historial de restauraciones
+      description: Solo administración autorizada. Los resultados de la ejecución se conservan para consulta.
+      operationId: listarRestauraciones
+      x-microservicio: MS03
+      x-requisitos:
+        - RF13.4
+      x-estado-implementacion: planificado
+      parameters:
+        - $ref: '#/components/parameters/Pagina'
+        - $ref: '#/components/parameters/TamanoPagina'
+        - $ref: '#/components/parameters/Orden'
+        - $ref: '#/components/parameters/FiltroEstadoOperacionAdministrativa'
+        - $ref: '#/components/parameters/FiltroFechaDesde'
+        - $ref: '#/components/parameters/FiltroFechaHasta'
+      responses:
+        '200':
+          description: Operación completada.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginaRestauraciones'
+        '400':
+          $ref: '#/components/responses/SolicitudInvalida'
+        '401':
+          $ref: '#/components/responses/NoAutenticado'
+        '403':
+          $ref: '#/components/responses/AccesoDenegado'
+        '422':
+          $ref: '#/components/responses/ReglaNegocioIncumplida'
+  /restauraciones/{id}:
+    parameters:
+      - $ref: '#/components/parameters/IdRuta'
+    get:
+      tags:
+        - Identidad
+      summary: Consultar el resultado de una restauración
+      description: Solo administración autorizada. Un estado pendiente no acredita que se haya restaurado información.
+      operationId: consultarRestauracion
+      x-microservicio: MS03
+      x-requisitos:
+        - RF13.4
+      x-estado-implementacion: planificado
+      responses:
+        '200':
+          description: Operación completada.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Restauracion'
+        '400':
+          $ref: '#/components/responses/SolicitudInvalida'
+        '401':
+          $ref: '#/components/responses/NoAutenticado'
+        '403':
+          $ref: '#/components/responses/AccesoDenegado'
+        '404':
+          $ref: '#/components/responses/RecursoNoEncontrado'
+  /identidad-visual:
+    get:
+      tags:
+        - Identidad
+      summary: Consultar la identidad visual
+      description: Solo administración para consulta y vista previa de la configuración vigente.
+      operationId: consultarIdentidadVisual
+      x-microservicio: MS03
+      x-requisitos:
+        - RF13.6
+      x-estado-implementacion: planificado
+      responses:
+        '200':
+          description: Operación completada.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ConfiguracionIdentidadVisual'
+        '401':
+          $ref: '#/components/responses/NoAutenticado'
+        '403':
+          $ref: '#/components/responses/AccesoDenegado'
+        '404':
+          $ref: '#/components/responses/RecursoNoEncontrado'
+  /identidad-visual/logo:
+    put:
+      tags:
+        - Identidad
+      summary: Cargar o sustituir el logo institucional
+      description: Solo administración. Admite PNG o JPG hasta 2000000 bytes. Un archivo inválido no reemplaza el logo vigente.
+      operationId: actualizarLogoInstitucional
+      x-microservicio: MS03
+      x-requisitos:
+        - RF13.6
+      x-estado-implementacion: planificado
+      requestBody:
+        required: true
+        content:
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/CargarLogoInstitucional'
+      responses:
+        '200':
+          description: Operación completada.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/LogoInstitucional'
+        '400':
+          $ref: '#/components/responses/SolicitudInvalida'
+        '401':
+          $ref: '#/components/responses/NoAutenticado'
+        '403':
+          $ref: '#/components/responses/AccesoDenegado'
+        '413':
+          $ref: '#/components/responses/ArchivoDemasiadoGrande'
+        '415':
+          $ref: '#/components/responses/TipoContenidoNoSoportado'
+        '422':
+          $ref: '#/components/responses/ReglaNegocioIncumplida'
+        '503':
+          $ref: '#/components/responses/ServicioNoDisponible'
+  /identidad-visual/logo/archivo:
+    get:
+      tags:
+        - Identidad
+      summary: Consultar la vista previa del logo
+      description: Solo administración autorizada. Devuelve la imagen vigente validada.
+      operationId: visualizarLogoInstitucional
+      x-microservicio: MS03
+      x-requisitos:
+        - RF13.6
+      x-estado-implementacion: planificado
+      responses:
+        '200':
+          $ref: '#/components/responses/ImagenInstitucional'
+        '401':
+          $ref: '#/components/responses/NoAutenticado'
+        '403':
+          $ref: '#/components/responses/AccesoDenegado'
+        '404':
+          $ref: '#/components/responses/RecursoNoEncontrado'
+        '503':
+          $ref: '#/components/responses/ServicioNoDisponible'
+  /notificaciones:
+    get:
+      tags:
+        - Notificaciones
+      summary: Consultar avisos y estados de envío
+      description: Cada destinatario consulta solo sus avisos. Los motivos individuales solo son visibles al autor y al docente destinatarios autorizados; no se devuelven direcciones de otros destinatarios.
+      operationId: listarNotificaciones
+      x-microservicio: MS04
+      x-requisitos:
+        - RF14
+      x-estado-implementacion: planificado
+      parameters:
+        - $ref: '#/components/parameters/Pagina'
+        - $ref: '#/components/parameters/TamanoPagina'
+        - $ref: '#/components/parameters/Orden'
+        - $ref: '#/components/parameters/FiltroEstadoNotificacion'
+        - $ref: '#/components/parameters/FiltroEvento'
+        - $ref: '#/components/parameters/FiltroFechaDesde'
+        - $ref: '#/components/parameters/FiltroFechaHasta'
+      responses:
+        '200':
+          description: Operación completada.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginaNotificaciones'
+        '400':
+          $ref: '#/components/responses/SolicitudInvalida'
+        '401':
+          $ref: '#/components/responses/NoAutenticado'
+        '403':
+          $ref: '#/components/responses/AccesoDenegado'
+        '422':
+          $ref: '#/components/responses/ReglaNegocioIncumplida'
+  /notificaciones/{id}:
+    parameters:
+      - $ref: '#/components/parameters/IdRuta'
+    get:
+      tags:
+        - Notificaciones
+      summary: Consultar un aviso propio
+      description: Solo el destinatario autorizado. El resultado de envío no acredita lectura; el motivo individual mantiene acceso restringido.
+      operationId: consultarNotificacion
+      x-microservicio: MS04
+      x-requisitos:
+        - RF14
+      x-estado-implementacion: planificado
+      responses:
+        '200':
+          description: Operación completada.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Notificacion'
+        '400':
+          $ref: '#/components/responses/SolicitudInvalida'
+        '401':
+          $ref: '#/components/responses/NoAutenticado'
+        '403':
+          $ref: '#/components/responses/AccesoDenegado'
+        '404':
+          $ref: '#/components/responses/RecursoNoEncontrado'
+  /notificaciones/{id}/intentos-envio:
+    parameters:
+      - $ref: '#/components/parameters/IdRuta'
+    get:
+      tags:
+        - Notificaciones
+      summary: Consultar seguimiento del envío
+      description: Solo administración con permiso operativo de correo. Devuelve resultado técnico sin contenido privado, secretos ni detalles sensibles del proveedor.
+      operationId: consultarIntentosEnvio
+      x-microservicio: MS04
+      x-requisitos:
+        - RF14
+        - RF13.5
+      x-estado-implementacion: planificado
+      responses:
+        '200':
+          description: Operación completada.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HistorialEnvioNotificacion'
+        '400':
+          $ref: '#/components/responses/SolicitudInvalida'
+        '401':
+          $ref: '#/components/responses/NoAutenticado'
+        '403':
+          $ref: '#/components/responses/AccesoDenegado'
+        '404':
+          $ref: '#/components/responses/RecursoNoEncontrado'
+  /correo-salida:
+    get:
+      tags:
+        - Notificaciones
+      summary: Consultar la configuración SMTP
+      description: Solo administración autorizada. No devuelve contraseña, token ni clave de cifrado.
+      operationId: consultarCorreoSalida
+      x-microservicio: MS04
+      x-requisitos:
+        - RF13.5
+      x-estado-implementacion: planificado
+      responses:
+        '200':
+          description: Operación completada.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ConfiguracionCorreoSalida'
+        '401':
+          $ref: '#/components/responses/NoAutenticado'
+        '403':
+          $ref: '#/components/responses/AccesoDenegado'
+        '404':
+          $ref: '#/components/responses/RecursoNoEncontrado'
+    put:
+      tags:
+        - Notificaciones
+      summary: Registrar o actualizar la configuración SMTP
+      description: Solo administración. Validar parámetros de Gmail y conservar la contraseña cifrada. En primera configuración o cambio de cuenta se exige su credencial; para la misma cuenta, omitirla conserva la existente. La respuesta no devuelve secretos.
+      operationId: configurarCorreoSalida
+      x-microservicio: MS04
+      x-requisitos:
+        - RF13.5
+      x-estado-implementacion: planificado
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ConfigurarCorreoSalida'
+      responses:
+        '200':
+          description: Operación completada.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ConfiguracionCorreoSalida'
+        '400':
+          $ref: '#/components/responses/SolicitudInvalida'
+        '401':
+          $ref: '#/components/responses/NoAutenticado'
+        '403':
+          $ref: '#/components/responses/AccesoDenegado'
+        '422':
+          $ref: '#/components/responses/ReglaNegocioIncumplida'
+        '503':
+          $ref: '#/components/responses/ServicioNoDisponible'
+  /correo-salida/pruebas-conexion:
+    post:
+      tags:
+        - Notificaciones
+      summary: Probar la configuración SMTP vigente
+      description: Solo administración. La prueba contrasta la conexión configurada con Gmail y devuelve un diagnóstico sin secretos. No crea un aviso de dominio ni envía correo a terceros.
+      operationId: probarConexionCorreoSalida
+      x-microservicio: MS04
+      x-requisitos:
+        - RF13.5
+      x-estado-implementacion: planificado
+      responses:
+        '200':
+          description: Operación completada.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ResultadoPruebaCorreo'
+        '401':
+          $ref: '#/components/responses/NoAutenticado'
+        '403':
+          $ref: '#/components/responses/AccesoDenegado'
+        '409':
+          $ref: '#/components/responses/Conflicto'
+        '503':
+          $ref: '#/components/responses/ServicioNoDisponible'
 components:
   schemas:
+    ActualizarCredencialCuenta:
+      type: object
+      required:
+        - contrasena
+      properties:
+        contrasena:
+          type: string
+          format: password
+          minLength: 1
+          writeOnly: true
+      additionalProperties: false
+      example:
+        contrasena: SOLO-EJEMPLO-NO-UTILIZAR
+    ConsultaAsistenciaSesion:
+      type: object
+      required:
+        - sesionId
+        - versionProgramacion
+        - participantes
+        - marcas
+      properties:
+        sesionId:
+          $ref: '#/components/schemas/Identificador'
+        versionProgramacion:
+          $ref: '#/components/schemas/VersionConsultaProgramacion'
+        participantes:
+          type: array
+          items:
+            $ref: '#/components/schemas/ParticipacionSesion'
+        marcas:
+          type: array
+          description: Marcas de la versión vigente; una lista vacía indica que aún no se han registrado.
+          items:
+            $ref: '#/components/schemas/MarcaAsistencia'
+      example:
+        sesionId: 30
+        versionProgramacion: 2
+        participantes:
+          - estudianteId: 102
+            estado: ACTIVA
+            respuestaReprogramacion:
+              versionProgramacion: 2
+              estado: ACEPTA
+        marcas: []
+    RecursosSesion:
+      type: array
+      items:
+        $ref: '#/components/schemas/RecursoSesion'
+    TiposSesion:
+      type: array
+      items:
+        $ref: '#/components/schemas/ConfiguracionTipoSesion'
+    ModalidadesSesion:
+      type: array
+      items:
+        $ref: '#/components/schemas/ConfiguracionModalidadSesion'
+    TiposEspacioConfigurados:
+      type: array
+      items:
+        $ref: '#/components/schemas/ConfiguracionTipoEspacio'
+    DetalleSolicitudRefuerzo:
+      type: object
+      required:
+        - solicitud
+      properties:
+        solicitud:
+          $ref: '#/components/schemas/SolicitudRefuerzo'
+        sesion:
+          allOf:
+            - $ref: '#/components/schemas/SesionRefuerzo'
+          description: Presente únicamente si existe una sesión programada.
+    OpcionesAcademicasSolicitud:
+      type: array
+      items:
+        $ref: '#/components/schemas/ContextoAcademicoEstudiante'
     ProblemaHttp:
       type: object
       description: Error HTTP basado en RFC 9457.
@@ -911,6 +3298,8 @@ components:
         correo:
           type: string
           format: email
+        personaAcademicaId:
+          $ref: '#/components/schemas/IdentificadorAcademico'
       description: |
         Actualización de datos locales de una cuenta. No modifica los datos institucionales cuya fuente de autoridad corresponde al SGA.
     Cuenta:
@@ -2056,12 +4445,9 @@ components:
         horaInicio: '10:00:00'
     SolicitarReprogramacion:
       type: object
-      required:
-        - horariosAlternativos
       properties:
         horariosAlternativos:
           type: array
-          minItems: 1
           uniqueItems: true
           items:
             $ref: '#/components/schemas/FranjaHoraria'
@@ -2162,7 +4548,6 @@ components:
           minimum: 1
         horariosAlternativos:
           type: array
-          minItems: 1
           uniqueItems: true
           items:
             $ref: '#/components/schemas/FranjaHoraria'
@@ -2180,6 +4565,17 @@ components:
             horaInicio: '10:00:00'
             horaFin: '12:00:00'
         fechaSolicitud: '2026-12-05T11:00:00-05:00'
+    PaginaSolicitudesReprogramacion:
+      allOf:
+        - $ref: '#/components/schemas/MetadatosPaginacion'
+        - type: object
+          required:
+            - content
+          properties:
+            content:
+              type: array
+              items:
+                $ref: '#/components/schemas/SolicitudReprogramacion'
     MarcaAsistencia:
       type: object
       required:
@@ -2636,6 +5032,10 @@ components:
         codigo: PRESENCIAL
         nombre: Atención presencial
         activo: true
+    VersionConsultaProgramacion:
+      type: integer
+      minimum: 1
+      example: 2
   parameters:
     Pagina:
       name: page

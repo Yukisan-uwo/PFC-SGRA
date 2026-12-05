@@ -3,8 +3,8 @@ info:
   title: API REST del SGRA
   version: 1.0.0
   description: >
-    Contrato REST del SGRA para E2. Incluye las operaciones
-    de autenticación y consulta de la prueba de concepto.
+    Contrato REST del SGRA para E2. Distingue las operaciones
+    implementadas en la prueba de concepto de las planificadas.
 servers:
 - url: /api/v1
   description: Ruta base del API Gateway
@@ -26,8 +26,142 @@ paths:
     $ref: './paths/identidad.yaml#/~1sesiones'
   /demo/asignaturas/{id}:
     $ref: './paths/demo.yaml#/~1demo~1asignaturas~1{id}'
+  /sesiones/{sesionId}/solicitudes-reprogramacion:
+    $ref: './paths/refuerzos.yaml#/~1sesiones~1{sesionId}~1solicitudes-reprogramacion'
+  /sesiones/{sesionId}/reprogramacion:
+    $ref: './paths/refuerzos.yaml#/~1sesiones~1{sesionId}~1reprogramacion'
+  /sesiones/{sesionId}/participacion-propia/retiro:
+    $ref: './paths/refuerzos.yaml#/~1sesiones~1{sesionId}~1participacion-propia~1retiro'
+  /solicitudes:
+    $ref: './paths/refuerzos.yaml#/~1solicitudes'
+  /solicitudes/{solicitudId}:
+    $ref: './paths/refuerzos.yaml#/~1solicitudes~1{solicitudId}'
+  /solicitudes/opciones-academicas:
+    $ref: './paths/refuerzos.yaml#/~1solicitudes~1opciones-academicas'
+  /solicitudes/{solicitudId}/cancelaciones:
+    $ref: './paths/refuerzos.yaml#/~1solicitudes~1{solicitudId}~1cancelaciones'
+  /solicitudes/{solicitudId}/aceptaciones:
+    $ref: './paths/refuerzos.yaml#/~1solicitudes~1{solicitudId}~1aceptaciones'
+  /solicitudes/{solicitudId}/rechazos:
+    $ref: './paths/refuerzos.yaml#/~1solicitudes~1{solicitudId}~1rechazos'
+  /sesiones/{sesionId}:
+    $ref: './paths/refuerzos.yaml#/~1sesiones~1{sesionId}'
+  /sesiones/{sesionId}/participacion-propia/respuesta:
+    $ref: './paths/refuerzos.yaml#/~1sesiones~1{sesionId}~1participacion-propia~1respuesta'
+  /sesiones/{sesionId}/asistencia:
+    $ref: './paths/refuerzos.yaml#/~1sesiones~1{sesionId}~1asistencia'
+  /sesiones/{sesionId}/cierres:
+    $ref: './paths/refuerzos.yaml#/~1sesiones~1{sesionId}~1cierres'
+  /historial-sesiones:
+    $ref: './paths/refuerzos.yaml#/~1historial-sesiones'
+  /sesiones/{sesionId}/recursos:
+    $ref: './paths/refuerzos.yaml#/~1sesiones~1{sesionId}~1recursos'
+  /sesiones/{sesionId}/recursos/{recursoId}/archivo:
+    $ref: './paths/refuerzos.yaml#/~1sesiones~1{sesionId}~1recursos~1{recursoId}~1archivo'
+  /seguimiento-refuerzos:
+    $ref: './paths/refuerzos.yaml#/~1seguimiento-refuerzos'
+  /seguimiento-refuerzos/resumen:
+    $ref: './paths/refuerzos.yaml#/~1seguimiento-refuerzos~1resumen'
+  /seguimiento-refuerzos/exportaciones:
+    $ref: './paths/refuerzos.yaml#/~1seguimiento-refuerzos~1exportaciones'
+  /tipos-sesion:
+    $ref: './paths/refuerzos.yaml#/~1tipos-sesion'
+  /tipos-sesion/{codigo}:
+    $ref: './paths/refuerzos.yaml#/~1tipos-sesion~1{codigo}'
+  /modalidades:
+    $ref: './paths/refuerzos.yaml#/~1modalidades'
+  /modalidades/{codigo}:
+    $ref: './paths/refuerzos.yaml#/~1modalidades~1{codigo}'
+  /espacios/disponibilidad:
+    $ref: './paths/espacios.yaml#/~1espacios~1disponibilidad'
+  /reservas:
+    $ref: './paths/espacios.yaml#/~1reservas'
+  /reservas/{reservaId}:
+    $ref: './paths/espacios.yaml#/~1reservas~1{reservaId}'
+  /reservas/{reservaId}/asignaciones:
+    $ref: './paths/espacios.yaml#/~1reservas~1{reservaId}~1asignaciones'
+  /reservas/{reservaId}/rechazos:
+    $ref: './paths/espacios.yaml#/~1reservas~1{reservaId}~1rechazos'
+  /reservas/{reservaId}/reasignaciones:
+    $ref: './paths/espacios.yaml#/~1reservas~1{reservaId}~1reasignaciones'
+  /reservas/{reservaId}/cancelaciones-refuerzo:
+    $ref: './paths/espacios.yaml#/~1reservas~1{reservaId}~1cancelaciones-refuerzo'
+  /tipos-espacio:
+    $ref: './paths/espacios.yaml#/~1tipos-espacio'
+  /tipos-espacio/{codigo}:
+    $ref: './paths/espacios.yaml#/~1tipos-espacio~1{codigo}'
+  /jurisdicciones:
+    $ref: './paths/espacios.yaml#/~1jurisdicciones'
+  /jurisdicciones/{id}:
+    $ref: './paths/espacios.yaml#/~1jurisdicciones~1{id}'
+  /cuentas:
+    $ref: './paths/identidad.yaml#/~1cuentas'
+  /cuentas/{id}:
+    $ref: './paths/identidad.yaml#/~1cuentas~1{id}'
+  /cuentas/{id}/estado:
+    $ref: './paths/identidad.yaml#/~1cuentas~1{id}~1estado'
+  /cuentas/{id}/roles:
+    $ref: './paths/identidad.yaml#/~1cuentas~1{id}~1roles'
+  /cuentas/{id}/credencial:
+    $ref: './paths/identidad.yaml#/~1cuentas~1{id}~1credencial'
+  /roles:
+    $ref: './paths/identidad.yaml#/~1roles'
+  /permisos:
+    $ref: './paths/identidad.yaml#/~1permisos'
+  /roles/{id}/permisos:
+    $ref: './paths/identidad.yaml#/~1roles~1{id}~1permisos'
+  /auditoria:
+    $ref: './paths/identidad.yaml#/~1auditoria'
+  /auditoria/exportaciones:
+    $ref: './paths/identidad.yaml#/~1auditoria~1exportaciones'
+  /respaldos:
+    $ref: './paths/identidad.yaml#/~1respaldos'
+  /respaldos/{id}:
+    $ref: './paths/identidad.yaml#/~1respaldos~1{id}'
+  /respaldos/{id}/archivo:
+    $ref: './paths/identidad.yaml#/~1respaldos~1{id}~1archivo'
+  /programacion-respaldos:
+    $ref: './paths/identidad.yaml#/~1programacion-respaldos'
+  /respaldos/{id}/restauraciones:
+    $ref: './paths/identidad.yaml#/~1respaldos~1{id}~1restauraciones'
+  /restauraciones:
+    $ref: './paths/identidad.yaml#/~1restauraciones'
+  /restauraciones/{id}:
+    $ref: './paths/identidad.yaml#/~1restauraciones~1{id}'
+  /identidad-visual:
+    $ref: './paths/identidad.yaml#/~1identidad-visual'
+  /identidad-visual/logo:
+    $ref: './paths/identidad.yaml#/~1identidad-visual~1logo'
+  /identidad-visual/logo/archivo:
+    $ref: './paths/identidad.yaml#/~1identidad-visual~1logo~1archivo'
+  /notificaciones:
+    $ref: './paths/notificaciones.yaml#/~1notificaciones'
+  /notificaciones/{id}:
+    $ref: './paths/notificaciones.yaml#/~1notificaciones~1{id}'
+  /notificaciones/{id}/intentos-envio:
+    $ref: './paths/notificaciones.yaml#/~1notificaciones~1{id}~1intentos-envio'
+  /correo-salida:
+    $ref: './paths/notificaciones.yaml#/~1correo-salida'
+  /correo-salida/pruebas-conexion:
+    $ref: './paths/notificaciones.yaml#/~1correo-salida~1pruebas-conexion'
 components:
   schemas:
+    ActualizarCredencialCuenta:
+      $ref: ./components/schemas.yaml#/ActualizarCredencialCuenta
+    ConsultaAsistenciaSesion:
+      $ref: ./components/schemas.yaml#/ConsultaAsistenciaSesion
+    RecursosSesion:
+      $ref: ./components/schemas.yaml#/RecursosSesion
+    TiposSesion:
+      $ref: ./components/schemas.yaml#/TiposSesion
+    ModalidadesSesion:
+      $ref: ./components/schemas.yaml#/ModalidadesSesion
+    TiposEspacioConfigurados:
+      $ref: ./components/schemas.yaml#/TiposEspacioConfigurados
+    DetalleSolicitudRefuerzo:
+      $ref: ./components/schemas.yaml#/DetalleSolicitudRefuerzo
+    OpcionesAcademicasSolicitud:
+      $ref: ./components/schemas.yaml#/OpcionesAcademicasSolicitud
     ProblemaHttp:
       $ref: ./components/schemas.yaml#/ProblemaHttp
 
@@ -341,6 +475,8 @@ components:
 
     SolicitudReprogramacion:
       $ref: ./components/schemas.yaml#/SolicitudReprogramacion
+    PaginaSolicitudesReprogramacion:
+      $ref: ./components/schemas.yaml#/PaginaSolicitudesReprogramacion
 
     MarcaAsistencia:
       $ref: ./components/schemas.yaml#/MarcaAsistencia

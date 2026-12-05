@@ -1,3 +1,54 @@
 % Responsable: Bryan
-% Issue: R12.1
-Su estado es \textbf{Propuesto}. Tras comparar alternativas de tres, cuatro, cinco y ocho servicios, se propone separar Refuerzos, Espacios, Identidad, Notificaciones e Integración Académica. La propuesta mantiene unido el ciclo del refuerzo, asigna las reservas a Espacios y encapsula el contrato del SGA simulado. El salto de red adicional y la dependencia común se consideran costos de la integración centralizada. La Sección~\ref{sec:e2-descomposicion} justifica la elección y la Sección~\ref{sec:e2-propiedad-datos} detalla la propiedad de los datos. Archivo fuente: \path{docs/adr/ADR-003-descomposicion-microservicios.md}.
+% Issue: R12.1 (#74)
+
+El ADR-003 documenta la descomposición del SGRA
+en cinco microservicios para E2. Su estado
+es \textbf{Propuesto}, pendiente de ratificación
+formal del equipo.
+
+Se evaluaron alternativas de tres, cuatro,
+cinco y ocho microservicios, considerando
+la cohesión funcional, la independencia de
+los datos, el acoplamiento, las comunicaciones
+distribuidas y la complejidad operativa.
+
+Se proponen los servicios de Refuerzos,
+Espacios, Identidad, Notificaciones e
+Integración Académica.
+
+Esta distribución mantiene unido el ciclo
+de vida del refuerzo, separa las restricciones
+de las reservas físicas y centraliza la
+adaptación del contrato del SGA simulado.
+
+Cada servicio dispone de una base de datos
+PostgreSQL lógicamente privada, conforme
+al patrón \emph{Database per Service}.
+
+La propuesta contempla REST para las interacciones
+síncronas y RabbitMQ para las operaciones asíncronas,
+con los mecanismos de recuperación y consistencia
+distribuida planteados para E2.
+
+Como consecuencias, se obtiene una mayor
+separación de responsabilidades y propiedad
+de datos, a cambio de incrementar las
+dependencias de red y la complejidad de
+coordinación entre servicios.
+
+La justificación de la descomposición se
+presenta en la
+Sección~\ref{sec:e2-descomposicion}.
+La propiedad de datos se detalla en la
+Sección~\ref{sec:e2-propiedad-datos}
+y las vistas de componentes en la
+Sección~\ref{sec:e2-c4-componentes}.
+
+La decisión conserva la trazabilidad
+de los registros arquitectónicos de E1
+y deberá mantenerse alineada con los
+ADR-004 y ADR-005.
+
+\noindent
+Archivo fuente:
+\path{docs/adr/ADR-003-descomposicion-microservicios.md}.

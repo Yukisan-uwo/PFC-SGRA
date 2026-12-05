@@ -297,11 +297,13 @@ Un comando solicita una acción al servicio propietario; un evento comunica un h
 \bottomrule
 \endlastfoot
 CMD01 \texttt{SolicitarReserva} & MS01 / MS02 & Una programación presencial válida requiere reservar o revalidar una asignación para el nuevo intervalo (RF07, RF08, RF12). \\
-CMD02 \texttt{LiberarReserva} & MS01 / MS02 & Se cancela el refuerzo, todos rechazan el horario, o se invalida una solicitud o asignación sustituida (RF08, RF12, RF15). \\
+CMD02 \texttt{LiberarReserva} & MS01 / MS02 & Cuando corresponde liberar o invalidar una reserva por cancelación (incluido el retiro de todos), rechazo del horario reprogramado por todos los participantes no retirados o sustitución (RF08, RF12, RF15). \\
 EVT01 \texttt{SolicitudRegistrada} & MS01 / MS04 & Se registra una solicitud válida en estado Pendiente (RF01, RF14). \\
 EVT02 \texttt{RefuerzoActualizado} & MS01 / MS04 & Se confirma un cambio de estado o de programación que requiere aviso, aunque una reprogramación sucesiva conserve el estado anterior (RF03, RF06--RF08, RF10, RF12, RF14, RF15). \\
 EVT03 \texttt{ReservaActualizada} & MS02 / MS01, MS04 & Se registra la confirmación, el rechazo, la reasignación o la liberación de una reserva que debe comunicarse (RF12, RF14). \\
 EVT04 \texttt{Participacion}\allowbreak\texttt{Respondida} & MS01 / MS04 & Se registra una respuesta individual válida para la programación vigente (RF14, RF15). \\
+EVT05 \texttt{Reprogramacion}\allowbreak\texttt{Solicitada} & MS01 / MS04 & Se registra una petición de cambio de horario de un estudiante vinculado; se avisa al docente asignado (RF08, RF14, RF15). \\
+EVT06 \texttt{Participacion}\allowbreak\texttt{Retirada} & MS01 / MS04 & Se registra el retiro de un estudiante antes del inicio de su sesión aceptada o reprogramada; se avisa al docente asignado (RF14, RF15). \\
 \end{longtable}
 
 \subsubsection{Contratos de mensajes}
@@ -343,6 +345,12 @@ En el ejemplo se omite el contenido de \texttt{datos}; sus campos obligatorios s
 \paragraph{EVT04 --- ParticipacionRespondida.}
 \texttt{solicitudId}, \texttt{sesionId}, \texttt{versionProgramacion}, \texttt{estudianteId}, \texttt{revisionRespuesta}, \texttt{respuestaAnterior} (anulable en la primera respuesta), \texttt{respuestaNueva} (\texttt{ACEPTA} o \texttt{RECHAZA}), \texttt{motivo} (texto anulable), \texttt{contexto}, \texttt{destinatariosIds} y \texttt{destinatariosMotivoIds}. Esta última lista es vacía si no hay motivo y se restringe al autor y al docente en los demás casos (RF14).
 
+\paragraph{EVT05 --- ReprogramacionSolicitada.}
+\texttt{solicitudReprogramacionId}, \texttt{solicitudId}, \texttt{sesionId}, \texttt{versionProgramacion}, \texttt{estudianteId}, \texttt{fechaSolicitud} (ISO 8601), \texttt{horariosAlternativos}, \texttt{contexto} y \texttt{destinatariosIds}. Los horarios son una lista de franjas con \texttt{fecha}, \texttt{horaInicio} y \texttt{horaFin}, conforme al contrato REST. El contexto conserva el horario vigente al registrar la petición. Solo se incluye la cuenta del docente asignado en los destinatarios.
+
+\paragraph{EVT06 --- ParticipacionRetirada.}
+\texttt{solicitudId}, \texttt{sesionId}, \texttt{versionProgramacion}, \texttt{estudianteId}, \texttt{fechaRetiro} (ISO 8601), \texttt{estadoAnterior} (\texttt{ACTIVA}), \texttt{estadoNuevo} (\texttt{RETIRADA}), \texttt{contexto} y \texttt{destinatariosIds}. Solo se incluye la cuenta del docente asignado. El retiro no representa una inasistencia ni implica por sí solo cancelar el refuerzo.
+
 \paragraph{Contexto y destinatarios.}
 El objeto \texttt{contexto} contiene \texttt{asignaturaId}, \texttt{asignaturaNombre}, \texttt{docenteId}, \texttt{docenteNombre}, \texttt{tipoSesion} (\texttt{INDIVIDUAL} o \texttt{GRUPAL}) y \texttt{programacion}. Si existe programación, este objeto incluye \texttt{inicio}, \texttt{duracionMinutos}, \texttt{modalidad} (\texttt{PRESENCIAL} o \texttt{VIRTUAL}), \texttt{tipoEspacio}, \texttt{espacioId}, \texttt{espacioNombre} y \texttt{enlace}. Los últimos cuatro campos son anulables según la modalidad o si aún falta asignar espacio o enlace. Los nombres y el enlace son cadenas. En CMD01, la instantánea para aviso consta de las referencias y nombres de asignatura y docente, tipo de sesión e identificadores de destinatarios; los datos de programación se toman de los campos del comando. MS02 incorpora los datos de su asignación y del gestor autorizado al emitir EVT03.
 
@@ -369,6 +377,8 @@ EVT01 & \texttt{sgra.events} & \texttt{solicitud.registrada} & \texttt{ms04.even
 EVT02 & \texttt{sgra.events} & \texttt{refuerzo.actualizado} & \texttt{ms04.events} \\
 EVT03 & \texttt{sgra.events} & \texttt{reserva.actualizada} & \texttt{ms01.events}, \texttt{ms04.events} \\
 EVT04 & \texttt{sgra.events} & \texttt{participacion.respondida} & \texttt{ms04.events} \\
+EVT05 & \texttt{sgra.events} & \texttt{reprogramacion.solicitada} & \texttt{ms04.events} \\
+EVT06 & \texttt{sgra.events} & \texttt{participacion.retirada} & \texttt{ms04.events} \\
 \bottomrule
 \end{tabularx}
 \end{table}
@@ -385,6 +395,8 @@ En \texttt{sgra.dead-letter}, cada servicio tiene una clave y una cola de fallos
 \end{enumerate}
 
 La programación virtual no genera CMD01. Si el gestor cancela el refuerzo completo, MS02 llama al contrato REST de MS01; cuando MS01 confirma la cancelación, registra CMD02 para liberar la reserva sin reabrir el refuerzo.
+
+La petición de un estudiante registra EVT05 sin cambiar la versión vigente ni solicitar otra reserva. Solo el docente asignado confirma el nuevo horario mediante REST. MS01 registra EVT06 junto al retiro. Si todos se retiran, registra además la cancelación del refuerzo y sus mensajes EVT02 y, si existe una reserva pendiente o efectiva, CMD02 con motivo \texttt{CANCELACION}. Si todos los participantes no retirados rechazan el horario reprogramado, el refuerzo pasa a Rechazada y la liberación que corresponda lleva el motivo \texttt{RECHAZO\_TOTAL}. MS01 evalúa estas condiciones en la transacción local para evitar transiciones y avisos repetidos ante operaciones concurrentes. Las operaciones externas que originan estos cambios se especifican como planificadas en \path{api/paths/refuerzos.yaml}.
 
 \subsubsection{Persistencia, confirmaciones e idempotencia}
 
@@ -454,6 +466,9 @@ Falta una vinculación de EVT03 & La comprobación de despliegue detecta el dest
 Comando repetido o caída antes del \texttt{ACK} & La reentrega no crea otra reserva ni repite el cambio ya confirmado. \\
 Resultado obsoleto o liberación adelantada & No cambia la programación vigente ni se reactiva una solicitud invalidada. \\
 Reprogramación presencial sin espacio confirmado & Se notifica el horario vigente con el espacio pendiente; las respuestas se registran para la nueva versión. \\
+Petición de reprogramación de un estudiante & MS04 notifica solo al docente asignado al procesar EVT05; el horario y la reserva se conservan hasta que el docente confirme un cambio. \\
+Retiro de un participante & Solo el docente asignado recibe el aviso de EVT06; los demás conservan su participación. Repetir el retiro no genera otro aviso. \\
+Retiro de todos los participantes & Se registra la cancelación una sola vez, se avisa a los afectados y se tramita la liberación de la reserva si corresponde. \\
 Liberación de una versión anterior & La asignación revalidada para una versión posterior permanece vigente. \\
 Mensaje incompatible o fallos agotados & Se conserva en la DLQ y el reprocesamiento solo se dirige a la cola afectada. \\
 Caída de Gmail & El aviso sigue pendiente sin revertir el estado del refuerzo ni de su reserva. \\

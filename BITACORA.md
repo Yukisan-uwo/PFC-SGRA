@@ -2723,3 +2723,34 @@ El apartado docente seguía con el marcador pendiente, aunque los instrumentos y
 ### Tiempo dedicado
 
 15 minutos.
+
+## 5 de diciembre de 2026 — Especificación de operaciones REST por dominio (issue #49)
+
+**Integrante participante:** Bryan Lombeida.
+
+### Actividades realizadas
+
+- Derivé las operaciones REST de los requisitos RF01–RF15 y de las responsabilidades de los cinco microservicios. Reutilicé los esquemas, parámetros y respuestas existentes y añadí los esquemas necesarios para las nuevas consultas y operaciones.
+- Separé las rutas externas, previstas para el API Gateway, de las consultas y coordinaciones internas entre servicios. Los comandos de reserva y los eventos que generan avisos permanecen en RabbitMQ.
+- Distinguí la aceptación de una solicitud y su programación inicial de la petición de cambio de horario, la confirmación docente, la respuesta del estudiante y el retiro individual. Conservé los métodos y las rutas de las cuatro operaciones ya especificadas y ajusté la respuesta paginada de solicitudes de reprogramación a la propiedad `content`.
+- Regeneré el contrato externo y documenté la distribución de operaciones, la trazabilidad, las rutas representativas y los resultados de validación en el apartado «Operaciones REST de los dominios».
+
+### Problemas y comportamientos observados
+
+Los componentes de OpenAPI ya existían, pero faltaban las rutas que los vinculaban con los requisitos. También era necesario distinguir una operación registrada de su resultado final: una programación presencial puede quedar pendiente de espacio y un HTTP 202 para respaldo o restauración indica que se aceptó el trabajo, no que haya terminado.
+
+### Resultados obtenidos
+
+- Incorporé 85 operaciones planificadas: 64 externas y 21 internas. El inventario acumulado reúne 91, incluidas cuatro operaciones planificadas previas de Refuerzos y dos implementadas de la prueba de concepto.
+- Validé las fuentes modulares y los contratos consolidados con Redocly CLI 2.87.0. La revisión de referencias, parámetros de ruta, ejemplos y trazabilidad contractual no reportó errores. No se ejecutaron pruebas funcionales de las operaciones planificadas.
+- Verifiqué la compilación del informe con pdfLaTeX y Biber en un directorio temporal: 174 páginas, sin referencias sin resolver. `git diff --check` pasó.
+
+### Evidencias
+
+- **Issue:** [#49 — Especificar las operaciones REST derivadas de los dominios](https://github.com/Yukisan-uwo/PFC-SGRA/issues/49).
+- **Documentación:** [Operaciones REST de los dominios](docs/secciones/e2/openapi-dominios.tex).
+- **Contratos:** [fuente externa](api/openapi-root.yaml), [consolidado externo](api/openapi.yaml) y [fuente interna](api/internal/openapi.yaml).
+
+### Tiempo dedicado
+
+1 hora y media.
