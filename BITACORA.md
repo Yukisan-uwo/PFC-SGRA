@@ -3900,3 +3900,34 @@ Se conservaron los resultados iniciales como antecedentes y se identificaron las
 ### Tiempo dedicado
 
 2 horas.
+
+## 5 de diciembre de 2026 — Validación final de requisitos y levantamiento (issues #96 y #37)
+
+**Integrante participante:** Mario Zambrano.
+
+### Actividades realizadas
+
+- Revisé los resultados de las 14 encuestas estudiantiles y las dos entrevistas docentes.
+- Contrasté las necesidades identificadas con los requisitos funcionales y no funcionales de E1.
+- Verifiqué las decisiones adoptadas sobre las once propuestas derivadas del levantamiento.
+- Revisé las precisiones de RF08 y RF15 y su correspondencia con OpenAPI, la arquitectura y la matriz de trazabilidad.
+- Diferencié los requisitos comprobados mediante la prueba de concepto de aquellos que permanecen planificados.
+- Actualicé el apartado de validación de requisitos y compilé el informe LaTeX.
+
+### Resultados obtenidos
+
+Se conservaron los quince requisitos funcionales, las seis obligaciones específicas de RF13 y los seis requisitos no funcionales.
+
+Se confirmó la incorporación de cinco propuestas estudiantiles mediante ajustes a los requisitos existentes, sin ampliar el alcance del proyecto.
+
+Las precisiones sobre reprogramación, reservas, participación individual y privacidad mantienen concordancia con los contratos y las decisiones arquitectónicas de E2.
+
+### Archivos modificados
+
+- `docs/secciones/e2/validacion-requisitos.tex`.
+- `docs/main.pdf`.
+- `BITACORA.md`.
+
+### Tiempo dedicado
+
+15 minutos.

@@ -364,3 +364,112 @@ Los tiempos declarados por la primera docente, entre 20 y 30 minutos para gestio
 Las entrevistas tampoco aportan información suficiente para modificar las funciones de administración contempladas en RF13.1--RF13.6, ni las atribuciones institucionales de RF11 y RF12.
 
 Se mantienen las metas de calidad establecidas en E1.
+
+\subsubsection{Validación final y correspondencia con la arquitectura}
+
+El levantamiento realizado durante E2 permitió contrastar los requisitos definidos durante E1 con las necesidades actuales de los estudiantes y docentes del SGRA.
+
+La encuesta y las entrevistas coinciden en la importancia de facilitar la solicitud de refuerzos, coordinar los horarios, comunicar los cambios y conservar la información académica generada durante las sesiones.
+
+También se identificaron diferencias en las modalidades de atención docente. Mientras una de las entrevistadas organiza solicitudes fuera de clase, la otra realiza actividades de refuerzo dentro de sus jornadas académicas.
+
+Estas diferencias permiten delimitar el alcance del SGRA a la gestión de solicitudes formales de refuerzo, sin incorporar automáticamente las actividades ordinarias de recuperación o apoyo dentro de clase.
+
+\begin{table}[htbp]
+\centering
+\small
+\caption{Resultado de la validación final de requisitos}
+\label{tab:validacion-final-requisitos-e2}
+\begin{tabularx}{\linewidth}{@{}lX@{}}
+\toprule
+\textbf{Requisitos} &
+\textbf{Resultado de la revisión}\\
+\midrule
+
+RF01 y RF07 &
+Se incorporan las preferencias de modalidad y
+las recomendaciones de anticipación de horarios. \\
+
+RF02, RF04 y RF06 &
+Se mantienen las funciones de consulta, seguimiento
+y gestión de solicitudes. \\
+
+RF03, RF08 y RF15 &
+Se precisan las reglas de cancelación, reprogramación,
+respuesta al horario y retiro individual. \\
+
+RF05 y RF10 &
+Se amplía la información académica disponible
+después de realizar una sesión. \\
+
+RF09 &
+Se diferencia la inasistencia del retiro individual
+y del rechazo de un horario reprogramado. \\
+
+RF11 &
+Se mantiene el seguimiento de coordinación
+académica conforme al alcance institucional. \\
+
+RF12 &
+Se conserva la gestión de espacios físicos,
+respaldada por las dificultades identificadas
+en las entrevistas. \\
+
+RF13.1--RF13.6 &
+Se mantienen las responsabilidades administrativas
+definidas en la especificación del SGRA. \\
+
+RF14 &
+Se precisan los destinatarios y las condiciones
+de comunicación de cambios y recordatorios. \\
+
+RNF01--RNF06 &
+Se conservan las metas de calidad establecidas
+durante E1. \\
+
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\paragraph{Reprogramación y participación.}
+
+La revisión de RF08 permitió precisar el tratamiento de las solicitudes de reserva pendientes cuando se confirma una nueva programación.
+
+Una reserva efectiva puede revalidarse, mientras que una solicitud pendiente debe invalidarse antes de gestionar el nuevo intervalo.
+
+Las versiones de programación permiten distinguir los resultados correspondientes al horario vigente de aquellos asociados a programaciones anteriores.
+
+En RF15 se mantiene la independencia de las respuestas individuales. El retiro de un participante no cancela automáticamente la sesión de los demás y la ausencia de respuesta no se interpreta como rechazo.
+
+Los motivos individuales se mantienen restringidos al participante correspondiente y al docente autorizado.
+
+Estas precisiones se reflejan en el contrato OpenAPI, el catálogo de mensajes y la matriz de trazabilidad, sin modificar la cantidad de requisitos ni incorporar nuevos microservicios.
+
+\paragraph{Alcance de la validación funcional.}
+
+La prueba de concepto permite comprobar el registro
+de solicitudes individuales, las consultas académicas,
+la consulta de solicitudes propias y el acceso mediante
+autenticación JWT.
+
+Las operaciones de programación, reservas, participación
+y notificaciones se encuentran documentadas en los
+contratos y modelos de diseño, pero todavía no forman
+parte del recorrido funcional implementado.
+
+Las pruebas de seguridad, persistencia y recuperación
+ante fallos aportan resultados parciales relacionados
+con los requisitos no funcionales.
+
+La evaluación de rendimiento, disponibilidad mensual,
+usabilidad, compatibilidad y auditoría completa se
+realizará conforme avance la implementación.
+
+El catálogo mantiene quince requisitos funcionales,
+con RF13 desglosado en seis obligaciones individuales,
+y seis requisitos no funcionales.
+
+De esta manera, las modificaciones derivadas del
+levantamiento conservan la trazabilidad con E1 y
+mantienen la correspondencia con la arquitectura
+de cinco microservicios definida para E2.
