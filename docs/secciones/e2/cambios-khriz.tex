@@ -1,4 +1,22 @@
 % Autor: Khriz Coronel
-% Agregar exclusivamente las filas correspondientes al autor.
-% Situación anterior & Evidencia & Cambio o justificación & ADR \\
-\pendiente{Khriz} & Pendiente de registro & Pendiente de registro & -- \\
+
+El acceso al servicio de refuerzos se realizaba
+directamente desde el cliente. &
+Revisión del esqueleto funcional de E1. &
+Se incorporó un API Gateway como punto de entrada
+a los servicios contenerizados. &
+ADR-002; ADR-005 \\
+
+Las consultas no requerían autenticación. &
+Comprobaciones del recorrido inicial. &
+Se implementó autenticación JWT y autorización
+por roles, con pruebas de acceso permitido
+y denegado. &
+No aplica \\
+
+El manejo de errores estaba limitado a la
+comunicación entre los dos servicios. &
+Pruebas de fallos durante E2. &
+Se incorporaron límites de solicitudes y respuestas
+HTTP 429, 502, 503 y 504 en el Gateway. &
+ADR-002 \\
