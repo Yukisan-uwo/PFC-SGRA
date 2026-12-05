@@ -2006,3 +2006,48 @@ Se conserva el catálogo vigente hasta completar la validación conjunta.
 
 1 hora.
 
+
+## 4 de diciembre de 2026 — Implementación del API Gateway y autenticación JWT (issues #43, #44, #58, #59 y #78)
+
+**Integrante participante:** CORONEL GOMEZ KHRIZ ALEXANDER.
+
+### Actividades realizadas
+
+- Creación del proyecto API Gateway con Spring Cloud Gateway y Java 21.
+- Configuración del enrutamiento hacia el servicio de refuerzos.
+- Implementación de autenticación y autorización mediante JWT.
+- Configuración externa de credenciales y clave de firma.
+- Construcción del Dockerfile multi-stage.
+- Integración del Gateway con Docker Compose.
+- Pruebas de comunicación y autenticación.
+
+### Problemas y comportamientos observados
+
+Durante la compilación inicial se presentó un error de sintaxis en el archivo pom.xml. También se detectaron problemas de indentación en Docker Compose y ausencia de variables de entorno en el clon utilizado.
+
+### Solución y recuperación
+
+Se corrigieron los archivos de configuración y se generaron las variables de entorno necesarias. Se utilizaron redes internas para la comunicación entre servicios, dejando únicamente el Gateway con un puerto publicado en el nuevo entorno.
+
+### Resultados obtenidos
+
+- Compilación satisfactoria del API Gateway.
+- Cuatro contenedores en estado healthy.
+- Consulta autenticada con HTTP 200.
+- Rechazo de solicitudes sin token mediante HTTP 401.
+- Rechazo de tokens inválidos mediante HTTP 401.
+- Ocho capturas de evidencia.
+
+La autenticación implementada corresponde al alcance de demostración de E2.
+
+### Evidencias
+
+- **Commit:** [e0a1748](https://github.com/Yukisan-uwo/PFC-SGRA/commit/e0a17482155274ac35d38e75234f133f18baa56d).
+- **Implementación:** [API Gateway](gateway/).
+- **Configuración:** [Docker Compose](docker-compose.yml).
+- **Capturas:** [Evidencias del Gateway](evidencias/E2/gateway/).
+- **Issues:** #43, #44, #58, #59 y #78.
+
+### Tiempo dedicado
+
+4 horas.
