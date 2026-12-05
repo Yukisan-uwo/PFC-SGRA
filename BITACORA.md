@@ -3031,7 +3031,11 @@ El daemon de Docker devolvió `permission denied`. Validé la configuración de 
   en una prueba de 65 solicitudes.
 - Ratificación del ADR-004 por el equipo, adoptando
   REST y RabbitMQ con Transactional Outbox.
-
+- Actualización del contrato OpenAPI con seis operaciones
+  externas y tres internas implementadas en la PoC.
+- Validación de los contratos modular, interno y consolidado
+  mediante Redocly CLI 2.87.0 sin errores.
+  
 La publicación de eventos mediante RabbitMQ continúa
 fuera del recorrido comprobado.
 

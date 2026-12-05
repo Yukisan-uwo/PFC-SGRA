@@ -162,12 +162,14 @@
     description: El estudiante consulta las propias y las grupales a las que pertenece, incluido su estado
       de participación; el docente consulta las asignadas a él. Las revisiones y decisiones docentes se
       limitan a solicitudes pendientes. Sin coincidencias se devuelve una página vacía.
+      PoC E2 - solo solicitudes propias del estudiante, con filtros y paginación. El acceso docente y grupal sigue planificado.
     operationId: listarSolicitudes
     x-microservicio: MS01
     x-requisitos:
     - RF02
     - RF06
-    x-estado-implementacion: planificado
+    x-estado-implementacion: implementado
+    x-alcance-implementacion: 'PoC E2: solo solicitudes propias del estudiante, con filtros y paginación. El acceso docente y grupal sigue planificado.'
     parameters:
     - $ref: ../components/parameters.yaml#/Pagina
     - $ref: ../components/parameters.yaml#/TamanoPagina
@@ -188,8 +190,14 @@
         $ref: ../components/responses.yaml#/NoAutenticado
       '403':
         $ref: ../components/responses.yaml#/AccesoDenegado
+      '429':
+        $ref: ../components/responses.yaml#/LimiteSolicitudes
+      '502':
+        $ref: ../components/responses.yaml#/RespuestaDependenciaInvalida
       '503':
         $ref: ../components/responses.yaml#/ServicioNoDisponible
+      '504':
+        $ref: ../components/responses.yaml#/TiempoEsperaAgotado
   post:
     tags:
     - Refuerzos
@@ -199,21 +207,42 @@
       de grupo al mismo curso y paralelo, el motivo de al menos diez caracteres tras recortarlo y el archivo
       opcional (formatos admitidos y hasta 10000000 bytes). Conserva horario y modalidad preferidos sin
       programar la sesión.
+      PoC E2 - registro individual sin adjuntos ni participantes adicionales. La solicitud y el evento SolicitudRegistrada se persisten en una transacción local; la publicación del evento queda pendiente.
     operationId: crearSolicitudRefuerzo
     x-microservicio: MS01
     x-requisitos:
     - RF01
     - RF14
-    x-estado-implementacion: planificado
+    x-estado-implementacion: implementado
+    x-alcance-implementacion: 'PoC E2: registro individual sin adjuntos ni participantes adicionales. La solicitud y el evento SolicitudRegistrada se persisten en una transacción local; la publicación del evento queda pendiente.'
     requestBody:
       required: true
       content:
         multipart/form-data:
           schema:
             $ref: ../components/schemas.yaml#/CrearSolicitudRefuerzoMultipart
+          encoding:
+            solicitud:
+              contentType: application/json
+          example:
+            solicitud:
+              asignaturaId: 15
+              motivo: Necesito reforzar conocimientos de algoritmos.
+              tipoSesion: INDIVIDUAL
+              modalidadPreferida: PRESENCIAL
+              horarioPreferencia:
+                fecha: '2026-12-06'
+                horaInicio: '14:00:00'
+                horaFin: '15:00:00'
     responses:
       '201':
         description: Solicitud persistida en estado PENDIENTE.
+        headers:
+          Location:
+            description: Ruta de la solicitud registrada.
+            schema:
+              type: string
+              example: /api/v1/solicitudes/1
         content:
           application/json:
             schema:
@@ -230,8 +259,14 @@
         $ref: ../components/responses.yaml#/TipoContenidoNoSoportado
       '422':
         $ref: ../components/responses.yaml#/ReglaNegocioIncumplida
+      '429':
+        $ref: ../components/responses.yaml#/LimiteSolicitudes
+      '502':
+        $ref: ../components/responses.yaml#/RespuestaDependenciaInvalida
       '503':
         $ref: ../components/responses.yaml#/ServicioNoDisponible
+      '504':
+        $ref: ../components/responses.yaml#/TiempoEsperaAgotado
 /solicitudes/{solicitudId}:
   parameters:
   - $ref: ../components/parameters.yaml#/SolicitudIdRuta
@@ -243,13 +278,15 @@
       vigente si existe; si no existe se omite sesion. Una falta de espacio o enlace no se representa
       como asignación confirmada. El estudiante solo recibe sus datos de participación y los datos de
       sesión permitidos.
+      PoC E2 - consulta propia del estudiante; se devuelve solicitud sin sesion. La programación y el acceso docente o grupal siguen planificados.
     operationId: consultarSolicitudRefuerzo
     x-microservicio: MS01
     x-requisitos:
     - RF02
     - RF04
     - RF06
-    x-estado-implementacion: planificado
+    x-estado-implementacion: implementado
+    x-alcance-implementacion: 'PoC E2: consulta propia del estudiante; se devuelve solicitud sin sesion. La programación y el acceso docente o grupal siguen planificados.'
     responses:
       '200':
         description: Operación completada.
@@ -265,8 +302,14 @@
         $ref: ../components/responses.yaml#/AccesoDenegado
       '404':
         $ref: ../components/responses.yaml#/RecursoNoEncontrado
+      '429':
+        $ref: ../components/responses.yaml#/LimiteSolicitudes
+      '502':
+        $ref: ../components/responses.yaml#/RespuestaDependenciaInvalida
       '503':
         $ref: ../components/responses.yaml#/ServicioNoDisponible
+      '504':
+        $ref: ../components/responses.yaml#/TiempoEsperaAgotado
 /solicitudes/opciones-academicas:
   get:
     tags:
@@ -275,11 +318,13 @@
     description: El estudiante consulta el contexto de sus matrículas del período vigente; si no hay asignación
       docente, la opción se muestra sin docente y la interfaz impide el envío. MS01 obtiene el contexto
       de MS05 y vuelve a verificarlo al registrar la solicitud.
+      PoC E2 - datos académicos sintéticos; el servidor rechaza el alta si no existe docente vigente.
     operationId: listarOpcionesAcademicasSolicitud
     x-microservicio: MS01
     x-requisitos:
     - RF01
-    x-estado-implementacion: planificado
+    x-estado-implementacion: implementado
+    x-alcance-implementacion: 'PoC E2: datos académicos sintéticos; el servidor rechaza el alta si no existe docente vigente.'
     responses:
       '200':
         description: Operación completada.
@@ -291,8 +336,14 @@
         $ref: ../components/responses.yaml#/NoAutenticado
       '403':
         $ref: ../components/responses.yaml#/AccesoDenegado
+      '429':
+        $ref: ../components/responses.yaml#/LimiteSolicitudes
+      '502':
+        $ref: ../components/responses.yaml#/RespuestaDependenciaInvalida
       '503':
         $ref: ../components/responses.yaml#/ServicioNoDisponible
+      '504':
+        $ref: ../components/responses.yaml#/TiempoEsperaAgotado
 /solicitudes/{solicitudId}/cancelaciones:
   parameters:
   - $ref: ../components/parameters.yaml#/SolicitudIdRuta

@@ -2,10 +2,11 @@ openapi: 3.0.3
 info:
   title: API REST interna del SGRA
   version: 1.0.0
-  description: Contratos planificados entre servicios. El consumidor autorizado invoca al servicio propietario
+  description: Contratos implementados y planificados entre servicios. El consumidor autorizado invoca al servicio propietario
     identificado por x-microservicio por la red interna. Estas rutas no se publican en el API Gateway.
     Bearer JWT representa el requisito de autenticación; el mecanismo de emisión y delegación para llamadas
-    internas queda sujeto a la estrategia de seguridad. No se acepta la identidad del actor mediante cabeceras
+    internas se define en la estrategia de seguridad. En la PoC, MS01 usa JWT interno con audiencia MS05
+    y vigencia de 30 segundos. No se acepta la identidad del actor mediante cabeceras
     sin verificar.
 servers:
 - url: /api/v1/interno
@@ -542,7 +543,16 @@ paths:
       - RF01
       - RF07
       - RF11
-      x-estado-implementacion: planificado
+      x-estado-implementacion: implementado
+      x-alcance-implementacion: PoC E2 - datos academicos sinteticos
+      parameters:
+      - name: X-Correlacion-Id
+        in: header
+        required: false
+        description: Identificador de correlación de la consulta.
+        schema:
+          type: string
+          format: uuid
       responses:
         '200':
           description: Operación completada.
@@ -550,6 +560,8 @@ paths:
             application/json:
               schema:
                 $ref: ../components/schemas.yaml#/PeriodosAcademicos
+        '400':
+          $ref: ../components/responses.yaml#/SolicitudInvalida
         '401':
           $ref: ../components/responses.yaml#/NoAutenticado
         '403':
@@ -577,8 +589,16 @@ paths:
       x-requisitos:
       - RF01
       - RF11
-      x-estado-implementacion: planificado
+      x-estado-implementacion: implementado
+      x-alcance-implementacion: PoC E2 - datos academicos sinteticos
       parameters:
+      - name: X-Correlacion-Id
+        in: header
+        required: false
+        description: Identificador de correlación de la consulta.
+        schema:
+          type: string
+          format: uuid
       - name: periodoId
         in: query
         required: true
@@ -621,8 +641,16 @@ paths:
       x-microservicio: MS05
       x-requisitos:
       - RF01
-      x-estado-implementacion: planificado
+      x-estado-implementacion: implementado
+      x-alcance-implementacion: PoC E2 - datos academicos sinteticos
       parameters:
+      - name: X-Correlacion-Id
+        in: header
+        required: false
+        description: Identificador de correlación de la consulta.
+        schema:
+          type: string
+          format: uuid
       - name: asignaturaId
         in: query
         required: true

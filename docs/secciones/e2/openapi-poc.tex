@@ -1,3 +1,69 @@
 % Responsable: Khriz
-% Issue: R05.4
-\pendiente{Khriz: documentar las operaciones de autenticación y del recorrido funcional.}
+% Issue: R05.4 - #104
+
+La prueba de concepto de E2 incorpora seis operaciones externas accesibles mediante el API Gateway y tres operaciones internas de Integración Académica.
+
+La autenticación se realiza mediante credenciales de demostración y la emisión de un token JWT con una vigencia de 900 segundos. Las operaciones protegidas requieren el rol ESTUDIANTE.
+
+\begin{table}[htbp]
+\centering
+\small
+\caption{Operaciones externas implementadas en la PoC.}
+\label{tab:e2-openapi-poc}
+\begin{tabularx}{\linewidth}{@{}lXl@{}}
+\toprule
+\textbf{Método} & \textbf{Ruta relativa a /api/v1}
+& \textbf{Éxito} \\
+\midrule
+POST & \nolinkurl{/sesiones} & 200 \\
+GET & \nolinkurl{/demo/asignaturas/{id}} & 200 \\
+GET & \nolinkurl{/solicitudes/opciones-academicas} & 200 \\
+POST & \nolinkurl{/solicitudes} & 201 \\
+GET & \nolinkurl{/solicitudes/{solicitudId}} & 200 \\
+GET & \nolinkurl{/solicitudes} & 200 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+El registro utiliza \texttt{multipart/form-data} con una parte denominada \texttt{solicitud} de tipo \texttt{application/json}. La respuesta HTTP 201 incluye la cabecera \texttt{Location} con la ruta del recurso registrado.
+
+El listado admite paginación, filtros y ordenamiento. La consulta individual restringe el acceso a las solicitudes del estudiante autenticado.
+
+\begin{table}[htbp]
+\centering
+\small
+\caption{Operaciones internas utilizadas por MS01.}
+\begin{tabularx}{\linewidth}{@{}lX@{}}
+\toprule
+\textbf{Método} & \textbf{Ruta relativa a /api/v1/interno} \\
+\midrule
+GET & \nolinkurl{/periodos-academicos} \\
+GET & \nolinkurl{/estudiantes/{academicoId}/matriculas} \\
+GET & \nolinkurl{/estudiantes/{academicoId}/contexto-academico} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Estas operaciones internas utilizan autenticación entre servicios y datos académicos sintéticos. No se exponen directamente mediante el Gateway.
+
+\subsubsection{Respuestas y control de acceso}
+
+El contrato documenta las respuestas exitosas, los errores de validación, autenticación, autorización y disponibilidad.
+
+El Gateway aplica un límite compartido de 60 solicitudes por minuto por usuario autenticado en las rutas habilitadas de Refuerzos. Al superar este límite devuelve HTTP 429 y la cabecera \texttt{Retry-After}.
+
+Durante la comprobación se ejecutaron 65 consultas consecutivas, obteniendo 60 respuestas HTTP 200 y cinco respuestas HTTP 429.
+
+\subsubsection{Alcance de la implementación}
+
+La PoC permite registrar solicitudes individuales sin archivos adjuntos, consultar las solicitudes propias y verificar el contexto académico.
+
+Las solicitudes grupales, el almacenamiento de archivos, la programación de sesiones y las operaciones docentes permanecen planificados.
+
+El contrato diferencia las operaciones implementadas de las planificadas mediante las extensiones \texttt{x-estado-implementacion} y \texttt{x-alcance-implementacion}.
+
+La especificación modular, el contrato interno y el contrato externo consolidado se validaron mediante Redocly CLI 2.87.0 sin errores.
+
+\noindent
+Evidencia:
+\path{evidencias/E2/gateway/31-validacion-openapi-recorrido.png}.
