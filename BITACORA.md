@@ -2540,3 +2540,122 @@ Expliqué la diferencia entre ambas vistas y conservé el fuente de contenedores
 ### Tiempo dedicado
 
 5 horas.
+
+
+### 2026-12-05 — R05.2: Construcción de componentes reutilizables del contrato OpenAPI
+
+- **Responsable:** Belinda Betzabeth Toaquiza Zambrano.
+- **Rol:** Responsable de documentación.
+- **Tiempo dedicado:** 1 hora y 30 min.
+- **Issue:** [#48](https://github.com/Yukisan-uwo/PFC-SGRA/issues/48).
+
+**Trabajo realizado:**
+
+Revisé los requisitos funcionales actualizados, la
+descomposición en microservicios, los mecanismos de
+comunicación y las operaciones de autenticación y
+consulta académica incorporadas en la prueba de concepto.
+
+Construí los componentes reutilizables del contrato
+OpenAPI 3.0.3, organizando los modelos correspondientes
+a los cinco microservicios:
+
+- MS01: solicitudes, programación, participación,
+  asistencia, cierre, recursos, historial y seguimiento.
+- MS02: espacios físicos, disponibilidad, reservas,
+  asignaciones y jurisdicciones.
+- MS03: autenticación, cuentas, roles, permisos,
+  auditoría, respaldos e identidad visual.
+- MS04: notificaciones, intentos de envío y
+  configuración SMTP.
+- MS05: referencias académicas adaptadas, matrículas,
+  asignaciones docentes, horarios y ocupación institucional.
+
+Completé los parámetros reutilizables, las respuestas
+HTTP, los errores basados en RFC 9457, las respuestas
+binarias y los ejemplos con datos sintéticos.
+
+El catálogo resultante contiene:
+
+| Tipo de componente | Cantidad |
+| --- | ---: |
+| Esquemas | 124 |
+| Parámetros | 35 |
+| Respuestas | 18 |
+| Ejemplos | 9 |
+| Esquemas de seguridad | 1 |
+| **Total** | **187** |
+
+Registré los componentes mediante referencias `$ref`
+en `openapi-root.yaml` y generé la especificación
+consolidada `openapi.yaml` mediante Redocly CLI.
+
+Actualicé la documentación técnica en `api/README.md`
+y `openapi-diseno.tex`, incorporando la distribución
+de componentes, las decisiones de representación
+y los resultados de validación.
+
+**Decisiones tomadas:**
+
+- Diferenciar los modelos de intercambio de las
+  estructuras internas de persistencia.
+- Utilizar identificadores locales numéricos de 64 bits.
+- Diferenciar las referencias académicas adaptadas
+  mediante MS05 de los identificadores locales.
+- Mantener estados independientes para refuerzos,
+  reservas, participación, asistencia y notificaciones.
+- Incorporar versiones de programación para relacionar
+  reservas y respuestas con el horario correspondiente.
+- Reutilizar estructuras de paginación mediante `allOf`.
+- Separar los modelos de entrada y salida para evitar
+  la exposición de credenciales e información privada.
+- Representar los archivos mediante multipart y
+  respuestas binarias.
+- Mantener la compatibilidad con las operaciones
+  implementadas en la prueba de concepto.
+- Distinguir la validación estructural del contrato
+  de las comprobaciones funcionales de implementación.
+
+**Descripción de solución y recuperación:**
+
+Las comprobaciones parciales realizadas mediante
+Redocly CLI 2.87.0 obtuvieron los siguientes resultados:
+
+| Comprobación | Tiempo | Resultado |
+| --- | ---: | --- |
+| Tipos comunes y enumeraciones | 34 ms | Válido |
+| MS01 | 59 ms | Válido |
+| MS02 | 103 ms | Válido |
+| MS03 | 99 ms | Válido |
+| MS04 | 84 ms | Válido |
+| MS05 | 107 ms | Válido |
+| Contrato consolidado | 75 ms | Válido |
+
+Se comprobó adicionalmente la ausencia de nombres
+superiores duplicados en los archivos de componentes.
+
+**Uso de IA:**
+
+Utilicé ChatGPT (GPT-6.2) como apoyo para:
+- Revisar decisiones de representación del contrato.
+
+**Evidencias:**
+
+- **Commit:** [`27be5a0`](https://github.com/Yukisan-uwo/PFC-SGRA/commit/27be5a0).
+- **Issue:** [#48](https://github.com/Yukisan-uwo/PFC-SGRA/issues/48).
+- **Herramienta de validación:** Redocly CLI 2.87.0.
+- **Archivos principales:**
+  - `api/components/schemas.yaml`
+  - `api/components/parameters.yaml`
+  - `api/components/responses.yaml`
+  - `api/components/examples.yaml`
+  - `api/openapi-root.yaml`
+  - `api/openapi.yaml`
+  - `api/README.md`
+  - `docs/secciones/e2/openapi-diseno.tex`
+
+**Resultado:**
+
+Catálogo de 187 componentes reutilizables incorporado
+al contrato OpenAPI del SGRA, con validación estructural
+satisfactoria y publicación en el repositorio principal.
