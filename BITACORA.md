@@ -2211,3 +2211,37 @@ Se unificó la estructura de las respuestas mediante application/problem+json. S
 ### Tiempo dedicado
 
 45 minutos.
+
+## 4 de diciembre de 2026 — Documentación del Gateway y seguridad (issues #43, #44, #58 y #59)
+
+**Integrante participante:** CORONEL GOMEZ KHRIZ ALEXANDER.
+
+### Actividades realizadas
+
+- Verificación del rechazo de tokens expirados.
+- Comprobación de la autorización basada en roles.
+- Documentación de las rutas del Gateway.
+- Registro de las políticas de limitación y manejo de errores.
+- Documentación del ciclo de tokens y gestión de secretos.
+- Compilación y revisión del informe.
+
+### Resultados obtenidos
+
+- HTTP 401 ante un token expirado.
+- HTTP 403 ante permisos insuficientes.
+- HTTP 200 con un token válido y autorizado.
+- Apartados de Gateway y seguridad actualizados.
+- Dieciséis capturas de evidencia acumuladas.
+
+Se diferenciaron las funcionalidades implementadas de aquellas previstas para la arquitectura definitiva.
+
+### Evidencias
+
+- **Commit:** [685536f](https://github.com/Yukisan-uwo/PFC-SGRA/commit/685536f340291405dbb3039782f481ee363d5b52).
+- **Documentación:** [Gateway](docs/secciones/e2-gateway.tex) y [Seguridad](docs/secciones/e2-seguridad.tex).
+- **Capturas:** [Evidencias del Gateway](evidencias/E2/gateway/).
+- **Issues:** #43, #44, #58 y #59.
+
+### Tiempo dedicado
+
+30 minutos.
