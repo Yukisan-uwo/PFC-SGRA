@@ -1,3 +1,93 @@
-# Path Items del dominio Identidad.
-# Añadir rutas solo cuando se definan operaciones reales del diseño.
-{}
+/sesiones:
+  post:
+    tags:
+      - Identidad
+    summary: Iniciar sesión
+    description: >
+      Valida las credenciales de demostración y emite
+      un token JWT con una vigencia de 900 segundos.
+      En E2 la emisión se realiza provisionalmente
+      en el API Gateway.
+
+    operationId: iniciarSesion
+    x-microservicio: MS03
+    x-requisitos:
+      - RF13.1
+    x-estado-implementacion: implementado
+    x-componente-implementacion: api-gateway
+
+    security: []
+
+    requestBody:
+      required: true
+      content:
+        application/json:
+          schema:
+            type: object
+            required:
+              - usuario
+              - contrasena
+            properties:
+              usuario:
+                type: string
+                example: estudiante.demo
+              contrasena:
+                type: string
+                format: password
+                writeOnly: true
+
+    responses:
+      '200':
+        description: Autenticación correcta.
+        headers:
+          Cache-Control:
+            schema:
+              type: string
+              example: no-store
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - accessToken
+                - tokenType
+                - expiresIn
+              properties:
+                accessToken:
+                  type: string
+                  description: Token JWT firmado.
+                tokenType:
+                  type: string
+                  enum:
+                    - Bearer
+                expiresIn:
+                  type: integer
+                  example: 900
+
+      '400':
+        description: Cuerpo de solicitud inválido.
+
+      '401':
+        description: Credenciales incorrectas.
+        content:
+          application/problem+json:
+            schema:
+              $ref: '../components/schemas.yaml#/ProblemaHttp'
+            example:
+              type: about:blank
+              title: Credenciales invalidas
+              status: 401
+              detail: No se pudo iniciar sesion
+              codigo: CREDENCIALES_INVALIDAS
+
+      '429':
+        description: Límite de solicitudes alcanzado.
+        headers:
+          Retry-After:
+            schema:
+              type: integer
+              minimum: 1
+        content:
+          application/problem+json:
+            schema:
+              $ref: '../components/schemas.yaml#/ProblemaHttp'

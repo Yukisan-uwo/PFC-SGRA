@@ -2,7 +2,8 @@ openapi: 3.0.3
 info:
   title: API REST del SGRA
   version: 1.0.0
-  description: Contrato externo del SGRA. Base inicial R05.1; operaciones pendientes de incorporación.
+  description: |
+    Contrato REST del SGRA para E2. Incluye las operaciones de autenticación y consulta de la prueba de concepto.
 servers:
   - url: /api/v1
     description: Ruta base del API Gateway
@@ -19,7 +20,213 @@ tags:
     description: Operaciones externas autorizadas del dominio Notificaciones.
   - name: Integración académica
     description: Operaciones externas autorizadas del dominio Integración académica.
-paths: {}
+paths:
+  /sesiones:
+    post:
+      tags:
+        - Identidad
+      summary: Iniciar sesión
+      description: |
+        Valida las credenciales de demostración y emite un token JWT con una vigencia de 900 segundos. En E2 la emisión se realiza provisionalmente en el API Gateway.
+      operationId: iniciarSesion
+      x-microservicio: MS03
+      x-requisitos:
+        - RF13.1
+      x-estado-implementacion: implementado
+      x-componente-implementacion: api-gateway
+      security: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - usuario
+                - contrasena
+              properties:
+                usuario:
+                  type: string
+                  example: estudiante.demo
+                contrasena:
+                  type: string
+                  format: password
+                  writeOnly: true
+      responses:
+        '200':
+          description: Autenticación correcta.
+          headers:
+            Cache-Control:
+              schema:
+                type: string
+                example: no-store
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                  - accessToken
+                  - tokenType
+                  - expiresIn
+                properties:
+                  accessToken:
+                    type: string
+                    description: Token JWT firmado.
+                  tokenType:
+                    type: string
+                    enum:
+                      - Bearer
+                  expiresIn:
+                    type: integer
+                    example: 900
+        '400':
+          description: Cuerpo de solicitud inválido.
+        '401':
+          description: Credenciales incorrectas.
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/ProblemaHttp'
+              example:
+                type: about:blank
+                title: Credenciales invalidas
+                status: 401
+                detail: No se pudo iniciar sesion
+                codigo: CREDENCIALES_INVALIDAS
+        '429':
+          description: Límite de solicitudes alcanzado.
+          headers:
+            Retry-After:
+              schema:
+                type: integer
+                minimum: 1
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/ProblemaHttp'
+  /demo/asignaturas/{id}:
+    get:
+      tags:
+        - Refuerzos
+      summary: Consultar asignatura de demostración
+      description: |
+        Consulta autenticada que demuestra la comunicación entre Refuerzos e Integración Académica. Requiere el rol ESTUDIANTE.
+      operationId: consultarAsignaturaDemo
+      x-microservicio: MS01
+      x-requisitos:
+        - RF01
+      x-estado-implementacion: implementado
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: id
+          in: path
+          required: true
+          description: Identificador de la asignatura.
+          schema:
+            type: integer
+            minimum: 1
+          example: 1
+      responses:
+        '200':
+          description: Asignatura encontrada.
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                  - id
+                  - nombre
+                properties:
+                  id:
+                    type: integer
+                  nombre:
+                    type: string
+              example:
+                id: 1
+                nombre: Asignatura de demostración
+        '400':
+          description: Identificador inválido.
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                  - codigo
+                properties:
+                  codigo:
+                    type: string
+              example:
+                codigo: ID_INVALIDO
+        '401':
+          description: Token ausente, inválido o expirado.
+          headers:
+            WWW-Authenticate:
+              schema:
+                type: string
+                example: Bearer
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/ProblemaHttp'
+        '403':
+          description: Permisos insuficientes.
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/ProblemaHttp'
+        '404':
+          description: Asignatura inexistente.
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                  - codigo
+                properties:
+                  codigo:
+                    type: string
+              example:
+                codigo: ASIGNATURA_NO_ENCONTRADA
+        '429':
+          description: Límite de solicitudes alcanzado.
+          headers:
+            Retry-After:
+              schema:
+                type: integer
+                minimum: 1
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/ProblemaHttp'
+        '502':
+          description: Respuesta HTTP inválida de la dependencia.
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/ProblemaHttp'
+        '503':
+          description: Servicio de destino o dependencia no disponible.
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/ProblemaHttp'
+            application/json:
+              schema:
+                type: object
+                required:
+                  - codigo
+                properties:
+                  codigo:
+                    type: string
+              example:
+                codigo: SERVICIO_ACADEMICO_NO_DISPONIBLE
+        '504':
+          description: Tiempo de espera del Gateway agotado.
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/ProblemaHttp'
 components:
   schemas:
     ProblemaHttp:
