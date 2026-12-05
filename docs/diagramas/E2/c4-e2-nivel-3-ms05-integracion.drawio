@@ -1,0 +1,161 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mxfile host="app.diagrams.net">
+  <diagram name="E2 — C4 nivel 3: MS05 — Integración académica" id="_len92fgS9K76HV5SQep">
+    <mxGraphModel dx="1390" dy="781" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="850" pageHeight="1100" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="8B9nxitqB90GZX5TZIsu-1" parent="1" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;fontSize=29;" value="&lt;b&gt;SGRA | E2 — C4 nivel 3: MS05 — Integración académica&lt;/b&gt;" vertex="1">
+          <mxGeometry height="45" width="1518" x="42" y="30" as="geometry" />
+        </mxCell>
+        <mxCell id="8B9nxitqB90GZX5TZIsu-3" parent="1" style="rounded=1;arcSize=7;html=1;strokeWidth=2;dashed=1;dashPattern=8 4;" value="" vertex="1">
+          <mxGeometry height="1279.8" width="1113.8" x="110.7" y="261" as="geometry" />
+        </mxCell>
+        <mxCell id="8B9nxitqB90GZX5TZIsu-4" parent="1" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;fontSize=17;verticalAlign=top;" value="&lt;b&gt;MS05 — Integración académica — servicio-integracion-academica&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:13px&quot;&gt;Límite de contenedor · Java / Spring Boot · Componentes propuestos&lt;/span&gt;" vertex="1">
+          <mxGeometry height="46" width="1089.8" x="122.7" y="266" as="geometry" />
+        </mxCell>
+        <mxCell id="8B9nxitqB90GZX5TZIsu-5" parent="1" style="shape=cylinder3;size=14;boundedLbl=1;html=1;whiteSpace=wrap;align=center;verticalAlign=middle;spacing=7;fontSize=15;strokeWidth=1.5;" value="&lt;b&gt;db_integracion&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:13px&quot;&gt;[Contenedor de datos · PostgreSQL]&lt;/span&gt;&lt;br&gt;Almacén privado de MS05" vertex="1">
+          <mxGeometry height="106.6" width="300.6" x="167.1" y="1614.2" as="geometry" />
+        </mxCell>
+        <mxCell id="8B9nxitqB90GZX5TZIsu-6" parent="1" style="rounded=1;arcSize=9;html=1;whiteSpace=wrap;align=center;verticalAlign=middle;spacing=7;fontSize=15;strokeWidth=1.5;" value="&lt;b&gt;MS01 — Refuerzos académicos&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:13px&quot;&gt;[Contenedor · Java / Spring Boot]&lt;/span&gt;&lt;br&gt;servicio-refuerzos" vertex="1">
+          <mxGeometry height="77.5" width="278.8" x="42" y="125" as="geometry" />
+        </mxCell>
+        <mxCell id="8B9nxitqB90GZX5TZIsu-7" parent="1" style="rounded=1;arcSize=9;html=1;whiteSpace=wrap;align=center;verticalAlign=middle;spacing=7;fontSize=15;strokeWidth=1.5;" value="&lt;b&gt;MS02 — Espacios físicos&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:13px&quot;&gt;[Contenedor · Java / Spring Boot]&lt;/span&gt;&lt;br&gt;servicio-espacios" vertex="1">
+          <mxGeometry height="77.5" width="278.8" x="350.7" y="125" as="geometry" />
+        </mxCell>
+        <mxCell id="8B9nxitqB90GZX5TZIsu-8" parent="1" style="rounded=1;arcSize=9;html=1;whiteSpace=wrap;align=center;verticalAlign=middle;spacing=7;fontSize=15;strokeWidth=1.5;" value="&lt;b&gt;MS03 — Identidad y acceso&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:13px&quot;&gt;[Contenedor · Java / Spring Boot]&lt;/span&gt;&lt;br&gt;servicio-identidad" vertex="1">
+          <mxGeometry height="77.5" width="278.8" x="659.4" y="125" as="geometry" />
+        </mxCell>
+        <mxCell id="8B9nxitqB90GZX5TZIsu-9" parent="1" style="rounded=1;arcSize=9;html=1;whiteSpace=wrap;align=center;verticalAlign=middle;spacing=7;fontSize=15;strokeWidth=1.5;" value="&lt;b&gt;SGA simulado&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:13px&quot;&gt;[Sistema externo]&lt;/span&gt;&lt;br&gt;Información académica institucional;&lt;br&gt;fuente de autoridad." vertex="1">
+          <mxGeometry height="95.2" width="301.9" x="1257.1" y="1412.9" as="geometry" />
+        </mxCell>
+        <mxCell id="8B9nxitqB90GZX5TZIsu-10" parent="1" style="rounded=1;arcSize=9;html=1;whiteSpace=wrap;align=center;verticalAlign=middle;spacing=7;fontSize=15;strokeWidth=1.5;" value="&lt;b&gt;API REST&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:13px&quot;&gt;[Componente · Spring MVC]&lt;/span&gt;&lt;br&gt;Contrato académico interno y&lt;br&gt;consulta autorizada de auditoría." vertex="1">
+          <mxGeometry height="95.2" width="274.7" x="352.7" y="345.3" as="geometry" />
+        </mxCell>
+        <mxCell id="8B9nxitqB90GZX5TZIsu-11" parent="1" style="rounded=1;arcSize=9;html=1;whiteSpace=wrap;align=center;verticalAlign=middle;spacing=7;fontSize=15;strokeWidth=1.5;" value="&lt;b&gt;Autenticación y autorización&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:13px&quot;&gt;[Componente · Spring Security]&lt;/span&gt;&lt;br&gt;Valida JWT y permisos del dominio;&lt;br&gt;identifica actor autorizado." vertex="1">
+          <mxGeometry height="95.2" width="296.5" x="341.9" y="520.8" as="geometry" />
+        </mxCell>
+        <mxCell id="8B9nxitqB90GZX5TZIsu-12" parent="1" style="rounded=1;arcSize=9;html=1;whiteSpace=wrap;align=center;verticalAlign=middle;spacing=7;fontSize=15;strokeWidth=1.5;" value="&lt;b&gt;Persistencia privada&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:13px&quot;&gt;[Componente · Spring Data / JPA]&lt;/span&gt;&lt;br&gt;Configuración, registros técnicos&lt;br&gt;y auditoría de integración." vertex="1">
+          <mxGeometry height="95.2" width="281.5" x="176.6" y="1412.9" as="geometry" />
+        </mxCell>
+        <mxCell id="8B9nxitqB90GZX5TZIsu-13" parent="1" style="rounded=1;arcSize=9;html=1;whiteSpace=wrap;align=center;verticalAlign=middle;spacing=7;fontSize=15;strokeWidth=1.5;" value="&lt;b&gt;Auditoría local&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:13px&quot;&gt;[Componente · Spring / Java]&lt;/span&gt;&lt;br&gt;Registra cambios críticos y correlación;&lt;br&gt;expone consulta autorizada." vertex="1">
+          <mxGeometry height="95.2" width="321" x="152.8" y="696.2" as="geometry" />
+        </mxCell>
+        <mxCell id="8B9nxitqB90GZX5TZIsu-14" parent="1" style="rounded=1;arcSize=9;html=1;whiteSpace=wrap;align=center;verticalAlign=middle;spacing=7;fontSize=15;strokeWidth=1.5;" value="&lt;b&gt;Consultas académicas&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:13px&quot;&gt;[Componente · Servicio Java]&lt;/span&gt;&lt;br&gt;Identidades, matrícula, asignaturas,&lt;br&gt;períodos, horarios y datos de espacios*." vertex="1">
+          <mxGeometry height="95.2" width="327.8" x="504.4" y="696.2" as="geometry" />
+        </mxCell>
+        <mxCell id="8B9nxitqB90GZX5TZIsu-15" parent="1" style="rounded=1;arcSize=9;html=1;whiteSpace=wrap;align=center;verticalAlign=middle;spacing=7;fontSize=15;strokeWidth=1.5;" value="&lt;b&gt;Política de vigencia&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:13px&quot;&gt;[Componente · Servicio Java]&lt;/span&gt;&lt;br&gt;Distingue consultas críticas de&lt;br&gt;lecturas informativas con TTL." vertex="1">
+          <mxGeometry height="95.2" width="259.8" x="538.4" y="871.7" as="geometry" />
+        </mxCell>
+        <mxCell id="8B9nxitqB90GZX5TZIsu-16" parent="1" style="rounded=1;arcSize=9;html=1;whiteSpace=wrap;align=center;verticalAlign=middle;spacing=7;fontSize=15;strokeWidth=1.5;" value="&lt;b&gt;Caché temporal&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:13px&quot;&gt;[Componente · Caché / Java]&lt;/span&gt;&lt;br&gt;Cache-Aside; catálogos con vigencia&lt;br&gt;controlada; almacenamiento por definir." vertex="1">
+          <mxGeometry height="95.2" width="323.7" x="354.2" y="1047.1" as="geometry" />
+        </mxCell>
+        <mxCell id="8B9nxitqB90GZX5TZIsu-17" parent="1" style="rounded=1;arcSize=9;html=1;whiteSpace=wrap;align=center;verticalAlign=middle;spacing=7;fontSize=15;strokeWidth=1.5;" value="&lt;b&gt;Adaptador / capa anticorrupción&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:13px&quot;&gt;[Componente · Spring / Java]&lt;/span&gt;&lt;br&gt;Traduce contrato externo a DTO internos;&lt;br&gt;normaliza identificadores y errores." vertex="1">
+          <mxGeometry height="95.2" width="335.9" x="855.2" y="1047.1" as="geometry" />
+        </mxCell>
+        <mxCell id="8B9nxitqB90GZX5TZIsu-18" parent="1" style="rounded=1;arcSize=9;html=1;whiteSpace=wrap;align=center;verticalAlign=middle;spacing=7;fontSize=15;strokeWidth=1.5;" value="&lt;b&gt;Cliente API del SGA&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:13px&quot;&gt;[Componente · RestClient]&lt;/span&gt;&lt;br&gt;Consulta datos vigentes; timeouts&lt;br&gt;y tratamiento de indisponibilidad." vertex="1">
+          <mxGeometry height="95.2" width="282.9" x="895.4" y="1222.5" as="geometry" />
+        </mxCell>
+        <mxCell id="8B9nxitqB90GZX5TZIsu-19" parent="1" style="rounded=1;arcSize=9;html=1;whiteSpace=wrap;align=center;verticalAlign=middle;spacing=7;fontSize=15;strokeWidth=1.5;" value="&lt;b&gt;Configuración y registro técnico&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:13px&quot;&gt;[Componente · Servicio Java]&lt;/span&gt;&lt;br&gt;Conserva parámetros, errores y&lt;br&gt;resultados técnicos de integración." vertex="1">
+          <mxGeometry height="95.2" width="289.7" x="205.2" y="1222.5" as="geometry" />
+        </mxCell>
+        <mxCell id="8B9nxitqB90GZX5TZIsu-20" edge="1" parent="1" source="8B9nxitqB90GZX5TZIsu-6" style="edgeStyle=none;rounded=0;html=1;endArrow=block;endFill=1;strokeWidth=1.5;fontColor=#406B92;fontSize=13;labelBackgroundColor=#FFFFFF;exitX=0.6657;exitY=1.0000;entryX=0.2568;entryY=0.0000;exitPerimeter=0;entryPerimeter=0;" target="8B9nxitqB90GZX5TZIsu-10" value="Validación y seguimiento [REST]">
+          <mxGeometry relative="1" x="0.2549" as="geometry">
+            <mxPoint x="35.6" y="-51.2" as="offset" />
+            <Array as="points">
+              <mxPoint x="286.1" y="250.1" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="8B9nxitqB90GZX5TZIsu-21" edge="1" parent="1" source="8B9nxitqB90GZX5TZIsu-7" style="edgeStyle=none;rounded=0;html=1;endArrow=block;endFill=1;strokeWidth=1.5;fontColor=#406B92;fontSize=13;labelBackgroundColor=#FFFFFF;exitX=0.5000;exitY=1.0000;entryX=0.5000;entryY=0.0000;exitPerimeter=0;entryPerimeter=0;" target="8B9nxitqB90GZX5TZIsu-10" value="Consulta catálogo / ocupación* [REST]">
+          <mxGeometry relative="1" x="-0.4444" as="geometry">
+            <mxPoint x="117" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="8B9nxitqB90GZX5TZIsu-22" edge="1" parent="1" source="8B9nxitqB90GZX5TZIsu-8" style="edgeStyle=none;rounded=0;html=1;endArrow=block;endFill=1;strokeWidth=1.5;fontColor=#406B92;fontSize=13;labelBackgroundColor=#FFFFFF;exitX=0.3924;exitY=1.0000;entryX=0.7868;entryY=0.0000;exitPerimeter=0;entryPerimeter=0;" target="8B9nxitqB90GZX5TZIsu-10" value="Vinculación y auditoría [REST]">
+          <mxGeometry relative="1" x="-1" as="geometry">
+            <mxPoint x="66.8" y="39.9" as="offset" />
+            <Array as="points">
+              <mxPoint x="730.8" y="250.1" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="8B9nxitqB90GZX5TZIsu-23" edge="1" parent="1" source="8B9nxitqB90GZX5TZIsu-10" style="edgeStyle=none;rounded=0;html=1;endArrow=block;endFill=1;strokeWidth=1.5;fontColor=#63758A;fontSize=13;labelBackgroundColor=#FFFFFF;exitX=0.5000;exitY=1.0000;entryX=0.5000;entryY=0.0000;exitPerimeter=0;entryPerimeter=0;" target="8B9nxitqB90GZX5TZIsu-11" value="Valida acceso">
+          <mxGeometry relative="1" x="0.0025" as="geometry">
+            <mxPoint x="41.5" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="8B9nxitqB90GZX5TZIsu-24" edge="1" parent="1" source="8B9nxitqB90GZX5TZIsu-11" style="edgeStyle=none;rounded=0;html=1;endArrow=block;endFill=1;strokeWidth=1.5;fontColor=#63758A;fontSize=13;labelBackgroundColor=#FFFFFF;exitX=0.3401;exitY=1.0000;entryX=0.6480;entryY=0.0000;exitPerimeter=0;entryPerimeter=0;" target="8B9nxitqB90GZX5TZIsu-13" value="Autoriza">
+          <mxGeometry relative="1" x="-0.3807" as="geometry">
+            <mxPoint x="15" y="15.3" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="8B9nxitqB90GZX5TZIsu-25" edge="1" parent="1" source="8B9nxitqB90GZX5TZIsu-11" style="edgeStyle=none;rounded=0;html=1;endArrow=block;endFill=1;strokeWidth=1.5;fontColor=#63758A;fontSize=13;labelBackgroundColor=#FFFFFF;exitX=0.6612;exitY=1.0000;entryX=0.3539;entryY=0.0000;exitPerimeter=0;entryPerimeter=0;" target="8B9nxitqB90GZX5TZIsu-14" value="Autoriza">
+          <mxGeometry relative="1" x="0.3918" as="geometry">
+            <mxPoint x="15.2" y="-15.6" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="8B9nxitqB90GZX5TZIsu-26" edge="1" parent="1" source="8B9nxitqB90GZX5TZIsu-13" style="edgeStyle=none;rounded=0;html=1;endArrow=block;endFill=1;strokeWidth=1.5;fontColor=#63758A;fontSize=13;labelBackgroundColor=#FFFFFF;exitX=0.3832;exitY=1.0000;entryX=0.3512;entryY=0.0000;exitPerimeter=0;entryPerimeter=0;" target="8B9nxitqB90GZX5TZIsu-12" value="Conserva evidencia">
+          <mxGeometry relative="1" x="-0.0208" as="geometry">
+            <mxPoint x="59.2" as="offset" />
+            <Array as="points">
+              <mxPoint x="173.2" y="917.9" />
+              <mxPoint x="173.2" y="1271.5" />
+              <mxPoint x="189.6" y="1317.7" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="8B9nxitqB90GZX5TZIsu-27" edge="1" parent="1" source="8B9nxitqB90GZX5TZIsu-12" style="edgeStyle=none;rounded=0;html=1;endArrow=block;endFill=1;strokeWidth=1.5;fontColor=#3F866B;fontSize=13;labelBackgroundColor=#FFFFFF;exitX=0.5000;exitY=1.0000;entryX=0.5000;entryY=0.0000;exitPerimeter=0;entryPerimeter=0;" target="8B9nxitqB90GZX5TZIsu-5" value="Lee y escribe&lt;br&gt;[SQL / JPA/JDBC]">
+          <mxGeometry relative="1" x="0.1042" as="geometry">
+            <mxPoint x="56.4" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="8B9nxitqB90GZX5TZIsu-28" edge="1" parent="1" source="8B9nxitqB90GZX5TZIsu-14" style="edgeStyle=none;rounded=0;html=1;endArrow=block;endFill=1;strokeWidth=1.5;fontColor=#63758A;fontSize=13;labelBackgroundColor=#FFFFFF;exitX=0.5000;exitY=1.0000;entryX=0.5000;entryY=0.0000;exitPerimeter=0;entryPerimeter=0;" target="8B9nxitqB90GZX5TZIsu-15" value="Evalúa vigencia requerida">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="76.1" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="8B9nxitqB90GZX5TZIsu-29" edge="1" parent="1" source="8B9nxitqB90GZX5TZIsu-15" style="edgeStyle=none;rounded=0;html=1;endArrow=block;endFill=1;strokeWidth=1.5;fontColor=#63758A;fontSize=13;labelBackgroundColor=#FFFFFF;exitX=0.3429;exitY=1.0000;entryX=0.6264;entryY=0.0000;exitPerimeter=0;entryPerimeter=0;" target="8B9nxitqB90GZX5TZIsu-16" value="Lee si admite caché">
+          <mxGeometry relative="1" x="-0.8073" as="geometry">
+            <mxPoint x="36.7" y="32.4" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="8B9nxitqB90GZX5TZIsu-30" edge="1" parent="1" source="8B9nxitqB90GZX5TZIsu-15" style="edgeStyle=none;rounded=0;html=1;endArrow=block;endFill=1;strokeWidth=1.5;fontColor=#63758A;fontSize=13;labelBackgroundColor=#FFFFFF;exitX=0.8661;exitY=1.0000;entryX=0.2160;entryY=0.0000;exitPerimeter=0;entryPerimeter=0;" target="8B9nxitqB90GZX5TZIsu-17" value="Consulta vigente si es crítica">
+          <mxGeometry relative="1" x="0.9585" as="geometry">
+            <mxPoint x="18.6" y="-38.2" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="8B9nxitqB90GZX5TZIsu-31" edge="1" parent="1" source="8B9nxitqB90GZX5TZIsu-16" style="edgeStyle=none;rounded=0;html=1;endArrow=block;endFill=1;strokeWidth=1.5;fontColor=#63758A;fontSize=13;labelBackgroundColor=#FFFFFF;exitX=1.0000;exitY=0.5000;entryX=0.0000;entryY=0.5000;exitPerimeter=0;entryPerimeter=0;" target="8B9nxitqB90GZX5TZIsu-17" value="Consulta si falta o expiró">
+          <mxGeometry relative="1" x="0.0006" as="geometry">
+            <mxPoint y="-11.6" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="8B9nxitqB90GZX5TZIsu-32" edge="1" parent="1" source="8B9nxitqB90GZX5TZIsu-17" style="edgeStyle=none;rounded=0;html=1;endArrow=block;endFill=1;strokeWidth=1.5;fontColor=#63758A;fontSize=13;labelBackgroundColor=#FFFFFF;exitX=0.5110;exitY=1.0000;entryX=0.4873;entryY=0.0000;exitPerimeter=0;entryPerimeter=0;" target="8B9nxitqB90GZX5TZIsu-18" value="Adapta petición y respuesta">
+          <mxGeometry relative="1" x="0.1623" as="geometry">
+            <mxPoint x="82.4" y="-6.5" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="8B9nxitqB90GZX5TZIsu-33" edge="1" parent="1" source="8B9nxitqB90GZX5TZIsu-17" style="edgeStyle=none;rounded=0;html=1;endArrow=block;endFill=1;strokeWidth=1.5;fontColor=#63758A;fontSize=13;labelBackgroundColor=#FFFFFF;exitX=0.0000;exitY=0.9674;entryX=1.0000;entryY=0.0956;exitPerimeter=0;entryPerimeter=0;" target="8B9nxitqB90GZX5TZIsu-19" value="Registra resultado técnico">
+          <mxGeometry relative="1" x="-0.5818" as="geometry">
+            <mxPoint x="6.1" y="23.9" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="8B9nxitqB90GZX5TZIsu-34" edge="1" parent="1" source="8B9nxitqB90GZX5TZIsu-18" style="edgeStyle=none;rounded=0;html=1;endArrow=block;endFill=1;strokeWidth=1.5;fontColor=#657184;fontSize=13;labelBackgroundColor=#FFFFFF;exitX=0.8245;exitY=1.0000;entryX=0.1953;entryY=0.0000;exitPerimeter=0;entryPerimeter=0;" target="8B9nxitqB90GZX5TZIsu-9" value="Consulta institucional&lt;br&gt;[API HTTP/JSON]">
+          <mxGeometry relative="1" x="0.7234" as="geometry">
+            <mxPoint x="17.3" y="-34.3" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="8B9nxitqB90GZX5TZIsu-35" edge="1" parent="1" source="8B9nxitqB90GZX5TZIsu-19" style="edgeStyle=none;rounded=0;html=1;endArrow=block;endFill=1;strokeWidth=1.5;fontColor=#63758A;fontSize=13;labelBackgroundColor=#FFFFFF;exitX=0.4865;exitY=0.0000;entryX=0.5093;entryY=1.0000;exitPerimeter=0;entryPerimeter=0;" target="8B9nxitqB90GZX5TZIsu-13" value="Audita cambios críticos">
+          <mxGeometry relative="1" x="-0.0225" as="geometry">
+            <mxPoint x="69.5" y="-4.8" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="8B9nxitqB90GZX5TZIsu-36" edge="1" parent="1" source="8B9nxitqB90GZX5TZIsu-19" style="edgeStyle=none;rounded=0;html=1;endArrow=block;endFill=1;strokeWidth=1.5;fontColor=#63758A;fontSize=13;labelBackgroundColor=#FFFFFF;exitX=0.4724;exitY=1.0000;entryX=0.5288;entryY=0.0000;exitPerimeter=0;entryPerimeter=0;" target="8B9nxitqB90GZX5TZIsu-12" value="Persiste configuración y logs">
+          <mxGeometry relative="1" x="-0.3174" as="geometry">
+            <mxPoint x="86.4" y="15" as="offset" />
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

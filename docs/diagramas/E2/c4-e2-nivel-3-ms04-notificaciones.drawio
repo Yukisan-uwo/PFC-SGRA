@@ -1,0 +1,270 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mxfile host="app.diagrams.net">
+  <diagram name="E2 — C4 nivel 3: MS04 — Notificaciones" id="n3u8DEC7QWb8SeNoP8O5">
+    <mxGraphModel dx="1390" dy="781" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="850" pageHeight="1100" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="Rs8wfxBA2gxN9zhAm7sa-1" parent="1" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;fontSize=29;" value="&lt;b&gt;SGRA | E2 — C4 nivel 3: MS04 — Notificaciones&lt;/b&gt;" vertex="1">
+          <mxGeometry height="45" width="2693" x="42" y="19" as="geometry" />
+        </mxCell>
+        <mxCell id="Rs8wfxBA2gxN9zhAm7sa-3" parent="1" style="rounded=1;arcSize=7;html=1;strokeWidth=2;dashed=1;dashPattern=8 4;" value="" vertex="1">
+          <mxGeometry height="949.5" width="1720.4" x="414.6" y="293.6" as="geometry" />
+        </mxCell>
+        <mxCell id="Rs8wfxBA2gxN9zhAm7sa-4" parent="1" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;fontSize=17;verticalAlign=top;" value="&lt;b&gt;MS04 — Notificaciones — servicio-notificaciones&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:13px&quot;&gt;Límite de contenedor · Java / Spring Boot · Componentes propuestos&lt;/span&gt;" vertex="1">
+          <mxGeometry height="46" width="1696.4" x="426.6" y="298.6" as="geometry" />
+        </mxCell>
+        <mxCell id="Rs8wfxBA2gxN9zhAm7sa-5" parent="1" style="shape=cylinder3;size=14;boundedLbl=1;html=1;whiteSpace=wrap;align=center;verticalAlign=middle;spacing=7;fontSize=15;strokeWidth=1.5;" value="&lt;b&gt;db_notificaciones&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:13px&quot;&gt;[Contenedor de datos · PostgreSQL]&lt;/span&gt;&lt;br&gt;Almacén privado de MS04" vertex="1">
+          <mxGeometry height="106.6" width="300.6" x="2433.5" y="1109.6" as="geometry" />
+        </mxCell>
+        <mxCell id="Rs8wfxBA2gxN9zhAm7sa-6" parent="1" style="rounded=1;arcSize=9;html=1;whiteSpace=wrap;align=center;verticalAlign=middle;spacing=7;fontSize=15;strokeWidth=1.5;" value="&lt;b&gt;MS03 — Identidad y acceso&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:13px&quot;&gt;[Contenedor · Java / Spring Boot]&lt;/span&gt;&lt;br&gt;servicio-identidad" vertex="1">
+          <mxGeometry height="77.5" width="278.8" x="268.4" y="133.8" as="geometry" />
+        </mxCell>
+        <mxCell id="Rs8wfxBA2gxN9zhAm7sa-7" parent="1" style="rounded=1;arcSize=9;html=1;whiteSpace=wrap;align=center;verticalAlign=middle;spacing=7;fontSize=15;strokeWidth=1.5;" value="&lt;b&gt;API Gateway&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:13px&quot;&gt;[Contenedor · Spring Cloud Gateway]&lt;/span&gt;&lt;br&gt;Encamina API y valida acceso JWT." vertex="1">
+          <mxGeometry height="77.5" width="310.1" x="582" y="133.8" as="geometry" />
+        </mxCell>
+        <mxCell id="Rs8wfxBA2gxN9zhAm7sa-8" parent="1" style="rounded=1;arcSize=9;html=1;whiteSpace=wrap;align=center;verticalAlign=middle;spacing=7;fontSize=15;strokeWidth=1.5;" value="&lt;b&gt;RabbitMQ&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:13px&quot;&gt;[Contenedor · AMQP 0-9-1]&lt;/span&gt;&lt;br&gt;Comandos y eventos persistentes;&lt;br&gt;colas principales y DLQ." vertex="1">
+          <mxGeometry height="95.2" width="288.3" x="1790.9" y="125" as="geometry" />
+        </mxCell>
+        <mxCell id="Rs8wfxBA2gxN9zhAm7sa-9" parent="1" style="rounded=1;arcSize=9;html=1;whiteSpace=wrap;align=center;verticalAlign=middle;spacing=7;fontSize=15;strokeWidth=1.5;" value="&lt;b&gt;Gmail / SMTP&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:13px&quot;&gt;[Sistema externo]&lt;/span&gt;&lt;br&gt;Servicio de correo saliente." vertex="1">
+          <mxGeometry height="77.5" width="235.3" x="2168.4" y="1124.1" as="geometry" />
+        </mxCell>
+        <mxCell id="Rs8wfxBA2gxN9zhAm7sa-10" parent="1" style="rounded=1;arcSize=9;html=1;whiteSpace=wrap;align=center;verticalAlign=middle;spacing=7;fontSize=15;strokeWidth=1.5;" value="&lt;b&gt;Gestión de secretos&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:13px&quot;&gt;[Recurso de infraestructura]&lt;/span&gt;&lt;br&gt;Clave AES fuera del código y la base;&lt;br&gt;secreto Docker Compose en local." vertex="1">
+          <mxGeometry height="95.2" width="312.8" x="42" y="919.2" as="geometry" />
+        </mxCell>
+        <mxCell id="Rs8wfxBA2gxN9zhAm7sa-11" parent="1" style="rounded=1;arcSize=9;html=1;whiteSpace=wrap;align=center;verticalAlign=middle;spacing=7;fontSize=15;strokeWidth=1.5;" value="&lt;b&gt;API REST&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:13px&quot;&gt;[Componente · Spring MVC]&lt;/span&gt;&lt;br&gt;Configuración SMTP, prueba de conexión,&lt;br&gt;consulta de avisos y auditoría." vertex="1">
+          <mxGeometry height="95.2" width="345.4" x="564.3" y="378" as="geometry" />
+        </mxCell>
+        <mxCell id="Rs8wfxBA2gxN9zhAm7sa-12" parent="1" style="rounded=1;arcSize=9;html=1;whiteSpace=wrap;align=center;verticalAlign=middle;spacing=7;fontSize=15;strokeWidth=1.5;" value="&lt;b&gt;Autenticación y autorización&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:13px&quot;&gt;[Componente · Spring Security]&lt;/span&gt;&lt;br&gt;Valida JWT y permisos del dominio;&lt;br&gt;identifica actor autorizado." vertex="1">
+          <mxGeometry height="95.2" width="296.5" x="592.8" y="553.4" as="geometry" />
+        </mxCell>
+        <mxCell id="Rs8wfxBA2gxN9zhAm7sa-13" parent="1" style="rounded=1;arcSize=9;html=1;whiteSpace=wrap;align=center;verticalAlign=middle;spacing=7;fontSize=15;strokeWidth=1.5;" value="&lt;b&gt;Persistencia privada&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:13px&quot;&gt;[Componente · Spring Data / JPA]&lt;/span&gt;&lt;br&gt;Avisos, destinatarios, intentos,&lt;br&gt;configuración SMTP cifrada y auditoría." vertex="1">
+          <mxGeometry height="95.2" width="322.3" x="1508.7" y="919.2" as="geometry" />
+        </mxCell>
+        <mxCell id="Rs8wfxBA2gxN9zhAm7sa-14" parent="1" style="rounded=1;arcSize=9;html=1;whiteSpace=wrap;align=center;verticalAlign=middle;spacing=7;fontSize=15;strokeWidth=1.5;" value="&lt;b&gt;Auditoría local&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:13px&quot;&gt;[Componente · Spring / Java]&lt;/span&gt;&lt;br&gt;Registra cambios críticos y correlación;&lt;br&gt;expone consulta autorizada." vertex="1">
+          <mxGeometry height="95.2" width="321" x="950.5" y="743.8" as="geometry" />
+        </mxCell>
+        <mxCell id="Rs8wfxBA2gxN9zhAm7sa-15" parent="1" style="rounded=1;arcSize=9;html=1;whiteSpace=wrap;align=center;verticalAlign=middle;spacing=7;fontSize=15;strokeWidth=1.5;" value="&lt;b&gt;Gestión de notificaciones&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:13px&quot;&gt;[Componente · Servicio Java]&lt;/span&gt;&lt;br&gt;Genera aviso por evento y destinatario;&lt;br&gt;respeta privacidad y contexto histórico." vertex="1">
+          <mxGeometry height="95.2" width="321" x="1441.4" y="743.8" as="geometry" />
+        </mxCell>
+        <mxCell id="Rs8wfxBA2gxN9zhAm7sa-16" parent="1" style="rounded=1;arcSize=9;html=1;whiteSpace=wrap;align=center;verticalAlign=middle;spacing=7;fontSize=15;strokeWidth=1.5;" value="&lt;b&gt;Resolución y composición&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:13px&quot;&gt;[Componente · Servicio Java]&lt;/span&gt;&lt;br&gt;Resuelve correo autorizado y aplica&lt;br&gt;identidad visual y contenido de RF14." vertex="1">
+          <mxGeometry height="95.2" width="312.8" x="1142.2" y="919.2" as="geometry" />
+        </mxCell>
+        <mxCell id="Rs8wfxBA2gxN9zhAm7sa-17" parent="1" style="rounded=1;arcSize=9;html=1;whiteSpace=wrap;align=center;verticalAlign=middle;spacing=7;fontSize=15;strokeWidth=1.5;" value="&lt;b&gt;Configuración SMTP&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:13px&quot;&gt;[Componente · Servicio Java]&lt;/span&gt;&lt;br&gt;Actualiza parámetros y prueba conexión;&lt;br&gt;no devuelve contraseña de aplicación." vertex="1">
+          <mxGeometry height="95.2" width="333.2" x="448" y="743.8" as="geometry" />
+        </mxCell>
+        <mxCell id="Rs8wfxBA2gxN9zhAm7sa-18" parent="1" style="rounded=1;arcSize=9;html=1;whiteSpace=wrap;align=center;verticalAlign=middle;spacing=7;fontSize=15;strokeWidth=1.5;" value="&lt;b&gt;Gestión de envíos y reintentos&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:13px&quot;&gt;[Componente · Servicio Java]&lt;/span&gt;&lt;br&gt;Procesa avisos persistidos; registra&lt;br&gt;resultado y recupera fallos SMTP." vertex="1">
+          <mxGeometry height="95.2" width="295.1" x="1454.3" y="553.4" as="geometry" />
+        </mxCell>
+        <mxCell id="Rs8wfxBA2gxN9zhAm7sa-19" parent="1" style="rounded=1;arcSize=9;html=1;whiteSpace=wrap;align=center;verticalAlign=middle;spacing=7;fontSize=15;strokeWidth=1.5;" value="&lt;b&gt;Cifrado de credenciales&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:13px&quot;&gt;[Componente · Spring / Java]&lt;/span&gt;&lt;br&gt;AES-256-GCM; clave externa;&lt;br&gt;cifra y descifra solo cuando se requiere." vertex="1">
+          <mxGeometry height="95.2" width="325" x="448" y="1115.3" as="geometry" />
+        </mxCell>
+        <mxCell id="Rs8wfxBA2gxN9zhAm7sa-20" parent="1" style="rounded=1;arcSize=9;html=1;whiteSpace=wrap;align=center;verticalAlign=middle;spacing=7;fontSize=15;strokeWidth=1.5;" value="&lt;b&gt;Cliente REST de identidad&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:13px&quot;&gt;[Componente · RestClient]&lt;/span&gt;&lt;br&gt;Consulta correo e identidad visual&lt;br&gt;cuando se necesita." vertex="1">
+          <mxGeometry height="95.2" width="285.6" x="1007.6" y="1115.3" as="geometry" />
+        </mxCell>
+        <mxCell id="Rs8wfxBA2gxN9zhAm7sa-21" parent="1" style="rounded=1;arcSize=9;html=1;whiteSpace=wrap;align=center;verticalAlign=middle;spacing=7;fontSize=15;strokeWidth=1.5;" value="&lt;b&gt;Adaptador SMTP&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:13px&quot;&gt;[Componente · Cliente SMTP]&lt;/span&gt;&lt;br&gt;Envía correo y prueba conexión;&lt;br&gt;registra resultado sin exponer secretos." vertex="1">
+          <mxGeometry height="95.2" width="322.3" x="676.4" y="919.2" as="geometry" />
+        </mxCell>
+        <mxCell id="Rs8wfxBA2gxN9zhAm7sa-22" parent="1" style="rounded=1;arcSize=9;html=1;whiteSpace=wrap;align=center;verticalAlign=middle;spacing=7;fontSize=15;strokeWidth=1.5;" value="&lt;b&gt;Consumidor AMQP&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:13px&quot;&gt;[Componente · Spring AMQP]&lt;/span&gt;&lt;br&gt;Recibe los cuatro eventos del dominio.&lt;br&gt;Valida contrato; reintentos y DLQ." vertex="1">
+          <mxGeometry height="95.2" width="319.6" x="1775.3" y="378" as="geometry" />
+        </mxCell>
+        <mxCell id="Rs8wfxBA2gxN9zhAm7sa-23" parent="1" style="rounded=1;arcSize=9;html=1;whiteSpace=wrap;align=center;verticalAlign=middle;spacing=7;fontSize=15;strokeWidth=1.5;" value="&lt;b&gt;Control de idempotencia&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:13px&quot;&gt;[Componente · Spring / Java]&lt;/span&gt;&lt;br&gt;Comprueba mensajeId y operación;&lt;br&gt;resultado y registro en transacción." vertex="1">
+          <mxGeometry height="95.2" width="296.5" x="1786.9" y="553.4" as="geometry" />
+        </mxCell>
+        <mxCell id="Rs8wfxBA2gxN9zhAm7sa-24" edge="1" parent="1" source="Rs8wfxBA2gxN9zhAm7sa-6" style="edgeStyle=none;rounded=0;html=1;endArrow=block;endFill=1;strokeWidth=1.5;fontColor=#406B92;fontSize=13;labelBackgroundColor=#FFFFFF;exitX=0.6768;exitY=1.0000;entryX=0.3237;entryY=0.0000;exitPerimeter=0;entryPerimeter=0;" target="Rs8wfxBA2gxN9zhAm7sa-11" value="Consulta auditoría [REST]">
+          <mxGeometry relative="1" x="0.1986" as="geometry">
+            <mxPoint x="33.1" y="-43.4" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="Rs8wfxBA2gxN9zhAm7sa-25" edge="1" parent="1" source="Rs8wfxBA2gxN9zhAm7sa-7" style="edgeStyle=none;rounded=0;html=1;endArrow=block;endFill=1;strokeWidth=1.5;fontColor=#406B92;fontSize=13;labelBackgroundColor=#FFFFFF;exitX=0.5000;exitY=1.0000;entryX=0.5000;entryY=0.0000;exitPerimeter=0;entryPerimeter=0;" target="Rs8wfxBA2gxN9zhAm7sa-11" value="Configuración / consulta [REST / JWT]">
+          <mxGeometry relative="1" x="-0.3229" as="geometry">
+            <mxPoint x="116.9" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="Rs8wfxBA2gxN9zhAm7sa-26" edge="1" parent="1" source="Rs8wfxBA2gxN9zhAm7sa-8" style="edgeStyle=none;rounded=0;html=1;endArrow=block;endFill=1;strokeWidth=1.5;fontColor=#B5782F;fontSize=13;labelBackgroundColor=#FFFFFF;exitX=0.5000;exitY=1.0000;entryX=0.5000;entryY=0.0000;exitPerimeter=0;entryPerimeter=0;dashed=1;dashPattern=6 4;" target="Rs8wfxBA2gxN9zhAm7sa-22" value="Entrega desde cola&lt;br&gt;[AMQP / JSON]">
+          <mxGeometry relative="1" x="-0.3969" as="geometry">
+            <mxPoint x="57.8" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="Rs8wfxBA2gxN9zhAm7sa-27" edge="1" parent="1" source="Rs8wfxBA2gxN9zhAm7sa-10" style="edgeStyle=none;rounded=0;html=1;endArrow=block;endFill=1;strokeWidth=1.5;fontColor=#87929E;fontSize=13;labelBackgroundColor=#FFFFFF;exitX=0.6103;exitY=1.0000;entryX=0.0000;entryY=0.0494;exitPerimeter=0;entryPerimeter=0;dashed=1;dashPattern=6 4;" target="Rs8wfxBA2gxN9zhAm7sa-19" value="Suministra clave">
+          <mxGeometry relative="1" x="-0.0332" as="geometry">
+            <mxPoint x="6.6" y="-26" as="offset" />
+            <Array as="points">
+              <mxPoint x="278.6" y="1077" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="Rs8wfxBA2gxN9zhAm7sa-28" edge="1" parent="1" source="Rs8wfxBA2gxN9zhAm7sa-11" style="edgeStyle=none;rounded=0;html=1;endArrow=block;endFill=1;strokeWidth=1.5;fontColor=#63758A;fontSize=13;labelBackgroundColor=#FFFFFF;exitX=0.5029;exitY=1.0000;entryX=0.4963;entryY=0.0000;exitPerimeter=0;entryPerimeter=0;" target="Rs8wfxBA2gxN9zhAm7sa-12" value="Valida acceso">
+          <mxGeometry relative="1" x="0.0267" as="geometry">
+            <mxPoint x="40.8" y="-1" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="Rs8wfxBA2gxN9zhAm7sa-29" edge="1" parent="1" source="Rs8wfxBA2gxN9zhAm7sa-12" style="edgeStyle=none;rounded=0;html=1;endArrow=block;endFill=1;strokeWidth=1.5;fontColor=#63758A;fontSize=13;labelBackgroundColor=#FFFFFF;exitX=0.8086;exitY=1.0000;entryX=0.2143;entryY=0.0000;exitPerimeter=0;entryPerimeter=0;" target="Rs8wfxBA2gxN9zhAm7sa-14" value="Autoriza">
+          <mxGeometry relative="1" x="0.4006" as="geometry">
+            <mxPoint x="9.6" y="-18.9" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="Rs8wfxBA2gxN9zhAm7sa-30" edge="1" parent="1" source="Rs8wfxBA2gxN9zhAm7sa-12" style="edgeStyle=none;rounded=0;html=1;endArrow=block;endFill=1;strokeWidth=1.5;fontColor=#63758A;fontSize=13;labelBackgroundColor=#FFFFFF;exitX=0.3546;exitY=1.0000;entryX=0.5684;entryY=0.0000;exitPerimeter=0;entryPerimeter=0;" target="Rs8wfxBA2gxN9zhAm7sa-17" value="Autoriza">
+          <mxGeometry relative="1" x="-0.3264" as="geometry">
+            <mxPoint x="21" y="19.5" as="offset" />
+            <Array as="points">
+              <mxPoint x="667.6" y="681.2" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="Rs8wfxBA2gxN9zhAm7sa-31" edge="1" parent="1" source="Rs8wfxBA2gxN9zhAm7sa-12" style="edgeStyle=none;rounded=0;html=1;endArrow=block;endFill=1;strokeWidth=1.5;fontColor=#63758A;fontSize=13;labelBackgroundColor=#FFFFFF;exitX=1.0000;exitY=0.8540;entryX=0.0000;entryY=0.1176;exitPerimeter=0;entryPerimeter=0;" target="Rs8wfxBA2gxN9zhAm7sa-15" value="Autoriza">
+          <mxGeometry relative="1" x="0.2861" as="geometry">
+            <mxPoint x="3.5" y="-15.9" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="Rs8wfxBA2gxN9zhAm7sa-32" edge="1" parent="1" source="Rs8wfxBA2gxN9zhAm7sa-14" style="edgeStyle=none;rounded=0;html=1;endArrow=block;endFill=1;strokeWidth=1.5;fontColor=#63758A;fontSize=13;labelBackgroundColor=#FFFFFF;exitX=1.0000;exitY=0.9149;entryX=0.1519;entryY=0.0000;exitPerimeter=0;entryPerimeter=0;" target="Rs8wfxBA2gxN9zhAm7sa-13" value="Conserva evidencia">
+          <mxGeometry relative="1" x="0.7561" as="geometry">
+            <mxPoint x="10.8" y="-26" as="offset" />
+            <Array as="points">
+              <mxPoint x="1442.8" y="871.6" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="Rs8wfxBA2gxN9zhAm7sa-33" edge="1" parent="1" source="Rs8wfxBA2gxN9zhAm7sa-13" style="edgeStyle=none;rounded=0;html=1;endArrow=block;endFill=1;strokeWidth=1.5;fontColor=#3F866B;fontSize=13;labelBackgroundColor=#FFFFFF;exitX=1.0000;exitY=0.6859;entryX=0.2937;entryY=0.0000;exitPerimeter=0;entryPerimeter=0;" target="Rs8wfxBA2gxN9zhAm7sa-5" value="Lee y escribe&lt;br&gt;[SQL / JPA/JDBC]">
+          <mxGeometry relative="1" x="0.947" as="geometry">
+            <mxPoint x="29.6" y="-35.2" as="offset" />
+            <Array as="points">
+              <mxPoint x="2447.8" y="1047.1" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="Rs8wfxBA2gxN9zhAm7sa-34" edge="1" parent="1" source="Rs8wfxBA2gxN9zhAm7sa-17" style="edgeStyle=none;rounded=0;html=1;endArrow=block;endFill=1;strokeWidth=1.5;fontColor=#63758A;fontSize=13;labelBackgroundColor=#FFFFFF;exitX=1.0000;exitY=0.9391;entryX=0.0000;entryY=0.0945;exitPerimeter=0;entryPerimeter=0;" target="Rs8wfxBA2gxN9zhAm7sa-13" value="Persiste / consulta">
+          <mxGeometry relative="1" x="0.2904" as="geometry">
+            <mxPoint x="1.6" y="-13.7" as="offset" />
+            <Array as="points">
+              <mxPoint x="805" y="839" />
+              <mxPoint x="1470" y="919.2" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="Rs8wfxBA2gxN9zhAm7sa-35" edge="1" parent="1" source="Rs8wfxBA2gxN9zhAm7sa-17" style="edgeStyle=none;rounded=0;html=1;endArrow=block;endFill=1;strokeWidth=1.5;fontColor=#63758A;fontSize=13;labelBackgroundColor=#FFFFFF;exitX=0.4496;exitY=1.0000;entryX=0.0415;entryY=0.0000;exitPerimeter=0;entryPerimeter=0;" target="Rs8wfxBA2gxN9zhAm7sa-21" value="Prueba conexión">
+          <mxGeometry relative="1" x="0.1957" as="geometry">
+            <mxPoint x="6.6" y="-21" as="offset" />
+            <Array as="points">
+              <mxPoint x="586" y="871.6" />
+              <mxPoint x="586" y="886.6" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="Rs8wfxBA2gxN9zhAm7sa-36" edge="1" parent="1" source="Rs8wfxBA2gxN9zhAm7sa-17" style="edgeStyle=none;rounded=0;html=1;endArrow=block;endFill=1;strokeWidth=1.5;fontColor=#63758A;fontSize=13;labelBackgroundColor=#FFFFFF;exitX=0.4376;exitY=1.0000;entryX=0.4588;entryY=0.0000;exitPerimeter=0;entryPerimeter=0;" target="Rs8wfxBA2gxN9zhAm7sa-19" value="Cifra credencial">
+          <mxGeometry relative="1" x="-0.071" as="geometry">
+            <mxPoint x="46.9" as="offset" />
+            <Array as="points">
+              <mxPoint x="579.2" y="871.6" />
+              <mxPoint x="568.3" y="919.2" />
+              <mxPoint x="568.3" y="1014.4" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="Rs8wfxBA2gxN9zhAm7sa-37" edge="1" parent="1" source="Rs8wfxBA2gxN9zhAm7sa-15" style="edgeStyle=none;rounded=0;html=1;endArrow=block;endFill=1;strokeWidth=1.5;fontColor=#63758A;fontSize=13;labelBackgroundColor=#FFFFFF;exitX=0.0000;exitY=0.5000;entryX=1.0000;entryY=0.5000;exitPerimeter=0;entryPerimeter=0;" target="Rs8wfxBA2gxN9zhAm7sa-14" value="Audita cambios críticos">
+          <mxGeometry relative="1" x="0.0006" as="geometry">
+            <mxPoint y="-11.6" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="Rs8wfxBA2gxN9zhAm7sa-38" edge="1" parent="1" source="Rs8wfxBA2gxN9zhAm7sa-15" style="edgeStyle=none;rounded=0;html=1;endArrow=block;endFill=1;strokeWidth=1.5;fontColor=#63758A;fontSize=13;labelBackgroundColor=#FFFFFF;exitX=0.5567;exitY=1.0000;entryX=0.4435;entryY=0.0000;exitPerimeter=0;entryPerimeter=0;" target="Rs8wfxBA2gxN9zhAm7sa-13" value="Persiste / consulta">
+          <mxGeometry relative="1" x="0.4878" as="geometry">
+            <mxPoint x="49.4" y="-19.5" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="Rs8wfxBA2gxN9zhAm7sa-39" edge="1" parent="1" source="Rs8wfxBA2gxN9zhAm7sa-15" style="edgeStyle=none;rounded=0;html=1;endArrow=block;endFill=1;strokeWidth=1.5;fontColor=#63758A;fontSize=13;labelBackgroundColor=#FFFFFF;exitX=0.0542;exitY=1.0000;entryX=0.5946;entryY=0.0000;exitPerimeter=0;entryPerimeter=0;" target="Rs8wfxBA2gxN9zhAm7sa-16" value="Prepara aviso">
+          <mxGeometry relative="1" x="-0.156" as="geometry">
+            <mxPoint x="6.1" y="19" as="offset" />
+            <Array as="points">
+              <mxPoint x="1358.5" y="871.6" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="Rs8wfxBA2gxN9zhAm7sa-40" edge="1" parent="1" source="Rs8wfxBA2gxN9zhAm7sa-18" style="edgeStyle=none;rounded=0;html=1;endArrow=block;endFill=1;strokeWidth=1.5;fontColor=#63758A;fontSize=13;labelBackgroundColor=#FFFFFF;exitX=0.8493;exitY=1.0000;entryX=0.6561;entryY=0.0000;exitPerimeter=0;entryPerimeter=0;" target="Rs8wfxBA2gxN9zhAm7sa-13" value="Persiste / consulta">
+          <mxGeometry relative="1" x="0.1231" as="geometry">
+            <mxPoint x="55.7" as="offset" />
+            <Array as="points">
+              <mxPoint x="1777.4" y="681.2" />
+              <mxPoint x="1777.4" y="839" />
+              <mxPoint x="1755.6" y="886.6" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="Rs8wfxBA2gxN9zhAm7sa-41" edge="1" parent="1" source="Rs8wfxBA2gxN9zhAm7sa-18" style="edgeStyle=none;rounded=0;html=1;endArrow=block;endFill=1;strokeWidth=1.5;fontColor=#63758A;fontSize=13;labelBackgroundColor=#FFFFFF;exitX=0.5000;exitY=1.0000;entryX=0.5000;entryY=0.0000;exitPerimeter=0;entryPerimeter=0;" target="Rs8wfxBA2gxN9zhAm7sa-15" value="Recupera avisos pendientes">
+          <mxGeometry relative="1" x="0.0021" as="geometry">
+            <mxPoint x="84.3" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="Rs8wfxBA2gxN9zhAm7sa-42" edge="1" parent="1" source="Rs8wfxBA2gxN9zhAm7sa-18" style="edgeStyle=none;rounded=0;html=1;endArrow=block;endFill=1;strokeWidth=1.5;fontColor=#63758A;fontSize=13;labelBackgroundColor=#FFFFFF;exitX=0.0002;exitY=0.7637;entryX=0.5124;entryY=0.0000;exitPerimeter=0;entryPerimeter=0;" target="Rs8wfxBA2gxN9zhAm7sa-21" value="Intenta envío">
+          <mxGeometry relative="1" x="0.6645" as="geometry">
+            <mxPoint x="43.3" y="3.7" as="offset" />
+            <Array as="points">
+              <mxPoint x="1112.3" y="681.2" />
+              <mxPoint x="856.6" y="743.8" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="Rs8wfxBA2gxN9zhAm7sa-43" edge="1" parent="1" source="Rs8wfxBA2gxN9zhAm7sa-22" style="edgeStyle=none;rounded=0;html=1;endArrow=block;endFill=1;strokeWidth=1.5;fontColor=#B5782F;fontSize=13;labelBackgroundColor=#FFFFFF;exitX=0.6201;exitY=0.0000;entryX=0.7383;entryY=1.0000;exitPerimeter=0;entryPerimeter=0;dashed=1;dashPattern=6 4;" target="Rs8wfxBA2gxN9zhAm7sa-8" value="ACK tras commit / DLQ&lt;br&gt;[AMQP]">
+          <mxGeometry relative="1" x="0.308" as="geometry">
+            <mxPoint x="72.1" as="offset" />
+            <Array as="points">
+              <mxPoint x="2052.1" y="282.8" />
+              <mxPoint x="2052.1" y="252.8" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="Rs8wfxBA2gxN9zhAm7sa-44" edge="1" parent="1" source="Rs8wfxBA2gxN9zhAm7sa-22" style="edgeStyle=none;rounded=0;html=1;endArrow=block;endFill=1;strokeWidth=1.5;fontColor=#63758A;fontSize=13;labelBackgroundColor=#FFFFFF;exitX=0.5000;exitY=1.0000;entryX=0.5000;entryY=0.0000;exitPerimeter=0;entryPerimeter=0;" target="Rs8wfxBA2gxN9zhAm7sa-23" value="Controla reentrega">
+          <mxGeometry relative="1" x="0.0025" as="geometry">
+            <mxPoint x="55.1" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="Rs8wfxBA2gxN9zhAm7sa-45" edge="1" parent="1" source="Rs8wfxBA2gxN9zhAm7sa-23" style="edgeStyle=none;rounded=0;html=1;endArrow=block;endFill=1;strokeWidth=1.5;fontColor=#63758A;fontSize=13;labelBackgroundColor=#FFFFFF;exitX=0.5621;exitY=1.0000;entryX=0.7569;entryY=0.0000;exitPerimeter=0;entryPerimeter=0;" target="Rs8wfxBA2gxN9zhAm7sa-13" value="Registra resultado">
+          <mxGeometry relative="1" x="-0.3705" as="geometry">
+            <mxPoint x="61.1" y="33.8" as="offset" />
+            <Array as="points">
+              <mxPoint x="1966.4" y="681.2" />
+              <mxPoint x="1966.4" y="711.2" />
+              <mxPoint x="1895.7" y="839" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="Rs8wfxBA2gxN9zhAm7sa-46" edge="1" parent="1" source="Rs8wfxBA2gxN9zhAm7sa-23" style="edgeStyle=none;rounded=0;html=1;endArrow=block;endFill=1;strokeWidth=1.5;fontColor=#63758A;fontSize=13;labelBackgroundColor=#FFFFFF;exitX=0.2730;exitY=1.0000;entryX=0.8212;entryY=0.0000;exitPerimeter=0;entryPerimeter=0;" target="Rs8wfxBA2gxN9zhAm7sa-15" value="Procesa si corresponde">
+          <mxGeometry relative="1" x="-0.905" as="geometry">
+            <mxPoint x="29.2" y="42.3" as="offset" />
+            <Array as="points">
+              <mxPoint x="1777.4" y="711.2" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="Rs8wfxBA2gxN9zhAm7sa-47" edge="1" parent="1" source="Rs8wfxBA2gxN9zhAm7sa-16" style="edgeStyle=none;rounded=0;html=1;endArrow=block;endFill=1;strokeWidth=1.5;fontColor=#63758A;fontSize=13;labelBackgroundColor=#FFFFFF;exitX=0.3865;exitY=1.0000;entryX=0.6250;entryY=0.0000;exitPerimeter=0;entryPerimeter=0;" target="Rs8wfxBA2gxN9zhAm7sa-20" value="Resuelve destinatario">
+          <mxGeometry relative="1" x="-0.7781" as="geometry">
+            <mxPoint x="47.4" y="36.3" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="Rs8wfxBA2gxN9zhAm7sa-48" edge="1" parent="1" source="Rs8wfxBA2gxN9zhAm7sa-20" style="edgeStyle=none;rounded=0;html=1;endArrow=block;endFill=1;strokeWidth=1.5;fontColor=#406B92;fontSize=13;labelBackgroundColor=#FFFFFF;exitX=0.0000;exitY=0.2027;entryX=0.4964;entryY=1.0000;exitPerimeter=0;entryPerimeter=0;" target="Rs8wfxBA2gxN9zhAm7sa-6" value="Correo e identidad visual&lt;br&gt;[REST / JSON]">
+          <mxGeometry relative="1" x="0.3013" as="geometry">
+            <mxPoint x="74.2" as="offset" />
+            <Array as="points">
+              <mxPoint x="703" y="1077" />
+              <mxPoint x="401" y="968.2" />
+              <mxPoint x="401" y="424.2" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="Rs8wfxBA2gxN9zhAm7sa-49" edge="1" parent="1" source="Rs8wfxBA2gxN9zhAm7sa-21" style="edgeStyle=none;rounded=0;html=1;endArrow=block;endFill=1;strokeWidth=1.5;fontColor=#657184;fontSize=13;labelBackgroundColor=#FFFFFF;exitX=1.0000;exitY=0.7857;entryX=0.0580;entryY=0.0000;exitPerimeter=0;entryPerimeter=0;" target="Rs8wfxBA2gxN9zhAm7sa-9" value="Envía correo [SMTP/TLS]">
+          <mxGeometry relative="1" x="0.4527" as="geometry">
+            <mxPoint x="2" y="-21.1" as="offset" />
+            <Array as="points">
+              <mxPoint x="1127.3" y="1014.4" />
+              <mxPoint x="2141.8" y="1109.6" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="Rs8wfxBA2gxN9zhAm7sa-50" edge="1" parent="1" source="Rs8wfxBA2gxN9zhAm7sa-21" style="edgeStyle=none;rounded=0;html=1;endArrow=block;endFill=1;strokeWidth=1.5;fontColor=#63758A;fontSize=13;labelBackgroundColor=#FFFFFF;exitX=0.3312;exitY=1.0000;entryX=0.6671;entryY=0.0000;exitPerimeter=0;entryPerimeter=0;" target="Rs8wfxBA2gxN9zhAm7sa-19" value="Descifra para envío">
+          <mxGeometry relative="1" x="-0.79" as="geometry">
+            <mxPoint x="31.4" y="36.9" as="offset" />
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

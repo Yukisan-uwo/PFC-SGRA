@@ -275,4 +275,187 @@ Para desarrollo y pruebas se propone un contenedor RabbitMQ en Docker Compose, c
 La propuesta de REST y RabbitMQ con \emph{Transactional Outbox} y consumidores idempotentes deberá acordarse en el ADR-004 y coordinarse con los responsables de implementación, seguridad y contenerización.
 
 \subsection{Comunicación asincrónica de E2}
-\pendiente{Bryan: documentar el modelo de comunicación asincrónica y mensajería, de acuerdo con las decisiones verificadas del equipo.}
+\label{sec:e2-comunicacion-asincrona}
+
+Esta especificación desarrolla la propuesta de RabbitMQ con AMQP 0-9-1, Spring AMQP, mensajes JSON y \emph{Transactional Outbox} de la Sección~\ref{sec:e2-mecanismos-comunicacion}. Está sujeta al acuerdo del equipo en el ADR-004 y respeta la propiedad de datos de la Sección~\ref{sec:e2-propiedad-datos}. MS01 y MS02 producen mensajes; MS01, MS02 y MS04 los consumen. MS03 y MS05 conservan sus contratos síncronos; los respaldos y restauraciones no requieren el broker. Las consultas de disponibilidad y estado, así como la solicitud del gestor para cancelar el refuerzo completo, siguen utilizando REST.
+
+\subsubsection{Catálogo y condiciones de publicación}
+
+Un comando solicita una acción al servicio propietario; un evento comunica un hecho persistido. El productor registra en su Outbox el comando al guardar la operación pendiente o el evento al confirmar el cambio, dentro de la misma transacción. Una validación fallida no genera avisos; el rechazo de una reserva por el gestor sí constituye una decisión de negocio registrada.
+
+\begin{longtable}{@{}p{0.27\linewidth}p{0.18\linewidth}p{0.46\linewidth}@{}}
+\caption{Productores, consumidores y condiciones de publicación.}
+\label{tab:e2-catalogo-mensajes}\\
+\toprule
+\textbf{Mensaje} & \textbf{Productor / destino} & \textbf{Condición y requisitos} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Mensaje} & \textbf{Productor / destino} & \textbf{Condición y requisitos} \\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+CMD01 \texttt{SolicitarReserva} & MS01 / MS02 & Una programación presencial válida requiere reservar o revalidar una asignación para el nuevo intervalo (RF07, RF08, RF12). \\
+CMD02 \texttt{LiberarReserva} & MS01 / MS02 & Se cancela el refuerzo, todos rechazan el horario, o se invalida una solicitud o asignación sustituida (RF08, RF12, RF15). \\
+EVT01 \texttt{SolicitudRegistrada} & MS01 / MS04 & Se registra una solicitud válida en estado Pendiente (RF01, RF14). \\
+EVT02 \texttt{RefuerzoActualizado} & MS01 / MS04 & Se confirma un cambio de estado o de programación que requiere aviso, aunque una reprogramación sucesiva conserve el estado anterior (RF03, RF06--RF08, RF10, RF12, RF14, RF15). \\
+EVT03 \texttt{ReservaActualizada} & MS02 / MS01, MS04 & Se registra la confirmación, el rechazo, la reasignación o la liberación de una reserva que debe comunicarse (RF12, RF14). \\
+EVT04 \texttt{Participacion}\allowbreak\texttt{Respondida} & MS01 / MS04 & Se registra una respuesta individual válida para la programación vigente (RF14, RF15). \\
+\end{longtable}
+
+\subsubsection{Contratos de mensajes}
+
+La envoltura siguiente ilustra el formato. Todos sus campos están presentes: \texttt{mensajeId} y \texttt{correlacionId} son UUID; \texttt{causacionId} es el UUID del mensaje que originó el cambio o \texttt{null} si no existe. \texttt{tipo} identifica el contrato, \texttt{productor} el servicio autorizado, \texttt{versionEsquema} es el entero 1 para estos contratos y \texttt{fechaEmision} es un instante ISO 8601 con zona horaria. Cada reintento de publicación conserva la envoltura original. Los cambios incompatibles requieren una nueva versión y coordinación con los consumidores.
+
+\begin{verbatim}
+{
+  "mensajeId": "65c607b8-a512-46ee-9fab-cd881decedcd",
+  "tipo": "SolicitarReserva",
+  "versionEsquema": 1,
+  "productor": "MS01",
+  "fechaEmision": "2026-12-05T04:00:00Z",
+  "correlacionId": "7126a20c-ff28-4295-ad91-dd216c9b5f9d",
+  "causacionId": null,
+  "datos": {}
+}
+\end{verbatim}
+
+En el ejemplo se omite el contenido de \texttt{datos}; sus campos obligatorios se definen a continuación. Los identificadores de entidades se ilustran como enteros positivos; \texttt{operacionId} y \texttt{solicitudReservaId} son UUID. Los contadores, el cupo y la duración en minutos son enteros positivos. Las listas de identificadores no contienen duplicados. Los campos marcados como anulables se incluyen con \texttt{null} cuando no se conoce o no aplica su valor.
+
+\begingroup
+\raggedright
+\paragraph{CMD01 --- SolicitarReserva.}
+\texttt{operacionId}, \texttt{solicitudReservaId}, \texttt{solicitudId}, \texttt{sesionId}, \texttt{versionProgramacion}, \texttt{accion} (\texttt{SOLICITAR} o \texttt{REVALIDAR}), \texttt{inicio} (ISO 8601 con zona), \texttt{duracionMinutos}, \texttt{tipoEspacio} (\texttt{AULA} o \texttt{LABORATORIO}), \texttt{cupo}, \texttt{jurisdiccionId} y \texttt{reservaAnteriorId}. Este último es obligatorio con un valor para \texttt{REVALIDAR} y nulo para \texttt{SOLICITAR}. MS02 verifica la jurisdicción contra su catálogo; el dato recibido no acredita permisos. Se incluye la instantánea necesaria para el aviso de reserva definido más abajo.
+
+\paragraph{CMD02 --- LiberarReserva.}
+\texttt{operacionId}, \texttt{solicitudReservaId}, \texttt{solicitudId}, \texttt{sesionId}, \texttt{versionProgramacion}, \texttt{reservaId} (anulable si aún no se conoce) y \texttt{motivo} (\texttt{CANCELACION}, \texttt{RECHAZO\_TOTAL}, \texttt{REPROGRAMACION} u \texttt{OBSOLESCENCIA}). La solicitud y la versión delimitan el efecto, incluso si todavía no existe una asignación efectiva.
+
+\paragraph{EVT01 --- SolicitudRegistrada.}
+\texttt{solicitudId}, \texttt{solicitanteId}, \texttt{revisionRefuerzo}, \texttt{estado} (\texttt{PENDIENTE}), \texttt{contexto} y \texttt{destinatariosIds}. La programación es nula para el aviso inicial.
+
+\paragraph{EVT02 --- RefuerzoActualizado.}
+\texttt{solicitudId}, \texttt{sesionId} y \texttt{versionProgramacion} (ambos anulables si todavía no hay sesión), \texttt{revisionRefuerzo}, \texttt{cambio} (\texttt{ESTADO} o \texttt{REPROGRAMACION}), \texttt{estadoAnterior}, \texttt{estadoNuevo}, \texttt{motivo} (texto anulable), \texttt{contexto} y \texttt{destinatariosIds}. Los estados corresponden al catálogo de RF02.
+
+\paragraph{EVT03 --- ReservaActualizada.}
+\texttt{operacionId} (el del comando, o un UUID generado por MS02 para una decisión propia), \texttt{solicitudReservaId}, \texttt{solicitudId}, \texttt{sesionId}, \texttt{versionProgramacion}, \texttt{revisionReserva}, \texttt{reservaId}, \texttt{espacioAnteriorId} y \texttt{espacioId} (anulables cuando no hubo asignación en la fase correspondiente), \texttt{decision}, \texttt{estadoAnterior}, \texttt{estadoNuevo}, \texttt{motivo} (texto anulable), \texttt{contexto} y \texttt{destinatariosIds}. La decisión admite \texttt{CONFIRMACION}, \texttt{RECHAZO}, \texttt{REASIGNACION} y \texttt{LIBERACION}; los estados de la reserva son \texttt{PENDIENTE}, \texttt{CONFIRMADA}, \texttt{RECHAZADA} y \texttt{LIBERADA}. Para una liberación, el campo \texttt{alcanceLiberacion} identifica \texttt{PERDIDA\_DE\_ESPACIO} o \texttt{COMPENSACION}; es nulo en las demás decisiones.
+
+\paragraph{EVT04 --- ParticipacionRespondida.}
+\texttt{solicitudId}, \texttt{sesionId}, \texttt{versionProgramacion}, \texttt{estudianteId}, \texttt{revisionRespuesta}, \texttt{respuestaAnterior} (anulable en la primera respuesta), \texttt{respuestaNueva} (\texttt{ACEPTA} o \texttt{RECHAZA}), \texttt{motivo} (texto anulable), \texttt{contexto}, \texttt{destinatariosIds} y \texttt{destinatariosMotivoIds}. Esta última lista es vacía si no hay motivo y se restringe al autor y al docente en los demás casos (RF14).
+
+\paragraph{Contexto y destinatarios.}
+El objeto \texttt{contexto} contiene \texttt{asignaturaId}, \texttt{asignaturaNombre}, \texttt{docenteId}, \texttt{docenteNombre}, \texttt{tipoSesion} (\texttt{INDIVIDUAL} o \texttt{GRUPAL}) y \texttt{programacion}. Si existe programación, este objeto incluye \texttt{inicio}, \texttt{duracionMinutos}, \texttt{modalidad} (\texttt{PRESENCIAL} o \texttt{VIRTUAL}), \texttt{tipoEspacio}, \texttt{espacioId}, \texttt{espacioNombre} y \texttt{enlace}. Los últimos cuatro campos son anulables según la modalidad o si aún falta asignar espacio o enlace. Los nombres y el enlace son cadenas. En CMD01, la instantánea para aviso consta de las referencias y nombres de asignatura y docente, tipo de sesión e identificadores de destinatarios; los datos de programación se toman de los campos del comando. MS02 incorpora los datos de su asignación y del gestor autorizado al emitir EVT03.
+
+Los destinatarios se expresan como identificadores de cuenta de MS03; MS04 resuelve los correos por el contrato REST autorizado. El aviso describe el contexto y la fecha del acontecimiento, identifica lo pendiente y distingue los valores anterior y nuevo cuando existan. Las reprogramaciones incluyen acceso al SGRA para responder al horario vigente. No se transportan contraseñas, tokens ni credenciales SMTP. El motivo privado de EVT04 se omite de los avisos a otros destinatarios y de los registros técnicos.
+\par
+\endgroup
+
+\subsubsection{Topología y enrutamiento}
+
+Se proponen exchanges de tipo \emph{direct}, con vinculaciones explícitas. Los exchanges y las colas son durables; se usan mensajes persistentes y colas no exclusivas, sin borrado automático.
+
+\begin{table}[htbp]
+\centering
+\small
+\caption{Enrutamiento propuesto de los mensajes.}
+\label{tab:e2-rabbitmq-routing}
+\begin{tabularx}{\linewidth}{@{}l l l X@{}}
+\toprule
+\textbf{Mensaje} & \textbf{Exchange} & \textbf{Clave} & \textbf{Colas} \\
+\midrule
+CMD01 & \texttt{sgra.commands} & \texttt{reserva.solicitar} & \texttt{ms02.commands} \\
+CMD02 & \texttt{sgra.commands} & \texttt{reserva.liberar} & \texttt{ms02.commands} \\
+EVT01 & \texttt{sgra.events} & \texttt{solicitud.registrada} & \texttt{ms04.events} \\
+EVT02 & \texttt{sgra.events} & \texttt{refuerzo.actualizado} & \texttt{ms04.events} \\
+EVT03 & \texttt{sgra.events} & \texttt{reserva.actualizada} & \texttt{ms01.events}, \texttt{ms04.events} \\
+EVT04 & \texttt{sgra.events} & \texttt{participacion.respondida} & \texttt{ms04.events} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+En \texttt{sgra.dead-letter}, cada servicio tiene una clave y una cola de fallos propias: \texttt{ms01.failed} dirige a \texttt{ms01.dlq}, \texttt{ms02.failed} a \texttt{ms02.dlq} y \texttt{ms04.failed} a \texttt{ms04.dlq}. Las dos colas de EVT03 permiten procesar la decisión de reserva y su aviso de forma independiente.
+
+\subsubsection{Coordinación de la programación}
+
+\begin{enumerate}
+    \item MS01 valida el horario. Para una programación presencial inicial guarda el estado En espera de espacio y CMD01 en la misma transacción. Para una reprogramación válida, guarda la nueva versión y emite EVT02 al confirmar el horario, aunque el espacio siga pendiente. La versión sustituida deja de estar vigente y las respuestas de RF15 se asocian a la nueva versión.
+    \item MS02 procesa CMD01 y registra la solicitud. Solo confirma una asignación que cumple RF12. Si no puede conservar ni sustituir el espacio en una revalidación, invalida la asignación anterior para el horario sustituido y libera el espacio, en la transacción que registra la decisión. MS02 conserva EVT03 junto al resultado.
+    \item MS01 aplica EVT03 únicamente si corresponde a la solicitud y versión vigentes y es compatible con su estado. Una asignación válida permite pasar a Aceptada o Reprogramada; un rechazo de reserva o una pérdida del espacio vigente deja el refuerzo En espera de espacio cuando corresponda. Una compensación de una reserva obsoleta no cambia el estado actual. Si cambia el estado del refuerzo, MS01 registra EVT02 en la misma transacción.
+    \item MS04 registra los avisos que correspondan al estado del refuerzo, a la decisión de reserva o a la participación. Una decisión de reserva y un cambio de estado del refuerzo son hechos distintos; una reentrega del mismo mensaje no crea otro aviso.
+\end{enumerate}
+
+La programación virtual no genera CMD01. Si el gestor cancela el refuerzo completo, MS02 llama al contrato REST de MS01; cuando MS01 confirma la cancelación, registra CMD02 para liberar la reserva sin reabrir el refuerzo.
+
+\subsubsection{Persistencia, confirmaciones e idempotencia}
+
+MS01 y MS02 mantienen un Outbox en su propia base. El cambio local y el mensaje se confirman juntos o se revierten juntos~\cite{microsoft-transactional-outbox}. Cada registro almacena el identificador, tipo, JSON, exchange, clave, estado (pendiente, reclamado o publicado), número de intentos, fecha de creación, próximo intento, fecha de publicación, último error, identificador de reclamación y vencimiento. Una tarea programada reclama registros mediante una transacción local, publica fuera de ella y actualiza el estado solo si sigue siendo titular de la reclamación. Una reclamación vencida se puede recuperar.
+
+El publicador correlaciona la confirmación y los posibles retornos de cada publicación. Solo marca el registro como publicado con confirmación positiva y sin retorno por falta de ruta. \texttt{mandatory} detecta que ninguna cola recibió la publicación; no detecta que falte uno de los dos destinos si EVT03 llega al otro. El despliegue debe comprobar todas las vinculaciones esperadas~\cite{rabbitmq-confirms,rabbitmq-publishers}. Una confirmación perdida puede provocar una nueva publicación con el mismo identificador. Se diseña para entrega \emph{at least once} mientras se conserven el mensaje o su registro recuperable; la confirmación del broker no acredita el resultado del negocio~\cite{rabbitmq-reliability}.
+
+El consumidor confirma en una sola transacción el registro único por \texttt{mensajeId} y consumidor, el cambio local y los mensajes de salida que genere. Envía el \texttt{ACK} después de confirmar esa transacción; una reentrega de un mensaje procesado se reconoce sin repetir su efecto. MS02 también deduplica por \texttt{operacionId}, rechaza el uso del mismo identificador con datos distintos y controla transaccionalmente las reservas incompatibles. MS04 conserva un aviso lógico por evento y cuenta destinataria. El envío SMTP se recupera por separado: una respuesta perdida tras la aceptación por Gmail puede provocar un correo duplicado.
+
+\subsubsection{Reintentos, fallos y recuperación}
+
+\begin{longtable}{@{}p{0.33\linewidth}p{0.58\linewidth}@{}}
+\caption{Política inicial de recuperación.}
+\label{tab:e2-reintentos}\\
+\toprule
+\textbf{Escenario} & \textbf{Tratamiento} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Escenario} & \textbf{Tratamiento} \\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+Fallo de publicación & Conservar el registro en Outbox y reintentar con espera creciente de hasta 60 segundos entre intentos. \\
+Consumidor no disponible & Mantener los mensajes en su cola; el consumidor reanuda el procesamiento cuando vuelve. Si falla su base, pausar el consumo hasta recuperar la dependencia. \\
+Fallo transitorio de procesamiento & Hasta tres reintentos adicionales, tras 1, 5 y 15 segundos como valores iniciales configurables. Una desconexión puede causar reentregas adicionales. \\
+Mensaje incompatible o reintentos agotados & Enviar a la cola de fallos del consumidor y conservar el original hasta verificar la publicación de la copia. \\
+Rechazo de negocio & Registrar el resultado y reconocer la entrega; no reintentar una decisión válida del dominio. \\
+Fallo SMTP & Mantener el aviso pendiente para reintento independiente, sin deshacer el cambio de negocio. \\
+\end{longtable}
+
+Para transferir un mensaje a la DLQ se propone publicar una copia persistente al exchange de fallos, con confirmación y control de enrutamiento antes del \texttt{ACK} del original. Una interrupción entre ambos pasos puede duplicar la copia; se conserva el identificador original. Si la transferencia falla, no se reconoce el original y se limita el consumo para evitar reentregas en bucle. El reprocesamiento requiere autorización y corrección de la causa. Se envía solo a la cola del consumidor afectado, conservando \texttt{mensajeId}; no se reutiliza la ruta de difusión de EVT03.
+
+Una sola instancia de RabbitMQ no proporciona alta disponibilidad. La caída del broker deja pendientes las publicaciones en Outbox; la pérdida de su volumen también puede afectar mensajes previamente confirmados. Se propone retener temporalmente los registros publicados y coordinar la reconciliación o republicación controlada con infraestructura. La ventana de retención de los identificadores procesados debe cubrir la de recuperación. Si se pierden las colas y los registros de origen, la recuperación automática no está garantizada.
+
+\subsubsection{Vigencia y orden de procesamiento}
+
+MS01 incrementa \texttt{versionProgramacion} por sesión, \texttt{revisionRefuerzo} por solicitud y \texttt{revisionRespuesta} por estudiante y versión. MS02 incrementa \texttt{revisionReserva} por solicitud de reserva. Las revisiones se comparan solo dentro de la entidad a la que pertenecen. Correlación y causación permiten seguir el flujo, y las fechas sirven para auditoría; ninguna de ellas determina por sí sola la vigencia.
+
+Si llega una confirmación de una versión anterior, MS01 no modifica la programación vigente y emite una compensación identificable si la asignación quedó obsoleta. Si la versión es desconocida o falta una revisión de la que depende el resultado, conserva el caso para reconciliación antes de reconocerlo y consulta el estado autoritativo de MS02. La reconciliación pendiente se recupera si MS02 está caído. Cuando CMD02 se recibe antes que CMD01, MS02 persiste la invalidación de esa solicitud y versión; una petición tardía no la reactiva y una orden antigua no libera una asignación ya revalidada para una versión posterior. MS04 conserva los acontecimientos históricos requeridos por RF14 y evita presentar un horario sustituido como vigente.
+
+Los relojes de Lamport respetan la precedencia causal: si \(a \rightarrow b\), entonces \(L(a)<L(b)\); la desigualdad por sí sola no demuestra causalidad~\cite{lamport1978-time-clocks}. Aunque se puede construir un orden total compatible con esa relación, el contador no identifica qué horario prevalece en el SGRA. Por ejemplo, una confirmación de la versión 1 recibida después de registrar la versión 2 debe reconciliarse sin actualizar el horario vigente. Se propone utilizar versiones del dominio, revisiones e identificadores para vigencia, orden local y deduplicación, respectivamente. El alcance actual no exige un orden global ni una representación general de concurrencia mediante relojes vectoriales.
+
+\subsubsection{Seguridad, verificación y coordinación}
+
+Se propone desplegar RabbitMQ en la red interna con cuentas de servicio y permisos mínimos sobre los recursos necesarios. El campo \texttt{productor} identifica al origen declarado, pero no lo autentica. Los permisos del broker se complementan con validación del contrato y del origen permitido para cada tipo de mensaje. Compartir un exchange de tipo \emph{direct} no impone aislamiento entre claves. Los registros de auditoría identifican mensaje, operación, fecha, resultado y, cuando corresponda, el actor autorizado, sin incluir motivos privados.
+
+Se medirán la cantidad y antigüedad de mensajes pendientes en Outbox, fallos de publicación, reintentos, profundidad de las DLQ, notificaciones pendientes y fallos SMTP. Los escenarios siguientes describen verificaciones previstas:
+
+\begin{longtable}{@{}p{0.39\linewidth}p{0.52\linewidth}@{}}
+\caption{Escenarios de verificación de la mensajería.}
+\label{tab:e2-verificacion-mensajeria}\\
+\toprule
+\textbf{Escenario} & \textbf{Resultado esperado} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Escenario} & \textbf{Resultado esperado} \\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+RabbitMQ detenido & El Outbox conserva y recupera las publicaciones pendientes. \\
+MS02 o MS04 detenido & La cola retiene los mensajes y el consumidor reanuda el procesamiento al volver. \\
+Falta una vinculación de EVT03 & La comprobación de despliegue detecta el destino ausente aunque el otro reciba el mensaje. \\
+Comando repetido o caída antes del \texttt{ACK} & La reentrega no crea otra reserva ni repite el cambio ya confirmado. \\
+Resultado obsoleto o liberación adelantada & No cambia la programación vigente ni se reactiva una solicitud invalidada. \\
+Reprogramación presencial sin espacio confirmado & Se notifica el horario vigente con el espacio pendiente; las respuestas se registran para la nueva versión. \\
+Liberación de una versión anterior & La asignación revalidada para una versión posterior permanece vigente. \\
+Mensaje incompatible o fallos agotados & Se conserva en la DLQ y el reprocesamiento solo se dirige a la cola afectada. \\
+Caída de Gmail & El aviso sigue pendiente sin revertir el estado del refuerzo ni de su reserva. \\
+Respuesta individual con motivo & Solo el autor y el docente reciben el motivo en sus avisos. \\
+\end{longtable}

@@ -1,0 +1,104 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mxfile host="app.diagrams.net">
+  <diagram name="E2 — C4 nivel 1: contexto" id="mhXLmPDArmWmM-AN7DRK">
+    <mxGraphModel dx="1635" dy="919" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="850" pageHeight="1100" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="Bsum-TcSdnCiegKhzH65-1" parent="1" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;fontSize=29;" value="&lt;b&gt;SGRA | E2 — C4 nivel 1: contexto&lt;/b&gt;" vertex="1">
+          <mxGeometry height="45" width="468" x="42" y="19" as="geometry" />
+        </mxCell>
+        <mxCell id="Bsum-TcSdnCiegKhzH65-3" parent="1" style="rounded=1;arcSize=9;html=1;whiteSpace=wrap;align=center;verticalAlign=middle;spacing=7;fontSize=15;strokeWidth=1.5;" value="&lt;b&gt;Estudiante&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:13px&quot;&gt;[Persona]&lt;/span&gt;" vertex="1">
+          <mxGeometry height="95.2" width="246.2" x="42" y="125" as="geometry" />
+        </mxCell>
+        <mxCell id="Bsum-TcSdnCiegKhzH65-4" parent="1" style="rounded=1;arcSize=9;html=1;whiteSpace=wrap;align=center;verticalAlign=middle;spacing=7;fontSize=15;strokeWidth=1.5;" value="&lt;b&gt;Docente&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:13px&quot;&gt;[Persona]&lt;/span&gt;" vertex="1">
+          <mxGeometry height="95.2" width="250.2" x="318.8" y="125" as="geometry" />
+        </mxCell>
+        <mxCell id="Bsum-TcSdnCiegKhzH65-5" parent="1" style="rounded=1;arcSize=9;html=1;whiteSpace=wrap;align=center;verticalAlign=middle;spacing=7;fontSize=15;strokeWidth=1.5;" value="&lt;b&gt;Coordinador académico&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:13px&quot;&gt;[Persona]&lt;/span&gt;" vertex="1">
+          <mxGeometry height="95.2" width="213.5" x="599.6" y="125" as="geometry" />
+        </mxCell>
+        <mxCell id="Bsum-TcSdnCiegKhzH65-6" parent="1" style="rounded=1;arcSize=9;html=1;whiteSpace=wrap;align=center;verticalAlign=middle;spacing=7;fontSize=15;strokeWidth=1.5;" value="&lt;b&gt;Administrador&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:13px&quot;&gt;[Persona]&lt;/span&gt;" vertex="1">
+          <mxGeometry height="95.2" width="239.4" x="843.7" y="125" as="geometry" />
+        </mxCell>
+        <mxCell id="Bsum-TcSdnCiegKhzH65-7" parent="1" style="rounded=1;arcSize=9;html=1;whiteSpace=wrap;align=center;verticalAlign=middle;spacing=7;fontSize=15;strokeWidth=1.5;" value="&lt;b&gt;Gestor de áreas de trabajo&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:13px&quot;&gt;[Persona]&lt;/span&gt;" vertex="1">
+          <mxGeometry height="95.2" width="231.2" x="1113" y="125" as="geometry" />
+        </mxCell>
+        <mxCell id="Bsum-TcSdnCiegKhzH65-8" parent="1" style="rounded=1;arcSize=9;html=1;whiteSpace=wrap;align=center;verticalAlign=middle;spacing=7;fontSize=15;strokeWidth=1.5;" value="&lt;b&gt;Sistema de Gestión de Refuerzo Académico (SGRA)&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:13px&quot;&gt;[Sistema de software]&lt;/span&gt;&lt;br&gt;Centraliza las solicitudes, programación, reservas,&lt;br&gt;participación y seguimiento de los refuerzos académicos." vertex="1">
+          <mxGeometry height="95.2" width="451.5" x="480.6" y="315.4" as="geometry" />
+        </mxCell>
+        <mxCell id="Bsum-TcSdnCiegKhzH65-9" parent="1" style="rounded=1;arcSize=9;html=1;whiteSpace=wrap;align=center;verticalAlign=middle;spacing=7;fontSize=15;strokeWidth=1.5;" value="&lt;b&gt;SGA simulado&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:13px&quot;&gt;[Sistema externo]&lt;/span&gt;" vertex="1">
+          <mxGeometry height="95.2" width="301.9" x="117.4" y="505.8" as="geometry" />
+        </mxCell>
+        <mxCell id="Bsum-TcSdnCiegKhzH65-10" parent="1" style="rounded=1;arcSize=9;html=1;whiteSpace=wrap;align=center;verticalAlign=middle;spacing=7;fontSize=15;strokeWidth=1.5;" value="&lt;b&gt;Gmail / SMTP&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:13px&quot;&gt;[Sistema externo]&lt;/span&gt;" vertex="1">
+          <mxGeometry height="77.5" width="235.3" x="450" y="514.6" as="geometry" />
+        </mxCell>
+        <mxCell id="Bsum-TcSdnCiegKhzH65-11" parent="1" style="rounded=1;arcSize=9;html=1;whiteSpace=wrap;align=center;verticalAlign=middle;spacing=7;fontSize=15;strokeWidth=1.5;" value="&lt;b&gt;Azure Blob Storage&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:13px&quot;&gt;[Sistema externo]&lt;/span&gt;" vertex="1">
+          <mxGeometry height="77.5" width="261.1" x="715.8" y="514.6" as="geometry" />
+        </mxCell>
+        <mxCell id="Bsum-TcSdnCiegKhzH65-12" parent="1" style="rounded=1;arcSize=9;html=1;whiteSpace=wrap;align=center;verticalAlign=middle;spacing=7;fontSize=15;strokeWidth=1.5;" value="&lt;b&gt;Groq&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:13px&quot;&gt;[Sistema externo]&lt;/span&gt;" vertex="1">
+          <mxGeometry height="77.5" width="276.1" x="1007.6" y="514.6" as="geometry" />
+        </mxCell>
+        <mxCell id="Bsum-TcSdnCiegKhzH65-13" edge="1" parent="1" source="Bsum-TcSdnCiegKhzH65-3" style="edgeStyle=none;rounded=0;html=1;endArrow=block;endFill=1;strokeWidth=1.5;fontColor=#406B92;fontSize=13;labelBackgroundColor=#FFFFFF;exitX=0.9444;exitY=1.0000;entryX=0.1301;entryY=0.0000;exitPerimeter=0;entryPerimeter=0;" target="Bsum-TcSdnCiegKhzH65-8" value="Solicita y consulta;&lt;br&gt;responde al horario">
+          <mxGeometry relative="1" x="0.4986" as="geometry">
+            <mxPoint x="7.9" y="-28.6" as="offset" />
+            <Array as="points">
+              <mxPoint x="422.1" y="282.8" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="Bsum-TcSdnCiegKhzH65-14" edge="1" parent="1" source="Bsum-TcSdnCiegKhzH65-4" style="edgeStyle=none;rounded=0;html=1;endArrow=block;endFill=1;strokeWidth=1.5;fontColor=#406B92;fontSize=13;labelBackgroundColor=#FFFFFF;exitX=0.7298;exitY=1.0000;entryX=0.3337;entryY=0.0000;exitPerimeter=0;entryPerimeter=0;" target="Bsum-TcSdnCiegKhzH65-8" value="Gestiona solicitudes&lt;br&gt;y sesiones">
+          <mxGeometry relative="1" x="0.7724" as="geometry">
+            <mxPoint x="23.3" y="-37.9" as="offset" />
+            <Array as="points">
+              <mxPoint x="578.5" y="282.8" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="Bsum-TcSdnCiegKhzH65-15" edge="1" parent="1" source="Bsum-TcSdnCiegKhzH65-5" style="edgeStyle=none;rounded=0;html=1;endArrow=block;endFill=1;strokeWidth=1.5;fontColor=#406B92;fontSize=13;labelBackgroundColor=#FFFFFF;exitX=0.5000;exitY=1.0000;entryX=0.5000;entryY=0.0000;exitPerimeter=0;entryPerimeter=0;" target="Bsum-TcSdnCiegKhzH65-8" value="Consulta seguimiento&lt;br&gt;y reportes">
+          <mxGeometry relative="1" x="0.0021" as="geometry">
+            <mxPoint x="64.6" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="Bsum-TcSdnCiegKhzH65-16" edge="1" parent="1" source="Bsum-TcSdnCiegKhzH65-6" style="edgeStyle=none;rounded=0;html=1;endArrow=block;endFill=1;strokeWidth=1.5;fontColor=#406B92;fontSize=13;labelBackgroundColor=#FFFFFF;exitX=0.2840;exitY=1.0000;entryX=0.6770;entryY=0.0000;exitPerimeter=0;entryPerimeter=0;" target="Bsum-TcSdnCiegKhzH65-8" value="Administra acceso&lt;br&gt;y configuración">
+          <mxGeometry relative="1" x="-0.7651" as="geometry">
+            <mxPoint x="31.5" y="35" as="offset" />
+            <Array as="points">
+              <mxPoint x="842.4" y="282.8" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="Bsum-TcSdnCiegKhzH65-17" edge="1" parent="1" source="Bsum-TcSdnCiegKhzH65-7" style="edgeStyle=none;rounded=0;html=1;endArrow=block;endFill=1;strokeWidth=1.5;fontColor=#406B92;fontSize=13;labelBackgroundColor=#FFFFFF;exitX=0.0644;exitY=1.0000;entryX=0.8714;entryY=0.0000;exitPerimeter=0;entryPerimeter=0;" target="Bsum-TcSdnCiegKhzH65-8" value="Atiende reservas&lt;br&gt;y asignaciones">
+          <mxGeometry relative="1" x="-0.6996" as="geometry">
+            <mxPoint x="14" y="30.4" as="offset" />
+            <Array as="points">
+              <mxPoint x="992" y="282.8" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="Bsum-TcSdnCiegKhzH65-18" edge="1" parent="1" source="Bsum-TcSdnCiegKhzH65-8" style="edgeStyle=none;rounded=0;html=1;endArrow=block;endFill=1;strokeWidth=1.5;fontColor=#657184;fontSize=13;labelBackgroundColor=#FFFFFF;exitX=0.1549;exitY=1.0000;entryX=0.7444;entryY=0.0000;exitPerimeter=0;entryPerimeter=0;" target="Bsum-TcSdnCiegKhzH65-9" value="Consulta datos institucionales&lt;br&gt;[API HTTP/JSON]">
+          <mxGeometry relative="1" x="-0.7196" as="geometry">
+            <mxPoint x="11.4" y="38.3" as="offset" />
+            <Array as="points">
+              <mxPoint x="441.2" y="443.2" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="Bsum-TcSdnCiegKhzH65-19" edge="1" parent="1" source="Bsum-TcSdnCiegKhzH65-8" style="edgeStyle=none;rounded=0;html=1;endArrow=block;endFill=1;strokeWidth=1.5;fontColor=#657184;fontSize=13;labelBackgroundColor=#FFFFFF;exitX=0.4240;exitY=1.0000;entryX=0.6186;entryY=0.0000;exitPerimeter=0;entryPerimeter=0;" target="Bsum-TcSdnCiegKhzH65-10" value="Envía avisos&lt;br&gt;[SMTP]">
+          <mxGeometry relative="1" x="-0.5225" as="geometry">
+            <mxPoint x="30.8" y="22.7" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="Bsum-TcSdnCiegKhzH65-20" edge="1" parent="1" source="Bsum-TcSdnCiegKhzH65-8" style="edgeStyle=none;rounded=0;html=1;endArrow=block;endFill=1;strokeWidth=1.5;fontColor=#657184;fontSize=13;labelBackgroundColor=#FFFFFF;exitX=0.5766;exitY=1.0000;entryX=0.3924;entryY=0.0000;exitPerimeter=0;entryPerimeter=0;" target="Bsum-TcSdnCiegKhzH65-11" value="Gestiona recursos&lt;br&gt;[HTTPS / SDK]">
+          <mxGeometry relative="1" x="0.4881" as="geometry">
+            <mxPoint x="39.8" y="-29.7" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="Bsum-TcSdnCiegKhzH65-21" edge="1" parent="1" source="Bsum-TcSdnCiegKhzH65-8" style="edgeStyle=none;rounded=0;html=1;endArrow=block;endFill=1;strokeWidth=1.5;fontColor=#657184;fontSize=13;labelBackgroundColor=#FFFFFF;exitX=0.7512;exitY=1.0000;entryX=0.1932;entryY=0.0000;exitPerimeter=0;entryPerimeter=0;" target="Bsum-TcSdnCiegKhzH65-12" value="Apoya validación del formulario&lt;br&gt;[API HTTPS/JSON]">
+          <mxGeometry relative="1" x="0.8041" as="geometry">
+            <mxPoint x="19.9" y="-46.2" as="offset" />
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

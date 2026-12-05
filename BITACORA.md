@@ -2504,3 +2504,39 @@ consolidado en el repositorio.
 ### Tiempo dedicado
 
 30 minutos.
+## 5 de diciembre de 2026 — Comunicación asíncrona y diagramas C4 nivel 3 (issues #52 y #102)
+
+**Integrante participante:** Bryan Lombeida.
+
+### Actividades realizadas
+
+- Especifiqué la comunicación asíncrona de E2 en «Modelo de comunicación entre servicios», a continuación del análisis de mecanismos. Documenté la envoltura común, el catálogo de dos comandos y cuatro eventos, sus campos obligatorios y anulables, el contexto de los avisos y la resolución de destinatarios.
+- Separé el aviso del refuerzo, que se emite al persistir una reprogramación aunque el espacio siga pendiente, de la decisión posterior sobre la reserva. Precisé cómo se evita que una confirmación tardía modifique el horario vigente y que una liberación antigua afecte una reserva revalidada.
+- Definí la topología de RabbitMQ con exchanges directos, colas durables y colas de fallos; el Outbox con reclamación y vencimiento; la diferencia entre confirmación del broker, `ACK` del consumidor y resultado de negocio; la idempotencia por mensaje y operación; y la política inicial de reintentos y transferencia a la DLQ.
+- Justifiqué con Lamport por qué se usan versiones del dominio y revisiones en lugar de relojes lógicos, y mantuve el diseño como propuesta sujeta al ADR-004.
+- Elaboré las cinco vistas C4 de nivel 3 para MS01 a MS05 y las exporté a PDF desde sus archivos editables en `docs/diagramas/E2/`. Redacté la explicación de cada vista y un apartado de consistencia con los niveles anteriores.
+- Ajusté la ruta de las imágenes preliminares en `docs/main.tex` para que la compilación encuentre los archivos organizados por entrega.
+
+### Problemas y comportamientos observados
+
+La vista de contenedores que muestra el informe corresponde a E1, mientras que los diagramas de componentes representan la arquitectura de E2. Los PDF de los diagramas aún no existían en `docs/figuras/E2/` y las rutas preliminares dependían de una carpeta reemplazada. Durante la primera compilación, el diagrama de MS01 y el pie de figura no cabían en la misma página horizontal.
+
+### Solución y recuperación
+
+Expliqué la diferencia entre ambas vistas y conservé el fuente de contenedores de E2 como referencia. Exporté las figuras desde los archivos `.drawio` y ajusté su altura; cada diagrama queda en una página horizontal con su explicación y su pie. Corregí la ruta de las imágenes preliminares en `graphicspath`.
+
+### Resultados obtenidos
+
+- La especificación cubre productores, consumidores, condiciones de publicación, esquemas, recuperación, duplicados y orden, en correspondencia con RF01–RF15.
+- Los cinco diagramas de componentes son legibles y mantienen los nombres, límites y relaciones de la descomposición y de la propiedad de datos.
+- Verifiqué la compilación con pdfLaTeX y Biber en un directorio temporal: 155 páginas, sin referencias sin resolver. `git diff --check` no reportó errores.
+
+### Evidencias
+
+- **Issues:** [#52](https://github.com/Yukisan-uwo/PFC-SGRA/issues/52) y [#102](https://github.com/Yukisan-uwo/PFC-SGRA/issues/102).
+- **Documentación:** [modelo de comunicación](docs/secciones/09-comunicacion.tex), [arquitectura](docs/secciones/08-arquitectura.tex) y [referencias](docs/referencias/referencias.bib).
+- **Diagramas:** [fuentes editables](docs/diagramas/E2/) y [figuras PDF](docs/figuras/E2/).
+
+### Tiempo dedicado
+
+5 horas.

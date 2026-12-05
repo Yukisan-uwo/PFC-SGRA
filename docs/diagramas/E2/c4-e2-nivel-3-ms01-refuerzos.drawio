@@ -1,0 +1,459 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mxfile host="app.diagrams.net">
+  <diagram name="E2 — C4 nivel 3: MS01 — Refuerzos académicos" id="qQyNrGjlrtr9jRv25kI4">
+    <mxGraphModel dx="3475" dy="1953" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="850" pageHeight="1100" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="hifzkve4TxtHdngbamce-1" parent="1" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;fontSize=29;" value="&lt;b&gt;SGRA | E2 — C4 nivel 3: MS01 — Refuerzos académicos&lt;/b&gt;" vertex="1">
+          <mxGeometry height="45" width="3873" x="42" y="19" as="geometry" />
+        </mxCell>
+        <mxCell id="hifzkve4TxtHdngbamce-3" parent="1" style="rounded=1;arcSize=7;html=1;strokeWidth=2;dashed=1;dashPattern=8 4;" value="" vertex="1">
+          <mxGeometry height="1441.6" width="2653.4" x="950.5" y="135.9" as="geometry" />
+        </mxCell>
+        <mxCell id="hifzkve4TxtHdngbamce-4" parent="1" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;fontSize=17;verticalAlign=top;" value="&lt;b&gt;MS01 — Refuerzos académicos — servicio-refuerzos&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:13px&quot;&gt;Límite de contenedor · Java / Spring Boot · Componentes propuestos&lt;/span&gt;" vertex="1">
+          <mxGeometry height="46" width="2629.4" x="962.5" y="140.9" as="geometry" />
+        </mxCell>
+        <mxCell id="hifzkve4TxtHdngbamce-5" parent="1" style="shape=cylinder3;size=14;boundedLbl=1;html=1;whiteSpace=wrap;align=center;verticalAlign=middle;spacing=7;fontSize=15;strokeWidth=1.5;" value="&lt;b&gt;db_refuerzos&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:13px&quot;&gt;[Contenedor de datos · PostgreSQL]&lt;/span&gt;&lt;br&gt;Almacén privado de MS01" vertex="1">
+          <mxGeometry height="106.6" width="300.6" x="2225.5" y="1650.9" as="geometry" />
+        </mxCell>
+        <mxCell id="hifzkve4TxtHdngbamce-6" parent="1" style="rounded=1;arcSize=9;html=1;whiteSpace=wrap;align=center;verticalAlign=middle;spacing=7;fontSize=15;strokeWidth=1.5;" value="&lt;b&gt;MS02 — Espacios físicos&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:13px&quot;&gt;[Contenedor · Java / Spring Boot]&lt;/span&gt;&lt;br&gt;servicio-espacios" vertex="1">
+          <mxGeometry height="77.5" width="278.8" x="3635.8" y="471.1" as="geometry" />
+        </mxCell>
+        <mxCell id="hifzkve4TxtHdngbamce-7" parent="1" style="rounded=1;arcSize=9;html=1;whiteSpace=wrap;align=center;verticalAlign=middle;spacing=7;fontSize=15;strokeWidth=1.5;" value="&lt;b&gt;MS03 — Identidad y acceso&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:13px&quot;&gt;[Contenedor · Java / Spring Boot]&lt;/span&gt;&lt;br&gt;servicio-identidad" vertex="1">
+          <mxGeometry height="77.5" width="278.8" x="639.7" y="1458.5" as="geometry" />
+        </mxCell>
+        <mxCell id="hifzkve4TxtHdngbamce-8" parent="1" style="rounded=1;arcSize=9;html=1;whiteSpace=wrap;align=center;verticalAlign=middle;spacing=7;fontSize=15;strokeWidth=1.5;" value="&lt;b&gt;MS05 — Integración académica&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:13px&quot;&gt;[Contenedor · Java / Spring Boot]&lt;/span&gt;&lt;br&gt;servicio-integracion-academica" vertex="1">
+          <mxGeometry height="77.5" width="278.8" x="3635.8" y="1458.5" as="geometry" />
+        </mxCell>
+        <mxCell id="hifzkve4TxtHdngbamce-9" parent="1" style="rounded=1;arcSize=9;html=1;whiteSpace=wrap;align=center;verticalAlign=middle;spacing=7;fontSize=15;strokeWidth=1.5;" value="&lt;b&gt;API Gateway&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:13px&quot;&gt;[Contenedor · Spring Cloud Gateway]&lt;/span&gt;&lt;br&gt;Encamina API y valida acceso JWT." vertex="1">
+          <mxGeometry height="77.5" width="310.1" x="607.8" y="471.1" as="geometry" />
+        </mxCell>
+        <mxCell id="hifzkve4TxtHdngbamce-10" parent="1" style="rounded=1;arcSize=9;html=1;whiteSpace=wrap;align=center;verticalAlign=middle;spacing=7;fontSize=15;strokeWidth=1.5;" value="&lt;b&gt;RabbitMQ&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:13px&quot;&gt;[Contenedor · AMQP 0-9-1]&lt;/span&gt;&lt;br&gt;Comandos y eventos persistentes;&lt;br&gt;colas principales y DLQ." vertex="1">
+          <mxGeometry height="95.2" width="288.3" x="289.5" y="462.3" as="geometry" />
+        </mxCell>
+        <mxCell id="hifzkve4TxtHdngbamce-11" parent="1" style="rounded=1;arcSize=9;html=1;whiteSpace=wrap;align=center;verticalAlign=middle;spacing=7;fontSize=15;strokeWidth=1.5;" value="&lt;b&gt;Groq&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:13px&quot;&gt;[Sistema externo]&lt;/span&gt;&lt;br&gt;Apoya validación de formularios." vertex="1">
+          <mxGeometry height="77.5" width="276.1" x="333.8" y="1458.5" as="geometry" />
+        </mxCell>
+        <mxCell id="hifzkve4TxtHdngbamce-12" parent="1" style="rounded=1;arcSize=9;html=1;whiteSpace=wrap;align=center;verticalAlign=middle;spacing=7;fontSize=15;strokeWidth=1.5;" value="&lt;b&gt;Azure Blob Storage&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:13px&quot;&gt;[Sistema externo]&lt;/span&gt;&lt;br&gt;Almacena recursos y adjuntos." vertex="1">
+          <mxGeometry height="77.5" width="261.1" x="42" y="1458.5" as="geometry" />
+        </mxCell>
+        <mxCell id="hifzkve4TxtHdngbamce-13" parent="1" style="rounded=1;arcSize=9;html=1;whiteSpace=wrap;align=center;verticalAlign=middle;spacing=7;fontSize=15;strokeWidth=1.5;" value="&lt;b&gt;API REST&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:13px&quot;&gt;[Componente · Spring MVC]&lt;/span&gt;&lt;br&gt;Solicitudes, programación, participación,&lt;br&gt;historial, reportes y parámetros." vertex="1">
+          <mxGeometry height="95.2" width="333.2" x="1651.6" y="652.7" as="geometry" />
+        </mxCell>
+        <mxCell id="hifzkve4TxtHdngbamce-14" parent="1" style="rounded=1;arcSize=9;html=1;whiteSpace=wrap;align=center;verticalAlign=middle;spacing=7;fontSize=15;strokeWidth=1.5;" value="&lt;b&gt;Autenticación y autorización&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:13px&quot;&gt;[Componente · Spring Security]&lt;/span&gt;&lt;br&gt;Valida JWT y permisos del dominio;&lt;br&gt;identifica actor autorizado." vertex="1">
+          <mxGeometry height="95.2" width="296.5" x="2405.7" y="828.1" as="geometry" />
+        </mxCell>
+        <mxCell id="hifzkve4TxtHdngbamce-15" parent="1" style="rounded=1;arcSize=9;html=1;whiteSpace=wrap;align=center;verticalAlign=middle;spacing=7;fontSize=15;strokeWidth=1.5;" value="&lt;b&gt;Persistencia privada&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:13px&quot;&gt;[Componente · Spring Data / JPA]&lt;/span&gt;&lt;br&gt;Solicitudes, sesiones, participantes,&lt;br&gt;resultados, recursos, auditoría y Outbox." vertex="1">
+          <mxGeometry height="95.2" width="329.1" x="2211.2" y="1449.7" as="geometry" />
+        </mxCell>
+        <mxCell id="hifzkve4TxtHdngbamce-16" parent="1" style="rounded=1;arcSize=9;html=1;whiteSpace=wrap;align=center;verticalAlign=middle;spacing=7;fontSize=15;strokeWidth=1.5;" value="&lt;b&gt;Auditoría local&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:13px&quot;&gt;[Componente · Spring / Java]&lt;/span&gt;&lt;br&gt;Registra cambios críticos y correlación;&lt;br&gt;expone consulta autorizada." vertex="1">
+          <mxGeometry height="95.2" width="321" x="3250.2" y="1131.4" as="geometry" />
+        </mxCell>
+        <mxCell id="hifzkve4TxtHdngbamce-17" parent="1" style="rounded=1;arcSize=9;html=1;whiteSpace=wrap;align=center;verticalAlign=middle;spacing=7;fontSize=15;strokeWidth=1.5;" value="&lt;b&gt;Gestión de solicitudes&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:13px&quot;&gt;[Componente · Servicio Java]&lt;/span&gt;&lt;br&gt;Registra, consulta, acepta/rechaza&lt;br&gt;y cancela solicitudes." vertex="1">
+          <mxGeometry height="95.2" width="288.3" x="2220.7" y="1003.6" as="geometry" />
+        </mxCell>
+        <mxCell id="hifzkve4TxtHdngbamce-18" parent="1" style="rounded=1;arcSize=9;html=1;whiteSpace=wrap;align=center;verticalAlign=middle;spacing=7;fontSize=15;strokeWidth=1.5;" value="&lt;b&gt;Programación y reservas&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:13px&quot;&gt;[Componente · Servicio Java]&lt;/span&gt;&lt;br&gt;Versiona horarios, valida conflictos,&lt;br&gt;coordina asignación y compensación." vertex="1">
+          <mxGeometry height="95.2" width="312.8" x="1845.4" y="1003.6" as="geometry" />
+        </mxCell>
+        <mxCell id="hifzkve4TxtHdngbamce-19" parent="1" style="rounded=1;arcSize=9;html=1;whiteSpace=wrap;align=center;verticalAlign=middle;spacing=7;fontSize=15;strokeWidth=1.5;" value="&lt;b&gt;Participación&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:13px&quot;&gt;[Componente · Servicio Java]&lt;/span&gt;&lt;br&gt;Respuestas por versión; silencio no&lt;br&gt;equivale a rechazo; rechazo total." vertex="1">
+          <mxGeometry height="95.2" width="296.5" x="2539" y="1003.6" as="geometry" />
+        </mxCell>
+        <mxCell id="hifzkve4TxtHdngbamce-20" parent="1" style="rounded=1;arcSize=9;html=1;whiteSpace=wrap;align=center;verticalAlign=middle;spacing=7;fontSize=15;strokeWidth=1.5;" value="&lt;b&gt;Ejecución, recursos y cierre&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:13px&quot;&gt;[Componente · Servicio Java]&lt;/span&gt;&lt;br&gt;Asistencia, resultados, observaciones,&lt;br&gt;metadatos y recursos; reglas de cierre." vertex="1">
+          <mxGeometry height="95.2" width="316.9" x="1340.2" y="1003.6" as="geometry" />
+        </mxCell>
+        <mxCell id="hifzkve4TxtHdngbamce-21" parent="1" style="rounded=1;arcSize=9;html=1;whiteSpace=wrap;align=center;verticalAlign=middle;spacing=7;fontSize=15;strokeWidth=1.5;" value="&lt;b&gt;Seguimiento e historial&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:13px&quot;&gt;[Componente · Servicio Java]&lt;/span&gt;&lt;br&gt;Consultas y reportes académicos&lt;br&gt;autorizados (RF05, RF11)." vertex="1">
+          <mxGeometry height="95.2" width="280.2" x="2865.3" y="1003.6" as="geometry" />
+        </mxCell>
+        <mxCell id="hifzkve4TxtHdngbamce-22" parent="1" style="rounded=1;arcSize=9;html=1;whiteSpace=wrap;align=center;verticalAlign=middle;spacing=7;fontSize=15;strokeWidth=1.5;" value="&lt;b&gt;Parámetros del refuerzo&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:13px&quot;&gt;[Componente · Servicio Java]&lt;/span&gt;&lt;br&gt;Tipos de sesión y modalidades." vertex="1">
+          <mxGeometry height="77.5" width="267.9" x="2974.8" y="1140.2" as="geometry" />
+        </mxCell>
+        <mxCell id="hifzkve4TxtHdngbamce-23" parent="1" style="rounded=1;arcSize=9;html=1;whiteSpace=wrap;align=center;verticalAlign=middle;spacing=7;fontSize=15;strokeWidth=1.5;" value="&lt;b&gt;Clientes REST internos&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:13px&quot;&gt;[Componente · RestClient]&lt;/span&gt;&lt;br&gt;Contexto académico, reserva de solo lectura&lt;br&gt;e identidad visual; timeout y errores." vertex="1">
+          <mxGeometry height="95.2" width="360.4" x="2517.9" y="1259.3" as="geometry" />
+        </mxCell>
+        <mxCell id="hifzkve4TxtHdngbamce-24" parent="1" style="rounded=1;arcSize=9;html=1;whiteSpace=wrap;align=center;verticalAlign=middle;spacing=7;fontSize=15;strokeWidth=1.5;" value="&lt;b&gt;Adaptador Groq&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:13px&quot;&gt;[Componente · Cliente HTTP]&lt;/span&gt;&lt;br&gt;Apoya la validación del formulario;&lt;br&gt;no sustituye las reglas del dominio." vertex="1">
+          <mxGeometry height="95.2" width="292.4" x="1340.1" y="1259.3" as="geometry" />
+        </mxCell>
+        <mxCell id="hifzkve4TxtHdngbamce-25" parent="1" style="rounded=1;arcSize=9;html=1;whiteSpace=wrap;align=center;verticalAlign=middle;spacing=7;fontSize=15;strokeWidth=1.5;" value="&lt;b&gt;Adaptador de archivos&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:13px&quot;&gt;[Componente · Azure SDK]&lt;/span&gt;&lt;br&gt;Carga, verifica y recupera objetos;&lt;br&gt;metadatos propios en PostgreSQL." vertex="1">
+          <mxGeometry height="95.2" width="292.4" x="983.8" y="1259.3" as="geometry" />
+        </mxCell>
+        <mxCell id="hifzkve4TxtHdngbamce-26" parent="1" style="rounded=1;arcSize=9;html=1;whiteSpace=wrap;align=center;verticalAlign=middle;spacing=7;fontSize=15;strokeWidth=1.5;" value="&lt;b&gt;Gestión de Outbox&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:13px&quot;&gt;[Componente · Java / JPA]&lt;/span&gt;&lt;br&gt;Conserva mensajes pendientes en la&lt;br&gt;misma transacción que el cambio." vertex="1">
+          <mxGeometry height="95.2" width="308.7" x="2006.5" y="1259.3" as="geometry" />
+        </mxCell>
+        <mxCell id="hifzkve4TxtHdngbamce-27" parent="1" style="rounded=1;arcSize=9;html=1;whiteSpace=wrap;align=center;verticalAlign=middle;spacing=7;fontSize=15;strokeWidth=1.5;" value="&lt;b&gt;Publicador AMQP&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:13px&quot;&gt;[Componente · Spring AMQP / @Scheduled]&lt;/span&gt;&lt;br&gt;Recupera pendientes; confirma publicación&lt;br&gt;y enrutamiento; reintenta si falla." vertex="1">
+          <mxGeometry height="95.2" width="360.4" x="1496.5" y="271.9" as="geometry" />
+        </mxCell>
+        <mxCell id="hifzkve4TxtHdngbamce-28" parent="1" style="rounded=1;arcSize=9;html=1;whiteSpace=wrap;align=center;verticalAlign=middle;spacing=7;fontSize=15;strokeWidth=1.5;" value="&lt;b&gt;Consumidor AMQP&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:13px&quot;&gt;[Componente · Spring AMQP]&lt;/span&gt;&lt;br&gt;Recibe ReservaActualizada.&lt;br&gt;Valida contrato; reintentos y DLQ." vertex="1">
+          <mxGeometry height="95.2" width="280.2" x="1029.3" y="652.7" as="geometry" />
+        </mxCell>
+        <mxCell id="hifzkve4TxtHdngbamce-29" parent="1" style="rounded=1;arcSize=9;html=1;whiteSpace=wrap;align=center;verticalAlign=middle;spacing=7;fontSize=15;strokeWidth=1.5;" value="&lt;b&gt;Control de idempotencia&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:13px&quot;&gt;[Componente · Spring / Java]&lt;/span&gt;&lt;br&gt;Comprueba mensajeId y operación;&lt;br&gt;resultado y registro en transacción." vertex="1">
+          <mxGeometry height="95.2" width="296.5" x="1160" y="828.1" as="geometry" />
+        </mxCell>
+        <mxCell id="hifzkve4TxtHdngbamce-30" edge="1" parent="1" source="hifzkve4TxtHdngbamce-6" style="edgeStyle=none;rounded=0;html=1;endArrow=block;endFill=1;strokeWidth=1.5;fontColor=#406B92;fontSize=13;labelBackgroundColor=#FFFFFF;exitX=0.0000;exitY=0.6354;entryX=1.0000;entryY=0.2321;exitPerimeter=0;entryPerimeter=0;" target="hifzkve4TxtHdngbamce-13" value="Cancelar refuerzo [REST]">
+          <mxGeometry relative="1" x="0.1951" as="geometry">
+            <mxPoint x="1.3" y="20" as="offset" />
+            <Array as="points">
+              <mxPoint x="2570.2" y="590.1" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="hifzkve4TxtHdngbamce-31" edge="1" parent="1" source="hifzkve4TxtHdngbamce-7" style="edgeStyle=none;rounded=0;html=1;endArrow=block;endFill=1;strokeWidth=1.5;fontColor=#406B92;fontSize=13;labelBackgroundColor=#FFFFFF;exitX=0.5000;exitY=0.0000;entryX=0.0000;entryY=0.7479;exitPerimeter=0;entryPerimeter=0;" target="hifzkve4TxtHdngbamce-13" value="Consulta auditoría [REST]">
+          <mxGeometry relative="1" x="-0.4459" as="geometry">
+            <mxPoint x="78.9" as="offset" />
+            <Array as="points">
+              <mxPoint x="779.1" y="874.4" />
+              <mxPoint x="1226.6" y="780.5" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="hifzkve4TxtHdngbamce-32" edge="1" parent="1" source="hifzkve4TxtHdngbamce-9" style="edgeStyle=none;rounded=0;html=1;endArrow=block;endFill=1;strokeWidth=1.5;fontColor=#406B92;fontSize=13;labelBackgroundColor=#FFFFFF;exitX=0.9721;exitY=1.0000;entryX=0.0000;entryY=0.2017;exitPerimeter=0;entryPerimeter=0;" target="hifzkve4TxtHdngbamce-13" value="Operaciones por perfil&lt;br&gt;[REST / JWT]">
+          <mxGeometry relative="1" x="0.2961" as="geometry">
+            <mxPoint x="4" y="-24.5" as="offset" />
+            <Array as="points">
+              <mxPoint x="943.7" y="557.5" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="hifzkve4TxtHdngbamce-33" edge="1" parent="1" source="hifzkve4TxtHdngbamce-10" style="edgeStyle=none;rounded=0;html=1;endArrow=block;endFill=1;strokeWidth=1.5;fontColor=#B5782F;fontSize=13;labelBackgroundColor=#FFFFFF;exitX=0.7619;exitY=1.0000;entryX=0.0000;entryY=0.2773;exitPerimeter=0;entryPerimeter=0;dashed=1;dashPattern=6 4;" target="hifzkve4TxtHdngbamce-28" value="Entrega desde cola&lt;br&gt;[AMQP / JSON]">
+          <mxGeometry relative="1" x="-0.3572" as="geometry">
+            <mxPoint x="3.2" y="-22.7" as="offset" />
+            <Array as="points">
+              <mxPoint x="610.5" y="620.1" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="hifzkve4TxtHdngbamce-34" edge="1" parent="1" source="hifzkve4TxtHdngbamce-13" style="edgeStyle=none;rounded=0;html=1;endArrow=block;endFill=1;strokeWidth=1.5;fontColor=#63758A;fontSize=13;labelBackgroundColor=#FFFFFF;exitX=1.0000;exitY=0.7584;entryX=0.2167;entryY=0.0000;exitPerimeter=0;entryPerimeter=0;" target="hifzkve4TxtHdngbamce-14" value="Valida acceso">
+          <mxGeometry relative="1" x="0.8529" as="geometry">
+            <mxPoint x="12.3" y="-22.2" as="offset" />
+            <Array as="points">
+              <mxPoint x="2383.9" y="780.5" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="hifzkve4TxtHdngbamce-35" edge="1" parent="1" source="hifzkve4TxtHdngbamce-14" style="edgeStyle=none;rounded=0;html=1;endArrow=block;endFill=1;strokeWidth=1.5;fontColor=#63758A;fontSize=13;labelBackgroundColor=#FFFFFF;exitX=1.0000;exitY=0.7626;entryX=0.2978;entryY=0.0000;exitPerimeter=0;entryPerimeter=0;" target="hifzkve4TxtHdngbamce-16" value="Autoriza">
+          <mxGeometry relative="1" x="0.1816" as="geometry">
+            <mxPoint x="6" y="-14.7" as="offset" />
+            <Array as="points">
+              <mxPoint x="3051.7" y="956" />
+              <mxPoint x="3168.6" y="1003.6" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="hifzkve4TxtHdngbamce-36" edge="1" parent="1" source="hifzkve4TxtHdngbamce-14" style="edgeStyle=none;rounded=0;html=1;endArrow=block;endFill=1;strokeWidth=1.5;fontColor=#63758A;fontSize=13;labelBackgroundColor=#FFFFFF;exitX=0.3752;exitY=1.0000;entryX=0.7324;entryY=0.0000;exitPerimeter=0;entryPerimeter=0;" target="hifzkve4TxtHdngbamce-17" value="Autoriza">
+          <mxGeometry relative="1" x="-0.4371" as="geometry">
+            <mxPoint x="17.6" y="14" as="offset" />
+            <Array as="points">
+              <mxPoint x="2479.1" y="970.9" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="hifzkve4TxtHdngbamce-37" edge="1" parent="1" source="hifzkve4TxtHdngbamce-14" style="edgeStyle=none;rounded=0;html=1;endArrow=block;endFill=1;strokeWidth=1.5;fontColor=#63758A;fontSize=13;labelBackgroundColor=#FFFFFF;exitX=0.0000;exitY=0.9695;entryX=0.9447;entryY=0.0000;exitPerimeter=0;entryPerimeter=0;" target="hifzkve4TxtHdngbamce-18" value="Autoriza">
+          <mxGeometry relative="1" x="-0.2388" as="geometry">
+            <mxPoint x="3.6" y="11.5" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="hifzkve4TxtHdngbamce-38" edge="1" parent="1" source="hifzkve4TxtHdngbamce-14" style="edgeStyle=none;rounded=0;html=1;endArrow=block;endFill=1;strokeWidth=1.5;fontColor=#63758A;fontSize=13;labelBackgroundColor=#FFFFFF;exitX=0.6207;exitY=1.0000;entryX=0.3793;entryY=0.0000;exitPerimeter=0;entryPerimeter=0;" target="hifzkve4TxtHdngbamce-19" value="Autoriza">
+          <mxGeometry relative="1" x="0.3383" as="geometry">
+            <mxPoint x="17.4" y="-13.4" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="hifzkve4TxtHdngbamce-39" edge="1" parent="1" source="hifzkve4TxtHdngbamce-14" style="edgeStyle=none;rounded=0;html=1;endArrow=block;endFill=1;strokeWidth=1.5;fontColor=#63758A;fontSize=13;labelBackgroundColor=#FFFFFF;exitX=0.0000;exitY=0.7700;entryX=1.0000;entryY=0.2132;exitPerimeter=0;entryPerimeter=0;" target="hifzkve4TxtHdngbamce-20" value="Autoriza">
+          <mxGeometry relative="1" x="-0.1332" as="geometry">
+            <mxPoint x="1.5" y="9" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="hifzkve4TxtHdngbamce-40" edge="1" parent="1" source="hifzkve4TxtHdngbamce-14" style="edgeStyle=none;rounded=0;html=1;endArrow=block;endFill=1;strokeWidth=1.5;fontColor=#63758A;fontSize=13;labelBackgroundColor=#FFFFFF;exitX=0.9085;exitY=1.0000;entryX=0.0685;entryY=0.0000;exitPerimeter=0;entryPerimeter=0;" target="hifzkve4TxtHdngbamce-21" value="Autoriza">
+          <mxGeometry relative="1" x="0.311" as="geometry">
+            <mxPoint x="4.8" y="-12.5" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="hifzkve4TxtHdngbamce-41" edge="1" parent="1" source="hifzkve4TxtHdngbamce-14" style="edgeStyle=none;rounded=0;html=1;endArrow=block;endFill=1;strokeWidth=1.5;fontColor=#63758A;fontSize=13;labelBackgroundColor=#FFFFFF;exitX=1.0000;exitY=0.8403;entryX=0.5918;entryY=0.0000;exitPerimeter=0;entryPerimeter=0;" target="hifzkve4TxtHdngbamce-22" value="Autoriza">
+          <mxGeometry relative="1" x="0.0513" as="geometry">
+            <mxPoint x="2.1" y="-10.3" as="offset" />
+            <Array as="points">
+              <mxPoint x="3160.5" y="1003.6" />
+              <mxPoint x="3160.5" y="1098.8" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="hifzkve4TxtHdngbamce-42" edge="1" parent="1" source="hifzkve4TxtHdngbamce-16" style="edgeStyle=none;rounded=0;html=1;endArrow=block;endFill=1;strokeWidth=1.5;fontColor=#63758A;fontSize=13;labelBackgroundColor=#FFFFFF;exitX=0.4467;exitY=1.0000;entryX=1.0000;entryY=0.3088;exitPerimeter=0;entryPerimeter=0;" target="hifzkve4TxtHdngbamce-15" value="Conserva evidencia">
+          <mxGeometry relative="1" x="-0.8764" as="geometry">
+            <mxPoint x="66.7" y="24.5" as="offset" />
+            <Array as="points">
+              <mxPoint x="3346.8" y="1354.5" />
+              <mxPoint x="3151" y="1417" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="hifzkve4TxtHdngbamce-43" edge="1" parent="1" source="hifzkve4TxtHdngbamce-15" style="edgeStyle=none;rounded=0;html=1;endArrow=block;endFill=1;strokeWidth=1.5;fontColor=#3F866B;fontSize=13;labelBackgroundColor=#FFFFFF;exitX=0.5000;exitY=1.0000;entryX=0.5000;entryY=0.0000;exitPerimeter=0;entryPerimeter=0;" target="hifzkve4TxtHdngbamce-5" value="Lee y escribe&lt;br&gt;[SQL / JPA/JDBC]">
+          <mxGeometry relative="1" x="0.1042" as="geometry">
+            <mxPoint x="56.4" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="hifzkve4TxtHdngbamce-45" edge="1" parent="1" source="hifzkve4TxtHdngbamce-17" style="edgeStyle=none;rounded=0;html=1;endArrow=block;endFill=1;strokeWidth=1.5;fontColor=#63758A;fontSize=13;labelBackgroundColor=#FFFFFF;exitX=0.5773;exitY=1.0000;entryX=0.5097;entryY=0.0000;exitPerimeter=0;entryPerimeter=0;" target="hifzkve4TxtHdngbamce-15" value="Persiste / consulta">
+          <mxGeometry relative="1" x="0.1762" as="geometry">
+            <mxPoint x="58.7" y="4" as="offset" />
+            <Array as="points">
+              <mxPoint x="2403" y="1131.4" />
+              <mxPoint x="2403" y="1226.6" />
+              <mxPoint x="2392.1" y="1259.3" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="hifzkve4TxtHdngbamce-46" edge="1" parent="1" source="hifzkve4TxtHdngbamce-17" style="edgeStyle=none;rounded=0;html=1;endArrow=block;endFill=1;strokeWidth=1.5;fontColor=#63758A;fontSize=13;labelBackgroundColor=#FFFFFF;exitX=0.0000;exitY=0.5000;entryX=1.0000;entryY=0.5000;exitPerimeter=0;entryPerimeter=0;" target="hifzkve4TxtHdngbamce-18" value="Coordina aceptación">
+          <mxGeometry relative="1" x="-0.0032" as="geometry">
+            <mxPoint y="-11.6" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="hifzkve4TxtHdngbamce-47" edge="1" parent="1" source="hifzkve4TxtHdngbamce-17" style="edgeStyle=none;rounded=0;html=1;endArrow=block;endFill=1;strokeWidth=1.5;fontColor=#63758A;fontSize=13;labelBackgroundColor=#FFFFFF;exitX=0.9183;exitY=1.0000;entryX=0.3912;entryY=0.0000;exitPerimeter=0;entryPerimeter=0;" target="hifzkve4TxtHdngbamce-23" value="Consulta dependencias">
+          <mxGeometry relative="1" x="0.7255" as="geometry">
+            <mxPoint x="64.4" y="-54.3" as="offset" />
+            <Array as="points">
+              <mxPoint x="2570.2" y="1131.4" />
+              <mxPoint x="2631.4" y="1226.6" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="hifzkve4TxtHdngbamce-48" edge="1" parent="1" source="hifzkve4TxtHdngbamce-17" style="edgeStyle=none;rounded=0;html=1;endArrow=block;endFill=1;strokeWidth=1.5;fontColor=#63758A;fontSize=13;labelBackgroundColor=#FFFFFF;exitX=0.0000;exitY=0.8803;entryX=0.6884;entryY=0.0000;exitPerimeter=0;entryPerimeter=0;" target="hifzkve4TxtHdngbamce-24" value="Consulta apoyo">
+          <mxGeometry relative="1" x="0.3392" as="geometry">
+            <mxPoint x="3.4" y="50.5" as="offset" />
+            <Array as="points">
+              <mxPoint x="2173.1" y="1098.8" />
+              <mxPoint x="1691.7" y="1131.4" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="hifzkve4TxtHdngbamce-49" edge="1" parent="1" source="hifzkve4TxtHdngbamce-17" style="edgeStyle=none;rounded=0;html=1;endArrow=block;endFill=1;strokeWidth=1.5;fontColor=#63758A;fontSize=13;labelBackgroundColor=#FFFFFF;exitX=0.3613;exitY=1.0000;entryX=0.6914;entryY=0.0000;exitPerimeter=0;entryPerimeter=0;" target="hifzkve4TxtHdngbamce-26" value="Registra mensaje">
+          <mxGeometry relative="1" x="-0.2975" as="geometry">
+            <mxPoint x="61.5" y="22.9" as="offset" />
+            <Array as="points">
+              <mxPoint x="2296.9" y="1131.4" />
+              <mxPoint x="2261.5" y="1226.6" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="hifzkve4TxtHdngbamce-50" edge="1" parent="1" source="hifzkve4TxtHdngbamce-18" style="edgeStyle=none;rounded=0;html=1;endArrow=block;endFill=1;strokeWidth=1.5;fontColor=#63758A;fontSize=13;labelBackgroundColor=#FFFFFF;exitX=0.0000;exitY=0.9002;entryX=0.0072;entryY=0.0000;exitPerimeter=0;entryPerimeter=0;" target="hifzkve4TxtHdngbamce-15" value="Persiste / consulta">
+          <mxGeometry relative="1" x="0.3152" as="geometry">
+            <mxPoint x="16.8" y="-58.7" as="offset" />
+            <Array as="points">
+              <mxPoint x="1665.8" y="1131.4" />
+              <mxPoint x="1665.8" y="1226.6" />
+              <mxPoint x="1811.4" y="1259.3" />
+              <mxPoint x="1880.7" y="1354.5" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="hifzkve4TxtHdngbamce-51" edge="1" parent="1" source="hifzkve4TxtHdngbamce-18" style="edgeStyle=none;rounded=0;html=1;endArrow=block;endFill=1;strokeWidth=1.5;fontColor=#63758A;fontSize=13;labelBackgroundColor=#FFFFFF;exitX=0.0000;exitY=0.5000;entryX=1.0000;entryY=0.5000;exitPerimeter=0;entryPerimeter=0;" target="hifzkve4TxtHdngbamce-20" value="Comprueba sesión vigente">
+          <mxGeometry relative="1" x="0.0005" as="geometry">
+            <mxPoint y="-11.6" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="hifzkve4TxtHdngbamce-52" edge="1" parent="1" source="hifzkve4TxtHdngbamce-18" style="edgeStyle=none;rounded=0;html=1;endArrow=block;endFill=1;strokeWidth=1.5;fontColor=#63758A;fontSize=13;labelBackgroundColor=#FFFFFF;exitX=0.6378;exitY=1.0000;entryX=0.0000;entryY=0.0557;exitPerimeter=0;entryPerimeter=0;" target="hifzkve4TxtHdngbamce-23" value="Consulta dependencias">
+          <mxGeometry relative="1" x="-0.228" as="geometry">
+            <mxPoint x="4.6" y="-53.2" as="offset" />
+            <Array as="points">
+              <mxPoint x="2075.2" y="1131.4" />
+              <mxPoint x="2114.6" y="1226.6" />
+              <mxPoint x="2494.1" y="1259.3" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="hifzkve4TxtHdngbamce-53" edge="1" parent="1" source="hifzkve4TxtHdngbamce-18" style="edgeStyle=none;rounded=0;html=1;endArrow=block;endFill=1;strokeWidth=1.5;fontColor=#63758A;fontSize=13;labelBackgroundColor=#FFFFFF;exitX=0.4386;exitY=1.0000;entryX=0.1353;entryY=0.0000;exitPerimeter=0;entryPerimeter=0;" target="hifzkve4TxtHdngbamce-26" value="Registra mensaje">
+          <mxGeometry relative="1" x="-0.2335" as="geometry">
+            <mxPoint x="52.4" as="offset" />
+            <Array as="points">
+              <mxPoint x="1969.1" y="1131.4" />
+              <mxPoint x="1969.1" y="1226.6" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="hifzkve4TxtHdngbamce-54" edge="1" parent="1" source="hifzkve4TxtHdngbamce-19" style="edgeStyle=none;rounded=0;html=1;endArrow=block;endFill=1;strokeWidth=1.5;fontColor=#63758A;fontSize=13;labelBackgroundColor=#FFFFFF;exitX=0.6697;exitY=1.0000;entryX=1.0000;entryY=0.0137;exitPerimeter=0;entryPerimeter=0;" target="hifzkve4TxtHdngbamce-15" value="Persiste / consulta">
+          <mxGeometry relative="1" x="-0.153" as="geometry">
+            <mxPoint x="55.8" as="offset" />
+            <Array as="points">
+              <mxPoint x="2772.9" y="1131.4" />
+              <mxPoint x="2786.5" y="1226.6" />
+              <mxPoint x="2893.9" y="1259.3" />
+              <mxPoint x="2893.9" y="1354.5" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="hifzkve4TxtHdngbamce-55" edge="1" parent="1" source="hifzkve4TxtHdngbamce-19" style="edgeStyle=none;rounded=0;html=1;endArrow=block;endFill=1;strokeWidth=1.5;fontColor=#63758A;fontSize=13;labelBackgroundColor=#FFFFFF;exitX=0.0747;exitY=0.0000;entryX=1.0000;entryY=0.0641;exitPerimeter=0;entryPerimeter=0;" target="hifzkve4TxtHdngbamce-18" value="Rechazo total / liberar">
+          <mxGeometry relative="1" x="-0.2183" as="geometry">
+            <mxPoint y="-6.1" as="offset" />
+            <Array as="points">
+              <mxPoint x="2471.6" y="969.6" />
+              <mxPoint x="2339.7" y="969.6" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="hifzkve4TxtHdngbamce-56" edge="1" parent="1" source="hifzkve4TxtHdngbamce-19" style="edgeStyle=none;rounded=0;html=1;endArrow=block;endFill=1;strokeWidth=1.5;fontColor=#63758A;fontSize=13;labelBackgroundColor=#FFFFFF;exitX=0.0474;exitY=1.0000;entryX=0.9710;entryY=0.0000;exitPerimeter=0;entryPerimeter=0;" target="hifzkve4TxtHdngbamce-26" value="Registra mensaje">
+          <mxGeometry relative="1" x="-0.5822" as="geometry">
+            <mxPoint x="20.2" y="58.7" as="offset" />
+            <Array as="points">
+              <mxPoint x="2458.7" y="1131.4" />
+              <mxPoint x="2408.4" y="1226.6" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="hifzkve4TxtHdngbamce-57" edge="1" parent="1" source="hifzkve4TxtHdngbamce-20" style="edgeStyle=none;rounded=0;html=1;endArrow=block;endFill=1;strokeWidth=1.5;fontColor=#63758A;fontSize=13;labelBackgroundColor=#FFFFFF;exitX=0.6490;exitY=1.0000;entryX=0.0000;entryY=0.1271;exitPerimeter=0;entryPerimeter=0;" target="hifzkve4TxtHdngbamce-15" value="Persiste / consulta">
+          <mxGeometry relative="1" x="-0.1718" as="geometry">
+            <mxPoint x="11.8" y="-56.7" as="offset" />
+            <Array as="points">
+              <mxPoint x="1578.8" y="1131.4" />
+              <mxPoint x="1648.2" y="1259.3" />
+              <mxPoint x="1693" y="1354.5" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="hifzkve4TxtHdngbamce-58" edge="1" parent="1" source="hifzkve4TxtHdngbamce-20" style="edgeStyle=none;rounded=0;html=1;endArrow=block;endFill=1;strokeWidth=1.5;fontColor=#63758A;fontSize=13;labelBackgroundColor=#FFFFFF;exitX=0.4369;exitY=1.0000;entryX=1.0000;entryY=0.0725;exitPerimeter=0;entryPerimeter=0;" target="hifzkve4TxtHdngbamce-25" value="Gestiona recursos">
+          <mxGeometry relative="1" x="-0.6025" as="geometry">
+            <mxPoint x="61.9" y="26.6" as="offset" />
+            <Array as="points">
+              <mxPoint x="1423.8" y="1226.6" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="hifzkve4TxtHdngbamce-59" edge="1" parent="1" source="hifzkve4TxtHdngbamce-20" style="edgeStyle=none;rounded=0;html=1;endArrow=block;endFill=1;strokeWidth=1.5;fontColor=#63758A;fontSize=13;labelBackgroundColor=#FFFFFF;exitX=0.9999;exitY=0.9611;entryX=0.0000;entryY=0.0630;exitPerimeter=0;entryPerimeter=0;" target="hifzkve4TxtHdngbamce-26" value="Registra mensaje">
+          <mxGeometry relative="1" x="0.4388" as="geometry">
+            <mxPoint x="14.9" y="-57.4" as="offset" />
+            <Array as="points">
+              <mxPoint x="1792.3" y="1131.4" />
+              <mxPoint x="1857.6" y="1226.6" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="hifzkve4TxtHdngbamce-60" edge="1" parent="1" source="hifzkve4TxtHdngbamce-21" style="edgeStyle=none;rounded=0;html=1;endArrow=block;endFill=1;strokeWidth=1.5;fontColor=#63758A;fontSize=13;labelBackgroundColor=#FFFFFF;exitX=0.4318;exitY=1.0000;entryX=1.0000;entryY=0.1008;exitPerimeter=0;entryPerimeter=0;" target="hifzkve4TxtHdngbamce-15" value="Persiste / consulta">
+          <mxGeometry relative="1" x="-0.3969" as="geometry">
+            <mxPoint x="55.8" as="offset" />
+            <Array as="points">
+              <mxPoint x="2972.8" y="1131.4" />
+              <mxPoint x="2972.8" y="1226.6" />
+              <mxPoint x="3012.2" y="1259.3" />
+              <mxPoint x="3012.2" y="1354.5" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="hifzkve4TxtHdngbamce-61" edge="1" parent="1" source="hifzkve4TxtHdngbamce-21" style="edgeStyle=none;rounded=0;html=1;endArrow=block;endFill=1;strokeWidth=1.5;fontColor=#63758A;fontSize=13;labelBackgroundColor=#FFFFFF;exitX=0.1063;exitY=1.0000;entryX=0.6132;entryY=0.0000;exitPerimeter=0;entryPerimeter=0;" target="hifzkve4TxtHdngbamce-23" value="Consulta dependencias">
+          <mxGeometry relative="1" x="-0.6783" as="geometry">
+            <mxPoint x="27.5" y="65.5" as="offset" />
+            <Array as="points">
+              <mxPoint x="2817.8" y="1131.4" />
+              <mxPoint x="2767.4" y="1226.6" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="hifzkve4TxtHdngbamce-62" edge="1" parent="1" source="hifzkve4TxtHdngbamce-22" style="edgeStyle=none;rounded=0;html=1;endArrow=block;endFill=1;strokeWidth=1.5;fontColor=#63758A;fontSize=13;labelBackgroundColor=#FFFFFF;exitX=0.7128;exitY=1.0000;entryX=1.0000;entryY=0.3015;exitPerimeter=0;entryPerimeter=0;" target="hifzkve4TxtHdngbamce-15" value="Persiste / consulta">
+          <mxGeometry relative="1" x="-0.7205" as="geometry">
+            <mxPoint x="55.7" as="offset" />
+            <Array as="points">
+              <mxPoint x="3228.5" y="1259.3" />
+              <mxPoint x="3228.5" y="1354.5" />
+              <mxPoint x="3118.3" y="1417" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="hifzkve4TxtHdngbamce-63" edge="1" parent="1" source="hifzkve4TxtHdngbamce-23" style="edgeStyle=none;rounded=0;html=1;endArrow=block;endFill=1;strokeWidth=1.5;fontColor=#406B92;fontSize=13;labelBackgroundColor=#FFFFFF;exitX=1.0000;exitY=0.0221;entryX=0.4347;entryY=1.0000;exitPerimeter=0;entryPerimeter=0;" target="hifzkve4TxtHdngbamce-6" value="Disponibilidad / estado&lt;br&gt;[REST / JSON]">
+          <mxGeometry relative="1" x="0.5189" as="geometry">
+            <mxPoint x="68" as="offset" />
+            <Array as="points">
+              <mxPoint x="3586.2" y="1226.6" />
+              <mxPoint x="3684.1" y="1052.5" />
+              <mxPoint x="3684.1" y="698.9" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="hifzkve4TxtHdngbamce-64" edge="1" parent="1" source="hifzkve4TxtHdngbamce-23" style="edgeStyle=none;rounded=0;html=1;endArrow=block;endFill=1;strokeWidth=1.5;fontColor=#406B92;fontSize=13;labelBackgroundColor=#FFFFFF;exitX=0.0000;exitY=0.9443;entryX=0.9778;entryY=0.0000;exitPerimeter=0;entryPerimeter=0;" target="hifzkve4TxtHdngbamce-7" value="Identidad visual&lt;br&gt;[REST / JSON]">
+          <mxGeometry relative="1" x="-0.3477" as="geometry">
+            <mxPoint x="1" y="16.9" as="offset" />
+            <Array as="points">
+              <mxPoint x="2494.1" y="1354.5" />
+              <mxPoint x="943.7" y="1449.7" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="hifzkve4TxtHdngbamce-65" edge="1" parent="1" source="hifzkve4TxtHdngbamce-23" style="edgeStyle=none;rounded=0;html=1;endArrow=block;endFill=1;strokeWidth=1.5;fontColor=#406B92;fontSize=13;labelBackgroundColor=#FFFFFF;exitX=1.0000;exitY=0.9443;entryX=0.0219;entryY=0.0000;exitPerimeter=0;entryPerimeter=0;" target="hifzkve4TxtHdngbamce-8" value="Contexto y validación académica&lt;br&gt;[REST / JSON]">
+          <mxGeometry relative="1" x="0.5094" as="geometry">
+            <mxPoint x="3.6" y="-26.3" as="offset" />
+            <Array as="points">
+              <mxPoint x="3610.6" y="1449.7" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="hifzkve4TxtHdngbamce-66" edge="1" parent="1" source="hifzkve4TxtHdngbamce-24" style="edgeStyle=none;rounded=0;html=1;endArrow=block;endFill=1;strokeWidth=1.5;fontColor=#657184;fontSize=13;labelBackgroundColor=#FFFFFF;exitX=0.0000;exitY=0.8792;entryX=0.9466;entryY=0.0000;exitPerimeter=0;entryPerimeter=0;" target="hifzkve4TxtHdngbamce-11" value="Valida formulario [HTTPS]">
+          <mxGeometry relative="1" x="-0.0886" as="geometry">
+            <mxPoint x="1.9" y="21.7" as="offset" />
+            <Array as="points">
+              <mxPoint x="1291.8" y="1354.5" />
+              <mxPoint x="921.9" y="1387.1" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="hifzkve4TxtHdngbamce-67" edge="1" parent="1" source="hifzkve4TxtHdngbamce-25" style="edgeStyle=none;rounded=0;html=1;endArrow=block;endFill=1;strokeWidth=1.5;fontColor=#657184;fontSize=13;labelBackgroundColor=#FFFFFF;exitX=0.0000;exitY=0.7605;entryX=0.9511;entryY=0.0000;exitPerimeter=0;entryPerimeter=0;" target="hifzkve4TxtHdngbamce-12" value="Gestiona objetos [HTTPS]">
+          <mxGeometry relative="1" x="-0.2206" as="geometry">
+            <mxPoint x="4.3" y="26.9" as="offset" />
+            <Array as="points">
+              <mxPoint x="637.7" y="1387.1" />
+              <mxPoint x="318.1" y="1449.7" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="hifzkve4TxtHdngbamce-68" edge="1" parent="1" source="hifzkve4TxtHdngbamce-26" style="edgeStyle=none;rounded=0;html=1;endArrow=block;endFill=1;strokeWidth=1.5;fontColor=#63758A;fontSize=13;labelBackgroundColor=#FFFFFF;exitX=0.6532;exitY=1.0000;entryX=0.3131;entryY=0.0000;exitPerimeter=0;entryPerimeter=0;" target="hifzkve4TxtHdngbamce-15" value="Persiste Outbox">
+          <mxGeometry relative="1" x="0.655" as="geometry">
+            <mxPoint x="24.6" y="-32.7" as="offset" />
+            <Array as="points">
+              <mxPoint x="2271" y="1417" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="hifzkve4TxtHdngbamce-69" edge="1" parent="1" source="hifzkve4TxtHdngbamce-27" style="edgeStyle=none;rounded=0;html=1;endArrow=block;endFill=1;strokeWidth=1.5;fontColor=#B5782F;fontSize=13;labelBackgroundColor=#FFFFFF;exitX=0.0000;exitY=0.7616;entryX=1.0000;entryY=0.0452;exitPerimeter=0;entryPerimeter=0;dashed=1;dashPattern=6 4;" target="hifzkve4TxtHdngbamce-10" value="Publica persistente&lt;br&gt;[AMQP / JSON]">
+          <mxGeometry relative="1" x="-0.187" as="geometry">
+            <mxPoint x="2.7" y="20.6" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="hifzkve4TxtHdngbamce-70" edge="1" parent="1" source="hifzkve4TxtHdngbamce-27" style="edgeStyle=none;rounded=0;html=1;endArrow=block;endFill=1;strokeWidth=1.5;fontColor=#63758A;fontSize=13;labelBackgroundColor=#FFFFFF;exitX=0.8518;exitY=1.0000;entryX=0.6736;entryY=0.0000;exitPerimeter=0;entryPerimeter=0;" target="hifzkve4TxtHdngbamce-26" value="Reclama / actualiza pendientes">
+          <mxGeometry relative="1" x="0.1472" as="geometry">
+            <mxPoint x="93.9" as="offset" />
+            <Array as="points">
+              <mxPoint x="2189.4" y="508.5" />
+              <mxPoint x="2189.4" y="964.8" />
+              <mxPoint x="2205.8" y="1098.8" />
+              <mxPoint x="2252" y="1131.4" />
+              <mxPoint x="2252" y="1226.6" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="hifzkve4TxtHdngbamce-71" edge="1" parent="1" source="hifzkve4TxtHdngbamce-28" style="edgeStyle=none;rounded=0;html=1;endArrow=block;endFill=1;strokeWidth=1.5;fontColor=#B5782F;fontSize=13;labelBackgroundColor=#FFFFFF;exitX=1.0000;exitY=0.3403;entryX=1.0000;entryY=0.9559;exitPerimeter=0;entryPerimeter=0;dashed=1;dashPattern=6 4;" target="hifzkve4TxtHdngbamce-10" value="ACK tras commit / DLQ&lt;br&gt;[AMQP]">
+          <mxGeometry relative="1" x="-0.2024" as="geometry">
+            <mxPoint x="72.1" as="offset" />
+            <Array as="points">
+              <mxPoint x="1637.3" y="652.7" />
+              <mxPoint x="2732.1" y="620.1" />
+              <mxPoint x="2732.1" y="590.1" />
+              <mxPoint x="592.8" y="557.5" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="hifzkve4TxtHdngbamce-72" edge="1" parent="1" source="hifzkve4TxtHdngbamce-28" style="edgeStyle=none;rounded=0;html=1;endArrow=block;endFill=1;strokeWidth=1.5;fontColor=#63758A;fontSize=13;labelBackgroundColor=#FFFFFF;exitX=0.6328;exitY=1.0000;entryX=0.3742;entryY=0.0000;exitPerimeter=0;entryPerimeter=0;" target="hifzkve4TxtHdngbamce-29" value="Controla reentrega">
+          <mxGeometry relative="1" x="0.7233" as="geometry">
+            <mxPoint x="36" y="-28.9" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="hifzkve4TxtHdngbamce-73" edge="1" parent="1" source="hifzkve4TxtHdngbamce-29" style="edgeStyle=none;rounded=0;html=1;endArrow=block;endFill=1;strokeWidth=1.5;fontColor=#63758A;fontSize=13;labelBackgroundColor=#FFFFFF;exitX=0.5000;exitY=1.0000;entryX=0.0000;entryY=0.2521;exitPerimeter=0;entryPerimeter=0;" target="hifzkve4TxtHdngbamce-15" value="Registra resultado">
+          <mxGeometry relative="1" x="-0.6145" as="geometry">
+            <mxPoint x="54.4" as="offset" />
+            <Array as="points">
+              <mxPoint x="1308.2" y="1226.6" />
+              <mxPoint x="1325.8" y="1354.5" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="hifzkve4TxtHdngbamce-74" edge="1" parent="1" source="hifzkve4TxtHdngbamce-29" style="edgeStyle=none;rounded=0;html=1;endArrow=block;endFill=1;strokeWidth=1.5;fontColor=#63758A;fontSize=13;labelBackgroundColor=#FFFFFF;exitX=1.0000;exitY=0.9034;entryX=0.0000;entryY=0.0756;exitPerimeter=0;entryPerimeter=0;" target="hifzkve4TxtHdngbamce-18" value="Procesa si corresponde">
+          <mxGeometry relative="1" x="0.4594" as="geometry">
+            <mxPoint x="5.3" y="-21.2" as="offset" />
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

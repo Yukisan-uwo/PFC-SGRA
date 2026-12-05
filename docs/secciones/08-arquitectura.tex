@@ -128,8 +128,70 @@ La caché puede reducir llamadas al SGA cuando se reutilizan entradas con vigenc
 
 La interfaz unificada conserva los flujos de usuario evaluados en RNF03 y deberá verificarse en los navegadores definidos en RNF04. La auditoría en los servicios propietarios permite verificar las acciones críticas de RNF05. La autorización específica de cada servicio y el cotejo de los reportes con sus datos de origen corresponden a RNF06. Los criterios y las metas de prueba se mantienen en la sección de requisitos no funcionales.
 
+\begin{landscape}
 \subsection{C4 nivel 3: componentes}
-\pendiente{Bryan: incorporar la vista de componentes y su explicación.}
+\label{sec:e2-c4-componentes}
+
+El nivel 3 del modelo C4 muestra la organización interna de un contenedor y sus dependencias~\cite{atodiresei-c4-2024}. Se presenta una vista por microservicio. Cada componente agrupa responsabilidades del diseño; no corresponde necesariamente a una clase. Los demás contenedores y sistemas se muestran cuando ayudan a explicar una dependencia.
+
+\subsubsection{MS01 -- Servicio de refuerzos académicos}
+
+La Figura~\ref{fig:c4-e2-ms01} muestra los controladores REST y los componentes que gestionan solicitudes, programación, participación, asistencia, resultados, recursos e historial. Los clientes REST consultan datos académicos en MS05, disponibilidad y estado de reservas en MS02, y configuración visual en MS03. Groq apoya la validación del formulario, y el adaptador de Azure Blob Storage gestiona los adjuntos. En el flujo asíncrono propuesto, el publicador despacha comandos de reserva y eventos del refuerzo desde el Outbox; el consumidor aplica los resultados de reserva de forma idempotente. El servicio persiste sus datos en \texttt{db\_refuerzos}.
+
+\begin{center}
+    \includegraphics[width=\linewidth,height=7.2cm,keepaspectratio]{E2/c4-e2-nivel-3-ms01-refuerzos.pdf}
+    \captionof{figure}{C4 nivel 3: componentes del servicio de refuerzos académicos.}
+    \label{fig:c4-e2-ms01}
+\end{center}
+
+\clearpage
+\subsubsection{MS02 -- Servicio de espacios físicos}
+
+La Figura~\ref{fig:c4-e2-ms02} separa la gestión de reservas de las validaciones de disponibilidad, capacidad, horarios, jurisdicción y concurrencia. MS02 consulta a MS05 por REST para obtener información institucional de espacios, según la cobertura del contrato del SGA. También usa REST para solicitar a MS01 la cancelación del refuerzo cuando el gestor autorizado lo pide. El flujo propuesto recibe por RabbitMQ comandos de solicitud, revalidación y liberación; los resultados se registran en el Outbox de \texttt{db\_espacios}, donde el servicio conserva sus reservas, configuraciones y registros de procesamiento.
+
+\begin{center}
+    \includegraphics[width=\linewidth,height=9.5cm,keepaspectratio]{E2/c4-e2-nivel-3-ms02-espacios.pdf}
+    \captionof{figure}{C4 nivel 3: componentes del servicio de espacios físicos.}
+    \label{fig:c4-e2-ms02}
+\end{center}
+
+\clearpage
+\subsubsection{MS03 -- Servicio de identidad y acceso}
+
+La Figura~\ref{fig:c4-e2-ms03} muestra los componentes propuestos para verificar credenciales, emitir JWT y administrar cuentas, roles, permisos e identidad visual. El servicio consulta a MS05 por REST para vincular cuentas con datos institucionales. Sus componentes de auditoría consolidan registros mediante consultas a los servicios propietarios y coordinan con infraestructura los respaldos y restauraciones autorizados. MS03 guarda sus propios datos en \texttt{db\_identidad}; no accede directamente a las bases de otros servicios.
+
+\begin{center}
+    \includegraphics[width=\linewidth,height=9.5cm,keepaspectratio]{E2/c4-e2-nivel-3-ms03-identidad.pdf}
+    \captionof{figure}{C4 nivel 3: componentes del servicio de identidad y acceso.}
+    \label{fig:c4-e2-ms03}
+\end{center}
+
+\clearpage
+\subsubsection{MS04 -- Servicio de notificaciones}
+
+La Figura~\ref{fig:c4-e2-ms04} muestra el consumidor de eventos de refuerzos y reservas, que registra un aviso por evento y destinatario autorizado. El servicio consulta a MS03 por REST para resolver el correo y obtener la identidad visual cuando corresponde. El componente de envíos invoca al adaptador SMTP para comunicarse con Gmail y registra en \texttt{db\_notificaciones} el resultado y los intentos. La contraseña SMTP se guarda cifrada con AES-256-GCM y la clave se suministra como secreto externo.
+
+\begin{center}
+    \includegraphics[width=\linewidth,height=9.5cm,keepaspectratio]{E2/c4-e2-nivel-3-ms04-notificaciones.pdf}
+    \captionof{figure}{C4 nivel 3: componentes del servicio de notificaciones.}
+    \label{fig:c4-e2-ms04}
+\end{center}
+
+\clearpage
+\subsubsection{MS05 -- Servicio de integración académica}
+
+La Figura~\ref{fig:c4-e2-ms05} muestra el adaptador que traduce el contrato del SGA simulado a consultas internas de identidades, asignaturas, matrículas, períodos, horarios y espacios, estos últimos sujetos a la cobertura de la API institucional. El componente de vigencia aplica la política de caché definida en la Sección~\ref{sec:e2-descomposicion} a lecturas que toleran un desfase; las validaciones críticas requieren datos vigentes. El SGA conserva la autoridad sobre los datos institucionales. \texttt{db\_integracion} almacena configuración y registros técnicos; la caché es temporal y puede alojarse fuera de PostgreSQL.
+
+\begin{center}
+    \includegraphics[width=\linewidth,height=9.5cm,keepaspectratio]{E2/c4-e2-nivel-3-ms05-integracion.pdf}
+    \captionof{figure}{C4 nivel 3: componentes del servicio de integración académica.}
+    \label{fig:c4-e2-ms05}
+\end{center}
+
+\end{landscape}
+\subsubsection{Consistencia entre las vistas arquitectónicas}
+
+Las cinco vistas detallan los microservicios de la vista de contenedores de E2, cuyo fuente se conserva en \path{docs/diagramas/E2/c4-e2-nivel-2-contenedores.drawio}. La Figura~\ref{fig:c4-contenedores} documenta el punto de partida de E1. En E2, cada microservicio conserva los límites de la Sección~\ref{sec:e2-descomposicion} y la propiedad de datos de la Sección~\ref{sec:e2-propiedad-datos}. Sus relaciones siguen la propuesta de las Secciones~\ref{sec:e2-mecanismos-comunicacion} y~\ref{sec:e2-comunicacion-asincrona}. Las figuras representan el diseño propuesto, incluida la validación de acceso en los servicios y la mensajería; no acreditan su implementación en la prueba de concepto.
 
 \subsection{Propiedad de datos}
 \label{sec:e2-propiedad-datos}
