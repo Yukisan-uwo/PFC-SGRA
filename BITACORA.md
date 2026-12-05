@@ -2840,3 +2840,131 @@ referencias a la validación de requisitos.
 Queda pendiente la comprobación definitiva de
 las contribuciones docentes y sus autorizaciones
 para proceder al cierre de L01.4.
+
+
+### 2026-12-05 — R10.1: Matriz de trazabilidad RF–servicio–operación
+
+- **Responsable:** Belinda Betzabeth Toaquiza Zambrano.
+- **Rol:** Responsable de documentación.
+- **Tiempo dedicado:** 1 hora y 30 min.
+- **Issue:** [#68](https://github.com/Yukisan-uwo/PFC-SGRA/issues/68).
+
+**Trabajo realizado:**
+
+Se revisaron las operaciones REST y los contratos de
+mensajería incorporados por el responsable de arquitectura,
+contrastándolos con los requisitos funcionales actualizados
+y los componentes reutilizables de OpenAPI.
+
+Se elaboró la matriz de trazabilidad, relacionando:
+
+- 21 identificadores de requisitos funcionales,
+  incluyendo el desglose de RF13.
+- Cinco microservicios de negocio.
+- 70 operaciones REST externas.
+- 21 operaciones REST internas.
+- Dos comandos y seis eventos asíncronos.
+
+Se diferenciaron los servicios responsables de los
+colaboradores, así como las operaciones planificadas,
+implementadas y respaldadas por evidencias de ejecución.
+
+También se conservaron las relaciones con los requisitos
+históricos y las modificaciones derivadas del levantamiento
+actual mediante referencias cruzadas.
+
+**Problemas identificados:**
+
+Las operaciones REST de gestión de reservas utilizaban
+reservaId como parámetro de ruta, incluso cuando la
+solicitud todavía no disponía de una reserva efectiva.
+
+Esta inconsistencia impedía identificar correctamente
+una solicitud pendiente durante su asignación, rechazo,
+consulta o cancelación.
+
+**Descripción de solución y recuperación:**
+
+Se armonizaron cinco rutas externas y una interna
+del microservicio de Espacios, utilizando
+solicitudReservaId como identificador estable de la
+solicitud durante su ciclo de vida.
+
+Se conservaron los operationId existentes, el estado
+CONFIRMADA y el identificador reservaId para representar
+la reserva efectiva.
+
+Se actualizaron los parámetros, referencias, descripciones
+y contratos consolidados correspondientes.
+
+Adicionalmente, se corrigió la asociación de la operación
+consultarIntentosEnvio con RF14, diferenciándola de las
+funcionalidades administrativas de configuración SMTP
+correspondientes a RF13.5.
+
+**Validaciones:**
+
+Según los resultados obtenidos mediante las herramientas
+de validación:
+
+- Validación de los contratos OpenAPI externos e internos
+  mediante Redocly CLI 2.87.0.
+- Regeneración del contrato consolidado.
+- Comprobación de 15 archivos YAML.
+- Resolución de 2480 referencias.
+- 250 comprobaciones de ejemplos y muestras.
+- Verificación contractual de 11 escenarios de reserva.
+- Comprobación de unicidad de operationId.
+- Conservación de las dos operaciones implementadas
+  en la prueba de concepto.
+- Compilación del informe LaTeX con 181 páginas,
+  sin citas ni referencias indefinidas.
+
+Estas comprobaciones corresponden a la consistencia
+documental y contractual, no a la ejecución de las
+funcionalidades todavía planificadas.
+
+**Decisiones tomadas:**
+
+- Utilizar solicitudReservaId en las operaciones
+  que gestionan el ciclo de vida de una solicitud.
+- Mantener reservaId como identificador de la
+  reserva efectiva.
+- Separar las operaciones REST externas e internas
+  dentro de la matriz.
+- Diferenciar cobertura documental de implementación.
+- Mantener RF13 como requisito agrupador.
+- Reservar la verificación integral de cobertura
+  para el issue #69.
+
+**Uso de herramientas de apoyo:**
+
+Se utilizó ChatGPT (GPT-6.2) para orientar la revisión
+de inconsistencias y estructurar las actividades.
+
+**Evidencias:**
+
+- **Commit:** [`49db3a4`](https://github.com/Yukisan-uwo/PFC-SGRA/commit/49db3a455f696107c20895f79eda6bb2e0a54edf).
+- **Issue:** [#68](https://github.com/Yukisan-uwo/PFC-SGRA/issues/68) — Cerrado.
+- **Archivos principales:**
+  - `docs/secciones/e2-trazabilidad.tex`
+  - `api/paths/espacios.yaml`
+  - `api/paths/notificaciones.yaml`
+  - `api/components/parameters.yaml`
+  - `api/internal/openapi.yaml`
+  - `api/openapi-root.yaml`
+  - `api/openapi.yaml`
+  - `api/README.md`
+  - `docs/main.pdf`
+
+**Resultado:**
+
+Matriz de trazabilidad completada y contratos REST
+armonizados, manteniendo un total de 202 componentes
+reutilizables, 91 operaciones REST y ocho mensajes
+asíncronos.
+
+Quedan pendientes la consolidación definitiva del
+contrato y la documentación de endpoints representativos
+(#105), así como la verificación integral de cobertura
+(#69).
