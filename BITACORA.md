@@ -2038,3 +2038,134 @@ Separé los dos tipos de tiempos y vinculé los hallazgos con los códigos de pa
 ### Tiempo dedicado
 
 1 hora y media.
+
+## 4 de diciembre de 2026 — Implementación del API Gateway y autenticación JWT (issues #43, #44, #58, #59 y #78)
+
+**Integrante participante:** CORONEL GOMEZ KHRIZ ALEXANDER.
+
+### Actividades realizadas
+
+- Creación del proyecto API Gateway con Spring Cloud Gateway y Java 21.
+- Configuración del enrutamiento hacia el servicio de refuerzos.
+- Implementación de autenticación y autorización mediante JWT.
+- Configuración externa de credenciales y clave de firma.
+- Construcción del Dockerfile multi-stage.
+- Integración del Gateway con Docker Compose.
+- Pruebas de comunicación y autenticación.
+
+### Problemas y comportamientos observados
+
+Durante la compilación inicial se presentó un error de sintaxis en el archivo pom.xml. También se detectaron problemas de indentación en Docker Compose y ausencia de variables de entorno en el clon utilizado.
+
+### Solución y recuperación
+
+Se corrigieron los archivos de configuración y se generaron las variables de entorno necesarias. Se utilizaron redes internas para la comunicación entre servicios, dejando únicamente el Gateway con un puerto publicado en el nuevo entorno.
+
+### Resultados obtenidos
+
+- Compilación satisfactoria del API Gateway.
+- Cuatro contenedores en estado healthy.
+- Consulta autenticada con HTTP 200.
+- Rechazo de solicitudes sin token mediante HTTP 401.
+- Rechazo de tokens inválidos mediante HTTP 401.
+- Ocho capturas de evidencia.
+
+La autenticación implementada corresponde al alcance de demostración de E2.
+
+### Evidencias
+
+- **Commit:** [e0a1748](https://github.com/Yukisan-uwo/PFC-SGRA/commit/e0a17482155274ac35d38e75234f133f18baa56d).
+- **Implementación:** [API Gateway](gateway/).
+- **Configuración:** [Docker Compose](docker-compose.yml).
+- **Capturas:** [Evidencias del Gateway](evidencias/E2/gateway/).
+- **Issues:** #43, #44, #58, #59 y #78.
+
+### Tiempo dedicado
+
+4 horas.
+
+
+### 2026-12-04 — R16.1: Ampliación del respaldo bibliográfico de E2
+
+- **Responsable:** Belinda Betzabeth Toaquiza Zambrano.
+- **Rol:** Responsable de documentación.
+- **Tiempo dedicado:** 1 hora.
+- **Issue:** [#110](https://github.com/Yukisan-uwo/PFC-SGRA/issues/110).
+
+**Trabajo realizado:**
+
+Revisé las referencias bibliográficas existentes de E1 y
+los avances de las secciones técnicas de E2 para identificar
+las decisiones y afirmaciones que requieren respaldo
+científico o normativo adicional.
+
+Realicé la búsqueda de nuevas fuentes considerando los
+siguientes criterios:
+
+- Publicaciones desde 2021.
+- Pertinencia respecto a las decisiones técnicas del SGRA.
+- Preferencia por artículos de revistas científicas indexadas.
+- Disponibilidad de DOI para las publicaciones científicas.
+- Disponibilidad de versiones de acceso abierto.
+- Procedencia oficial de la documentación técnica.
+
+Incorporé 25 referencias bibliográficas adicionales,
+distribuidas en:
+
+- 11 artículos de revistas científicas.
+- 2 publicaciones de congresos científicos.
+- 12 fuentes normativas y de documentación técnica oficial.
+
+Las fuentes seleccionadas abarcan el diseño de API REST,
+OpenAPI, seguridad, autenticación, autorización,
+comunicación asíncrona, contenerización, resiliencia,
+limitación de solicitudes y manejo de fallos.
+
+**Decisiones tomadas:**
+
+- Superar el mínimo de cuatro referencias nuevas solicitado
+  por la rúbrica, priorizando las necesidades de fundamentación.
+- Mantener un único archivo `referencias.bib`, debido al
+  carácter acumulativo del informe.
+- Conservar las referencias existentes de E1.
+- Diferenciar las publicaciones científicas de los estándares
+  y la documentación técnica oficial.
+- Utilizar referencias científicas para respaldar fundamentos
+  y documentación oficial para características específicas
+  de protocolos, herramientas y tecnologías.
+- Evitar utilizar citas como respaldo de resultados
+  experimentales propios o decisiones particulares que
+  todavía requieren validación.
+
+**Verificación bibliográfica:**
+
+Durante la revisión se contrastaron los DOI,
+títulos, autores, años y datos editoriales de las fuentes
+seleccionadas.
+
+Se identificaron discrepancias en algunos metadatos,
+principalmente en los nombres de autores y los datos de
+publicación, por lo que se ajustaron las entradas BibTeX
+antes de incorporarlas al repositorio.
+
+La comprobación independiente de la indexación y la revisión
+definitiva de la bibliografía deberán complementarse
+mediante R16.3 (#112).
+
+
+**Uso de IA:**
+
+Utilicé ChatGPT (GPT-6.2) y la herramienta de búsqueda
+científica SciSpace como apoyo para localizar publicaciones científicas pertinentes.
+
+**Evidencias:**
+
+- **Commit:** [`e197cb09`](https://github.com/Yukisan-uwo/PFC-SGRA/commit/e197cb09d1244f05620d24a969421eccecef9b88).
+- **Archivo actualizado:** [referencias.bib](docs/referencias/referencias.bib).
+- **Issue asociado:** [#110](https://github.com/Yukisan-uwo/PFC-SGRA/issues/110).
+
+**Actividad siguiente:**
+
+Actualizar los trabajos relacionados y coordinar la
+incorporación de las nuevas citas en los apartados
+técnicos correspondientes mediante R16.2 (#111).
