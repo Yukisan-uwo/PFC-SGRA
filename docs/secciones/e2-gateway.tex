@@ -15,33 +15,51 @@ El Gateway concentra el enrutamiento, la autenticación, la limitación de solic
 
 El Gateway se ejecuta en el puerto 8080 y utiliza la ruta base externa \texttt{/api/v1}.
 
-Dentro de Docker Compose, la comunicación se realiza mediante los nombres de los servicios registrados en la red interna.
+Dentro de Docker Compose, la comunicación se realiza mediante los nombres DNS de los servicios registrados en la red interna. El cliente no necesita conocer las direcciones ni los puertos de los microservicios.
 
 \begin{table}[htbp]
 \centering
 \small
 \caption{Rutas habilitadas en el API Gateway}
 \label{tab:rutas-gateway-e2}
-\begin{tabularx}{\linewidth}{@{}lXl@{}}
+\begin{tabularx}{\linewidth}{@{}lXXl@{}}
 \toprule
-\textbf{Método} & \textbf{Ruta externa} & \textbf{Destino} \\
+\textbf{Método} &
+\textbf{Ruta externa} &
+\textbf{Ruta de destino} &
+\textbf{Componente} \\
 \midrule
-POST & \path{/api/v1/sesiones} & Gateway \\
-GET & \path{/api/v1/demo/asignaturas/{id}} & MS01 \\
-GET & \path{/api/v1/solicitudes/opciones-academicas} & MS01 \\
-POST & \path{/api/v1/solicitudes} & MS01 \\
-GET & \path{/api/v1/solicitudes/{solicitudId}} & MS01 \\
-GET & \path{/api/v1/solicitudes} & MS01 \\
-GET & \path{/actuator/health} & Gateway \\
+POST & \path{/api/v1/sesiones} &
+Controlador local & Gateway \\
+
+GET & \path{/api/v1/demo/asignaturas/{id}} &
+\path{/api/demo/asignaturas/{id}} & MS01 \\
+
+GET & \path{/api/v1/solicitudes/opciones-academicas} &
+Misma ruta & MS01 \\
+
+POST & \path{/api/v1/solicitudes} &
+Misma ruta & MS01 \\
+
+GET & \path{/api/v1/solicitudes/{solicitudId}} &
+Misma ruta & MS01 \\
+
+GET & \path{/api/v1/solicitudes} &
+Misma ruta & MS01 \\
+
+GET & \path{/actuator/health} &
+Actuator local & Gateway \\
 \bottomrule
 \end{tabularx}
 \end{table}
 
-La ruta de demostración conserva la comunicación inicial de E1. Las cuatro operaciones incorporadas durante E2 permiten consultar las opciones académicas, registrar solicitudes individuales y recuperar las solicitudes almacenadas.
+La ruta de demostración conserva la comunicación inicial de E1 mediante una transformación de la ruta externa.
+
+Las cuatro operaciones incorporadas durante E2 permiten consultar las opciones académicas, registrar solicitudes individuales y recuperar las solicitudes almacenadas.
 
 Para el registro multipart se deshabilitó el procesamiento de archivos en el Gateway, permitiendo que MS01 reciba y procese directamente el cuerpo de la solicitud.
 
-Las operaciones internas de MS05 no se publican mediante el Gateway. Las demás operaciones del contrato OpenAPI permanecen planificadas.
+Las operaciones internas de MS05 no se publican mediante el Gateway.
 
 \subsubsection{Distribución de rutas en la arquitectura definitiva}
 
@@ -76,9 +94,13 @@ MS05 & Sin rutas externas propias. & 0 & 0 \\
 
 La operación de autenticación pertenece al dominio de MS03, aunque en E2 se ejecuta provisionalmente en el Gateway.
 
-Las operaciones internas de MS05 se consumen directamente mediante la red interna y utilizan autenticación independiente.
+El contrato interno contempla 21 operaciones, de las cuales tres están implementadas en MS05 y 18 permanecen planificadas.
+
+Las operaciones internas se consumen directamente mediante la red interna y utilizan mecanismos de autenticación independientes.
 
 El enrutamiento definitivo deberá considerar el método HTTP, la ruta, los permisos y el microservicio propietario de cada operación. Las rutas planificadas no se encuentran habilitadas actualmente.
+
+Las precisiones de RF08 y RF15 corresponden al diseño de funcionalidades posteriores y no modifican el conjunto de rutas habilitadas en la prueba de concepto.
 
 La comprobación de salud del Gateway constituye una operación de infraestructura y no forma parte de las 70 operaciones externas del contrato.
 
@@ -128,28 +150,61 @@ El cliente HTTP del Gateway configura un segundo para establecer la conexión y 
 
 Estos valores limitan las esperas de comunicación, pero no constituyen una garantía sobre el tiempo total de procesamiento.
 
-Las excepciones de comunicación se convierten en respuestas HTTP siguiendo el formato \texttt{application/problem+json} definido en RFC 9457~\cite{rfc9457-problem-details}.
+Los errores generados por el Gateway utilizan el formato \texttt{application/problem+json}, definido en RFC 9457~\cite{rfc9457-problem-details}.
 
 \begin{table}[htbp]
 \centering
 \small
 \caption{Tratamiento de errores en el API Gateway}
 \label{tab:errores-gateway-e2}
-\begin{tabularx}{\linewidth}{@{}clX@{}}
+\begin{tabularx}{\linewidth}{@{}cXX@{}}
 \toprule
-\textbf{HTTP} & \textbf{Error} & \textbf{Condición} \\
+\textbf{HTTP} &
+\textbf{Código} &
+\textbf{Condición} \\
 \midrule
-401 & Unauthorized & Token ausente, inválido o expirado. \\
-403 & Forbidden & Permisos insuficientes. \\
-429 & Too Many Requests & Límite de solicitudes alcanzado. \\
-502 & Bad Gateway & Fallo de comunicación o respuesta inválida. \\
-503 & Service Unavailable & Servicio de destino inaccesible. \\
-504 & Gateway Timeout & Tiempo de espera agotado. \\
+
+400 & \nolinkurl{SOLICITUD_INVALIDA} &
+Cuerpo de autenticación ausente, JSON inválido o campos obligatorios ausentes. \\
+
+401 & \nolinkurl{CREDENCIALES_INVALIDAS} &
+Usuario o contraseña incorrectos. \\
+
+401 & \nolinkurl{NO_AUTENTICADO} &
+Token ausente, inválido o expirado. \\
+
+403 & \nolinkurl{ACCESO_DENEGADO} &
+Permisos insuficientes para acceder a la operación. \\
+
+429 & \nolinkurl{LIMITE_SOLICITUDES} &
+Límite de solicitudes alcanzado. \\
+
+502 & \nolinkurl{RESPUESTA_DEPENDENCIA_INVALIDA} &
+Fallo de comunicación o respuesta inválida de la dependencia. \\
+
+503 & \nolinkurl{SERVICIO_NO_DISPONIBLE} &
+Servicio de destino inaccesible. \\
+
+504 & \nolinkurl{TIMEOUT_GATEWAY} &
+Tiempo de espera de la dependencia agotado. \\
+
 \bottomrule
 \end{tabularx}
 \end{table}
 
 Las respuestas generadas por el Gateway incluyen el estado HTTP, el código del error y una descripción de la condición detectada, sin exponer credenciales.
+
+Las respuestas HTTP 429 incluyen el encabezado \texttt{Retry-After}, que indica el tiempo de espera antes de realizar nuevas solicitudes.
+
+Los códigos de la tabla corresponden a errores generados por el propio Gateway. Las respuestas emitidas por los microservicios conservan los códigos y formatos definidos para sus respectivas operaciones.
+
+La consulta histórica de asignaturas mantiene el formato JSON utilizado durante E1, mientras que las operaciones funcionales incorporadas durante E2 utilizan Problem Details para sus errores.
+
+La validación final del controlador de autenticación permitió diferenciar las entradas inválidas, que generan HTTP 400, de las credenciales incorrectas, que generan HTTP 401.
+
+Los resultados de estas comprobaciones se documentan en la sección de seguridad y en las evidencias del Gateway.
+
+Los tiempos de espera implementados no implican la incorporación de reintentos automáticos ni de mecanismos de circuit breaker, los cuales permanecen planificados.
 
 \subsection{Comprobaciones experimentales}
 

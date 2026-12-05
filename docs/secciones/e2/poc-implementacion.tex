@@ -148,6 +148,10 @@ En nuevas ejecuciones se debe utilizar el identificador devuelto por el servidor
 
 \subsubsection{Resultados de integración}
 
+Las comprobaciones del recorrido funcional se realizaron inicialmente con los cuatro contenedores necesarios para ejecutar la comunicación REST autenticada y la persistencia en PostgreSQL.
+
+Posteriormente, la incorporación de RabbitMQ permitió completar el entorno de infraestructura previsto para E2.
+
 \begin{table}[htbp]
 \centering
 \small
@@ -155,10 +159,13 @@ En nuevas ejecuciones se debe utilizar el identificador devuelto por el servidor
 \label{tab:e2-resultados-poc}
 \begin{tabularx}{\linewidth}{@{}Xccc@{}}
 \toprule
-\textbf{Escenario} & \textbf{Esperado} & \textbf{Obtenido} & \textbf{Evidencia} \\
+\textbf{Escenario} &
+\textbf{Esperado} &
+\textbf{Obtenido} &
+\textbf{Evidencia} \\
 \midrule
-Arranque de contenedores & 4 saludables & 4 saludables & 20 \\
-Arranque final con RabbitMQ & 5 saludables & 5 saludables & Anexo E2 \\
+Arranque inicial de contenedores & 4 saludables & 4 saludables & 20 \\
+Arranque final con RabbitMQ & 5 saludables & 5 saludables & 24 (QA) \\
 Opciones académicas con token & 200 & 200 & 21 \\
 Opciones académicas sin token & 401 & 401 & 22 \\
 Registro de solicitud & 201 & 201 & 23 \\
@@ -170,7 +177,19 @@ Superación del límite de solicitudes & 429 & 429 & 30 \\
 \end{tabularx}
 \end{table}
 
+Las evidencias numeradas corresponden al directorio \path{evidencias/E2/gateway/}.
+
+La referencia 24 (QA) corresponde a la comprobación independiente realizada por el responsable de calidad:
+
+\path{evidencias/E2/ejecucion/24-clon-limpio-despliegue.png}.
+
+En esta última comprobación se verificaron cinco contenedores saludables, tres redes y dos volúmenes persistentes.
+
 Los resultados permiten comprobar que las operaciones habilitadas funcionan mediante el Gateway y que el acceso sin autenticación se rechaza.
+
+La disponibilidad de RabbitMQ acredita el funcionamiento de la infraestructura de mensajería, pero no constituye una prueba de publicación, entrega o consumo de eventos.
+
+La reproducción independiente se encuentra documentada en la issue \#109.
 
 \subsubsection{Persistencia y correlación entre servicios}
 

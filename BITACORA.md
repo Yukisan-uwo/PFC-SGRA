@@ -3691,3 +3691,51 @@ inconsistencias.
 ### Tiempo dedicado
 
 1 hora.
+
+## 5 de diciembre de 2026 — Revisión final de coherencia técnica de E2 (issues #76, #80 y #121)
+
+**Integrante participante:** Khriz Coronel.
+
+### Actividades realizadas
+
+- Revisé la correspondencia entre el Gateway, el contrato OpenAPI, la arquitectura y la implementación de los microservicios.
+- Completé la distribución de las rutas externas implementadas y planificadas.
+- Actualicé la documentación de manejo de errores conforme al comportamiento del Gateway.
+- Diferencié los resultados iniciales de cuatro contenedores de la verificación definitiva de cinco contenedores saludables.
+- Incorporé referencias específicas a las evidencias de verificación independiente.
+- Actualicé los enlaces a commits e issues de mis aportes individuales.
+- Comprobé nuevamente la autenticación y la validez de los contratos OpenAPI.
+- Actualicé la evidencia de visualización del contrato completo en Swagger.
+
+### Resultados obtenidos
+
+- Concordancia documental de las seis operaciones externas y tres internas implementadas.
+- Identificación de las 82 operaciones que permanecen planificadas.
+- Diferenciación entre RabbitMQ como infraestructura operativa y la publicación y consumo de eventos pendientes.
+- Cierre de la issue #76 mediante el commit e3217f7.
+- Actualización de las evidencias correspondientes a la revisión final.
+
+### Observaciones y correcciones
+
+Se identificaron referencias documentales correspondientes a estados anteriores del proyecto y evidencias de OpenAPI que no representaban el contrato definitivo.
+
+Se actualizaron los apartados correspondientes sin ampliar el alcance funcional de E2 ni atribuir pruebas realizadas por otros integrantes.
+
+### Evidencias
+
+- `docs/secciones/e2-gateway.tex`.
+- `docs/secciones/e2/poc-implementacion.tex`.
+- `docs/secciones/e2/aportes-khriz.tex`.
+- `docs/secciones/e2/cambios-khriz.tex`.
+- `evidencias/E2/gateway/`, capturas 34, 35 y 36.
+- Commit `e3217f7`.
+
+### Pendientes de coordinación
+
+- Grabación del video de presentación.
+- Verificación de acceso al video.
+- Integración y cierre grupal de las issues #80, #85 y #121.
+
+### Tiempo dedicado
+
+20 minutos.
