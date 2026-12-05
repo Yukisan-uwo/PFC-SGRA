@@ -1,3 +1,146 @@
 % Responsable: Mario
-% Issue: R05.6
-\pendiente{Mario: incorporar la validación del contrato y sus resultados reales.}
+% Issue: R05.6 - #106
+
+\subsubsection{Validación estructural}
+
+El 5 de diciembre de 2026 se realizó una verificación independiente de los contratos OpenAPI 3.0.3 mediante Redocly CLI 2.87.0, utilizando Node.js 24.22.3 y NPM 11.19.1.
+
+Desde la raíz del repositorio se ejecutaron las siguientes instrucciones:
+
+\begin{verbatim}
+npx --yes @redocly/cli@2.87.0 lint
+    api/openapi-root.yaml --extends=spec
+
+npx --yes @redocly/cli@2.87.0 lint
+    api/internal/openapi.yaml --extends=spec
+
+npx --yes @redocly/cli@2.87.0 lint
+    api/openapi.yaml --extends=spec
+\end{verbatim}
+
+\begin{table}[htbp]
+\centering
+\caption{Resultados de la validación estructural de OpenAPI}
+\begin{tabularx}{\textwidth}{Xcc}
+\toprule
+\textbf{Contrato} & \textbf{Tiempo} &
+\textbf{Resultado} \\
+\midrule
+Externo modular & 443 ms & Válido \\
+Interno & 279 ms & Válido \\
+Externo consolidado & 294 ms & Válido \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Los tres contratos superaron la validación sin errores. No fue necesario modificar los archivos YAML durante esta comprobación.
+
+\subsubsection{Concordancia con la implementación}
+
+Se contrastaron los métodos HTTP, las rutas, los mecanismos de autenticación, los códigos de respuesta y la estructura de los datos obtenidos con las operaciones documentadas en OpenAPI.
+
+\begin{table}[htbp]
+\centering
+\small
+\caption{Concordancia de las operaciones externas implementadas}
+\begin{tabularx}{\textwidth}{lXcc}
+\toprule
+\textbf{Método} & \textbf{Ruta} &
+\textbf{HTTP} & \textbf{Estado} \\
+\midrule
+POST & \nolinkurl{/sesiones} & 200 & Conforme \\
+GET & \nolinkurl{/demo/asignaturas/{id}} & 200 & Conforme \\
+GET & \nolinkurl{/solicitudes/opciones-academicas} & 200 & Conforme \\
+POST & \nolinkurl{/solicitudes} & 201 & Conforme \\
+GET & \nolinkurl{/solicitudes/{solicitudId}} & 200 & Conforme \\
+GET & \nolinkurl{/solicitudes} & 200 & Conforme \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Las operaciones externas se ejecutaron mediante el API Gateway, utilizando la cuenta sintética de demostración y autenticación JWT en las rutas protegidas.
+
+También se verificó que el registro multipart devuelve la cabecera \texttt{Location}, que la consulta individual recupera la solicitud registrada y que el listado incorpora los metadatos de paginación.
+
+\begin{table}[htbp]
+\centering
+\small
+\caption{Concordancia de las operaciones internas implementadas}
+\begin{tabularx}{\textwidth}{lXcc}
+\toprule
+\textbf{Método} & \textbf{Ruta interna} &
+\textbf{HTTP} & \textbf{Estado} \\
+\midrule
+GET & \nolinkurl{/periodos-academicos} & 200 & Conforme \\
+GET & \nolinkurl{/estudiantes/{academicoId}/matriculas} & 200 & Conforme \\
+GET & \nolinkurl{/estudiantes/{academicoId}/contexto-academico} & 200 & Conforme \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Las consultas internas se realizaron desde el contenedor de Refuerzos hacia Integración Académica mediante un JWT de prueba firmado con la clave interna.
+
+Se comprobó la respuesta de los esquemas de períodos, matrículas y contexto académico, incluyendo la información del docente y los metadatos de procedencia.
+
+\subsubsection{Validación de respuestas de error}
+
+\begin{table}[htbp]
+\centering
+\caption{Comprobación de respuestas de error}
+\begin{tabularx}{\textwidth}{Xcc}
+\toprule
+\textbf{Escenario} & \textbf{HTTP esperado} &
+\textbf{Obtenido} \\
+\midrule
+Identificador de asignatura inválido & 400 & 400 \\
+Consulta externa sin token & 401 & 401 \\
+Consulta interna sin token & 401 & 401 \\
+Asignatura inexistente & 404 & 404 \\
+Solicitud inexistente & 404 & 404 \\
+Servicio académico detenido & 503 & 503 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Los códigos y estructuras observados fueron contrastados con las respuestas declaradas en el contrato.
+
+\subsubsection{Incidencias identificadas}
+
+Durante la primera consulta de la asignatura de demostración se obtuvo una respuesta HTTP 403 inesperada.
+
+Se recrearon los contenedores utilizando las imágenes actualizadas y se verificó la comunicación directa entre Refuerzos e Integración Académica.
+
+Ambos servicios devolvieron HTTP 200. Durante el diagnóstico se obtuvo HTTP 401 desde el Gateway con un token cuya vigencia ya había transcurrido.
+
+Posteriormente se generó un nuevo token y se repitieron las consultas, obteniendo los códigos HTTP 200, 400 y 404 esperados.
+
+El error HTTP 403 inicial no volvió a reproducirse. No se determinó su causa definitiva ni fue necesario modificar el código fuente para continuar las pruebas.
+
+Adicionalmente, se identificó que el archivo \path{api/README.md} conservaba el inventario anterior de operaciones implementadas. Se actualizó para reflejar el alcance vigente de E2.
+
+\subsubsection{Resultado y alcance de la verificación}
+
+\begin{table}[htbp]
+\centering
+\caption{Cobertura de la validación de OpenAPI}
+\begin{tabularx}{\textwidth}{Xccc}
+\toprule
+\textbf{Contrato} & \textbf{Implementadas} &
+\textbf{Planificadas} & \textbf{Total} \\
+\midrule
+Externo & 6 & 64 & 70 \\
+Interno & 3 & 18 & 21 \\
+\midrule
+Total & 9 & 82 & 91 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Las nueve operaciones implementadas cuentan con resultados satisfactorios en sus escenarios principales.
+
+La revisión de los esquemas se realizó contrastando los campos y estructuras de las respuestas observadas. No constituye una validación automatizada exhaustiva de todas las combinaciones previstas en el contrato.
+
+Las 82 operaciones restantes corresponden al diseño de la arquitectura y no se consideran implementadas.
+
+Las evidencias se encuentran en
+\path{evidencias/E2/ejecucion/}, archivos 12--21.

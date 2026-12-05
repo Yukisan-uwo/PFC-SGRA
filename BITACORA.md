@@ -3214,3 +3214,52 @@ Los mecanismos de Circuit Breaker y reintentos automáticos permanecen como prop
 ### Tiempo dedicado
 
 16 minutos.
+
+## 5 de diciembre de 2026 — Validación independiente de OpenAPI (issue #106)
+
+**Integrante participante:** Mario Zambrano.
+
+### Actividades realizadas
+
+- Validé los contratos OpenAPI modular, interno y consolidado mediante Redocly CLI 2.87.0.
+- Contrasté las nueve operaciones implementadas con las respuestas reales de la prueba de concepto.
+- Verifiqué los códigos HTTP, la autenticación, las estructuras JSON y la paginación.
+- Comprobé el registro multipart y la cabecera Location.
+- Verifiqué las tres operaciones internas mediante un JWT de prueba.
+- Actualicé el inventario de operaciones de `api/README.md`.
+- Incorporé los resultados y las evidencias al informe LaTeX.
+
+### Problemas identificados
+
+Durante la primera consulta de asignaturas se obtuvo HTTP 403 de manera inesperada. También se identificó que el README del contrato conservaba el inventario anterior de operaciones implementadas.
+
+### Solución y recuperación
+
+Recreé los contenedores utilizando las imágenes actualizadas, comprobé la comunicación directa entre los servicios y repetí las consultas con un nuevo JWT.
+
+Los resultados posteriores fueron satisfactorios. El HTTP 403 inicial no volvió a reproducirse y su causa definitiva no fue determinada.
+
+Actualicé el inventario documental sin modificar los archivos YAML ni el código fuente.
+
+### Resultados obtenidos
+
+- Tres contratos OpenAPI válidos y sin errores.
+- Seis operaciones externas verificadas.
+- Tres operaciones internas verificadas.
+- Respuestas HTTP 200, 201, 400, 401, 404 y 503 comprobadas.
+- 91 operaciones documentadas: nueve implementadas y 82 planificadas.
+- Siete nuevas capturas de evidencia.
+
+La concordancia se comprobó sobre los escenarios ejecutados y mediante la revisión de las estructuras de respuesta observadas.
+
+### Evidencias
+
+- Issue #106.
+- `evidencias/E2/ejecucion/`, capturas 15 a 21.
+- `api/README.md`
+- `docs/secciones/e2/openapi-validacion.tex`
+- `docs/secciones/e2/evidencias-ejecucion.tex`
+
+### Tiempo dedicado
+
+1 hora.

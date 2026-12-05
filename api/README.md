@@ -49,29 +49,44 @@ didácticos como rutas definitivas ni comandos asíncronos como endpoints REST.
 
 Base pública: `/api/v1`.
 
-| Método y ruta | operationId | Estado |
-| --- | --- | --- |
-| POST `/sesiones` | `iniciarSesion` | Implementada provisionalmente en el Gateway; acceso público |
-| GET `/demo/asignaturas/{id}` | `consultarAsignaturaDemo` | Implementada; JWT y rol ESTUDIANTE |
+| Método y ruta | operationId |
+|---|---|
+| POST `/sesiones` | `iniciarSesion` |
+| GET `/demo/asignaturas/{id}` | `consultarAsignaturaDemo` |
+| GET `/solicitudes/opciones-academicas` | `listarOpcionesAcademicasSolicitud` |
+| POST `/solicitudes` | `crearSolicitudRefuerzo` |
+| GET `/solicitudes/{solicitudId}` | `consultarSolicitudRefuerzo` |
+| GET `/solicitudes` | `listarSolicitudes` |
+
+El inicio de sesión se encuentra implementado provisionalmente en el Gateway. Las demás operaciones externas requieren JWT y rol ESTUDIANTE.
+
+Base interna: `/api/v1/interno`.
+
+| Método y ruta | operationId |
+|---|---|
+| GET `/periodos-academicos` | `listarPeriodosInstitucionales` |
+| GET `/estudiantes/{academicoId}/matriculas` | `consultarMatriculasEstudiante` |
+| GET `/estudiantes/{academicoId}/contexto-academico` | `consultarContextoEstudiante` |
+
+Las operaciones internas utilizan autenticación independiente entre servicios.
 
 | Propietario | Externas planificadas | Externas implementadas | Internas planificadas | Internas implementadas |
-| --- | ---: | ---: | ---: | ---: |
-| MS01 | 27 | 1 | 2 | 0 |
+|---|---:|---:|---:|---:|
+| MS01 | 23 | 5 | 2 | 0 |
 | MS02 | 11 | 0 | 4 | 0 |
 | MS03 | 24 | 1 | 3 | 0 |
 | MS04 | 6 | 0 | 1 | 0 |
-| MS05 | 0 | 0 | 11 | 0 |
-| **Total** | **68** | **2** | **21** | **0** |
+| MS05 | 0 | 0 | 8 | 3 |
+| **Total** | **64** | **6** | **18** | **3** |
 
-En total hay 70 operaciones externas y 21 internas. Solo las dos operaciones
-externas de la PoC tienen evidencias de ejecución. Las rutas planificadas
-no implican que ya estén configuradas en el Gateway.
-Los diseños individuales de `docs/api/` no forman parte de esta raíz E2.
+En total existen 70 operaciones externas y 21 internas. Las nueve operaciones implementadas cuentan con evidencias de ejecución correspondientes a la prueba de concepto de E2.
 
-La PoC devuelve JSON `{codigo}` en los errores 400/404 del servicio y en
-su 503 por fallo académico. Los errores del Gateway usan Problem Details.
-Los ejemplos de respuestas reutilizables son de diseño y no sustituyen
-los códigos o formatos realmente implementados.
+Las 82 operaciones restantes permanecen planificadas. Los diseños individuales de `docs/api/` no forman parte de esta raíz E2.
+
+La consulta histórica de asignaturas conserva las respuestas JSON con el campo `codigo`. Las operaciones del recorrido funcional y los errores del Gateway utilizan Problem Details según las respuestas documentadas.
+
+La validación independiente de OpenAPI y las pruebas de concordancia se encuentran documentadas en la issue #106 y en `evidencias/E2/ejecucion/`.
+
 
 ## Componentes reutilizables
 
