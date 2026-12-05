@@ -148,6 +148,42 @@ Se realizó la validación estructural de los tres contratos y se contrastaron l
 
 \clearpage
 
+\subsubsection{Verificación independiente desde un clon limpio}
+
+Se reprodujo el recorrido funcional de E2 mediante un clon independiente del repositorio, utilizando credenciales, redes y volúmenes propios.
+
+\capturaEII{22-clon-limpio.png}
+{Clonación independiente y verificación de la revisión del repositorio.}
+
+\capturaEII{23-clon-limpio-configuracion.png}
+{Generación y validación de las variables de entorno.}
+
+\clearpage
+
+\capturaEII{24-clon-limpio-despliegue.png}
+{Despliegue de los cinco contenedores desde el clon limpio.}
+
+\capturaEII{25-clon-limpio-autenticacion.png}
+{Verificación de autenticación y comunicación entre servicios.}
+
+\clearpage
+
+\capturaEII{26-clon-limpio-registro-solicitud.png}
+{Registro de una solicitud desde el entorno independiente.}
+
+\capturaEII{27-clon-limpio-consulta-solicitudes.png}
+{Consulta individual y listado paginado de solicitudes.}
+
+\clearpage
+
+\capturaEII{28-clon-limpio-persistencia-outbox.png}
+{Verificación de PostgreSQL y registro del evento Outbox.}
+
+\capturaEII{29-clon-limpio-persistencia-reinicio.png}
+{Conservación de la solicitud y del evento después del reinicio.}
+
+\clearpage
+
 \endgroup
 
 \subsubsection{Evidencias complementarias}

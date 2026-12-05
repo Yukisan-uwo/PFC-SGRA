@@ -3263,3 +3263,50 @@ La concordancia se comprobó sobre los escenarios ejecutados y mediante la revis
 ### Tiempo dedicado
 
 1 hora.
+
+## 5 de diciembre de 2026 — Verificación independiente desde un clon limpio (issue #109)
+
+**Integrante participante:** Mario Zambrano.
+
+### Actividades realizadas
+
+- Cloné nuevamente el repositorio para comprobar su reproducibilidad.
+- Verifiqué la revisión 2aefb5e y la ausencia de cambios locales.
+- Generé las credenciales siguiendo las instrucciones del README.
+- Construí y desplegué los contenedores mediante un proyecto Docker independiente.
+- Comprobé la autenticación y la comunicación entre los microservicios.
+- Registré una solicitud individual y verifiqué su consulta.
+- Comprobé la persistencia en PostgreSQL y el registro del evento en Transactional Outbox.
+- Verifiqué la conservación de los datos después del reinicio.
+- Documenté los resultados e incorporé las evidencias al informe.
+
+### Resultados obtenidos
+
+- Diez variables de entorno generadas correctamente.
+- Cinco contenedores saludables.
+- Tres redes y dos volúmenes independientes.
+- Inicio de sesión: HTTP 200.
+- Consulta académica autenticada: HTTP 200.
+- Consulta sin token: HTTP 401.
+- Registro de solicitud: HTTP 201.
+- Consulta individual y listado: HTTP 200.
+- Persistencia de la solicitud y del evento Outbox comprobada.
+- Ocho nuevas capturas de evidencia.
+
+### Problemas identificados
+
+No se identificaron obstáculos que impidieran reproducir el recorrido funcional siguiendo el README.
+
+La prueba se realizó en el mismo equipo anfitrión, utilizando un entorno Docker independiente, sin garantizar la ausencia de capas de construcción previamente almacenadas.
+
+### Evidencias
+
+- Issue #109.
+- Revisión verificada: 2aefb5e.
+- Proyecto Docker: sgra-qa-20261205135103.
+- `evidencias/E2/ejecucion/`, capturas 22 a 29.
+- `docs/secciones/e2/poc-verificacion.tex`
+
+### Tiempo dedicado
+
+1 hora.

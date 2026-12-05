@@ -1,3 +1,116 @@
 % Responsable: Mario
-% Issue: R13.4
-\pendiente{Mario: documentar la verificación independiente de la prueba de concepto de E2, sin sustituir la verificación inicial conservada en el apartado anterior.}
+% Issue: R13.4 - #109
+
+\subsubsection{Verificación independiente desde un clon limpio}
+
+El 5 de diciembre de 2026 se realizó una verificación independiente de la prueba de concepto de E2 con el objetivo de comprobar la reproducibilidad del sistema siguiendo las instrucciones publicadas en el README.
+
+Se clonó nuevamente el repositorio en un directorio independiente y se utilizó la revisión \texttt{2aefb5e} de la rama principal.
+
+El entorno de verificación se identificó mediante el proyecto Docker \texttt{sgra-qa-20261205135103}, evitando la reutilización de los contenedores, redes, volúmenes y credenciales del entorno original.
+
+\subsubsection{Preparación y despliegue}
+
+Se comprobó que el repositorio recién clonado no contenía modificaciones locales ni un archivo \texttt{.env} previamente configurado.
+
+Las diez variables de entorno se generaron siguiendo el procedimiento publicado en el README. Se utilizaron credenciales independientes y se verificó que el archivo local permaneciera excluido de Git.
+
+\begin{verbatim}
+docker compose config --quiet
+docker compose up -d --build --wait
+docker compose ps
+\end{verbatim}
+
+La construcción y el despliegue finalizaron satisfactoriamente.
+
+\begin{table}[htbp]
+\centering
+\caption{Resultados del despliegue independiente}
+\begin{tabularx}{\textwidth}{Xcc}
+\toprule
+\textbf{Comprobación} &
+\textbf{Esperado} &
+\textbf{Obtenido} \\
+\midrule
+Variables de entorno & 10 & 10 \\
+Validación de Compose & Código 0 & Código 0 \\
+Contenedores saludables & 5 & 5 \\
+Redes independientes & 3 & 3 \\
+Volúmenes persistentes & 2 & 2 \\
+Estado del Gateway & UP & UP \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsubsection{Verificación del recorrido funcional}
+
+Se utilizó la cuenta sintética de demostración para comprobar la autenticación, la comunicación entre microservicios y el registro de solicitudes individuales.
+
+\begin{table}[htbp]
+\centering
+\small
+\caption{Resultados funcionales desde el clon limpio}
+\label{tab:e2-verificacion-clon}
+\begin{tabularx}{\textwidth}{Xccc}
+\toprule
+\textbf{Escenario} &
+\textbf{Esperado} &
+\textbf{Obtenido} &
+\textbf{Estado} \\
+\midrule
+Estado del Gateway & 200 & 200 & Conforme \\
+Inicio de sesión & 200 & 200 & Conforme \\
+Consulta académica autenticada & 200 & 200 & Conforme \\
+Consulta sin token & 401 & 401 & Conforme \\
+Registro de solicitud & 201 & 201 & Conforme \\
+Consulta individual & 200 & 200 & Conforme \\
+Listado paginado & 200 & 200 & Conforme \\
+Consulta después del reinicio & 200 & 200 & Conforme \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+La consulta académica permitió recuperar la información sintética del estudiante y sus asignaturas disponibles.
+
+El registro generó una solicitud con identificador 1, estado PENDIENTE y la cabecera \texttt{Location} correspondiente al recurso creado.
+
+La consulta individual y el listado paginado permitieron recuperar la solicitud registrada.
+
+\subsubsection{Persistencia y registro transaccional de eventos}
+
+Mediante consultas SQL se comprobó la existencia de la solicitud en la base privada de Refuerzos y del evento asociado en la tabla Outbox.
+
+\begin{table}[htbp]
+\centering
+\caption{Verificación independiente de persistencia}
+\begin{tabularx}{\textwidth}{XX}
+\toprule
+\textbf{Elemento} & \textbf{Resultado} \\
+\midrule
+Identificador de solicitud & 1 \\
+Estado & PENDIENTE \\
+Exchange & \texttt{sgra.events} \\
+Routing key & \texttt{solicitud.registrada} \\
+Identificador de correlación & Disponible \\
+Fecha de publicación & Nula \\
+Persistencia después del reinicio & Verificada \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Posteriormente se ejecutó el procedimiento de reinicio y arranque documentado en el README. Los cinco contenedores alcanzaron nuevamente el estado saludable.
+
+La solicitud continuó disponible mediante HTTP 200 y el evento Outbox conservó su identificador de correlación.
+
+La fecha de publicación permaneció nula, debido a que la publicación y el consumo de eventos mediante RabbitMQ todavía no forman parte del recorrido funcional implementado.
+
+\subsubsection{Resultado de reproducibilidad}
+
+No se identificaron archivos faltantes, configuraciones implícitas ni modificaciones de código necesarias para completar el recorrido funcional documentado.
+
+La prueba se realizó en el mismo equipo anfitrión, utilizando un clon independiente y recursos Docker aislados. Por tanto, no se descarta la reutilización de capas de imágenes almacenadas localmente.
+
+Los resultados acreditan la reproducibilidad del recorrido mínimo de E2 bajo las condiciones comprobadas.
+
+Las evidencias se encuentran en
+\path{evidencias/E2/ejecucion/}, archivos 22--29.
