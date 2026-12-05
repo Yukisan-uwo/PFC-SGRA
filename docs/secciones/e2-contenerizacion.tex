@@ -12,29 +12,49 @@ Inicialmente se construyeron las imágenes de los servicios académico y de refu
 
 \subsection{Docker Compose}
 
-Se creó una configuración inicial mediante Docker Compose para construir e iniciar los dos servicios. Las pruebas se realizaron el 3 de diciembre de 2026 con Docker Engine 29.9.3 y Docker Compose 5.7.1.
+La configuración de Docker Compose permite desplegar los dos microservicios funcionales, el API Gateway, PostgreSQL y RabbitMQ dentro de un mismo entorno.
 
 \begin{table}[htbp]
 \centering
-\caption{Configuración inicial de los contenedores}
+\caption{Configuración de los contenedores de E2}
 \begin{tabularx}{\textwidth}{Xcc}
 \toprule
 \textbf{Servicio} & \textbf{Puerto interno} &
 \textbf{Puerto local} \\
 \midrule
-Académico & 8082 & 18082 \\
-Refuerzos & 8081 & 18081 \\
+API Gateway & 8080 & 8080 \\
+Académico & 8082 & -- \\
+Refuerzos & 8081 & -- \\
+PostgreSQL & 5432 & -- \\
+RabbitMQ & 5672 & -- \\
 \bottomrule
 \end{tabularx}
 \end{table}
 
-Los puertos publicados son temporales y se utilizan para las pruebas locales de integración. La configuración definitiva deberá incorporar el API Gateway.
+Únicamente el API Gateway publica su puerto en la interfaz local del equipo anfitrión. Los demás componentes se comunican mediante las redes de Docker.
+
+RabbitMQ 4.4.1 se encuentra operativo como infraestructura de mensajería, con el puerto AMQP 5672 habilitado internamente y el virtual host \texttt{sgra} configurado. La publicación y el consumo de eventos desde los microservicios quedan pendientes de implementación.
 
 \subsection{Redes y volúmenes}
 
-La red \texttt{sgra-interna} permite la comunicación entre los servicios mediante sus nombres DNS.
+La configuración establece tres redes independientes para separar las comunicaciones entre los componentes del sistema.
 
-Para la persistencia se incorporó la red privada \texttt{sgra-datos}, sin publicar el puerto de PostgreSQL al equipo anfitrión.
+\begin{table}[htbp]
+\centering
+\caption{Distribución de las redes de Docker}
+\begin{tabularx}{\textwidth}{lXc}
+\toprule
+\textbf{Red} & \textbf{Componentes} &
+\textbf{Interna} \\
+\midrule
+\texttt{sgra-interna} & Gateway, Académico y Refuerzos & No \\
+\texttt{sgra-datos} & PostgreSQL, Académico y Refuerzos & Sí \\
+\texttt{sgra-mensajes} & Refuerzos y RabbitMQ & Sí \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Esta distribución evita que PostgreSQL y RabbitMQ compartan directamente la red del Gateway. Los servicios se comunican mediante los nombres DNS proporcionados por Docker.
 
 Se aplica el patrón \emph{Database per Service} mediante cinco bases privadas en una instancia PostgreSQL 17, conforme a la propuesta de propiedad de datos del ADR-003.
 
@@ -56,9 +76,20 @@ Integración académica & \texttt{db\_integracion} \\
 
 Cada cuenta de aplicación dispone de permisos de conexión únicamente a su base correspondiente.
 
-El volumen nombrado \texttt{datos-postgres} conserva la información después de recrear el contenedor.
+\begin{table}[htbp]
+\centering
+\caption{Volúmenes persistentes de E2}
+\begin{tabularx}{\textwidth}{lX}
+\toprule
+\textbf{Volumen} & \textbf{Finalidad} \\
+\midrule
+\texttt{datos-postgres} & Conservación de las bases de datos. \\
+\texttt{datos-rabbitmq} & Conservación del estado persistente del broker. \\
+\bottomrule
+\end{tabularx}
+\end{table}
 
-La instancia compartida simplifica el despliegue, pero su indisponibilidad puede afectar a todos los servicios.
+La instancia compartida de PostgreSQL simplifica el despliegue, pero su indisponibilidad puede afectar a los servicios que dependen de ella.
 
 \subsection{Variables de entorno}
 
@@ -66,21 +97,20 @@ Durante las primeras pruebas se comprobó que la dirección local del servicio a
 
 Para resolver este problema se externalizó la dirección del receptor mediante la variable \texttt{SGRA\_ACADEMICO\_URL}.
 
-La configuración de Docker Compose utiliza como destino \url{http://servicio-academico:8082}, conservando la dirección local como valor predeterminado para la ejecución fuera de Docker.
+La configuración utiliza como destino
+\url{http://servicio-academico:8082}, conservando la dirección local como valor predeterminado para la ejecución fuera de Docker.
 
-Las credenciales de PostgreSQL se suministran mediante variables definidas en el archivo local \texttt{.env}, excluido del control de versiones.
+Las credenciales y los parámetros sensibles se suministran mediante variables definidas en el archivo local \texttt{.env}, excluido del control de versiones.
 
-El repositorio incorpora \texttt{.env.example} con valores de ejemplo y un script SQL de inicialización para crear las bases y configurar los permisos correspondientes.
+El repositorio incorpora \texttt{.env.example} como referencia para configurar el entorno y un script SQL para inicializar las bases y sus permisos.
 
 \subsection{Healthchecks y orden de arranque}
 
-Se configuraron comprobaciones de salud mediante \texttt{pg\_isready} para PostgreSQL y Spring Boot Actuator para las aplicaciones Java.
+Se configuraron comprobaciones de salud mediante \texttt{pg\_isready} para PostgreSQL, Spring Boot Actuator para las aplicaciones Java y herramientas de diagnóstico de RabbitMQ para el broker.
 
-Las condiciones de arranque utilizan \texttt{service\_healthy}, de modo que los servicios esperen la disponibilidad inicial de sus dependencias.
+Las dependencias configuradas mediante \texttt{service\_healthy} permiten controlar el orden de arranque de los componentes correspondientes.
 
-El 4 de diciembre de 2026 se comprobó que los tres contenedores existentes alcanzaron el estado \texttt{healthy}. Los endpoints \texttt{/actuator/health} de ambas aplicaciones devolvieron el estado \texttt{UP}.
-
-Estas comprobaciones todavía no incluyen la conexión JDBC de las aplicaciones a PostgreSQL.
+El 5 de diciembre de 2026 se verificó que los cinco contenedores alcanzaron el estado \texttt{healthy}. También se comprobó que RabbitMQ se encontraba operativo y escuchaba en el puerto 5672.
 
 \subsection{Resultados de la integración inicial}
 
@@ -102,33 +132,48 @@ Receptor reiniciado & 200 & 200 & Conforme \\
 \end{tabularx}
 \end{table}
 
-Los resultados permiten comprobar la comunicación entre los servicios y su recuperación ante la indisponibilidad temporal del receptor.
+Estas pruebas corresponden a la adaptación inicial del esqueleto de E1 y permiten comprobar la comunicación entre los servicios y su recuperación ante la indisponibilidad temporal del receptor.
 
-Las evidencias se encuentran disponibles en
+Las evidencias iniciales se encuentran disponibles en
 \href{https://github.com/Yukisan-uwo/PFC-SGRA/tree/main/evidencias/E2/contenerizacion}
 {el registro de contenerización del repositorio}.
 
-Estas pruebas corresponden a la adaptación del esqueleto de E1 y no representan todavía la prueba de concepto completa de E2.
-
 \subsection{Verificación de aislamiento y persistencia}
+
+Durante las pruebas iniciales se verificó la creación de las cinco bases privadas, los privilegios de conexión y el rechazo del acceso a bases ajenas. También se recuperaron dos registros sintéticos después de recrear el contenedor PostgreSQL.
+
+El 5 de diciembre de 2026 se amplió la verificación para incluir la configuración completa de Docker Compose y la infraestructura de mensajería.
 
 \begin{table}[htbp]
 \centering
-\caption{Resultados de las pruebas de infraestructura}
+\caption{Resultados finales de las pruebas de infraestructura}
 \begin{tabularx}{\textwidth}{Xcc}
 \toprule
 \textbf{Comprobación} & \textbf{Resultado} &
 \textbf{Estado} \\
 \midrule
+Validación de Docker Compose & Código 0 & Conforme \\
 Creación de bases privadas & 5/5 & Conforme \\
 Privilegios CONNECT & 25/25 & Conforme \\
 Conexión a base ajena & Rechazada & Conforme \\
-Registros recuperados & 2/2 & Conforme \\
-Contenedores saludables & 3/3 & Conforme \\
+Contenedores saludables & 5/5 & Conforme \\
+Redes configuradas & 3/3 & Conforme \\
+Volúmenes persistentes & 2/2 & Conforme \\
+Puerto AMQP 5672 & Activo & Conforme \\
+Virtual host SGRA & Disponible & Conforme \\
+Persistencia de PostgreSQL & Verificada & Conforme \\
+Persistencia del vhost de prueba & Verificada & Conforme \\
+Limpieza de datos temporales & Correcta & Conforme \\
 \bottomrule
 \end{tabularx}
 \end{table}
 
-Se introdujeron registros sintéticos en las bases de refuerzos e integración académica. Después de recrear el contenedor PostgreSQL, ambos registros permanecieron disponibles.
+Para comprobar la persistencia se creó una tabla temporal en PostgreSQL y un virtual host de prueba en RabbitMQ. Posteriormente se recrearon los contenedores conservando los volúmenes nombrados.
 
-Las pruebas permiten comprobar el aislamiento lógico y la persistencia del volumen, sin acreditar todavía la persistencia funcional de los microservicios.
+Después del nuevo arranque se recuperó el registro de PostgreSQL y se verificó la existencia del virtual host de prueba. Finalmente, se eliminaron ambos elementos temporales y se comprobó que los cinco contenedores permanecían saludables.
+
+Los resultados acreditan la persistencia de los datos de prueba y de la configuración del broker, pero no constituyen una prueba de publicación, entrega o consumo de mensajes.
+
+Las evidencias finales se encuentran disponibles en
+\href{https://github.com/Yukisan-uwo/PFC-SGRA/tree/main/evidencias/E2/ejecucion}
+{el registro de ejecución y validación de E2}.

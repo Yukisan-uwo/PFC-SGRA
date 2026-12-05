@@ -3058,3 +3058,58 @@ fuera del recorrido comprobado.
 ### Tiempo dedicado
 
 5 horas.
+
+## 5 de diciembre de 2026 — Configuración final de Docker Compose y persistencia (issue #62)
+
+**Integrante participante:** Mario Zambrano.
+
+**Rol:** Responsable de Calidad.
+
+### Actividades realizadas
+
+- Incorporé RabbitMQ 4.4.1 a la configuración de Docker Compose, considerando la decisión arquitectónica adoptada para la comunicación asíncrona.
+- Configuré una red interna de mensajería y un volumen persistente para el broker.
+- Actualicé las variables de entorno de ejemplo necesarias para su configuración.
+- Verifiqué el arranque y estado de salud de los cinco contenedores.
+- Comprobé el funcionamiento de RabbitMQ, el puerto AMQP 5672 y el virtual host `sgra`.
+- Revisé la distribución de los contenedores en las tres redes de Docker.
+- Realicé una prueba de persistencia mediante la recreación de los contenedores, conservando los volúmenes.
+- Eliminé los datos temporales utilizados durante las pruebas.
+- Actualicé el README, el apartado de contenerización y el anexo de evidencias del informe LaTeX.
+
+### Problemas y comportamientos observados
+
+La configuración anterior de Docker Compose no incorporaba todavía el broker de mensajería contemplado en la arquitectura de E2. Además, la documentación describía una composición anterior de los contenedores.
+
+### Solución y recuperación
+
+Se incorporó RabbitMQ como componente de infraestructura, separando su comunicación mediante una red privada y estableciendo un volumen persistente. Se actualizaron los apartados documentales para mantener consistencia con la configuración ejecutada.
+
+### Resultados obtenidos
+
+- Cinco contenedores en estado `healthy`.
+- Tres redes configuradas y verificadas.
+- Dos volúmenes persistentes disponibles.
+- Validación de Docker Compose con código de salida 0.
+- Puerto AMQP 5672 operativo.
+- Persistencia del registro de prueba de PostgreSQL comprobada.
+- Persistencia del virtual host de prueba de RabbitMQ comprobada.
+- Eliminación satisfactoria de los datos temporales.
+- Ocho capturas de evidencia recopiladas.
+- Diez variables de entorno configuradas y archivo `.env` excluido del control de versiones.
+
+La publicación y el consumo de eventos mediante RabbitMQ permanecen fuera del alcance funcional comprobado en estas pruebas.
+
+### Evidencias
+
+- **Issue:** [#62](https://github.com/Yukisan-uwo/PFC-SGRA/issues/62).
+- **Capturas:** [Verificación de infraestructura](evidencias/E2/ejecucion/).
+- `docker-compose.yml`
+- `.env.example`
+- `README.md`
+- `docs/secciones/e2-contenerizacion.tex`
+- `docs/secciones/e2/evidencias-ejecucion.tex`
+
+### Tiempo dedicado
+
+3 horas.

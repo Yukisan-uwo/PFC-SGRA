@@ -1,3 +1,97 @@
 % Responsable: Mario
 % Issue: E01.2
-\pendiente{Mario: incorporar capturas auténticas de ejecución y validación de E2, en coordinación con Khriz.}
+
+Las pruebas de ejecución se realizaron el 5 de diciembre de 2026 para comprobar el funcionamiento de la infraestructura de la prueba de concepto de E2.
+
+Las capturas incluyen la identificación del equipo, el usuario, la fecha de ejecución, los comandos utilizados y los resultados obtenidos.
+
+\begingroup
+
+\newcommand{\capturaEII}[2]{%
+    \begin{figure}[htbp]
+        \centering
+        \IfFileExists{evidencias/E2/ejecucion/#1}{%
+            \includegraphics[width=\linewidth,
+                height=0.34\textheight,keepaspectratio]
+                {evidencias/E2/ejecucion/#1}
+        }{%
+            \includegraphics[width=\linewidth,
+                height=0.34\textheight,keepaspectratio]
+                {../evidencias/E2/ejecucion/#1}
+        }
+        \caption{#2}
+    \end{figure}
+}
+
+\subsubsection{Verificación de los contenedores}
+
+Se comprobó que los cinco contenedores alcanzaron el estado \texttt{healthy} y que únicamente el API Gateway publicaba su puerto en el equipo anfitrión.
+
+\capturaEII{01-contenedores-saludables.png}
+{Estado de los cinco contenedores del SGRA.}
+
+\capturaEII{02-verificacion-rabbitmq.png}
+{Verificación del broker RabbitMQ, puerto AMQP y virtual host.}
+
+\clearpage
+
+\subsubsection{Redes, aislamiento y volúmenes}
+
+Se verificó la existencia de las tres redes y los dos volúmenes persistentes. También se comprobó la distribución de los componentes y el carácter interno de las redes de datos y mensajería.
+
+\capturaEII{03-redes-y-volumenes.png}
+{Validación de Docker Compose, redes y volúmenes.}
+
+\capturaEII{04-aislamiento-redes.png}
+{Distribución y aislamiento de los contenedores por red.}
+
+\clearpage
+
+\subsubsection{Prueba de persistencia}
+
+Se crearon datos temporales en PostgreSQL y RabbitMQ. Después de recrear los contenedores, se comprobó que el registro y el virtual host de prueba permanecían disponibles.
+
+\capturaEII{05-persistencia-antes.png}
+{Creación de los datos temporales de persistencia.}
+
+\capturaEII{06-persistencia-despues.png}
+{Recuperación de los datos después de recrear los contenedores.}
+
+\clearpage
+
+\subsubsection{Limpieza del entorno}
+
+Se eliminaron los datos temporales empleados durante la verificación. Los cinco contenedores permanecieron operativos y se conservó el virtual host original del SGRA.
+
+\capturaEII{07-limpieza-datos-prueba.png}
+{Limpieza de los datos de prueba y estado final del entorno.}
+
+\clearpage
+
+\subsubsection{Verificación de variables de entorno}
+
+Se comprobó que las diez variables de entorno estaban configuradas, que Docker Compose validaba correctamente su configuración y que el archivo local de credenciales estaba excluido del control de versiones.
+
+\capturaEII{08-verificacion-variables-entorno.png}
+{Verificación de variables de entorno sin exposición de credenciales.}
+
+\clearpage
+\endgroup
+
+\subsubsection{Evidencias complementarias}
+
+Las pruebas funcionales, de integración y de contenerización realizadas durante E2 se encuentran disponibles en los siguientes directorios del repositorio:
+
+\begin{itemize}
+    \item \href{https://github.com/Yukisan-uwo/PFC-SGRA/tree/main/evidencias/E2/contenerizacion}
+    {Pruebas iniciales de contenerización y PostgreSQL.}
+
+    \item \href{https://github.com/Yukisan-uwo/PFC-SGRA/tree/main/evidencias/E2/gateway}
+    {Pruebas del API Gateway y recorrido funcional.}
+
+    \item \href{https://github.com/Yukisan-uwo/PFC-SGRA/tree/main/evidencias/E2/recorrido-ms01-ms05}
+    {Pruebas de integración entre MS01 y MS05.}
+
+    \item \href{https://github.com/Yukisan-uwo/PFC-SGRA/tree/main/evidencias/E2/ejecucion}
+    {Verificación final de la infraestructura.}
+\end{itemize}

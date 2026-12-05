@@ -1,4 +1,3 @@
-
 name: sgra-e2
 
 services:
@@ -31,6 +30,28 @@ services:
       timeout: 3s
       retries: 15
       start_period: 20s
+
+  rabbitmq:
+    image: rabbitmq:4.4.1
+    hostname: rabbitmq
+
+    environment:
+      RABBITMQ_DEFAULT_USER: sgra_broker
+      RABBITMQ_DEFAULT_PASS: ${SGRA_RABBITMQ_PASSWORD:?Configurar .env}
+      RABBITMQ_DEFAULT_VHOST: sgra
+
+    volumes:
+      - datos-rabbitmq:/var/lib/rabbitmq
+
+    networks:
+      - sgra-mensajes
+
+    healthcheck:
+      test: ["CMD-SHELL", "rabbitmq-diagnostics -q check_running && rabbitmq-diagnostics -q check_port_listener 5672"]
+      interval: 20s
+      timeout: 15s
+      retries: 10
+      start_period: 30s
 
   servicio-academico:
     build:
@@ -82,6 +103,7 @@ services:
     networks:
       - sgra-interna
       - sgra-datos
+      - sgra-mensajes
 
     healthcheck:
       test: ["CMD", "curl", "-fsS", "http://127.0.0.1:8081/actuator/health"]
@@ -127,5 +149,10 @@ networks:
     driver: bridge
     internal: true
 
+  sgra-mensajes:
+    driver: bridge
+    internal: true
+
 volumes:
   datos-postgres:
+  datos-rabbitmq:

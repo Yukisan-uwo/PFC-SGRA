@@ -20,7 +20,7 @@ Sistema de Gestión de Refuerzo Académico (SGRA).
 
 ## Estado del proyecto
 
-La prueba de concepto de E2 cuenta con dos microservicios funcionales, un API Gateway y persistencia independiente en PostgreSQL.
+La prueba de concepto de E2 cuenta con dos microservicios funcionales, un API Gateway, persistencia independiente en PostgreSQL y un broker RabbitMQ operativo.
 
 El recorrido permite iniciar sesión, consultar información académica, registrar solicitudes individuales de refuerzo y consultar las solicitudes almacenadas.
 
@@ -33,11 +33,12 @@ La arquitectura contempla cinco microservicios. La implementación actual corres
 - Spring Cloud Gateway Server Web MVC.
 - Spring Security y JWT.
 - PostgreSQL 17 y Flyway.
+- RabbitMQ 4.4.1.
 - Maven.
 - Docker y Docker Compose.
 - OpenAPI 3.0.3.
 
-RabbitMQ y Transactional Outbox forman parte de la estrategia de comunicación asíncrona. Actualmente se encuentra implementado el registro transaccional de eventos en Outbox, pero no su publicación mediante RabbitMQ.
+RabbitMQ se encuentra operativo como infraestructura de mensajería. Actualmente se encuentra implementado el registro transaccional de eventos mediante Transactional Outbox, pero su publicación y consumo mediante RabbitMQ quedan pendientes.
 
 ## Estructura del repositorio
 
@@ -47,7 +48,7 @@ RabbitMQ y Transactional Outbox forman parte de la estrategia de comunicación a
 | `src/servicio-academico/` | Microservicio de integración académica |
 | `gateway/` | Gateway, autenticación y enrutamiento |
 | `api/` | Contratos OpenAPI externos e internos |
-| `docker/` | Inicialización de PostgreSQL |
+| `docker/` | Configuración e inicialización de infraestructura |
 | `docs/` | Informe LaTeX, diagramas y ADR |
 | `evidencias/` | Capturas y resultados de las pruebas |
 | `docker-compose.yml` | Configuración de contenedores |
@@ -126,7 +127,7 @@ docker compose up -d --build --wait
 docker compose ps
 ```
 
-Los cuatro contenedores deben alcanzar el estado `healthy`.
+Los cinco contenedores deben alcanzar el estado `healthy`.
 
 | Componente | Puerto | Acceso |
 |---|---:|---|
@@ -134,8 +135,34 @@ Los cuatro contenedores deben alcanzar el estado `healthy`.
 | MS01 - Refuerzos | 8081 | Red interna |
 | MS05 - Integración Académica | 8082 | Red interna |
 | PostgreSQL | 5432 | Red de datos |
+| RabbitMQ | 5672 | Red de mensajes |
 
 Únicamente el puerto del Gateway se publica en el equipo anfitrión.
+
+#### Redes de Docker
+
+| Red | Componentes | Interna |
+|---|---|---|
+| `sgra-interna` | Gateway, Académico y Refuerzos | No |
+| `sgra-datos` | PostgreSQL, Académico y Refuerzos | Sí |
+| `sgra-mensajes` | Refuerzos y RabbitMQ | Sí |
+
+#### Volúmenes persistentes
+
+| Volumen | Finalidad |
+|---|---|
+| `datos-postgres` | Persistencia de las bases de datos |
+| `datos-rabbitmq` | Persistencia del estado del broker |
+
+#### Comprobar RabbitMQ
+
+```powershell
+docker compose exec -T rabbitmq rabbitmq-diagnostics -q check_running
+docker compose exec -T rabbitmq rabbitmq-diagnostics -q check_port_listener 5672
+docker compose exec -T rabbitmq rabbitmqctl list_vhosts
+```
+
+El broker debe encontrarse operativo, escuchar en el puerto 5672 y disponer del virtual host `sgra`.
 
 ### 5. Comprobar el Gateway
 
@@ -324,7 +351,13 @@ Durante la prueba del 5 de diciembre se obtuvieron 60 respuestas HTTP 200 y 5 re
 
 | Escenario | Resultado obtenido |
 |---|---|
-| Arranque de contenedores | 4 saludables |
+| Arranque de contenedores | 5 saludables |
+| Validación de Docker Compose | Código 0 |
+| Segmentación de redes | 3 redes verificadas |
+| Volúmenes persistentes | 2 volúmenes verificados |
+| Funcionamiento de RabbitMQ | Correcto |
+| Puerto AMQP 5672 | Activo |
+| Virtual host `sgra` | Disponible |
 | Consulta académica autenticada | HTTP 200 |
 | Consulta académica sin token | HTTP 401 |
 | Registro de solicitud | HTTP 201 |
@@ -335,8 +368,13 @@ Durante la prueba del 5 de diciembre se obtuvieron 60 respuestas HTTP 200 y 5 re
 | Correlación con Integración Académica | Correcta |
 | Consulta después del reinicio | HTTP 200 |
 | Superación del límite de solicitudes | HTTP 429 |
+| Persistencia tras recrear PostgreSQL | Correcta |
+| Persistencia del vhost de prueba de RabbitMQ | Correcta |
+| Limpieza de datos temporales | Correcta |
 
 Las pruebas iniciales del Gateway del 4 de diciembre también incluyen respuestas HTTP 403, 502, 503 y 504 ante los escenarios correspondientes.
+
+Las pruebas de infraestructura realizadas el 5 de diciembre confirmaron la conservación de los datos de prueba de PostgreSQL y de la configuración de RabbitMQ después de recrear los contenedores.
 
 Las evidencias de estas comprobaciones se encuentran en `evidencias/E2/`.
 
@@ -369,9 +407,9 @@ npx --yes @redocly/cli@2.87.0 lint api/openapi.yaml --extends=spec
 docker compose down
 ```
 
-Este comando elimina los contenedores y redes del proyecto, conservando el volumen PostgreSQL.
+Este comando elimina los contenedores y las redes del proyecto, conservando los volúmenes de PostgreSQL y RabbitMQ.
 
-No utilizar `docker compose down -v` si se desea conservar la información registrada.
+No utilizar `docker compose down -v` si se desea conservar la información persistente.
 
 ## Alcance de la prueba de concepto
 
@@ -424,6 +462,7 @@ En Overleaf seleccionar `docs/main.tex` como documento principal y utilizar pdfL
 - [Verificación inicial](evidencias/E2/verificacion-inicial/).
 - [Verificación bibliográfica](evidencias/E2/bibliografia/).
 - [Levantamiento de información E1](evidencias/levantamiento/E1/README.md).
+- [Verificación final de Docker Compose, RabbitMQ y persistencia](evidencias/E2/ejecucion/).
 
 ## Entrega 1 — Registro histórico
 
