@@ -4,18 +4,179 @@
 % Issues: R04, R04.1 y R04.2
 
 \subsection{Selección y justificación del API Gateway}
-\pendiente{Khriz: justificar la tecnología seleccionada.}
+
+Se seleccionó Spring Cloud Gateway Server Web MVC como punto de entrada a los microservicios del SGRA.
+
+Su integración con Spring Boot permite reutilizar las tecnologías empleadas en los servicios de refuerzos e integración académica, manteniendo Java 21 como versión de referencia.
+
+El Gateway concentra el enrutamiento, la autenticación, la limitación de solicitudes y el tratamiento de fallos de comunicación. Esto evita que el cliente necesite conocer las direcciones internas de los microservicios.
 
 \subsection{Enrutamiento de solicitudes}
-\pendiente{Khriz: incorporar la tabla de rutas externas,
-métodos HTTP y servicios de destino.}
+
+El Gateway se ejecuta en el puerto 8080 y utiliza la ruta base externa \texttt{/api/v1}.
+
+Dentro de Docker Compose, la comunicación se realiza mediante los nombres de los servicios registrados en la red interna.
+
+\begin{table}[htbp]
+\centering
+\small
+\caption{Rutas habilitadas en el API Gateway}
+\label{tab:rutas-gateway-e2}
+\begin{tabularx}{\textwidth}{lXX}
+\toprule
+\textbf{Método} &
+\textbf{Ruta externa} &
+\textbf{Destino}\\
+\midrule
+
+POST &
+\path{/api/v1/sesiones} &
+Autenticación provisional en el Gateway. \\
+
+GET &
+\path{/api/v1/demo/asignaturas/{id}} &
+MS01: \path{/api/demo/asignaturas/{id}}. \\
+
+GET &
+\path{/actuator/health} &
+Comprobación de salud del Gateway. \\
+
+\bottomrule
+\end{tabularx}
+\end{table}
+
+La consulta de asignaturas demuestra la comunicación entre el Gateway, el servicio de refuerzos y el servicio académico.
+
+La ruta interna \path{/api/asignaturas/{id}} del servicio académico no se publica directamente mediante el Gateway.
+
+Las operaciones restantes de los cinco microservicios se incorporarán conforme a los contratos OpenAPI de sus respectivos dominios.
 
 \subsection{Autenticación de solicitudes}
-\pendiente{Khriz: explicar la validación de JWT.}
+
+Spring Security permite verificar los tokens JWT presentados mediante el encabezado Authorization con el esquema Bearer~\cite{spring-security-jwt}.
+
+El inicio de sesión y la comprobación de salud no requieren un token previo. La consulta de demostración exige un token válido con el rol ESTUDIANTE.
+
+Las solicitudes que no coinciden con las rutas y permisos configurados se rechazan por defecto.
 
 \subsection{Limitación de solicitudes}
-\pendiente{Khriz: definir y justificar los límites.}
+
+La limitación de solicitudes reduce el riesgo de sobrecarga y restringe los intentos repetidos de autenticación~\cite{elmalki2022-rate-limit}.
+
+Se implementó un filtro que contabiliza las solicitudes dentro de ventanas de 60 segundos.
+
+\begin{table}[htbp]
+\centering
+\caption{Política inicial de limitación de solicitudes}
+\label{tab:rate-limiting-e2}
+\begin{tabularx}{\textwidth}{XlX}
+\toprule
+\textbf{Operación} &
+\textbf{Límite} &
+\textbf{Identificación}\\
+\midrule
+
+Inicio de sesión &
+5 por minuto &
+Dirección IP de origen. \\
+
+Consulta autenticada &
+60 por minuto &
+Identificador del usuario del JWT. \\
+
+Comprobación de salud &
+Sin límite &
+Supervisión del componente. \\
+
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Cuando se alcanza el límite, el Gateway devuelve HTTP 429 e incluye el encabezado \texttt{Retry-After} con el tiempo restante de la ventana.
+
+Los contadores se mantienen en memoria y se reinician cuando se reinicia el Gateway. En un despliegue con varias réplicas sería necesario utilizar un mecanismo de contabilización compartido.
+
+Los límites seleccionados son valores iniciales para la prueba de concepto y deberán ajustarse mediante pruebas de carga.
 
 \subsection{Manejo de errores}
-\pendiente{Khriz: explicar el comportamiento ante
-servicios no disponibles.}
+
+El cliente HTTP del Gateway configura un segundo para establecer la conexión y 3,5 segundos para la lectura de la respuesta.
+
+Estos valores limitan las esperas de conexión y lectura, pero no constituyen una garantía sobre el tiempo total de procesamiento de una solicitud.
+
+Las excepciones de comunicación se convierten en respuestas HTTP siguiendo el formato \texttt{application/problem+json} definido en RFC 9457~\cite{rfc9457-problem-details}.
+
+\begin{table}[htbp]
+\centering
+\caption{Tratamiento de errores en el API Gateway}
+\label{tab:errores-gateway-e2}
+\begin{tabularx}{\textwidth}{clX}
+\toprule
+\textbf{HTTP} &
+\textbf{Error} &
+\textbf{Condición}\\
+\midrule
+
+401 & Unauthorized &
+Token ausente, inválido o expirado. \\
+
+403 & Forbidden &
+Usuario autenticado sin permisos suficientes. \\
+
+429 & Too Many Requests &
+Límite de solicitudes alcanzado. \\
+
+502 & Bad Gateway &
+Error de comunicación o respuesta HTTP inválida. \\
+
+503 & Service Unavailable &
+Servicio de destino inaccesible. \\
+
+504 & Gateway Timeout &
+Tiempo de espera agotado. \\
+
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Las respuestas generadas por el Gateway incluyen el estado HTTP, el código del error y una descripción de la condición detectada, sin exponer direcciones internas ni credenciales.
+
+\subsection{Comprobaciones experimentales}
+
+El 4 de diciembre de 2026 se realizaron pruebas sobre el Gateway integrado con Docker Compose.
+
+\begin{table}[htbp]
+\centering
+\small
+\caption{Resultados de las pruebas del API Gateway}
+\label{tab:pruebas-gateway-e2}
+\begin{tabularx}{\textwidth}{Xcc}
+\toprule
+\textbf{Escenario} &
+\textbf{Esperado} &
+\textbf{Obtenido}\\
+\midrule
+
+Consulta autenticada & 200 & 200 \\
+Solicitud sin token & 401 & 401 \\
+Token inválido & 401 & 401 \\
+Token expirado & 401 & 401 \\
+Permisos insuficientes & 403 & 403 \\
+Sexto intento de autenticación & 429 & 429 \\
+Consulta autenticada número 61 & 429 & 429 \\
+Respuesta HTTP inválida & 502 & 502 \\
+Detención de refuerzos & 503 & 503 \\
+Suspensión de refuerzos & 504 & 504 \\
+Recuperación de refuerzos & 200 & 200 \\
+
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Para comprobar el HTTP 502 se utilizó un servidor temporal que devolvía una respuesta HTTP malformada.
+
+El HTTP 503 se obtuvo al detener el servicio de refuerzos, mientras que el HTTP 504 se comprobó mediante la suspensión temporal de su contenedor.
+
+Después de restablecer el servicio de refuerzos se recuperó la comunicación sin reiniciar el Gateway.
+
+Las evidencias de compilación, despliegue y ejecución se encuentran en el directorio \path{evidencias/E2/gateway/}.
