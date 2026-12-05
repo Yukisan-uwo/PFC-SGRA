@@ -2169,3 +2169,45 @@ científica SciSpace como apoyo para localizar publicaciones científicas pertin
 Actualizar los trabajos relacionados y coordinar la
 incorporación de las nuevas citas en los apartados
 técnicos correspondientes mediante R16.2 (#111).
+
+## 4 de diciembre de 2026 — Limitación de solicitudes y manejo de errores del Gateway (issues #44 y #78)
+
+**Integrante participante:** CORONEL GOMEZ KHRIZ ALEXANDER.
+
+### Actividades realizadas
+
+- Implementación de un filtro de limitación de solicitudes.
+- Configuración de límites por dirección IP y usuario autenticado.
+- Configuración de tiempos de conexión y lectura.
+- Implementación del manejo de excepciones de comunicación.
+- Pruebas de indisponibilidad, recuperación y timeout.
+- Simulación de una respuesta HTTP inválida mediante un servidor temporal.
+
+### Problemas y comportamientos observados
+
+Las respuestas de infraestructura requerían incorporar el campo type para mantener la estructura de errores definida en el contrato OpenAPI.
+
+### Solución y recuperación
+
+Se unificó la estructura de las respuestas mediante application/problem+json. Se realizaron pruebas controladas de detención y suspensión del servicio de refuerzos, además de utilizar un servidor temporal para comprobar el HTTP 502.
+
+### Resultados obtenidos
+
+- Límite de cinco solicitudes de autenticación por minuto comprobado.
+- 60 consultas autenticadas con HTTP 200 y una adicional rechazada con HTTP 429.
+- HTTP 502 ante una respuesta HTTP inválida.
+- HTTP 503 ante la indisponibilidad del servicio.
+- HTTP 504 ante el agotamiento del tiempo de espera.
+- Recuperación de la comunicación mediante HTTP 200.
+- Seis capturas adicionales de evidencia.
+
+### Evidencias
+
+- **Commit:** [9a92379](https://github.com/Yukisan-uwo/PFC-SGRA/commit/9a923790cf499104ddfe160f41e9814b84a7cfe0).
+- **Implementación:** [API Gateway](gateway/).
+- **Capturas:** [Evidencias del Gateway](evidencias/E2/gateway/).
+- **Issues:** #44 y #78.
+
+### Tiempo dedicado
+
+45 minutos.
