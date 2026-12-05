@@ -6,7 +6,7 @@
 |---|---|
 | Proyecto | Sistema de Gestión de Refuerzo Académico (SGRA) |
 | Entrega | E2 |
-| Actividad | Issue #95 — Levantamiento de información y restricciones del dominio |
+| Actividad | Levantamiento de información y restricciones del dominio |
 | Identificador de entrevista | ENT-E2-D01 |
 | Fecha | 4 de diciembre de 2026 |
 | Modalidad | Presencial |
@@ -62,9 +62,3 @@ El responsable del levantamiento informa que dispone localmente de un consentimi
 El consentimiento y la fotografía deben conservarse conforme a la autorización del participante. La fotografía documenta el encuentro que representa; no acredita por sí sola la aplicación de las preguntas. Si corresponde a un encuentro distinto del registro de respuestas, se debe indicar su fecha real en el registro interno de evidencias.
 
 No se confirma en este documento la existencia de una grabación autorizada ni de un acta firmada de la entrevista. En caso de que el issue requiera alguno de esos respaldos, debe verificarse su disponibilidad antes del cierre. El consentimiento informado no equivale necesariamente a un acta de validación de las respuestas.
-
-## 5. Documentos relacionados
-
-- [Guía de entrevista](guia-entrevista.md).
-- [Sistematización de hallazgos y análisis arquitectónico](analisis-resultados.md).
-- Issue [#95](https://github.com/Yukisan-uwo/PFC-SGRA/issues/95).

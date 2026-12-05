@@ -2006,3 +2006,35 @@ Se conserva el catálogo vigente hasta completar la validación conjunta.
 
 1 hora.
 
+## 4 de diciembre de 2026 — Entrevistas docentes y restricciones del dominio (issue #95)
+
+**Integrante participante:** Bryan Lombeida.
+
+### Actividades realizadas
+
+- Realicé dos entrevistas semiestructuradas a docentes. La primera (D01) se centró en la gestión de solicitudes, horarios, espacios y registro de sesiones; la segunda (D02) exploró expectativas de agilidad, disponibilidad, usabilidad y acceso desde distintos dispositivos.
+- Integré las 13 preguntas principales, los datos generales de las entrevistas y la matriz de hallazgos en el apartado «Instrumentos y registros de entrevistas» del informe de E2.
+- Contrasté las respuestas con los requisitos funcionales, RNF01–RNF04 y las responsabilidades de los cinco microservicios. Dejé como propuestas de refinamiento la detección de solicitudes duplicadas, la agenda y los recordatorios anticipados.
+
+### Problemas y comportamientos observados
+
+D01 estimó el tiempo de gestión manual por solicitud, mientras que D02 describió la duración de actividades pedagógicas sin cuantificar el tiempo de trámite. El registro de D02 se basa en una transcripción automática sintetizada. La recepción de su consentimiento y la autorización del audio siguen pendientes de verificar.
+
+### Solución y recuperación
+
+Separé los dos tipos de tiempos y vinculé los hallazgos con los códigos de participante y pregunta. Presenté las expectativas de D02 como evidencia cualitativa y conservé los criterios vigentes de los RNF. Documenté la limitación del registro de D02 y el respaldo que exige el issue #95: consentimiento y acta firmada o audio autorizado.
+
+### Resultados obtenidos
+
+- Quedó documentada la estimación de D01: 20–30 minutos para una solicitud habitual y 45 minutos o más con reprogramación o coordinación compleja. Es una referencia exploratoria del proceso manual.
+- Los hallazgos son compatibles con la distribución de responsabilidades propuesta para E2 y no justifican por sí solos modificar los límites de los servicios.
+- Verifiqué la compilación con pdfLaTeX y Biber en un directorio temporal: 120 páginas, sin referencias sin resolver.
+
+### Evidencias
+
+- **Issue:** [#95 — Entrevistas a docentes y restricciones del dominio](https://github.com/Yukisan-uwo/PFC-SGRA/issues/95).
+- **Documentación:** [Levantamiento de E2](docs/secciones/e2-levantamiento.tex), [guía de entrevistas](evidencias/levantamiento/E2/docentes/guia-entrevista.md) y [análisis de resultados](evidencias/levantamiento/E2/docentes/analisis-resultados.md).
+
+### Tiempo dedicado
+
+1 hora y media.

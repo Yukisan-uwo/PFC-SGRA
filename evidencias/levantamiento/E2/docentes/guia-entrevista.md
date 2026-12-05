@@ -1,4 +1,4 @@
-# Guía de entrevista a docente — SGRA E2
+# Guía de entrevistas a docentes — SGRA E2
 
 ## 1. Información general
 
@@ -6,10 +6,10 @@
 |---|---|
 | Proyecto | Sistema de Gestión de Refuerzo Académico (SGRA) |
 | Entrega | E2 — Diseño de arquitectura distribuida |
-| Actividad | L01.2 — Levantamiento de información y restricciones del dominio (issue #95) |
-| Fecha de aplicación | 4 de diciembre de 2026 |
-| Modalidad | Presencial |
-| Participante | Docente (D01) |
+| Actividad | L01.2 — Levantamiento de información y restricciones del dominio |
+| Fecha de aplicación | D01: 4 de diciembre de 2026; D02: 4 de diciembre de 2026 |
+| Modalidad | D01: presencial; D02: por confirmar |
+| Participantes | Dos docentes (D01 y D02) |
 | Responsable | Arquitecto del equipo SGRA |
 | Técnica | Entrevista semiestructurada |
 
@@ -21,7 +21,7 @@ Identificar el proceso actual de gestión de los refuerzos académicos desde la 
 
 La entrevista se organiza en tres momentos: presentación del propósito académico y revisión del consentimiento informado; aplicación de preguntas abiertas sobre el proceso actual, sus dificultades y necesidades; y cierre con agradecimiento al participante. Las respuestas se registran respetando su sentido original y se analizan por separado de las propuestas técnicas del equipo.
 
-## 4. Preguntas aplicadas
+## 4. Preguntas aplicadas a D01 — Proceso actual y necesidades funcionales
 
 | ID | Pregunta | Información que se busca obtener |
 |---|---|---|
@@ -34,16 +34,24 @@ La entrevista se organiza en tres momentos: presentación del propósito académ
 | P07 | ¿Qué funcionalidades considera indispensables en un sistema de refuerzos? | Necesidades funcionales prioritarias. |
 | P08 | ¿Cuánto tiempo aproximadamente le toma gestionar actualmente un refuerzo? | Estimación inicial del esfuerzo de coordinación manual. |
 
-## 5. Consideraciones éticas y tratamiento de evidencias
+## 5. Preguntas aplicadas a D02 — Requisitos no funcionales
+
+Objetivo complementario: contrastar el proceso actual desde otra perspectiva docente y conocer las expectativas sobre rendimiento, disponibilidad, usabilidad y compatibilidad de acceso. Se aplicaron cinco preguntas principales, con aclaraciones durante la conversación.
+
+| ID | Pregunta | Información que se busca obtener |
+|---|---|---|
+| P01 | ¿Cuántas solicitudes de refuerzo recibe aproximadamente por semana y cuánto tiempo le toma gestionar cada una? | Línea base y modalidad de gestión actual. |
+| P02 | ¿Qué tan rápido debería responder el sistema al consultar o registrar una solicitud? | Expectativas de rendimiento (RNF01). |
+| P03 | ¿En qué días y horarios considera indispensable que el sistema esté disponible? | Expectativas de disponibilidad (RNF02). |
+| P04 | ¿Qué características facilitarían el uso del sistema a docentes y estudiantes? | Usabilidad (RNF03) y necesidades complementarias. |
+| P05 | ¿Desde qué dispositivos utilizaría normalmente el sistema? | Compatibilidad y portabilidad (RNF04). |
+
+No se aplicaron preguntas específicas sobre auditoría, integridad, permisos, funciones administrativas ni responsabilidades de gestión de espacios en D02.
+
+## 6. Consideraciones éticas y tratamiento de evidencias
 
 - Utilizar las respuestas con fines académicos y dentro del alcance del consentimiento informado.
-- Identificar al participante mediante el código D01 en la documentación de análisis.
+- Identificar al participante mediante los códigos D01 y D02 en la documentación de análisis.
 - Mantener protegidos los datos personales, firmas y fotografías; su publicación requiere la autorización correspondiente.
 - Diferenciar las respuestas del participante de las interpretaciones, reglas propuestas y decisiones arquitectónicas del equipo.
 - Considerar los tiempos declarados como estimaciones del participante, no como mediciones experimentales.
-
-## 6. Documentos relacionados
-
-- [Registro de entrevista al docente D01](entrevista-docente-01.md).
-- [Análisis de resultados](analisis-resultados.md).
-- Issue [#95 — Levantamiento de información y restricciones del dominio](https://github.com/Yukisan-uwo/PFC-SGRA/issues/95).
