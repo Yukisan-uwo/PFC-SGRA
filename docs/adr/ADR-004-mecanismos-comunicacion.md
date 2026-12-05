@@ -1,0 +1,119 @@
+
+# ADR-004 — Mecanismos de comunicación del SGRA
+
+**Estado:** Propuesto, pendiente de ratificación del equipo.
+**Fecha:** 5 de diciembre de 2026.
+**Responsable:** Khriz Coronel.
+
+## 1. Contexto
+
+La descomposición del SGRA en cinco microservicios requiere establecer mecanismos de comunicación que permitan consultar información académica, coordinar reservas y gestionar notificaciones.
+
+Durante E1 se implementó REST sobre HTTP con JSON para comprobar la comunicación entre dos servicios. En E2 se amplía esta estrategia considerando las operaciones síncronas y asíncronas del sistema.
+
+## 2. Alternativas consideradas
+
+Las alternativas fueron evaluadas mediante las matrices multicriterio del apartado de comunicación.
+
+### Comunicación síncrona
+
+| Alternativa | Valoración sobre 5 |
+|---|---:|
+| REST | 4,75 |
+| Java RMI | 3,10 |
+| gRPC | 4,00 |
+
+### Comunicación asíncrona
+
+| Alternativa | Valoración sobre 5 |
+|---|---:|
+| Outbox + HTTP | 4,05 |
+| Outbox + RabbitMQ | 4,25 |
+| Outbox + Kafka | 3,00 |
+
+Las valoraciones consideran facilidad de implementación, adecuación al SGRA, recuperación ante fallos, mantenibilidad, rendimiento potencial y despliegue.
+
+Estos resultados corresponden a una evaluación cualitativa y no a mediciones experimentales.
+
+## 3. Decisión
+
+Se propone una estrategia híbrida:
+
+- REST sobre HTTP con JSON para operaciones que
+  requieren respuesta inmediata.
+- RabbitMQ mediante AMQP 0-9-1 para comandos y
+  eventos que admiten procesamiento diferido.
+- Transactional Outbox para conservar los cambios
+  de negocio y los mensajes pendientes dentro de
+  una misma transacción local.
+- Consumidores idempotentes para evitar efectos
+  duplicados durante la recuperación de mensajes.
+
+REST conserva la compatibilidad con Spring Boot,
+OpenAPI y los servicios desarrollados durante E1.
+
+RabbitMQ permite separar el procesamiento de reservas
+y notificaciones de las solicitudes inmediatas.
+
+## 4. Distribución de responsabilidades
+
+| Servicio | Comunicación |
+|---|---|
+| MS01 — Refuerzos | REST, productor y consumidor de mensajes |
+| MS02 — Espacios | REST, productor y consumidor de mensajes |
+| MS03 — Identidad | REST |
+| MS04 — Notificaciones | REST y consumidor de eventos |
+| MS05 — Integración Académica | REST |
+
+Las operaciones síncronas utilizan contratos explícitos,
+autenticación, autorización y tiempos de espera limitados.
+
+Las operaciones asíncronas contemplan colas durables, confirmaciones de publicación, reconocimiento de entregas, reintentos controlados y colas de mensajes fallidos.
+
+## 5. Consistencia y recuperación
+
+Cada microservicio conserva la propiedad de sus datos y utiliza transacciones locales.
+
+Los mensajes incluyen identificadores únicos, identificadores de correlación y versiones de esquema.
+
+Las versiones de programación permiten identificar resultados obsoletos y evitar que una respuesta anterior modifique el estado vigente de un refuerzo.
+
+La comunicación se diseña para admitir entregas repetidas, sin garantizar procesamiento exactamente una vez.
+
+## 6. Consecuencias
+
+### Beneficios
+
+- Separación de operaciones inmediatas y diferidas.
+- Reutilización de los contratos REST existentes.
+- Menor acoplamiento temporal entre productores
+  y consumidores de eventos.
+- Recuperación de publicaciones pendientes.
+- Trazabilidad mediante identificadores de correlación.
+
+### Limitaciones
+
+- Mayor complejidad de configuración y monitoreo.
+- Consistencia eventual en determinados procesos.
+- Necesidad de controlar mensajes duplicados.
+- Dependencia de la disponibilidad del broker.
+- Una sola instancia de RabbitMQ no garantiza
+  alta disponibilidad.
+
+## 7. Alcance implementado en E2
+
+La prueba de concepto implementa la comunicación REST entre Refuerzos e Integración Académica, utilizando persistencia independiente y autenticación mediante JWT.
+
+El registro de solicitudes incorpora la persistencia transaccional del evento SolicitudRegistrada en el Outbox.
+
+La publicación efectiva mediante RabbitMQ y el procesamiento de eventos por los consumidores todavía no han sido verificados.
+
+La integración definitiva mediante API Gateway y Docker Compose deberá comprobarse antes de cerrar la prueba de concepto.
+
+## 8. Artefactos relacionados
+
+- [ADR-003](ADR-003-descomposicion-microservicios.md).
+- [ADR-005](ADR-005-contenerizacion.md).
+- [Mecanismos de comunicación](../secciones/09-comunicacion.tex).
+- [Contrato OpenAPI](../../api/openapi.yaml).
+- [Evidencias del recorrido MS01-MS05](../../evidencias/E2/recorrido-ms01-ms05/).

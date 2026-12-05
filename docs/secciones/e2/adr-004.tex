@@ -1,3 +1,22 @@
 % Responsable: Khriz
 % Issue: R12.2
-\pendiente{Khriz: incorporar el resumen de ADR-004 sin atribuir decisiones ni estados no confirmados.}
+
+El ADR-004 establece una propuesta de comunicación híbrida para los microservicios del SGRA. Su estado es \textbf{Propuesto}, pendiente de ratificación del equipo.
+
+Para las operaciones síncronas se selecciona REST sobre HTTP con JSON, mientras que para las operaciones asíncronas se propone RabbitMQ mediante AMQP 0-9-1.
+
+La selección considera las evaluaciones multicriterio presentadas en la Sección~\ref{sec:e2-mecanismos-comunicacion}.
+
+Se contempla el patrón \emph{Transactional Outbox} para conservar los cambios de negocio y los mensajes pendientes dentro de una misma transacción local ~\cite{microsoft-transactional-outbox}.
+
+Asimismo, se plantean consumidores idempotentes, confirmaciones de entrega y mecanismos de recuperación ante fallos~\cite{rabbitmq-reliability,rabbitmq-confirms}.
+
+La prueba de concepto de E2 incorpora comunicación REST entre Refuerzos e Integración Académica, persistencia independiente y el registro transaccional del evento de creación de solicitudes.
+
+La publicación mediante RabbitMQ y el procesamiento de mensajes por los consumidores todavía no han sido verificados.
+
+La especificación de mensajes se desarrolla en la Sección~\ref{sec:e2-comunicacion-asincrona}.
+
+\noindent
+Archivo fuente:
+\path{docs/adr/ADR-004-mecanismos-comunicacion.md}.
