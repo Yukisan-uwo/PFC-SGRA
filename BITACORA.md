@@ -2723,3 +2723,91 @@ El apartado docente seguía con el marcador pendiente, aunque los instrumentos y
 ### Tiempo dedicado
 
 15 minutos.
+
+
+
+### 2026-12-05 — L01.4: Actualización del contexto y levantamiento de información
+
+- **Responsable:** Belinda Betzabeth Toaquiza Zambrano.
+- **Rol:** Responsable de documentación.
+- **Tiempo dedicado:** 40 min.
+- **Issue:** [#97](https://github.com/Yukisan-uwo/PFC-SGRA/issues/97).
+
+**Trabajo realizado:**
+
+Actualicé los apartados del informe relacionados con
+el contexto, la metodología del levantamiento y la
+procedencia de los requisitos del SGRA.
+
+Diferencié el levantamiento histórico de junio de 2025
+del realizado durante diciembre de 2026, conservando
+los antecedentes del proyecto y sus referencias.
+
+Integré la metodología del levantamiento actual,
+considerando la encuesta aplicada a catorce estudiantes
+y las dos entrevistas realizadas a docentes.
+
+Actualicé el análisis estudiantil para relacionar los
+hallazgos con las decisiones de validación de requisitos
+documentadas por el responsable de calidad.
+
+Organicé el anexo del levantamiento actual, incorporando
+el inventario de instrumentos, respuestas anonimizadas,
+resultados descriptivos y capturas de Microsoft Forms.
+
+Establecí referencias cruzadas entre el contexto,
+los resultados del levantamiento, la validación de
+requisitos y los anexos de evidencias.
+
+**Decisiones tomadas:**
+
+- Mantener diferenciadas las evidencias históricas
+  y actuales.
+- Conservar la autoría de las contribuciones realizadas
+  por los integrantes del equipo.
+- Evitar la duplicación de tablas, gráficos y resultados
+  mediante referencias cruzadas.
+- Mantener las limitaciones metodológicas del
+  levantamiento exploratorio.
+- No publicar los datos identificativos contenidos
+  en las respuestas originales de la encuesta.
+- Mantener el issue abierto hasta comprobar la
+  integración definitiva de los hallazgos docentes
+  y las autorizaciones correspondientes.
+
+**Descripción de solución y recuperación:**
+
+Durante la publicación se presentó inicialmente
+un error de conectividad con GitHub al intentar
+establecer una conexión HTTPS.
+
+Una vez recuperada la conexión, se continuó con
+la actualización documental.
+
+**Uso de IA:**
+
+Utilicé ChatGPT (GPT-6.2) como apoyo para identificar referencias
+pendientes.
+
+**Evidencias:**
+
+- **Commit:** [`39f60c7`](https://github.com/Yukisan-uwo/PFC-SGRA/commit/39f60c7b9a7d275c5645b7ef90475725a1ad49e6).
+- **Issue:** [#97](https://github.com/Yukisan-uwo/PFC-SGRA/issues/97).
+- **Archivos principales:**
+  - `docs/secciones/03-contexto.tex`
+  - `docs/secciones/06-requisitos.tex`
+  - `docs/secciones/e2/contexto-estudiantes.tex`
+  - `docs/secciones/e2-levantamiento.tex`
+  - `docs/secciones/18-evidencias.tex`
+  - `docs/main.pdf`
+
+**Resultado:**
+
+Integración documental del levantamiento actual
+publicada en el repositorio principal, con
+diferenciación temporal de las evidencias y
+referencias a la validación de requisitos.
+
+Queda pendiente la comprobación definitiva de
+las contribuciones docentes y sus autorizaciones
+para proceder al cierre de L01.4.
