@@ -16,6 +16,7 @@ import org.springframework.security.oauth2.jose.jws.MacAlgorithm;
 import org.springframework.security.oauth2.jwt.*;
 import org.springframework.security.oauth2.server.resource.authentication.*;
 import org.springframework.security.web.SecurityFilterChain;
+import org.springframework.security.web.authentication.AnonymousAuthenticationFilter;
 
 @Configuration
 public class SecurityConfig {
@@ -122,6 +123,9 @@ public class SecurityConfig {
                         }
                         """);
                 }));
+        http.addFilterAfter(
+            new RateLimitFilter(),
+            AnonymousAuthenticationFilter.class);
 
         return http.build();
     }

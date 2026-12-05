@@ -6,6 +6,12 @@ spring:
   application:
     name: api-gateway
 
+  http:
+    clients:
+      connect-timeout: 1s
+      read-timeout: 3500ms
+      redirects: dont-follow
+
   cloud:
     gateway:
       server:
@@ -18,6 +24,7 @@ spring:
                 - Method=GET
               filters:
                 - SetPath=/api/demo/asignaturas/{id}
+
 management:
   endpoints:
     web:
