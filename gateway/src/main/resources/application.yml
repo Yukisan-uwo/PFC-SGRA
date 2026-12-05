@@ -1,0 +1,25 @@
+server:
+  port: 8080
+  address: 127.0.0.1
+
+spring:
+  application:
+    name: api-gateway
+
+  cloud:
+    gateway:
+      server:
+        webmvc:
+          routes:
+            - id: consulta-asignatura
+              uri: ${SGRA_REFUERZOS_URL:http://127.0.0.1:18081}
+              predicates:
+                - Path=/api/v1/demo/asignaturas/{id}
+                - Method=GET
+              filters:
+                - SetPath=/api/demo/asignaturas/{id}
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health
