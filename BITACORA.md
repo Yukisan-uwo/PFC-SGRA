@@ -3113,3 +3113,34 @@ La publicación y el consumo de eventos mediante RabbitMQ permanecen fuera del a
 ### Tiempo dedicado
 
 3 horas.
+
+## 5 de diciembre de 2026 — Verificación de healthchecks y dependencias de arranque (issue #107)
+
+**Integrante participante:** Mario Zambrano.
+
+### Actividades realizadas
+
+- Revisé la correspondencia entre las variables de entorno y Docker Compose.
+- Reutilicé las comprobaciones de protección de credenciales realizadas en la issue #62.
+- Verifiqué las dependencias de arranque mediante la recreación de los contenedores.
+- Comprobé el funcionamiento de los healthchecks.
+- Actualicé el informe y el anexo de evidencias.
+
+### Resultados obtenidos
+
+- Diez variables de entorno configuradas.
+- Archivo `.env` excluido del control de versiones.
+- Dependencias de arranque respetadas.
+- Cinco contenedores saludables.
+- Arranque independiente de RabbitMQ comprobado.
+
+### Evidencias
+
+- Issue #107.
+- Commit previo: `da683c7`.
+- `evidencias/E2/ejecucion/08-verificacion-variables-entorno.png`
+- `evidencias/E2/ejecucion/09-dependencias-arranque.png`
+
+### Tiempo dedicado
+
+10 minutos.

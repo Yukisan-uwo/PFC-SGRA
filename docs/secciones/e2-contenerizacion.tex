@@ -106,11 +106,31 @@ El repositorio incorpora \texttt{.env.example} como referencia para configurar e
 
 \subsection{Healthchecks y orden de arranque}
 
-Se configuraron comprobaciones de salud mediante \texttt{pg\_isready} para PostgreSQL, Spring Boot Actuator para las aplicaciones Java y herramientas de diagnóstico de RabbitMQ para el broker.
+Se configuraron comprobaciones de salud mediante \texttt{pg\_isready} para PostgreSQL, Spring Boot Actuator para las aplicaciones Java y herramientas de diagnóstico para RabbitMQ.
 
-Las dependencias configuradas mediante \texttt{service\_healthy} permiten controlar el orden de arranque de los componentes correspondientes.
+Las dependencias utilizan la condición \texttt{service\_healthy} para controlar el arranque de los componentes.
 
-El 5 de diciembre de 2026 se verificó que los cinco contenedores alcanzaron el estado \texttt{healthy}. También se comprobó que RabbitMQ se encontraba operativo y escuchaba en el puerto 5672.
+\begin{table}[htbp]
+\centering
+\caption{Dependencias de arranque de los contenedores}
+\begin{tabularx}{\textwidth}{XX}
+\toprule
+\textbf{Componente} & \textbf{Dependencias} \\
+\midrule
+PostgreSQL & Ninguna \\
+RabbitMQ & Ninguna \\
+Académico & PostgreSQL \\
+Refuerzos & PostgreSQL y Académico \\
+API Gateway & Refuerzos \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+El 5 de diciembre de 2026 se comprobó el orden de arranque mediante la recreación de los contenedores. Los servicios esperaron el estado saludable de sus dependencias antes de iniciar.
+
+RabbitMQ inicia de manera independiente porque la publicación de eventos todavía no forma parte del recorrido funcional implementado.
+
+Los cinco contenedores alcanzaron el estado \texttt{healthy}. Estas comprobaciones acreditan la disponibilidad inicial de los componentes, pero no sustituyen las pruebas funcionales de extremo a extremo.
 
 \subsection{Resultados de la integración inicial}
 
