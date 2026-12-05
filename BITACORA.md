@@ -2245,3 +2245,37 @@ Se diferenciaron las funcionalidades implementadas de aquellas previstas para la
 ### Tiempo dedicado
 
 30 minutos.
+
+## 4 de diciembre de 2026 — Documentación y validación OpenAPI (issues #104, #43 y #44)
+
+**Integrante participante:** CORONEL GOMEZ KHRIZ ALEXANDER.
+
+### Actividades realizadas
+
+- Especificación de la operación de inicio de sesión.
+- Documentación de la consulta autenticada de asignaturas.
+- Definición de parámetros, esquemas y respuestas HTTP.
+- Incorporación de las operaciones al contrato modular.
+- Validación y consolidación mediante Redocly CLI.
+- Visualización del contrato en Swagger Editor.
+
+### Resultados obtenidos
+
+- Dos operaciones documentadas mediante OpenAPI 3.0.3.
+- Validación del contrato modular en 49 ms.
+- Consolidación inicial en 26 ms.
+- Validación del consolidado en 25 ms.
+- Dos capturas adicionales de evidencia.
+
+Queda pendiente incorporar las operaciones del recorrido funcional definitivo.
+
+### Evidencias
+
+- **Commit:** [8272da3](https://github.com/Yukisan-uwo/PFC-SGRA/commit/8272da3225f77949e786275f981996fbb5ce2763).
+- **Contrato:** [OpenAPI](api/openapi.yaml).
+- **Capturas:** [Evidencias del Gateway](evidencias/E2/gateway/).
+- **Issues:** #104, #43 y #44.
+
+### Tiempo dedicado
+
+45 minutos.
