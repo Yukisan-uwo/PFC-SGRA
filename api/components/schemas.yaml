@@ -3200,6 +3200,64 @@ DetalleSolicitudRefuerzo:
       allOf:
       - $ref: '#/SesionRefuerzo'
       description: Presente únicamente si existe una sesión programada.
+    participacionPropia:
+      allOf:
+      - $ref: '#/ParticipacionSesion'
+      readOnly: true
+      description: >
+        Proyección planificada. Solo se incluye para el estudiante autenticado
+        vinculado a la sesión, incluso si su participación está retirada.
+        Contiene únicamente su propia participación y, si el horario vigente
+        fue reprogramado y requiere respuesta, su estado de respuesta para
+        esa versión (PENDIENTE si aún no respondió). Esta vista no incluye
+        motivos privados ni respuestas individuales ajenas.
+    confirmacionPendiente:
+      type: boolean
+      readOnly: true
+      description: >
+        Proyección planificada. Se incluye junto con participacionPropia.
+        Es true si el horario reprogramado vigente requiere respuestas,
+        ningún participante activo tiene una aceptación válida para esa
+        versión y al menos un participante no retirado sigue sin responder.
+        Es false si no se requieren respuestas, si algún participante activo
+        acepta, si todos los no retirados rechazan o si todos se retiran.
+        Se excluyen las respuestas de versiones anteriores y el silencio no
+        equivale a rechazo. Es independiente del espacio físico confirmado
+        que necesita una sesión presencial para ejecutarse.
+  example:
+    solicitud:
+      id: 25
+      solicitanteId: 101
+      asignaturaId: 15
+      docenteId: 8
+      motivo: Necesito reforzar los conceptos de concurrencia.
+      tipoSesion: GRUPAL
+      modalidadPreferida: PRESENCIAL
+      horarioPreferencia:
+        fecha: '2026-12-10'
+        horaInicio: '14:00:00'
+        horaFin: '16:00:00'
+      estado: EN_ESPERA_DE_ESPACIO
+      fechaSolicitud: '2026-12-05T09:00:00-05:00'
+    sesion:
+      id: 30
+      solicitudId: 25
+      asignaturaId: 15
+      docenteId: 8
+      fecha: '2026-12-11'
+      horaInicio: '10:00:00'
+      duracionMinutos: 60
+      modalidad: PRESENCIAL
+      estado: EN_ESPERA_DE_ESPACIO
+      tipoEspacio: LABORATORIO
+      versionProgramacion: 2
+    participacionPropia:
+      estudianteId: 101
+      estado: ACTIVA
+      respuestaReprogramacion:
+        versionProgramacion: 2
+        estado: PENDIENTE
+    confirmacionPendiente: true
 OpcionesAcademicasSolicitud:
   type: array
   items:
@@ -3224,6 +3282,10 @@ ActualizarCredencialCuenta:
 
 ConsultaAsistenciaSesion:
   type: object
+  description: >
+    Vista del docente asignado. Incluye las respuestas individuales y,
+    si se registraron, su fecha y motivo para la versión vigente,
+    aunque aún no existan marcas de asistencia.
   required: [sesionId, versionProgramacion, participantes, marcas]
   properties:
     sesionId:
@@ -3248,4 +3310,5 @@ ConsultaAsistenciaSesion:
         respuestaReprogramacion:
           versionProgramacion: 2
           estado: ACEPTA
+          fechaRespuesta: '2026-12-05T10:30:00-05:00'
     marcas: []

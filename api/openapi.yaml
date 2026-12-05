@@ -285,7 +285,7 @@ paths:
         - Refuerzos
       summary: Confirmar un nuevo horario
       description: |
-        El docente asignado decide si confirma un cambio, exista o no una petición estudiantil. Se admite en las sesiones aceptadas, reprogramadas o en espera de espacio con programación registrada. MS01 verifica los solapamientos antes de cambiar el horario. Para una sesión presencial, la asignación puede quedar pendiente mientras se resuelve la reserva. Si el docente no confirma un cambio, se conserva el horario vigente.
+        El docente asignado decide si confirma un cambio, exista o no una petición estudiantil. Se admite en las sesiones aceptadas, reprogramadas o en espera de espacio con programación registrada. MS01 valida el horario, incluidos los solapamientos, antes de cambiarlo. Si no se confirma o falla una validación, se conserva el horario vigente y no se generan mensajes del cambio. En el diseño de integración, si hay reserva efectiva anterior, CMD01 la revalida con reservaAnteriorId. Si solo hay una solicitud pendiente, CMD02 invalida su solicitudReservaId y versionProgramacion y CMD01 con SOLICITAR pide el nuevo intervalo con otro UUID y la nueva versión. Sin solicitud anterior se usa solo CMD01 con SOLICITAR. No se genera una nueva solicitud física para programación virtual. La nueva programación y los mensajes aplicables, incluido EVT02, se guardan en una transacción local con Outbox. No se presupone orden de entrega. En presencial, el HTTP 200 no confirma la reserva; sin asignación válida para la nueva versión, el refuerzo queda EN_ESPERA_DE_ESPACIO cuando corresponde.
       operationId: reprogramarSesion
       x-microservicio: MS01
       x-requisitos:
@@ -329,7 +329,7 @@ paths:
         - Refuerzos
       summary: Retirar la participación propia
       description: |
-        El estudiante autenticado retira únicamente su participación antes del inicio de una sesión aceptada o reprogramada. MS01 registra la fecha y el actor, y genera ParticipacionRetirada para el docente asignado. Si el retiro ya está registrado para el actor, devuelve el mismo resultado sin generar otro aviso, aunque la sesión ya haya cambiado de estado. Si todos se retiran, se cancela el refuerzo y se tramita la liberación de la reserva cuando corresponda.
+        El estudiante autenticado retira únicamente su participación antes del inicio de una sesión aceptada o reprogramada. MS01 registra la fecha y el actor, y genera ParticipacionRetirada para el docente asignado. Si el retiro ya está registrado para el actor, devuelve el mismo resultado sin generar otro aviso, aunque la sesión ya haya cambiado de estado. Si todos se retiran, se cancela el refuerzo y se tramita la liberación de la reserva cuando corresponda. La respuesta contiene solo la participación retirada; el indicador general se recalcula en la consulta de detalle de la solicitud.
       operationId: retirarParticipacionPropia
       x-microservicio: MS01
       x-requisitos:
@@ -508,18 +508,20 @@ paths:
       tags:
         - Refuerzos
       summary: Consultar solicitud y programación
-      description: Acceso del solicitante, participante vinculado o docente asignado. Incluye la programación vigente si existe; si no existe se omite sesion. Una falta de espacio o enlace no se representa como asignación confirmada. El estudiante solo recibe sus datos de participación y los datos de sesión permitidos. PoC E2 - consulta propia del estudiante; se devuelve solicitud sin sesion. La programación y el acceso docente o grupal siguen planificados.
+      description: |
+        Acceso del solicitante, participante vinculado o docente asignado. Incluye la programación vigente si existe; si no existe se omite sesion. Una falta de espacio o enlace no se representa como asignación confirmada. En el diseño, si el estudiante autenticado tiene participación en la sesión, se incluyen participacionPropia y confirmacionPendiente. No se incluyen respuestas ajenas ni motivos privados en esta proyección. El docente asignado consulta respuestas individuales en la consulta autorizada de asistencia. PoC E2 - consulta propia del estudiante; devuelve solicitud sin sesión ni proyección RF15. La programación y el acceso docente o grupal siguen planificados.
       operationId: consultarSolicitudRefuerzo
       x-microservicio: MS01
       x-requisitos:
         - RF02
         - RF04
         - RF06
+        - RF15
       x-estado-implementacion: implementado
-      x-alcance-implementacion: 'PoC E2: consulta propia del estudiante; se devuelve solicitud sin sesion. La programación y el acceso docente o grupal siguen planificados.'
+      x-alcance-implementacion: 'PoC E2: consulta propia del estudiante; devuelve solicitud sin sesión, participacionPropia ni confirmacionPendiente. El acceso docente o grupal y la programación siguen planificados.'
       responses:
         '200':
-          description: Operación completada.
+          description: Detalle autorizado de la solicitud; la proyección de participación corresponde al diseño planificado.
           content:
             application/json:
               schema:
@@ -691,7 +693,7 @@ paths:
       tags:
         - Refuerzos
       summary: Consultar una sesión programada
-      description: Acceso del docente asignado o de un participante vinculado. Devuelve el horario vigente, enlace virtual cuando esté registrado o espacio físico cuando esté asignado. Los campos ausentes indican que el dato todavía no está disponible.
+      description: Acceso del docente asignado o de un participante vinculado. Devuelve el horario vigente, enlace virtual cuando esté registrado o espacio físico cuando esté asignado. Los campos ausentes indican que el dato todavía no está disponible. No devuelve respuestas individuales ni la proyección de confirmación pendiente; el estudiante la consulta en el detalle de la solicitud y el docente asignado consulta las respuestas en asistencia.
       operationId: consultarSesionRefuerzo
       x-microservicio: MS01
       x-requisitos:
@@ -721,10 +723,11 @@ paths:
       tags:
         - Refuerzos
       summary: Aceptar o rechazar el horario reprogramado
-      description: El estudiante vinculado y no retirado solo responde por sí mismo y para la versión vigente del horario reprogramado. La misma respuesta reiterada no genera otro aviso. La respuesta no cambia el horario. Si todos los participantes no retirados lo rechazan, se registra el rechazo global y se solicita la liberación de la reserva cuando proceda. El motivo individual solo se comunica al autor y al docente.
+      description: El estudiante vinculado y no retirado solo responde por sí mismo y para la versión vigente del horario reprogramado. La misma respuesta reiterada no genera otro aviso. La respuesta no cambia el horario. Si todos los participantes no retirados lo rechazan, se registra el rechazo global y se solicita la liberación de la reserva cuando proceda. El motivo individual solo se comunica al autor y al docente. La respuesta contiene solo la participación propia; el indicador general se recalcula en el detalle de la solicitud. La falta de respuesta no se registra como rechazo.
       operationId: responderHorarioReprogramado
       x-microservicio: MS01
       x-requisitos:
+        - RF12
         - RF14
         - RF15
       x-estado-implementacion: planificado
@@ -760,7 +763,7 @@ paths:
       tags:
         - Refuerzos
       summary: Consultar participantes y asistencia
-      description: El docente asignado consulta las marcas registradas y los estados de los participantes; no se representa un retiro ni un rechazo como ausencia.
+      description: Solo el docente asignado consulta las marcas y la participación individual, incluidas las respuestas de la programación vigente, su fecha y el motivo cuando fue registrado. Puede consultarlas antes de registrar asistencia. No se representa un retiro ni un rechazo como ausencia ni se reutilizan respuestas de otra versión.
       operationId: consultarAsistencia
       x-microservicio: MS01
       x-requisitos:
@@ -866,7 +869,7 @@ paths:
       tags:
         - Refuerzos
       summary: Consultar el historial de refuerzos realizados
-      description: El estudiante consulta únicamente sesiones realizadas a las que está vinculado, con temas y recomendaciones publicados. Excluye observaciones privadas y resultados individuales ajenos. Los extremos del rango se incluyen.
+      description: El estudiante consulta únicamente sesiones realizadas a las que está vinculado, con temas, recomendaciones y actividades sugeridas publicadas. Excluye observaciones privadas y resultados individuales ajenos. Los extremos del rango se incluyen; se rechaza un inicio posterior al fin. Sin coincidencias devuelve una página vacía.
       operationId: listarHistorialSesiones
       x-microservicio: MS01
       x-requisitos:
@@ -972,7 +975,7 @@ paths:
       tags:
         - Refuerzos
       summary: Descargar un recurso autorizado
-      description: Comprueba la pertenencia del recurso a la sesión. El estudiante vinculado solo descarga un recurso publicado; el docente asignado puede consultar el material de su sesión.
+      description: Comprueba la pertenencia del recurso a la sesión. El estudiante vinculado solo descarga recursos publicados de sesiones realizadas, como en el listado de recursos. El docente asignado puede consultar el material de su sesión.
       operationId: descargarRecursoSesion
       x-microservicio: MS01
       x-requisitos:
@@ -2625,6 +2628,8 @@ components:
         contrasena: SOLO-EJEMPLO-NO-UTILIZAR
     ConsultaAsistenciaSesion:
       type: object
+      description: |
+        Vista del docente asignado. Incluye las respuestas individuales y, si se registraron, su fecha y motivo para la versión vigente, aunque aún no existan marcas de asistencia.
       required:
         - sesionId
         - versionProgramacion
@@ -2653,6 +2658,7 @@ components:
             respuestaReprogramacion:
               versionProgramacion: 2
               estado: ACEPTA
+              fechaRespuesta: '2026-12-05T10:30:00-05:00'
         marcas: []
     RecursosSesion:
       type: array
@@ -2681,6 +2687,51 @@ components:
           allOf:
             - $ref: '#/components/schemas/SesionRefuerzo'
           description: Presente únicamente si existe una sesión programada.
+        participacionPropia:
+          allOf:
+            - $ref: '#/components/schemas/ParticipacionSesion'
+          readOnly: true
+          description: |
+            Proyección planificada. Solo se incluye para el estudiante autenticado vinculado a la sesión, incluso si su participación está retirada. Contiene únicamente su propia participación y, si el horario vigente fue reprogramado y requiere respuesta, su estado de respuesta para esa versión (PENDIENTE si aún no respondió). Esta vista no incluye motivos privados ni respuestas individuales ajenas.
+        confirmacionPendiente:
+          type: boolean
+          readOnly: true
+          description: |
+            Proyección planificada. Se incluye junto con participacionPropia. Es true si el horario reprogramado vigente requiere respuestas, ningún participante activo tiene una aceptación válida para esa versión y al menos un participante no retirado sigue sin responder. Es false si no se requieren respuestas, si algún participante activo acepta, si todos los no retirados rechazan o si todos se retiran. Se excluyen las respuestas de versiones anteriores y el silencio no equivale a rechazo. Es independiente del espacio físico confirmado que necesita una sesión presencial para ejecutarse.
+      example:
+        solicitud:
+          id: 25
+          solicitanteId: 101
+          asignaturaId: 15
+          docenteId: 8
+          motivo: Necesito reforzar los conceptos de concurrencia.
+          tipoSesion: GRUPAL
+          modalidadPreferida: PRESENCIAL
+          horarioPreferencia:
+            fecha: '2026-12-10'
+            horaInicio: '14:00:00'
+            horaFin: '16:00:00'
+          estado: EN_ESPERA_DE_ESPACIO
+          fechaSolicitud: '2026-12-05T09:00:00-05:00'
+        sesion:
+          id: 30
+          solicitudId: 25
+          asignaturaId: 15
+          docenteId: 8
+          fecha: '2026-12-11'
+          horaInicio: '10:00:00'
+          duracionMinutos: 60
+          modalidad: PRESENCIAL
+          estado: EN_ESPERA_DE_ESPACIO
+          tipoEspacio: LABORATORIO
+          versionProgramacion: 2
+        participacionPropia:
+          estudianteId: 101
+          estado: ACTIVA
+          respuestaReprogramacion:
+            versionProgramacion: 2
+            estado: PENDIENTE
+        confirmacionPendiente: true
     OpcionesAcademicasSolicitud:
       type: array
       items:

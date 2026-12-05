@@ -1,8 +1,3 @@
-\section{Levantamiento actual de E2}
-% Responsables: Belinda, Bryan y Mario
-% Issue: L01
-
-
 \section{Instrumentos y evidencias del levantamiento actual}
 \label{anexo:levantamiento-actual}
 
@@ -14,6 +9,8 @@ y registros del levantamiento efectuado durante
 diciembre de 2026. Las evidencias históricas
 de junio de 2025 se mantienen diferenciadas
 en el Anexo~\ref{anexo:evidencias}.
+Sus transcripciones se presentan por separado en el
+Anexo~\ref{anexo:transcripciones}.
 
 \subsection{Instrumento y resultados de encuesta}
 \label{anexo:instrumento-encuesta-actual}
@@ -60,6 +57,10 @@ de las respuestas. \\
 \nolinkurl{graficos/} &
 Representaciones estadísticas en formatos
 PNG y PDF. \\
+
+\nolinkurl{propuesta-cambios-requisitos.md} &
+Propuestas derivadas de la encuesta; su tratamiento se recoge
+en la Tabla~\ref{tab:decisiones-requisitos-e2}. \\
 
 \nolinkurl{README.md} &
 Descripción del instrumento, procesamiento,
@@ -108,13 +109,97 @@ Por tanto, este anexo conserva las referencias a
 las evidencias sin duplicar las tablas y gráficos
 del análisis principal.
 
+\clearpage
+\subsubsection{Cuestionario aplicado}
+\label{anexo:cuestionario-estudiantil-e2}
+
+Se reproducen a continuación las cinco páginas de
+\nolinkurl{instrumento-encuesta.pdf}, sin respuestas. Se conservan
+los enunciados, las opciones, los tipos de selección, la escala y
+la indicación de obligatoriedad del instrumento original.
+
+\archivolevantamiento{E2/estudiantes/instrumento-encuesta.pdf}
+\begin{center}
+    \includegraphics[page=1,width=\linewidth,height=0.79\textheight,keepaspectratio]{\rutalevantamiento}
+\end{center}
+\newcommand{\paginacuestionario}[1]{%
+    \clearpage
+    \begin{center}
+        \includegraphics[page=#1,width=\linewidth,height=0.92\textheight,keepaspectratio]{\rutalevantamiento}
+    \end{center}%
+}
+\paginacuestionario{2}
+\paginacuestionario{3}
+\paginacuestionario{4}
+\paginacuestionario{5}
+\clearpage
+
 \subsection{Instrumentos y registros de entrevistas}
 \label{sec:e2-entrevistas-docentes}
 
 Para el levantamiento actual de E2 se aplicaron dos entrevistas
 semiestructuradas a docentes, identificadas como D01 y D02.
 En esta subsección se presentan los instrumentos aplicados y los
-registros de las entrevistas.
+registros de las entrevistas. La Tabla~\ref{tab:inventario-evidencias-docentes}
+distingue el material conservado del alcance de su autorización.
+
+\begingroup
+\small
+\begin{longtable}{@{}p{0.22\linewidth}p{0.35\linewidth}p{0.35\linewidth}@{}}
+\caption{Inventario de evidencias del levantamiento docente de E2}
+\label{tab:inventario-evidencias-docentes}\\
+\toprule
+\textbf{Campo} & \textbf{ENT-E2-D01} & \textbf{ENT-E2-D02}\\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Campo} & \textbf{ENT-E2-D01} & \textbf{ENT-E2-D02}\\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+Fecha y modalidad & 4 de diciembre de 2026; presencial según la ficha. &
+4 de diciembre de 2026; virtual según la ficha.\\
+Instrumento & \nolinkurl{guia-entrevista.md}, bloque D01 (ocho preguntas). &
+\nolinkurl{guia-entrevista.md}, bloque D02 (cinco preguntas).\\
+Registro & \nolinkurl{entrevista-docente-01.md}: preguntas y respuestas facilitadas por el entrevistador. &
+\nolinkurl{entrevista-docente-02.md}: síntesis de la transcripción automática conservada en
+\nolinkurl{transcripciones-anexo-G.txt}. No consta cotejo con el audio.\\
+Grabación & No consta grabación ni acta firmada de la entrevista. &
+Existe un MP3 asociado al registro virtual. No consta autorización de audio ni acta firmada.\\
+Consentimiento & Se conserva un formulario de imagen con firma visible. No equivale
+a consentimiento de voz, acta de entrevista ni autorización pública general. &
+Se solicitó al cierre; no consta recepción ni autorización de imagen o audio.\\
+Evidencia visual & Fotografía de encuentro presencial; se referencia sin reproducirla. &
+Captura de videollamada; se referencia sin reproducirla.\\
+\end{longtable}
+\endgroup
+
+La ficha de D01 remite a un consentimiento y a la fotografía del
+encuentro. El historial de los registros conserva juntos la ficha
+original, el formulario de imagen y la misma fotografía, luego
+renombrada. Para D02, la ficha sintetiza los temas de la transcripción
+automática; esta se incorporó junto con la captura virtual y el MP3.
+La modalidad y el contenido de la captura son coherentes con la ficha.
+Esta asociación documental no acredita que el texto se haya cotejado
+con el audio.
+
+Los archivos visuales originales se identifican a continuación, sin
+reproducirlos en el informe:
+\begin{itemize}
+    \item D01, encuentro presencial:
+    \nolinkurl{evidencias/levantamiento/E2/docentes/fotografias/validacion-actualizada-nancy.png}.
+    La docente autorizó el uso académico de su propia imagen, pero no
+    consta autorización de la otra persona identificable para incorporar
+    la fotografía completa. La imagen documenta un encuentro: no acredita
+    la fecha de la entrevista, la aplicación de las preguntas ni la
+    validación de las respuestas.
+    \item D02, sesión virtual:
+    \nolinkurl{evidencias/levantamiento/E2/docentes/fotografias/entrevista-actualizada-daisy.png}.
+    No consta autorización de imagen para incorporar la captura al
+    informe.
+\end{itemize}
+Tampoco se reproducen el consentimiento, las firmas ni el audio.
 
 \subsubsection{Instrumento de entrevista D01}
 
@@ -208,14 +293,15 @@ y acceso desde distintos dispositivos.
 
 \subsubsection{Registro de entrevista D02}
 
-El siguiente texto reproduce la transcripción automática de la
-conversación facilitada por el entrevistador. Se conserva su redacción,
-incluidas las intervenciones del entrevistador, repeticiones y posibles
-errores de reconocimiento de voz. No se han asignado hablantes a los
-fragmentos ni se ha cotejado el texto con el audio original.
-Se omiten únicamente los avisos automáticos de la herramienta de
-transcripción, ajenos a la conversación.
+La ficha \nolinkurl{entrevista-docente-02.md} conserva la síntesis por
+pregunta. El registro automático original se conserva aparte, sin
+reproducir en el PDF intervenciones con datos personales. Contiene
+repeticiones y posibles errores de reconocimiento; no consta
+asignación formal de hablantes ni cotejo con el audio.
+Los resultados se recogen en la Tabla~\ref{tab:e2-hallazgos-docentes}.
 
+% La reproducción anterior no forma parte de la versión de difusión.
+\iffalse
 \begin{quote}
 Buenas noches, soy el alumno Brendan Lombeida de Sector Software Bay, estoy con una docente de la carrera de Ingeniería en Software, en la cual le vamos a hacer una serie de preguntas, confirmo cualquier cosa que no entienda para explicarle, no hay ningún problema ya que toda respuesta que nos dé es una respuesta correcta, no hay problema con lo que nos diga. Para entrar en contexto, en sí es sobre el SRA, anteriormente en 2025 se le hizo una entrevista, pero ahorita se le está haciendo de nuevo una entrevista para actualizar datos. El SRA es un sistema de gestión de refuerzos académicos que consiste en que un estudiante le solicita a un docente un refuerzo académico de anterior, de una actividad que no entendió, de una clase, pero actualmente todo eso se hace mediante vía de manera informal, mediante vía whatsapp o preguntando directamente al docente y no queda nada registrado que podría ayudar a los coordinadores de carrera o a otros superiores para poder llevar un registro o tener en cuenta qué mejora los estudiantes en el estudio. 
 
@@ -255,8 +341,10 @@ Claro, ya. Lid, en general de verdad que muchísimas gracias, eso sería toda la
 
 Muchísimas gracias Lid, gracias, chao. Ya, mismo, chao, chao.
 \end{quote}
+\fi
 
 \subsection{Análisis, validación y trazabilidad}
+\label{sec:e2-evidencia-validacion-encuesta}
 
 El análisis del levantamiento estudiantil se
 presenta en la
@@ -270,6 +358,19 @@ los requisitos funcionales y no funcionales
 y las decisiones sobre las propuestas de
 modificación se documentan en la
 Sección~\ref{sec:validacion-requisitos-actual}.
+
+El archivo original
+\nolinkurl{evidencias/levantamiento/E2/validacion/01-verificacion-resultados-encuesta.png}
+documenta la comprobación del responsable de calidad sobre el CSV
+anonimizado: 14 registros,
+ocho selecciones de retiro individual (P11) y siete de solicitud
+de incorporación a grupos existentes (P12). Es un control de
+recuentos, no una aprobación de cambios. El contraste entre fuentes
+se recoge en las Tablas~\ref{tab:e2-hallazgos-estudiantes} y
+\ref{tab:e2-hallazgos-docentes}; la decisión para cada propuesta se
+conserva en la Tabla~\ref{tab:decisiones-requisitos-e2}.
+La captura se referencia sin insertarla porque muestra datos de la
+estación de trabajo.
 
 Los instrumentos y registros conservados en
 este anexo permiten identificar la procedencia

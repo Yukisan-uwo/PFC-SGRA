@@ -133,6 +133,11 @@ contrato interno.
   todavía no registró un resultado, sin inventar una revisión.
 - `Notificacion.solicitudReservaId` permite referenciar avisos sin reserva
   efectiva; se omite en eventos de otros dominios.
+- En el diseño planificado de RF15, `DetalleSolicitudRefuerzo` proyecta la
+  `participacionPropia` del estudiante autenticado y `confirmacionPendiente`
+  para el horario vigente. El indicador no confirma una asignación física.
+  Ambos campos se omiten en la PoC; la vista de asistencia queda reservada
+  al docente asignado para consultar las respuestas individuales.
 - No trasladar automáticamente envolturas, Outbox o identificadores internos
   de operación a respuestas públicas.
 - Paginación mediante `allOf`; modelos de entrada y salida separados;
@@ -171,5 +176,8 @@ Comprobar además claves YAML duplicadas, resolución de referencias,
 ejemplos frente a esquemas, conteo de componentes y conservación de
 operaciones. La validez estructural no acredita cumplimiento funcional
 ni implementación. La concordancia de la PoC se documenta en
-[la validación independiente (#106)](../docs/secciones/e2/openapi-validacion.tex);
-la verificación integral de cobertura corresponde a #69.
+[la validación independiente (#106)](../docs/secciones/e2/openapi-validacion.tex).
+La [revisión de cobertura (#69)](../docs/secciones/e2-trazabilidad.tex)
+contrasta los requisitos y contratos en ambos sentidos y registra las
+brechas de diseño e integración. No certifica la implementación de las
+operaciones planificadas o el envío de notificaciones.

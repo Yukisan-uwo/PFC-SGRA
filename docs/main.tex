@@ -38,6 +38,13 @@
     \input{secciones/#1.tex}%
   }%
 }
+\newcommand{\archivolevantamiento}[1]{%
+  \IfFileExists{evidencias/levantamiento/#1}{%
+    \def\rutalevantamiento{evidencias/levantamiento/#1}%
+  }{%
+    \def\rutalevantamiento{../evidencias/levantamiento/#1}%
+  }%
+}
 \hypersetup{colorlinks=true,linkcolor=black,citecolor=black,urlcolor=blue!55!black}
 \urlstyle{same}
 \newcommand{\pendiente}[1]{{\color{red!65!black}\textbf{[Pendiente: #1]}}}

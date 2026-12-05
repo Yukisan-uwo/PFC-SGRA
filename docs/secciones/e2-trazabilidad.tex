@@ -77,7 +77,7 @@ RF13.6 & MS03 / MS01, MS04 & D: E62--E64. A: I08, I09, E24, E52 (consumo en repo
 --- & P \\
 RF14 & MS04 / MS01, MS02, MS03 & D: E65--E67 (consulta). A: E02, E04, E05, E07, E10--E12, E14, E17, E32--E35, I01, I07--I09. &
 EVT01--EVT06 & O: EVT01. P: publicación, consumo y SMTP. \\
-RF15 & MS01 / MS02, MS04 & D: E02, E05, E14. A: E04, E13, E15--E17, I04--I05. &
+RF15 & MS01 / MS02, MS04 & D: E02, E05, E08, E14, E15. A: E04, E13, E16--E17, I04--I05. &
 EVT04--EVT06; EVT02 y CMD02 si procede transición global y liberación & P \\
 \end{longtable}
 
@@ -110,13 +110,13 @@ E04 & POST \nolinkurl{/sesiones/{sesionId}/reprogramacion} & \nolinkurl{reprogra
 E05 & PUT \nolinkurl{/sesiones/{sesionId}/participacion-propia/retiro} & \nolinkurl{retirarParticipacionPropia} & RF12, RF14, RF15 & P \\
 E06 & GET \nolinkurl{/solicitudes} & \nolinkurl{listarSolicitudes} & RF02, RF06 & C \\
 E07 & POST \nolinkurl{/solicitudes} & \nolinkurl{crearSolicitudRefuerzo} & RF01, RF14 & C \\
-E08 & GET \nolinkurl{/solicitudes/{solicitudId}} & \nolinkurl{consultarSolicitudRefuerzo} & RF02, RF04, RF06 & C \\
+E08 & GET \nolinkurl{/solicitudes/{solicitudId}} & \nolinkurl{consultarSolicitudRefuerzo} & RF02, RF04, RF06, RF15 & C \\
 E09 & GET \nolinkurl{/solicitudes/opciones-academicas} & \nolinkurl{listarOpcionesAcademicasSolicitud} & RF01 & C \\
 E10 & POST \nolinkurl{/solicitudes/{solicitudId}/cancelaciones} & \nolinkurl{cancelarSolicitudPendiente} & RF03, RF14 & P \\
 E11 & POST \nolinkurl{/solicitudes/{solicitudId}/aceptaciones} & \nolinkurl{aceptarSolicitudYProgramar} & RF06, RF07, RF12, RF14 & P \\
 E12 & POST \nolinkurl{/solicitudes/{solicitudId}/rechazos} & \nolinkurl{rechazarSolicitudRefuerzo} & RF06, RF14 & P \\
 E13 & GET \nolinkurl{/sesiones/{sesionId}} & \nolinkurl{consultarSesionRefuerzo} & RF04, RF07, RF08 & P \\
-E14 & PUT \nolinkurl{/sesiones/{sesionId}/participacion-propia/respuesta} & \nolinkurl{responderHorarioReprogramado} & RF14, RF15 & P \\
+E14 & PUT \nolinkurl{/sesiones/{sesionId}/participacion-propia/respuesta} & \nolinkurl{responderHorarioReprogramado} & RF12, RF14, RF15 & P \\
 E15 & GET \nolinkurl{/sesiones/{sesionId}/asistencia} & \nolinkurl{consultarAsistencia} & RF09, RF15 & P \\
 E16 & PUT \nolinkurl{/sesiones/{sesionId}/asistencia} & \nolinkurl{registrarAsistencia} & RF09, RF15 & P \\
 E17 & POST \nolinkurl{/sesiones/{sesionId}/cierres} & \nolinkurl{cerrarSesionRefuerzo} & RF05, RF10, RF14, RF15 & P \\
@@ -183,7 +183,9 @@ E70 & POST \nolinkurl{/correo-salida/pruebas-conexion} & \nolinkurl{probarConexi
 
 E40 se ejecuta en el Gateway, no en un MS03 desplegado. E01 demuestra
 una lectura sintética entre servicios; E06--E09 cubren el registro
-individual y las consultas del estudiante en la PoC. De las 70
+individual y las consultas del estudiante en la PoC. En E08, la
+comprobación cubre solo el detalle propio sin sesión: la proyección
+RF15 aún es de diseño. De las 70
 operaciones externas, 6 están comprobadas y 64 permanecen planificadas
 (Tabla~\ref{tab:e2-openapi-distribucion}).
 
@@ -299,4 +301,296 @@ sin introducir funcionalidades por el solo hecho de haber sido propuestas
 durante el levantamiento.
 
 \subsection{Verificación de cobertura}
-\pendiente{Belinda: verificar la cobertura de los requisitos.}
+\label{sec:e2-verificacion-cobertura}
+
+\subsubsection{Procedimiento de verificación}
+
+Se contrastaron los criterios de aceptación con la propiedad de datos
+(Tabla~\ref{tab:e2-propiedad-datos}), las operaciones externas e internas y
+los mensajes del catálogo. Desde cada requisito se verificó el mecanismo
+directo, sus colaboradores y las reglas que debe aplicar el propietario.
+En sentido inverso se verificaron método, ruta, identificador, propietario,
+estado, RF declarados y, para los contratos internos, consumidores. Los
+comandos y eventos se cotejaron por identificador, nombre, productor,
+consumidores, hecho que los origina y RF asociados. La comprobación de
+ejecución se limita a las evidencias existentes de la PoC
+(Sección~\ref{sec:e2-openapi-validacion-independiente} y
+Tabla~\ref{tab:e2-verificacion-clon}); no se atribuyen nuevas pruebas
+funcionales a esta revisión.
+
+Se verificaron 15 RF principales y seis derivados de RF13: 21
+identificadores, de los cuales 20 son evaluables de forma individual.
+El inventario comprende cinco microservicios de negocio, 70 operaciones
+externas y 21 internas, nueve implementadas y comprobadas y 82
+planificadas, 202 componentes reutilizables y ocho mensajes
+(dos comandos y seis eventos). RF13 conserva su función de agrupador;
+estos conteos no miden el porcentaje de funcionalidad implementada.
+
+\subsubsection{Resultados de cobertura}
+
+\textbf{D} indica que hay un mecanismo de diseño definido para el
+criterio; \textbf{Cnd.}, que su diseño es parcial o depende de una
+definición pendiente. En implementación, \textbf{PoC parcial} indica
+evidencia de un flujo acotado; \textbf{Plan.} significa que no se ha
+comprobado la función. Una dependencia externa pendiente se identifica
+en la última columna y no se considera satisfecha por un sustituto
+sintético.
+
+\begingroup
+\small
+\setlength{\tabcolsep}{3pt}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.09\linewidth}
+                     >{\raggedright\arraybackslash}p{0.35\linewidth}
+                     >{\raggedright\arraybackslash}p{0.15\linewidth}
+                     >{\raggedright\arraybackslash}p{0.34\linewidth}@{}}
+\caption{Cobertura de los requisitos funcionales individuales.}
+\label{tab:e2-cobertura-rf}\\
+\toprule
+\textbf{RF} & \textbf{Cobertura de diseño} & \textbf{Alcance} &
+\textbf{Límites o dependencias} \\
+\midrule\endfirsthead
+\toprule
+\textbf{RF} & \textbf{Cobertura de diseño} & \textbf{Alcance} &
+\textbf{Límites o dependencias} \\
+\midrule\endhead
+\bottomrule\endlastfoot
+RF01 & Cnd. Opciones académicas y alta pendiente. MS01 valida motivo,
+preferencias, tipo, grupo y adjunto; MS05 informa matrícula y docente. &
+PoC parcial: alta individual, sin adjuntos. &
+Confirmar datos institucionales vigentes. Probar el aviso antes del envío
+si no hay docente, integrantes del mismo curso y paralelo sin duplicados,
+tipos y límite de 10 MB. La preferencia no programa una sesión. \\
+RF02 & D. Consulta propia o grupal vinculada, con estado, filtros y
+participación individual; la lectura no cambia datos. &
+PoC parcial: solicitudes propias. &
+Falta comprobar alcance grupal y proyección tras las transiciones.
+Un retiro no modifica por sí solo el estado del refuerzo. \\
+RF03 & D. Confirma solo quien creó la solicitud, mientras siga pendiente.
+Conserva historial, audita y comunica el cambio. & Plan. &
+Validar estado y propietario al confirmar; sin confirmación no hay
+transición. No se usa para el retiro individual. \\
+RF04 & D. Detalle autorizado con programación vigente y espacio o enlace
+si existen. La ausencia de sesión se distingue de la falta de asignación. &
+PoC parcial: detalle propio sin sesión. &
+Validar acceso grupal y actualización tras reprogramar; no mostrar
+enlace, fecha ni espacio como confirmados si faltan. \\
+RF05 & D. Historial de sesiones realizadas, filtros inclusivos y
+recursos publicados de la sesión, sin datos privados ajenos. & Plan. &
+Descarga sujeta a pertenencia y publicación. Deben probarse rango
+invertido, resultados vacíos y recursos de otra sesión. \\
+RF06 & D. Bandeja del docente asignado y decisión solo sobre solicitudes
+pendientes. Aceptación y programación se validan juntas; rechazo con
+motivo opcional y aviso. & Plan. &
+La consulta estudiantil comprobada no acredita la atención docente.
+Una validación fallida no altera el estado. \\
+RF07 & Cnd. Valida fecha, franja, duración, modalidad y solapamientos.
+Presencial solicita espacio y espera confirmación; virtual no reserva. &
+Plan. & Confirmar zona horaria y datos institucionales. Las 24 horas
+son recomendación, no condición para guardar. \\
+RF08 & Cnd. El docente confirma la nueva versión; si no hay reserva
+efectiva, se sustituye la solicitud pendiente en vez de revalidarla
+(Sección~\ref{sec:e2-coordinacion-programacion}). & Plan. &
+Quedan la conversión temporal y la cobertura institucional. Un
+solapamiento no cambia el horario y una asignación obsoleta no
+confirma la nueva programación. \\
+RF09 & D. Asistencia por participante y versión en sesión elegible,
+solo por el docente asignado. No cierra la sesión. & Plan. &
+Excluir retirados y, si hubo reprogramación, a quienes no aceptaron esa
+versión. Rechazo o retiro no se registran como ausencia. \\
+RF10 & D. Cierre autorizado con temas, observaciones y resultados,
+participantes activos y aceptación vigente cuando corresponda. & Plan. &
+Validar espacio presencial confirmado, privacidad individual y publicación
+de adjuntos. El cierre, no la asistencia, produce \texttt{REALIZADA}. \\
+RF11 & D. Seguimiento de solo lectura por ámbito, filtros, totales y
+exportación PDF/Excel con período y fecha de generación. & Plan. &
+Contrastar reportes con el conjunto filtrado; verificar alcance
+institucional y distinguir indisponibilidad de cero coincidencias. \\
+RF12 & Cnd. MS02 valida jurisdicción, capacidad, tipo y disponibilidad.
+Asigna, rechaza o libera; MS01 decide la cancelación del refuerzo. & Plan. &
+Confirmar catálogo y ocupación institucionales. El UUID identifica la
+solicitud aunque \texttt{reservaId} sea nulo; la versión del horario no es
+la revisión de reserva. Solo una asignación válida es \texttt{CONFIRMADA}. \\
+RF13.1 & D. Gestión local de cuentas, roles, permisos y credenciales, con
+autorización, validación de campos y rechazo de duplicados. &
+PoC parcial: inicio de sesión; administración no implementada. &
+El Gateway emite el JWT de demostración; no sustituye MS03 ni acredita
+vinculación institucional real. \\
+RF13.2 & D. Nombres y activación de tipos y modalidades; jurisdicción
+por gestor. Se conservan las referencias históricas. & Plan. &
+El propietario verifica nombres válidos y únicos y la coherencia de la
+jurisdicción, sin modificar catálogos del SGA. \\
+RF13.3 & D. Auditoría local y consolidada de solo lectura; filtros,
+actor, instante, resultado y exportación. & Plan. &
+Los registros técnicos de la PoC no acreditan consolidación; comprobar
+orígenes y no presentar una respuesta parcial como completa. \\
+RF13.4 & Cnd. Contrato para respaldo manual y programado, estado,
+descarga y restauración autorizada y confirmada. & Plan. &
+Falta definir el ejecutor, custodia y recuperación coordinada de bases;
+un trabajo aceptado no confirma su ejecución. \\
+RF13.5 & D. Configurar Gmail, proteger credenciales y probar conexión
+con diagnóstico sin secretos. & Plan. &
+Requiere cuenta y canal SMTP disponibles. La prueba de conexión no
+equivale a entregar un aviso de negocio. \\
+RF13.6 & D. Sustitución y vista previa del logo PNG/JPG, hasta 2 MB;
+consulta interna para avisos y reportes nuevos. & Plan. &
+Una imagen inválida debe conservar la anterior. Comprobar la propagación
+en informes y avisos, no solo la carga. \\
+RF14 & D. Los seis eventos cubren alta, cambios, reservas, respuestas,
+petición de reprogramar y retiro. Se prevén privacidad y recuperación. &
+PoC parcial: EVT01 persistido en Outbox. &
+Publicación, consumo y SMTP no implementados en la PoC. Verificar
+destinatarios, deduplicación, reintentos y registro de entrega;
+aceptación SMTP no demuestra lectura. \\
+RF15 & D. El detalle devuelve al estudiante su participación y la
+confirmación pendiente; el docente consulta respuestas vigentes en
+asistencia. Respuesta y retiro conservan sus transiciones. &
+Plan. & Silencio no es rechazo; rechazo total de los no retirados
+lleva a Rechazada y retiro total a Cancelada. El indicador no confirma
+un espacio presencial. \\
+\end{longtable}
+\endgroup
+
+\subsubsection{Verificación de elementos sin correspondencia}
+
+Antes del ajuste, E14 describía el rechazo global con liberación, pero
+omitía RF12 en OpenAPI y su fila de inventario. Se añadió esa relación de
+apoyo sin cambiar el método, el cuerpo ni la transición. E18 no detallaba
+el rango invertido ni la página vacía, y E21 solo mencionaba la
+publicación, a diferencia de E19, que además exige sesión realizada para
+el estudiante. Se explicitaron esos criterios de RF05 en las descripciones
+de los contratos planificados, sin agregar operaciones ni respuestas.
+
+La revisión detectó dos brechas de diseño adicionales. Para RF08, la
+propuesta de integración usa \texttt{REVALIDAR} solo con una reserva
+efectiva; con una solicitud pendiente usa CMD02 para la solicitud y
+versión anteriores y CMD01 con \texttt{SOLICITAR} para el nuevo
+intervalo. El flujo no depende del orden de entrega. Para RF15, E08
+reutiliza la participación propia y agrega el indicador de confirmación
+pendiente; E13 conserva el modelo compartido y E15 sigue siendo la
+vista autorizada del docente. E05 y E14 devuelven solo la participación
+propia; el agregado se relee en E08. No se agregan operaciones,
+componentes superiores, mensajes ni estados del refuerzo.
+
+Tras los ajustes, los 20 requisitos individuales tienen propietario y
+operaciones o mecanismos asociados. RF13 se traza por sus seis partes.
+Las 91 operaciones tienen propósito funcional o técnico y constan en
+ambos sentidos de la matriz; no se encontraron operaciones de la matriz
+ausentes del contrato ni referencias inexistentes. Los ocho mensajes
+tienen relación con los RF y coinciden con el catálogo
+(Tabla~\ref{tab:e2-catalogo-mensajes}). E01 es apoyo técnico de RF01,
+no una validación de matrícula; E40 no equivale a administrar cuentas.
+Las consultas de MS05 y de auditoría o correo entre servicios no
+necesitan un equivalente público.
+
+CMD01 y CMD02 corresponden a solicitar o revalidar, y a liberar o
+invalidar, respectivamente. EVT01 y EVT02 cubren registro y cambios
+confirmados; EVT03 comunica decisiones de reserva a MS01 y MS04.
+EVT04 conserva el motivo para su autor y el docente; EVT05 y EVT06
+avisan al docente asignado sin confundir petición o retiro con una
+transición global. Para los avisos se resuelve el correo de cuentas
+autorizadas; los eventos de reserva incluyen al gestor que los atiende.
+El diseño separa la recuperación de publicación, el consumo idempotente
+y el reintento SMTP (Tabla~\ref{tab:e2-reintentos}); una validación fallida
+no produce un aviso de cambio. No se identificaron mensajes ni
+microservicios de negocio sin justificación. La
+Tabla~\ref{tab:e2-cobertura-rf} distingue los mecanismos de diseño de
+los límites de implementación e integración.
+
+\subsubsection{Continuidad de requisitos}
+
+La Tabla~\ref{tab:trazabilidad-rf} conserva el origen y la comprobación
+prevista para los requisitos reformulados. La
+Tabla~\ref{tab:validacion-propuestas-e2} remite al levantamiento y la
+Tabla~\ref{tab:decisiones-requisitos-e2} a la decisión y su motivo.
+Las propuestas PC-01, PC-03, PC-04, PC-05 y PC-09 se incorporan con
+los ajustes acordados. PC-02 y PC-07 siguen pendientes de información;
+PC-06, PC-10 y PC-11 permanecen diferidas; PC-08 conserva el alcance
+previo. La matriz no traduce estos antecedentes en nuevas operaciones
+para incorporarse a grupos existentes, consultar asistencia como
+estudiante o recoger retroalimentación.
+
+\subsubsection{Componentes transversales}
+
+MS01 es responsable de solicitudes, programación y ejecución;
+MS02, de espacios y reservas; MS03, de identidad y administración
+central; MS04, de correo y avisos; y MS05, de adaptación de datos
+institucionales para los demás dominios. La
+Tabla~\ref{tab:e2-propiedad-datos} justifica esos límites. MS05 tiene
+consumidores internos y no requiere rutas externas propias. El ADR-003
+sigue propuesto; el ADR-004 está aceptado y el ADR-005 sigue propuesto
+aunque su configuración inicial fue implementada y verificada.
+
+\begin{itemize}
+  \item \textbf{Gateway, JWT y autenticación interna.} El Gateway
+  concentra el acceso externo y sus límites. JWT protege el acceso y, en
+  la PoC, un token independiente autentica MS01 ante MS05. Son controles
+  de acceso e integridad (RF13.1, RNF06 y riesgo R7), no sustitutos de la
+  autorización de cada servicio.
+  \item \textbf{PostgreSQL, Compose, redes y volúmenes.} Compose
+  reproduce el entorno y separa redes de servicio, datos y mensajes.
+  PostgreSQL aloja cinco bases lógicamente privadas; la PoC usa las de
+  Refuerzos e Integración. Los volúmenes conservan registros al recrear
+  contenedores. Esta separación apoya integridad y recuperación
+  (RNF02, RNF05, RNF06 y riesgos R1, R8, R9), sin acreditar replicación,
+  alta disponibilidad ni la restauración de RF13.4.
+  \item \textbf{RabbitMQ y Outbox.} El broker está desplegado conforme
+  a la estrategia de comunicación, no como servicio de negocio.
+  Outbox conserva EVT01 con la solicitud en la PoC; publicación,
+  consumo y envío no están implementados en ese recorrido.
+  El diseño apoya RF07, RF08, RF12, RF14 y RF15 y mitiga R5 sin prometer
+  entrega exactamente una vez.
+  \item \textbf{SGA, archivos y SMTP.} MS05 aísla del dominio el contrato
+  institucional requerido para validar datos de RF01, RF07, RF08, RF11,
+  RF12 y RF13.1; la fuente de la PoC es sintética. El almacenamiento de
+  archivos previsto apoya RF01, RF05 y RF10; SMTP con Gmail apoya
+  RF13.5 y RF14. Ninguno de estos dos servicios externos está integrado
+  en el recorrido comprobado.
+\end{itemize}
+
+Los límites ante fallos y consistencia eventual se detallan en la
+Sección~\ref{sec:e2-cap-pacelc}; las verificaciones y mitigaciones
+previstas remiten a la Tabla~\ref{tab:mitigacion-riesgos}.
+
+\subsubsection{Limitaciones y trabajo posterior}
+
+\begin{description}
+  \item[Zona horaria (RF07, RF08, RF12, RF15).] Arquitectura y Desarrollo
+  deben confirmar la zona institucional y la conversión de fecha y hora
+  local a los instantes de los mensajes. Probar el cambio de día y el
+  cómputo de inicio y solapamientos. No se deduce una política global
+  de un ejemplo de respaldo o de un desplazamiento UTC.
+  \item[SGA (RF01, RF07, RF08, RF11, RF12, RF13.1).] Integración y
+  Arquitectura deben confirmar con la contraparte el origen, vigencia,
+  mapeo y disponibilidad de los datos institucionales, en particular
+  horarios, catálogo y ocupación. Sin datos críticos vigentes no se
+  confirma la operación; los datos desconocidos no representan
+  disponibilidad ni resultados vacíos.
+  \item[Coordinación e implementación (RF08 y RF15).] Las soluciones
+  documentadas son propuestas de integración, sin ratificación adicional
+  del equipo. Arquitectura y Desarrollo deben revisarlas con Calidad
+  antes de implementar y verificar entregas fuera de orden, compensaciones,
+  cálculo por versión y autorización de las vistas. La PoC no incluye
+  estas extensiones ni las demás funciones planificadas.
+  \item[Infraestructura y seguridad (RF13.4, RNF06).] Desarrollo y
+  responsables de infraestructura deben acordar ejecución, protección,
+  conservación y prueba de restauraciones, así como alcance, audiencias
+  y permisos de los tokens para los servicios planificados. La
+  persistencia de volúmenes y el JWT interno de la PoC no los acreditan.
+\end{description}
+
+\subsubsection{Resultado final}
+
+La verificación bidireccional de R10.2 no deja requisitos huérfanos ni
+microservicios injustificados. La propuesta documentada cubre las dos
+brechas de RF08 y RF15 y permite considerar satisfecho el criterio
+técnico de diseño y trazabilidad, con las dependencias explícitas de la
+Tabla~\ref{tab:e2-cobertura-rf}. La comprobación semántica incluye
+reemplazo de una solicitud pendiente, resultados obsoletos y duplicados;
+también respuestas pendientes, aceptaciones, rechazos y retiros por
+versión, separando la autorización de la disponibilidad de espacio.
+No equivale a ejecutar esos flujos ni a ratificar las propuestas.
+La revisión vinculada a R10 se realizó para R05.5: el contrato
+consolidado y los tres casos de la
+Sección~\ref{sec:e2-openapi-endpoints-representativos} concuerdan en
+método, ruta, esquemas, ejemplos y alcance de la PoC. Esto no declara
+la implementación integral del SGRA.

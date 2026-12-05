@@ -386,15 +386,47 @@ EVT06 & \texttt{sgra.events} & \texttt{participacion.retirada} & \texttt{ms04.ev
 En \texttt{sgra.dead-letter}, cada servicio tiene una clave y una cola de fallos propias: \texttt{ms01.failed} dirige a \texttt{ms01.dlq}, \texttt{ms02.failed} a \texttt{ms02.dlq} y \texttt{ms04.failed} a \texttt{ms04.dlq}. Las dos colas de EVT03 permiten procesar la decisión de reserva y su aviso de forma independiente.
 
 \subsubsection{Coordinación de la programación}
+\label{sec:e2-coordinacion-programacion}
 
 \begin{enumerate}
-    \item MS01 valida el horario. Para una programación presencial inicial guarda el estado En espera de espacio y CMD01 en la misma transacción. Para una reprogramación válida, guarda la nueva versión y emite EVT02 al confirmar el horario, aunque el espacio siga pendiente. La versión sustituida deja de estar vigente y las respuestas de RF15 se asocian a la nueva versión.
+    \item MS01 valida el horario. Para una programación presencial inicial guarda el estado En espera de espacio y CMD01 en la misma transacción. Para una reprogramación válida, conserva la nueva versión, EVT02 y los comandos de reserva aplicables en la misma transacción local con Outbox, aunque el espacio siga pendiente. La versión sustituida deja de estar vigente y las respuestas de RF15 se asocian a la nueva versión.
     \item MS02 procesa CMD01 y registra la solicitud. Solo confirma una asignación que cumple RF12. Si no puede conservar ni sustituir el espacio en una revalidación, invalida la asignación anterior para el horario sustituido y libera el espacio, en la transacción que registra la decisión. MS02 conserva EVT03 junto al resultado.
     \item MS01 aplica EVT03 únicamente si corresponde a la solicitud y versión vigentes y es compatible con su estado. Una asignación válida permite pasar a Aceptada o Reprogramada; un rechazo de reserva o una pérdida del espacio vigente deja el refuerzo En espera de espacio cuando corresponda. Una compensación de una reserva obsoleta no cambia el estado actual. Si cambia el estado del refuerzo, MS01 registra EVT02 en la misma transacción.
     \item MS04 registra los avisos que correspondan al estado del refuerzo, a la decisión de reserva o a la participación. Una decisión de reserva y un cambio de estado del refuerzo son hechos distintos; una reentrega del mismo mensaje no crea otro aviso.
 \end{enumerate}
 
-La programación virtual no genera CMD01. Si el gestor cancela el refuerzo completo, MS02 llama al contrato REST de MS01; cuando MS01 confirma la cancelación, registra CMD02 para liberar la reserva sin reabrir el refuerzo.
+Como propuesta de integración de RF08, sin cambios en los contratos de
+mensajes ni nueva ratificación del equipo, se distinguen estos casos:
+
+\begin{itemize}
+    \item Con reserva anterior efectiva y revalidable, MS01 registra
+    CMD01 con \texttt{REVALIDAR}, la nueva versión y el
+    \texttt{reservaAnteriorId} efectivo.
+    \item Con solicitud anterior pendiente sin reserva efectiva, MS01
+    registra CMD02 con motivo \texttt{REPROGRAMACION}, el UUID de la
+    solicitud anterior, su versión y \texttt{reservaId} nulo. En el mismo
+    cambio registra CMD01 con \texttt{SOLICITAR} para el nuevo intervalo,
+    con un UUID de solicitud distinto, la nueva versión y
+    \texttt{reservaAnteriorId} nulo.
+    \item Si no hay una solicitud anterior que sustituir, solo se
+    registra CMD01 con \texttt{SOLICITAR} para la nueva programación
+    presencial. Una programación virtual no genera un CMD01.
+\end{itemize}
+
+Si el cambio no se confirma o falla una validación, se conserva el
+horario anterior y no se registran los mensajes del cambio. Los
+comandos registrados juntos no requieren entrega ordenada por
+RabbitMQ: la invalidación afecta solo al UUID y a la versión anteriores.
+Si CMD02 llega antes que el CMD01 anterior, MS02 conserva la
+invalidación y no revive esa solicitud. Si una confirmación tardía
+deja una asignación obsoleta, MS01 no cambia el horario vigente y
+coordina la compensación de esa asignación, sin liberar una ya
+revalidada para una versión posterior. Los reintentos conservan los
+identificadores; se aplica la deduplicación por mensaje y operación.
+
+Si el gestor cancela el refuerzo completo, MS02 llama al contrato REST
+de MS01; cuando MS01 confirma la cancelación, registra CMD02 para
+liberar la reserva sin reabrir el refuerzo.
 
 La petición de un estudiante registra EVT05 sin cambiar la versión vigente ni solicitar otra reserva. Solo el docente asignado confirma el nuevo horario mediante REST. MS01 registra EVT06 junto al retiro. Si todos se retiran, registra además la cancelación del refuerzo y sus mensajes EVT02 y, si existe una reserva pendiente o efectiva, CMD02 con motivo \texttt{CANCELACION}. Si todos los participantes no retirados rechazan el horario reprogramado, el refuerzo pasa a Rechazada y la liberación que corresponda lleva el motivo \texttt{RECHAZO\_TOTAL}. MS01 evalúa estas condiciones en la transacción local para evitar transiciones y avisos repetidos ante operaciones concurrentes. Las operaciones externas que originan estos cambios se especifican como planificadas en \path{api/paths/refuerzos.yaml}.
 

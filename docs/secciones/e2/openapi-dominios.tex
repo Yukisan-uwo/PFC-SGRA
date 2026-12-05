@@ -85,9 +85,18 @@ La aceptación por el docente y la programación inicial se confirman conjuntame
 POST & \path{/solicitudes/{solicitudId}/aceptaciones} & \texttt{aceptarSolicitud}\allowbreak\texttt{YProgramar} & RF06, RF07, RF12, RF14 \\
 POST & \path{/sesiones/{sesionId}/solicitudes-reprogramacion} & \texttt{solicitar}\allowbreak\texttt{Reprogramacion} & RF08, RF14, RF15 \\
 POST & \path{/sesiones/{sesionId}/reprogramacion} & \texttt{reprogramarSesion} & RF08, RF12, RF14, RF15 \\
-PUT & \path{/sesiones/{sesionId}/participacion-propia/respuesta} & \texttt{responderHorario}\allowbreak\texttt{Reprogramado} & RF14, RF15 \\
+PUT & \path{/sesiones/{sesionId}/participacion-propia/respuesta} & \texttt{responderHorario}\allowbreak\texttt{Reprogramado} & RF12, RF14, RF15 \\
 PUT & \path{/sesiones/{sesionId}/participacion-propia/retiro} & \texttt{retirar}\allowbreak\texttt{ParticipacionPropia} & RF12, RF14, RF15 \\
 \end{longtable}
+
+La proyección planificada de RF15 se mantiene en el detalle de
+la solicitud, no en \nolinkurl{SesionRefuerzo}. El estudiante vinculado
+recibe su \nolinkurl{participacionPropia} y el indicador general
+\nolinkurl{confirmacionPendiente}, calculado para la versión vigente
+sin exponer motivos privados o respuestas ajenas. Ese indicador no
+confirma espacio físico. El docente asignado consulta las respuestas
+en la vista de asistencia, aun antes de registrar marcas. La PoC
+sigue devolviendo solo la solicitud propia, sin sesión ni proyección.
 
 \paragraph{Espacios.}
 REST permite consultar disponibilidad, estado y detalle, y tramitar las decisiones del gestor autorizado en su jurisdicción. Una consulta favorable no confirma una reserva. Si el gestor pide cancelar todo el refuerzo, MS02 verifica la jurisdicción y MS01 decide el cambio de estado mediante su contrato interno. Las solicitudes, revalidaciones y liberaciones originadas en MS01 mantienen los comandos asíncronos.
@@ -98,6 +107,10 @@ UUID de solicitud desde que está pendiente. \texttt{reservaId} sigue
 identificando únicamente la reserva efectiva; puede ser nulo. La
 reconciliación distingue la versión de programación de la revisión de
 reserva, según la Sección~\ref{sec:e2-comunicacion-asincrona}.
+Cuando la reprogramación sustituye una solicitud pendiente sin reserva
+efectiva, la propuesta usa CMD02 para la solicitud y versión anteriores
+y CMD01 para el nuevo intervalo. Véase la
+Sección~\ref{sec:e2-coordinacion-programacion}.
 
 \paragraph{Identidad.}
 MS03 consolida la auditoría mediante consultas a los servicios propietarios y coordina los respaldos y restauraciones con infraestructura, sin acceder directamente a bases de otros servicios. HTTP 202 indica que se aceptó un trabajo de respaldo o restauración; la respuesta remite al recurso donde se consulta su estado y resultado.
@@ -158,7 +171,7 @@ Se utilizó Redocly CLI 2.87.0 con \texttt{lint} para validar las fuentes y con 
 Validación y consolidación de fuentes externas e internas & Satisfactorias. \\
 Referencias, parámetros de ruta y ejemplos declarados & Sin errores reportados. \\
 Identificadores de operación y claves YAML duplicados & No se detectaron duplicados. \\
-Trazabilidad RF01--RF15 & Correspondencia documentada en la Tabla~\ref{tab:e2-rf-servicio-operacion}; la verificación integral de cobertura queda pendiente. \\
+Trazabilidad RF01--RF15 & Correspondencia documentada en la Tabla~\ref{tab:e2-rf-servicio-operacion}; resultados y brechas en la Sección~\ref{sec:e2-verificacion-cobertura}. \\
 \texttt{git diff --check} & Sin errores. \\
 Concordancia con la PoC & Seis operaciones externas y tres internas comprobadas; véase la Sección~\ref{sec:e2-openapi-validacion-independiente}. \\
 \bottomrule
