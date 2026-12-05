@@ -2279,3 +2279,29 @@ Queda pendiente incorporar las operaciones del recorrido funcional definitivo.
 ### Tiempo dedicado
 
 45 minutos.
+
+## 4 de diciembre de 2026 — Verificación de credenciales y cierre del Gateway
+
+**Integrante participante:** CORONEL GOMEZ KHRIZ ALEXANDER.
+
+### Actividades realizadas
+
+- Verificación de la exclusión del archivo .env.
+- Comprobación de las ocho variables sensibles en los archivos versionados.
+- Revisión de la configuración externa de credenciales.
+- Revisión de los criterios de cierre del Gateway y seguridad.
+
+### Resultados obtenidos
+
+- Ocho variables sensibles verificadas sin coincidencias en los archivos de texto versionados.
+- Archivo .env excluido del repositorio.
+- Gateway y autenticación comprobados para el recorrido inicial de E2.
+
+### Evidencias
+
+- [Verificación de secretos](evidencias/E2/gateway/19-verificacion-secretos.png).
+- Issues: #42, #43, #44, #57, #58 y #59.
+
+### Tiempo dedicado
+
+10 minutos.
