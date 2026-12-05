@@ -2339,3 +2339,106 @@ Renombré la alternativa como «Outbox + HTTP». Dejé la decisión como propues
 ### Tiempo dedicado
 
 2 horas.
+
+### 2026-12-05 — R16.2: Actualización de trabajos relacionados y sustento bibliográfico
+
+- **Responsable:** Belinda Betzabeth Toaquiza Zambrano.
+- **Rol:** Responsable de documentación.
+- **Tiempo dedicado:** 1 hora y 30 min.
+- **Issue:** [#111](https://github.com/Yukisan-uwo/PFC-SGRA/issues/111).
+
+**Trabajo realizado:**
+
+Revisé los antecedentes funcionales, los fundamentos teóricos
+existentes y las decisiones arquitectónicas documentadas por
+los integrantes del equipo para identificar los aspectos que
+requerían ampliación y respaldo bibliográfico.
+
+Actualicé el archivo `05-relacionados.tex`, conservando los
+antecedentes funcionales y reorganizando los fundamentos
+teóricos en los siguientes apartados:
+
+- Descomposición, modularidad y servicios.
+- Migración y propiedad de datos.
+- Comunicación síncrona, mensajería y tecnologías.
+- Diseño y evolución de contratos de API.
+- Seguridad y control de acceso.
+- Resiliencia y tolerancia a fallos.
+- Contenerización y seguridad operativa.
+- Síntesis de criterios arquitectónicos.
+
+Incorporé fundamentos relacionados con las decisiones
+arquitectónicas del SGRA, incluyendo los patrones
+Anti-Corruption Layer, Database per Service, Cache-Aside,
+Transactional Outbox, API Gateway y Gateway Routing,
+además de los mecanismos de seguridad, resiliencia y
+contenerización.
+
+Actualicé `openapi-diseno.tex` para incorporar el sustento
+científico y normativo de las convenciones del contrato,
+la semántica HTTP, la representación de errores, la
+organización modular y el procedimiento de consolidación
+mediante Redocly CLI.
+
+Agregué siete referencias normativas y de documentación
+técnica oficial al archivo bibliográfico acumulativo:
+
+- Especificación OpenAPI 3.0.3.
+- Anti-Corruption Layer.
+- API Gateway.
+- Gateway Routing.
+- Networking in Compose.
+- Docker Volumes.
+- RFC 5789: método PATCH.
+
+También actualicé los criterios bibliográficos registrados
+en `17-referencias.tex` y preparé la distribución de fuentes
+pertinentes para los responsables de arquitectura, desarrollo
+y calidad.
+
+**Decisiones tomadas:**
+
+- Mantener la continuidad del informe acumulativo, evitando
+  organizar los fundamentos teóricos por entregas académicas.
+- Conservar los antecedentes funcionales y científicos
+  pertinentes de la documentación anterior.
+- Relacionar las afirmaciones técnicas con referencias
+  bibliográficas específicas.
+- Diferenciar los fundamentos teóricos, las decisiones
+  arquitectónicas propias y los resultados experimentales.
+- Evitar duplicar los detalles de implementación en los
+  fundamentos teóricos.
+- Incorporar referencias normativas anteriores a 2021
+  únicamente cuando correspondan a las especificaciones
+  utilizadas, sin contabilizarlas como publicaciones
+  científicas recientes.
+- Mantener la bibliografía centralizada mediante BibLaTeX
+  y Biber, sin incorporar referencias no utilizadas de
+  manera artificial.
+
+**Uso de IA:**
+
+Utilicé ChatGPT (GPT-6.2) como apoyo para:
+
+- Identificar afirmaciones que requerían respaldo
+  bibliográfico adicional.
+- Proponer la reorganización de los fundamentos teóricos.
+
+
+**Evidencias:**
+
+- **Commit:** [`a8cb499`](https://github.com/Yukisan-uwo/PFC-SGRA/commit/a8cb499).
+- **Issue asociado:** [#111](https://github.com/Yukisan-uwo/PFC-SGRA/issues/111).
+- **Archivos actualizados:**
+  - `docs/secciones/05-relacionados.tex`
+  - `docs/secciones/e2/openapi-diseno.tex`
+  - `docs/secciones/17-referencias.tex`
+  - `docs/referencias/referencias.bib`
+  - `docs/main.pdf`
+
+**Resultado:**
+
+Actualización de los trabajos relacionados y los fundamentos
+teóricos, integración del sustento bibliográfico de las
+decisiones arquitectónicas y publicación del informe
+consolidado en el repositorio.
