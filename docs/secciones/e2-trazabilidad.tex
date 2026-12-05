@@ -22,9 +22,11 @@ también relaciona apoyos derivados de su comportamiento y del flujo
 arquitectónico: por ejemplo, el cierre alimenta el seguimiento y el
 envío de un aviso no se acredita consultando su registro.
 \textbf{P} significa planificado; \textbf{C}, implementado y comprobado
-en el recorrido acotado de la PoC según la
-Tabla~\ref{tab:pruebas-gateway-e2}. La comprobación del contrato
-no equivale a una prueba funcional. La autenticación y auditoría son
+en el alcance acotado de la PoC según la
+Sección~\ref{sec:e2-openapi-validacion-independiente}.
+\textbf{O} indica persistencia del evento en Outbox sin publicación.
+La comprobación estructural del contrato no equivale a una prueba
+funcional. La autenticación y auditoría son
 transversales; se muestran cuando aportan una relación específica.
 
 \subsubsection{Requisitos funcionales}
@@ -49,13 +51,13 @@ transversales; se muestran cuando aportan una relación específica.
 \midrule\endhead
 \bottomrule\endlastfoot
 RF01 & MS01 / MS05, MS04 & D: E07, E09. A: E01, E25, E27, I12--I17. &
-EVT01 & P; E01 solo consulta sintética. \\
-RF02 & MS01 / --- & D: E06, E08. A: E13. & --- & P \\
+EVT01 & C: registro individual y consultas académicas sintéticas. \\
+RF02 & MS01 / --- & D: E06, E08. A: E13. & --- & C: solo solicitudes propias. \\
 RF03 & MS01 / MS04 & D: E10. A: E08. & EVT02 & P \\
-RF04 & MS01 / MS02 & D: E08, E13. A: I04, I05. & EVT03 (apoyo) & P \\
+RF04 & MS01 / MS02 & D: E08, E13. A: I04, I05. & EVT03 (apoyo) & P: E08 solo devuelve la solicitud propia, sin sesión. \\
 RF05 & MS01 / --- & D: E18, E19, E21. A: E17. & --- & P \\
 RF06 & MS01 / MS02, MS04, MS05 & D: E06, E08, E11, E12. A: I03, I14--I15, I18--I19. &
-EVT02; CMD01, EVT03 (si presencial) & P \\
+EVT02; CMD01, EVT03 (si presencial) & P: E06 y E08 aún no admiten acceso docente. \\
 RF07 & MS01 / MS02, MS05, MS04 & D: E11, E13. A: E25, E27, E29, E36, I03--I05, I14--I15, I18--I19. &
 CMD01, EVT02, EVT03 & P \\
 RF08 & MS01 / MS02, MS05, MS04 & D: E02--E04. A: E13, E29, I03--I05, I18--I19. &
@@ -74,7 +76,7 @@ RF13.5 & MS04 / SMTP externo & D: E68--E70. & --- & P \\
 RF13.6 & MS03 / MS01, MS04 & D: E62--E64. A: I08, I09, E24, E52 (consumo en reportes). &
 --- & P \\
 RF14 & MS04 / MS01, MS02, MS03 & D: E65--E67 (consulta). A: E02, E04, E05, E07, E10--E12, E14, E17, E32--E35, I01, I07--I09. &
-EVT01--EVT06 & P; entrega por eventos y SMTP. \\
+EVT01--EVT06 & O: EVT01. P: publicación, consumo y SMTP. \\
 RF15 & MS01 / MS02, MS04 & D: E02, E05, E14. A: E04, E13, E15--E17, I04--I05. &
 EVT04--EVT06; EVT02 y CMD02 si procede transición global y liberación & P \\
 \end{longtable}
@@ -106,10 +108,10 @@ E02 & POST \nolinkurl{/sesiones/{sesionId}/solicitudes-reprogramacion} & \nolink
 E03 & GET \nolinkurl{/sesiones/{sesionId}/solicitudes-reprogramacion} & \nolinkurl{listarSolicitudesReprogramacion} & RF08 & P \\
 E04 & POST \nolinkurl{/sesiones/{sesionId}/reprogramacion} & \nolinkurl{reprogramarSesion} & RF08, RF12, RF14, RF15 & P \\
 E05 & PUT \nolinkurl{/sesiones/{sesionId}/participacion-propia/retiro} & \nolinkurl{retirarParticipacionPropia} & RF12, RF14, RF15 & P \\
-E06 & GET \nolinkurl{/solicitudes} & \nolinkurl{listarSolicitudes} & RF02, RF06 & P \\
-E07 & POST \nolinkurl{/solicitudes} & \nolinkurl{crearSolicitudRefuerzo} & RF01, RF14 & P \\
-E08 & GET \nolinkurl{/solicitudes/{solicitudId}} & \nolinkurl{consultarSolicitudRefuerzo} & RF02, RF04, RF06 & P \\
-E09 & GET \nolinkurl{/solicitudes/opciones-academicas} & \nolinkurl{listarOpcionesAcademicasSolicitud} & RF01 & P \\
+E06 & GET \nolinkurl{/solicitudes} & \nolinkurl{listarSolicitudes} & RF02, RF06 & C \\
+E07 & POST \nolinkurl{/solicitudes} & \nolinkurl{crearSolicitudRefuerzo} & RF01, RF14 & C \\
+E08 & GET \nolinkurl{/solicitudes/{solicitudId}} & \nolinkurl{consultarSolicitudRefuerzo} & RF02, RF04, RF06 & C \\
+E09 & GET \nolinkurl{/solicitudes/opciones-academicas} & \nolinkurl{listarOpcionesAcademicasSolicitud} & RF01 & C \\
 E10 & POST \nolinkurl{/solicitudes/{solicitudId}/cancelaciones} & \nolinkurl{cancelarSolicitudPendiente} & RF03, RF14 & P \\
 E11 & POST \nolinkurl{/solicitudes/{solicitudId}/aceptaciones} & \nolinkurl{aceptarSolicitudYProgramar} & RF06, RF07, RF12, RF14 & P \\
 E12 & POST \nolinkurl{/solicitudes/{solicitudId}/rechazos} & \nolinkurl{rechazarSolicitudRefuerzo} & RF06, RF14 & P \\
@@ -180,69 +182,74 @@ E70 & POST \nolinkurl{/correo-salida/pruebas-conexion} & \nolinkurl{probarConexi
 \end{longtable}
 
 E40 se ejecuta en el Gateway, no en un MS03 desplegado. E01 demuestra
-una lectura sintética entre los dos servicios del esqueleto, no la
-validación institucional de RF01. Véase la
-Tabla~\ref{tab:e2-openapi-distribucion} para los conteos integrados.
+una lectura sintética entre servicios; E06--E09 cubren el registro
+individual y las consultas del estudiante en la PoC. De las 70
+operaciones externas, 6 están comprobadas y 64 permanecen planificadas
+(Tabla~\ref{tab:e2-openapi-distribucion}).
 
 \subsubsection{Operaciones REST internas}
 
-Todas están planificadas. Rutas relativas a \nolinkurl{/api/v1/interno}
-del propietario. Las llamadas directas del esqueleto usan otras rutas
+Las 21 rutas son relativas a \nolinkurl{/api/v1/interno} del propietario:
+tres comprobadas con datos académicos sintéticos y 18 planificadas.
+Las llamadas directas del esqueleto usan otras rutas
 (\nolinkurl{/api/demo/asignaturas/{id}} y
 \nolinkurl{/api/asignaturas/{id}}); no acreditan ninguna de estas
 operaciones internas.
 
 \begin{longtable}{@{}l
-                     >{\raggedright\arraybackslash}p{0.31\linewidth}
-                     >{\raggedright\arraybackslash}p{0.27\linewidth}
-                     >{\raggedright\arraybackslash}p{0.17\linewidth}
-                     >{\raggedright\arraybackslash}p{0.11\linewidth}@{}}
+                     >{\raggedright\arraybackslash}p{0.29\linewidth}
+                     >{\raggedright\arraybackslash}p{0.25\linewidth}
+                     >{\raggedright\arraybackslash}p{0.16\linewidth}
+                     >{\raggedright\arraybackslash}p{0.11\linewidth}c@{}}
 \caption{Inventario REST interno por propietario y consumidor autorizado.}
 \label{tab:e2-trazabilidad-rest-interno}\\
 \toprule
 \textbf{Ref.} & \textbf{Método y ruta} & \textbf{Identificador de operación} &
-\textbf{RF declarados} & \textbf{Consume} \\
+\textbf{RF declarados} & \textbf{Consume} & \textbf{Est.} \\
 \midrule\endfirsthead
 \toprule
 \textbf{Ref.} & \textbf{Método y ruta} & \textbf{Identificador de operación} &
-\textbf{RF declarados} & \textbf{Consume} \\
+\textbf{RF declarados} & \textbf{Consume} & \textbf{Est.} \\
 \midrule\endhead
 \bottomrule\endlastfoot
-\multicolumn{5}{@{}l}{\textbf{MS01 --- Refuerzos}}\\*
-I01 & POST \nolinkurl{/sesiones/{sesionId}/cancelaciones-por-gestor} & \nolinkurl{cancelarRefuerzoPorGestor} & RF12, RF14 & MS02 \\
-I02 & GET \nolinkurl{/auditoria/refuerzos} & \nolinkurl{consultarAuditoriaLocalRefuerzos} & RF13.3 & MS03 \\
+\multicolumn{6}{@{}l}{\textbf{MS01 --- Refuerzos}}\\*
+I01 & POST \nolinkurl{/sesiones/{sesionId}/cancelaciones-por-gestor} & \nolinkurl{cancelarRefuerzoPorGestor} & RF12, RF14 & MS02 & P \\
+I02 & GET \nolinkurl{/auditoria/refuerzos} & \nolinkurl{consultarAuditoriaLocalRefuerzos} & RF13.3 & MS03 & P \\
 \midrule
-\multicolumn{5}{@{}l}{\textbf{MS02 --- Espacios}}\\*
-I03 & GET \nolinkurl{/espacios/disponibilidad} & \nolinkurl{consultarDisponibilidadInterna} & RF07, RF08, RF12 & MS01 \\
-I04 & GET \nolinkurl{/reservas/{solicitudReservaId}} & \nolinkurl{consultarEstadoReservaInterna} & RF04, RF07, RF08, RF12, RF15 & MS01 \\
-I05 & GET \nolinkurl{/sesiones/{sesionId}/reservas} & \nolinkurl{consultarReservasPorProgramacion} & RF04, RF07, RF08, RF12, RF15 & MS01 \\
-I06 & GET \nolinkurl{/auditoria/espacios} & \nolinkurl{consultarAuditoriaLocalEspacios} & RF13.3 & MS03 \\
+\multicolumn{6}{@{}l}{\textbf{MS02 --- Espacios}}\\*
+I03 & GET \nolinkurl{/espacios/disponibilidad} & \nolinkurl{consultarDisponibilidadInterna} & RF07, RF08, RF12 & MS01 & P \\
+I04 & GET \nolinkurl{/reservas/{solicitudReservaId}} & \nolinkurl{consultarEstadoReservaInterna} & RF04, RF07, RF08, RF12, RF15 & MS01 & P \\
+I05 & GET \nolinkurl{/sesiones/{sesionId}/reservas} & \nolinkurl{consultarReservasPorProgramacion} & RF04, RF07, RF08, RF12, RF15 & MS01 & P \\
+I06 & GET \nolinkurl{/auditoria/espacios} & \nolinkurl{consultarAuditoriaLocalEspacios} & RF13.3 & MS03 & P \\
 \midrule
-\multicolumn{5}{@{}l}{\textbf{MS03 --- Identidad y acceso}}\\*
-I07 & GET \nolinkurl{/cuentas/{id}/correo} & \nolinkurl{resolverCorreoCuenta} & RF14 & MS04 \\
-I08 & GET \nolinkurl{/identidad-visual} & \nolinkurl{consultarIdentidadVisualInterna} & RF13.6 & MS01, MS04 \\
-I09 & GET \nolinkurl{/identidad-visual/logo/archivo} & \nolinkurl{obtenerLogoInstitucionalInterno} & RF13.6 & MS01, MS04 \\
+\multicolumn{6}{@{}l}{\textbf{MS03 --- Identidad y acceso}}\\*
+I07 & GET \nolinkurl{/cuentas/{id}/correo} & \nolinkurl{resolverCorreoCuenta} & RF14 & MS04 & P \\
+I08 & GET \nolinkurl{/identidad-visual} & \nolinkurl{consultarIdentidadVisualInterna} & RF13.6 & MS01, MS04 & P \\
+I09 & GET \nolinkurl{/identidad-visual/logo/archivo} & \nolinkurl{obtenerLogoInstitucionalInterno} & RF13.6 & MS01, MS04 & P \\
 \midrule
-\multicolumn{5}{@{}l}{\textbf{MS04 --- Notificaciones}}\\*
-I10 & GET \nolinkurl{/auditoria/notificaciones} & \nolinkurl{consultarAuditoriaLocalNotificaciones} & RF13.3 & MS03 \\
+\multicolumn{6}{@{}l}{\textbf{MS04 --- Notificaciones}}\\*
+I10 & GET \nolinkurl{/auditoria/notificaciones} & \nolinkurl{consultarAuditoriaLocalNotificaciones} & RF13.3 & MS03 & P \\
 \midrule
-\multicolumn{5}{@{}l}{\textbf{MS05 --- Integración académica}}\\*
-I11 & GET \nolinkurl{/auditoria/integracion-academica} & \nolinkurl{consultarAuditoriaLocalIntegracionAcademica} & RF13.3 & MS03 \\
-I12 & GET \nolinkurl{/estudiantes/{academicoId}} & \nolinkurl{consultarEstudianteInstitucional} & RF01, RF13.1 & MS01, MS03 \\
-I13 & GET \nolinkurl{/docentes/{academicoId}} & \nolinkurl{consultarDocenteInstitucional} & RF01, RF11, RF13.1 & MS01, MS03 \\
-I14 & GET \nolinkurl{/asignaturas/{academicoId}} & \nolinkurl{consultarAsignaturaInstitucional} & RF01, RF07, RF11 & MS01 \\
-I15 & GET \nolinkurl{/periodos-academicos} & \nolinkurl{listarPeriodosInstitucionales} & RF01, RF07, RF11 & MS01 \\
-I16 & GET \nolinkurl{/estudiantes/{academicoId}/matriculas} & \nolinkurl{consultarMatriculasEstudiante} & RF01, RF11 & MS01 \\
-I17 & GET \nolinkurl{/estudiantes/{academicoId}/contexto-academico} & \nolinkurl{consultarContextoEstudiante} & RF01 & MS01 \\
-I18 & GET \nolinkurl{/estudiantes/{academicoId}/horarios} & \nolinkurl{consultarHorarioInstitucionalEstudiante} & RF07, RF08 & MS01 \\
-I19 & GET \nolinkurl{/docentes/{academicoId}/horarios} & \nolinkurl{consultarHorarioInstitucionalDocente} & RF07, RF08 & MS01 \\
-I20 & GET \nolinkurl{/espacios-institucionales} & \nolinkurl{listarEspaciosInstitucionales} & RF12, RF13.2 & MS02 \\
-I21 & GET \nolinkurl{/espacios-institucionales/{academicoId}/ocupacion} & \nolinkurl{consultarOcupacionInstitucional} & RF12 & MS02 \\
+\multicolumn{6}{@{}l}{\textbf{MS05 --- Integración académica}}\\*
+I11 & GET \nolinkurl{/auditoria/integracion-academica} & \nolinkurl{consultarAuditoriaLocalIntegracionAcademica} & RF13.3 & MS03 & P \\
+I12 & GET \nolinkurl{/estudiantes/{academicoId}} & \nolinkurl{consultarEstudianteInstitucional} & RF01, RF13.1 & MS01, MS03 & P \\
+I13 & GET \nolinkurl{/docentes/{academicoId}} & \nolinkurl{consultarDocenteInstitucional} & RF01, RF11, RF13.1 & MS01, MS03 & P \\
+I14 & GET \nolinkurl{/asignaturas/{academicoId}} & \nolinkurl{consultarAsignaturaInstitucional} & RF01, RF07, RF11 & MS01 & P \\
+I15 & GET \nolinkurl{/periodos-academicos} & \nolinkurl{listarPeriodosInstitucionales} & RF01, RF07, RF11 & MS01 & C \\
+I16 & GET \nolinkurl{/estudiantes/{academicoId}/matriculas} & \nolinkurl{consultarMatriculasEstudiante} & RF01, RF11 & MS01 & C \\
+I17 & GET \nolinkurl{/estudiantes/{academicoId}/contexto-academico} & \nolinkurl{consultarContextoEstudiante} & RF01 & MS01 & C \\
+I18 & GET \nolinkurl{/estudiantes/{academicoId}/horarios} & \nolinkurl{consultarHorarioInstitucionalEstudiante} & RF07, RF08 & MS01 & P \\
+I19 & GET \nolinkurl{/docentes/{academicoId}/horarios} & \nolinkurl{consultarHorarioInstitucionalDocente} & RF07, RF08 & MS01 & P \\
+I20 & GET \nolinkurl{/espacios-institucionales} & \nolinkurl{listarEspaciosInstitucionales} & RF12, RF13.2 & MS02 & P \\
+I21 & GET \nolinkurl{/espacios-institucionales/{academicoId}/ocupacion} & \nolinkurl{consultarOcupacionInstitucional} & RF12 & MS02 & P \\
 \end{longtable}
 
 \subsubsection{Mensajes asíncronos}
 
-Los ocho mensajes son de diseño (estado P, sin ejecución comprobada).
+La PoC conserva \nolinkurl{SolicitudRegistrada} en Outbox (O);
+la Tabla~\ref{tab:e2-persistencia-poc} documenta esa comprobación.
+RabbitMQ está desplegado, pero no se ha integrado la publicación ni el
+consumo funcional de los mensajes. No se acredita envío de avisos.
 Se usan el catálogo y las condiciones de publicación de la
 Tabla~\ref{tab:e2-catalogo-mensajes}; los RF de apoyo no cambian el
 contrato de cada mensaje.
@@ -267,7 +274,7 @@ Solicitar o revalidar el espacio para una programación presencial válida. & P 
 CMD02 \nolinkurl{LiberarReserva} & MS01 / MS02 & RF08, RF12, RF15 &
 Liberar o invalidar la solicitud o asignación cuando corresponde por cancelación, rechazo total o sustitución. & P \\
 EVT01 \nolinkurl{SolicitudRegistrada} & MS01 / MS04 & RF01, RF14 &
-Avisar el registro válido de la solicitud pendiente. & P \\
+Avisar el registro válido de la solicitud pendiente. & O \\
 EVT02 \nolinkurl{RefuerzoActualizado} & MS01 / MS04 & RF03, RF06--RF08, RF10, RF12, RF14, RF15 &
 Avisar un cambio confirmado de estado o de programación. & P \\
 EVT03 \nolinkurl{ReservaActualizada} & MS02 / MS01, MS04 & RF12, RF14 &

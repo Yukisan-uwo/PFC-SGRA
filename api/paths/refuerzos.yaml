@@ -163,6 +163,8 @@
       de participación; el docente consulta las asignadas a él. Las revisiones y decisiones docentes se
       limitan a solicitudes pendientes. Sin coincidencias se devuelve una página vacía.
       PoC E2 - solo solicitudes propias del estudiante, con filtros y paginación. El acceso docente y grupal sigue planificado.
+      El orden por defecto de la PoC es fechaSolicitud,desc; los campos admitidos son id, fechaSolicitud,
+      asignaturaId, estado y tipoSesion, con dirección asc o desc.
     operationId: listarSolicitudes
     x-microservicio: MS01
     x-requisitos:
@@ -184,6 +186,30 @@
           application/json:
             schema:
               $ref: ../components/schemas.yaml#/PaginaSolicitudes
+            examples:
+              conResultados:
+                summary: Primera página con una solicitud individual sintética
+                value:
+                  content:
+                    - id: 1
+                      solicitanteId: 101
+                      asignaturaId: 15
+                      docenteId: 8
+                      motivo: Necesito reforzar conocimientos de algoritmos.
+                      tipoSesion: INDIVIDUAL
+                      modalidadPreferida: PRESENCIAL
+                      horarioPreferencia:
+                        fecha: '2026-12-06'
+                        horaInicio: '14:00:00'
+                        horaFin: '15:00:00'
+                      estado: PENDIENTE
+                      fechaSolicitud: '2026-12-05T09:00:00-05:00'
+                  page: 0
+                  size: 20
+                  totalElements: 1
+                  totalPages: 1
+              sinCoincidencias:
+                $ref: ../components/examples.yaml#/PaginaSolicitudesVaciaEjemplo
       '400':
         $ref: ../components/responses.yaml#/SolicitudInvalida
       '401':
@@ -247,6 +273,20 @@
           application/json:
             schema:
               $ref: ../components/schemas.yaml#/SolicitudRefuerzo
+            example:
+              id: 1
+              solicitanteId: 101
+              asignaturaId: 15
+              docenteId: 8
+              motivo: Necesito reforzar conocimientos de algoritmos.
+              tipoSesion: INDIVIDUAL
+              modalidadPreferida: PRESENCIAL
+              horarioPreferencia:
+                fecha: '2026-12-06'
+                horaInicio: '14:00:00'
+                horaFin: '15:00:00'
+              estado: PENDIENTE
+              fechaSolicitud: '2026-12-05T09:00:00-05:00'
       '400':
         $ref: ../components/responses.yaml#/SolicitudInvalida
       '401':

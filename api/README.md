@@ -151,7 +151,11 @@ Bryan: operaciones y arquitectura; Khriz: autenticación e implementación;
 Belinda: raíz, componentes y bundle; Mario: validación independiente.
 Coordinar antes de editar archivos de otro responsable. Los eventos se
 documentan por separado; las operaciones internas no se publican automáticamente.
-ADR-004 y los contratos institucionales pendientes no se consideran aprobados.
+El [ADR-004](../docs/adr/ADR-004-mecanismos-comunicacion.md) registra el
+mecanismo de comunicación aceptado; eso no acredita la disponibilidad del
+contrato institucional ni la ejecución de los mensajes. De los ocho
+mensajes, la PoC conserva `SolicitudRegistrada` en Outbox, sin publicación,
+consumo ni entrega de avisos. RabbitMQ está desplegado como infraestructura.
 
 ## Validación
 
@@ -166,4 +170,6 @@ npx @redocly/cli@2.87.0 lint --extends spec api/openapi.yaml
 Comprobar además claves YAML duplicadas, resolución de referencias,
 ejemplos frente a esquemas, conteo de componentes y conservación de
 operaciones. La validez estructural no acredita cumplimiento funcional
-ni implementación; la concordancia continúa en #105 y #106.
+ni implementación. La concordancia de la PoC se documenta en
+[la validación independiente (#106)](../docs/secciones/e2/openapi-validacion.tex);
+la verificación integral de cobertura corresponde a #69.

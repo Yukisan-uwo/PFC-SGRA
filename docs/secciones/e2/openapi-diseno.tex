@@ -114,11 +114,11 @@ su posterior consolidación.
 Las convenciones y el procedimiento de integración
 se describen en \nolinkurl{api/README.md}.
 
-La estructura inicial del contrato fue comprobada
-antes de incorporar operaciones. Posteriormente
-se integraron las operaciones de autenticación
-y consulta académica correspondientes a la prueba
-de concepto.
+El inventario integrado contiene 70 operaciones externas y 21 internas.
+De ellas, seis externas y tres internas están implementadas en la prueba
+de concepto; las otras 82 permanecen planificadas. La
+Tabla~\ref{tab:e2-openapi-distribucion} desglosa los conteos por servicio.
+El contrato interno se mantiene separado del publicado por el Gateway.
 
 \paragraph{Herramienta de consolidación y comprobación.}
 
@@ -300,18 +300,184 @@ del contrato mediante Redocly CLI 2.87.0 y su
 comprobación con el conjunto de reglas
 \texttt{spec}~\cite{redocly-lint-bundle}.
 
-La validación del archivo consolidado
+En la comprobación inicial de los componentes, la validación del archivo consolidado
 \nolinkurl{api/openapi.yaml} finalizó correctamente
 en 75 ms. La comprobación adicional de nombres
 superiores no detectó componentes duplicados.
 
-Estos resultados acreditan la validación estructural
-del contrato, pero no la implementación de todas
-las operaciones previstas. La concordancia definitiva
-entre modelos, operaciones y comportamiento del
-sistema se comprobará durante la integración y
-validación del API.
+La validación independiente del contrato integrado y su concordancia
+con el recorrido implementado constan en la
+Sección~\ref{sec:e2-openapi-validacion-independiente}. La conformidad
+estructural no acredita la implementación de las operaciones planificadas.
 
 \subsubsection{Tres endpoints representativos}
 
-\pendiente{Belinda: incorporar los tres endpoints representativos exigidos por la rúbrica en R05.5.}
+\label{sec:e2-openapi-endpoints-representativos}
+
+Las tres operaciones son externas y forman parte del recorrido de la PoC.
+Los valores de los ejemplos son sintéticos y corresponden al contrato
+OpenAPI; no son capturas de ejecución. Los resultados observados se
+documentan en la Tabla~\ref{tab:e2-resultados-poc} y la
+Sección~\ref{sec:e2-openapi-validacion-independiente}.
+
+\paragraph{Inicio de sesión.}
+\nolinkurl{POST /api/v1/sesiones} (\nolinkurl{iniciarSesion}, E40)
+autentica la cuenta de demostración y emite un token de acceso. Apoya RF13.1
+por su relación con la identidad local; no implementa la administración de
+cuentas de MS03. En la arquitectura la identidad es responsabilidad de MS03,
+pero en la PoC el Gateway verifica las credenciales y firma el JWT.
+La ruta es una excepción pública (\nolinkurl{security: []} en OpenAPI):
+no se requiere JWT previo.
+
+La solicitud \nolinkurl{application/json} usa \nolinkurl{CredencialesInicioSesion},
+con \texttt{usuario} y \texttt{contrasena}. Se usa \texttt{estudiante.demo}
+y se sustituye el marcador de contraseña por el valor configurado en el
+entorno de demostración. HTTP 200 devuelve \nolinkurl{TokenAcceso} y
+\nolinkurl{Cache-Control: no-store}; \texttt{expiresIn} indica 900 segundos
+de vigencia. El marcador de respuesta no es un token utilizable.
+HTTP 400 indica cuerpo ausente o ilegible, 401 credenciales inválidas
+y 429 límite de solicitudes, con \nolinkurl{Retry-After}.
+
+\begin{verbatim}
+POST /api/v1/sesiones
+Content-Type: application/json
+
+{"usuario":"estudiante.demo","contrasena":"CONTRASENA_CONFIGURADA"}
+
+HTTP 200
+Cache-Control: no-store
+
+{"accessToken":"TOKEN_JWT_OMITIDO","tokenType":"Bearer","expiresIn":900}
+\end{verbatim}
+
+\paragraph{Registro de una solicitud de refuerzo.}
+\nolinkurl{POST /api/v1/solicitudes} (\nolinkurl{crearSolicitudRefuerzo}, E07)
+registra en MS01 una solicitud inicial (RF01) y conserva el evento que
+origina el aviso previsto en RF14. La PoC requiere JWT Bearer y rol
+\texttt{ESTUDIANTE}. MS01 consulta a MS05 para comprobar el período,
+la matrícula vigente y la asignación docente al paralelo. Valida el motivo
+de al menos diez caracteres después de recortarlo y la franja horaria.
+Se envían el tipo de sesión y el horario preferido; si se omite la
+modalidad, se usa \nolinkurl{SIN_PREFERENCIA}.
+
+El cuerpo es \nolinkurl{multipart/form-data}. La parte \texttt{solicitud}
+se envía como \nolinkurl{application/json}. El diseño admite grupos y la
+parte opcional \texttt{archivoApoyo}, con formatos y tamaño restringidos;
+la PoC solo registra solicitudes individuales, sin adjuntos ni
+participantes adicionales. MS01 persiste la solicitud \texttt{PENDIENTE}
+y \nolinkurl{SolicitudRegistrada} en el Outbox en la misma transacción
+local (Tabla~\ref{tab:e2-persistencia-poc}). El horario es una preferencia:
+no se programa una sesión. El despliegue de RabbitMQ no implica que se
+publiquen o consuman esos eventos ni que se envíe correo.
+
+HTTP 201 devuelve \nolinkurl{SolicitudRefuerzo} y \texttt{Location} con
+la ruta del recurso. El contrato declara 400 para entrada inválida,
+401/403 para autenticación, rol o acceso, 413/415 para tamaño o tipo de
+contenido no admitido, 422 para reglas de negocio, 429 para el límite de
+peticiones y 502/503/504 para fallos de dependencias o Gateway.
+
+Ejemplo del contenido JSON de la parte \texttt{solicitud}; no se envía
+un cuerpo JSON directo en lugar del multipart:
+
+\begin{verbatim}
+POST /api/v1/solicitudes
+Authorization: Bearer TOKEN_JWT_OMITIDO
+Content-Type: multipart/form-data
+
+Parte: solicitud (application/json)
+{
+  "asignaturaId": 15,
+  "motivo": "Necesito reforzar conocimientos de algoritmos.",
+  "tipoSesion": "INDIVIDUAL",
+  "modalidadPreferida": "PRESENCIAL",
+  "horarioPreferencia": {
+    "fecha": "2026-12-06",
+    "horaInicio": "14:00:00",
+    "horaFin": "15:00:00"
+  }
+}
+\end{verbatim}
+
+\begin{verbatim}
+HTTP 201
+Location: /api/v1/solicitudes/1
+
+{
+  "id": 1,
+  "solicitanteId": 101,
+  "asignaturaId": 15,
+  "docenteId": 8,
+  "motivo": "Necesito reforzar conocimientos de algoritmos.",
+  "tipoSesion": "INDIVIDUAL",
+  "modalidadPreferida": "PRESENCIAL",
+  "horarioPreferencia": {
+    "fecha": "2026-12-06",
+    "horaInicio": "14:00:00",
+    "horaFin": "15:00:00"
+  },
+  "estado": "PENDIENTE",
+  "fechaSolicitud": "2026-12-05T09:00:00-05:00"
+}
+\end{verbatim}
+
+\paragraph{Consulta de solicitudes.}
+\nolinkurl{GET /api/v1/solicitudes} (\nolinkurl{listarSolicitudes}, E06)
+devuelve las solicitudes visibles en MS01 (RF02 y RF06). La PoC requiere
+JWT Bearer y rol \texttt{ESTUDIANTE}; el listado se limita a las
+solicitudes propias de la cuenta autenticada. El acceso docente a
+solicitudes asignadas y el acceso a solicitudes grupales siguen planificados.
+
+La paginación usa \texttt{page} desde 0 y \texttt{size} de 20 por defecto,
+con tope de 100. El parámetro \texttt{sort} recibe el campo y la dirección
+separados por coma. El orden por defecto en la PoC es
+\nolinkurl{fechaSolicitud,desc}. Los filtros son
+\texttt{estado}, \texttt{asignaturaId} y \texttt{tipoSesion}. HTTP 200
+devuelve \nolinkurl{PaginaSolicitudes} con \texttt{content},
+\texttt{page}, \texttt{size}, \texttt{totalElements} y \texttt{totalPages}.
+Si no hay coincidencias, mantiene HTTP 200 y devuelve \texttt{content}
+vacío y totales en cero. El contrato declara 400 para parámetros
+inválidos, 401/403 para autenticación o autorización, 429 para el límite
+de peticiones y 502/503/504 para fallos de servicio o Gateway.
+
+Ejemplo de consulta con los valores de paginación y orden de OpenAPI.
+Se muestran las dos variantes documentadas del cuerpo HTTP 200:
+
+\begin{verbatim}
+GET /api/v1/solicitudes?page=0&size=20&sort=fechaSolicitud,desc
+Authorization: Bearer TOKEN_JWT_OMITIDO
+
+HTTP 200
+{
+  "content": [{
+    "id": 1,
+    "solicitanteId": 101,
+    "asignaturaId": 15,
+    "docenteId": 8,
+    "motivo": "Necesito reforzar conocimientos de algoritmos.",
+    "tipoSesion": "INDIVIDUAL",
+    "modalidadPreferida": "PRESENCIAL",
+    "horarioPreferencia": {
+      "fecha": "2026-12-06",
+      "horaInicio": "14:00:00",
+      "horaFin": "15:00:00"
+    },
+    "estado": "PENDIENTE",
+    "fechaSolicitud": "2026-12-05T09:00:00-05:00"
+  }],
+  "page": 0,
+  "size": 20,
+  "totalElements": 1,
+  "totalPages": 1
+}
+\end{verbatim}
+
+\begin{verbatim}
+HTTP 200 (sin coincidencias)
+{
+  "content": [],
+  "page": 0,
+  "size": 20,
+  "totalElements": 0,
+  "totalPages": 0
+}
+\end{verbatim}

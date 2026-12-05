@@ -20,13 +20,13 @@ El contrato interno usa \texttt{/api/v1/interno} como base relativa al servicio 
 \textbf{Microservicio} & \shortstack{\textbf{Ext.}\\\textbf{plan.}} & \shortstack{\textbf{Ext.}\\\textbf{impl.}} &
 \shortstack{\textbf{Int.}\\\textbf{plan.}} & \shortstack{\textbf{Int.}\\\textbf{impl.}} & \textbf{Total} \\
 \midrule
-MS01 -- Refuerzos & 27 & 1 & 2 & 0 & 30 \\
+MS01 -- Refuerzos & 23 & 5 & 2 & 0 & 30 \\
 MS02 -- Espacios & 11 & 0 & 4 & 0 & 15 \\
 MS03 -- Identidad & 24 & 1 & 3 & 0 & 28 \\
 MS04 -- Notificaciones & 6 & 0 & 1 & 0 & 7 \\
-MS05 -- Integración académica & 0 & 0 & 11 & 0 & 11 \\
+MS05 -- Integración académica & 0 & 0 & 8 & 3 & 11 \\
 \midrule
-\textbf{Total} & \textbf{68} & \textbf{2} & \textbf{21} & \textbf{0} & \textbf{91} \\
+\textbf{Total} & \textbf{64} & \textbf{6} & \textbf{18} & \textbf{3} & \textbf{91} \\
 \bottomrule
 \end{tabularx}
 \end{table}
@@ -34,8 +34,8 @@ MS05 -- Integración académica & 0 & 0 & 11 & 0 & 11 \\
 La Tabla~\ref{tab:e2-openapi-distribucion} incluye las operaciones
 preexistentes: hay 70 externas y 21 internas. El inventario de las
 Tablas~\ref{tab:e2-trazabilidad-rest-externo}
-y~\ref{tab:e2-trazabilidad-rest-interno} distingue las dos operaciones
-comprobadas de la prueba de concepto de las planificadas.
+y~\ref{tab:e2-trazabilidad-rest-interno} distingue las nueve operaciones
+comprobadas de la prueba de concepto de las 82 planificadas.
 
 \subsubsection{Cobertura funcional y decisiones por dominio}
 
@@ -160,11 +160,17 @@ Referencias, parámetros de ruta y ejemplos declarados & Sin errores reportados.
 Identificadores de operación y claves YAML duplicados & No se detectaron duplicados. \\
 Trazabilidad RF01--RF15 & Correspondencia documentada en la Tabla~\ref{tab:e2-rf-servicio-operacion}; la verificación integral de cobertura queda pendiente. \\
 \texttt{git diff --check} & Sin errores. \\
-Pruebas funcionales de las operaciones planificadas & No ejecutadas; 68 externas y 21 internas están en diseño. \\
+Concordancia con la PoC & Seis operaciones externas y tres internas comprobadas; véase la Sección~\ref{sec:e2-openapi-validacion-independiente}. \\
 \bottomrule
 \end{tabularx}
 \end{table}
 
 \subsubsection{Limitaciones y actividades posteriores}
 
-Queda por confirmar la cobertura efectiva del catálogo y la ocupación en la API del SGA, concretar la autenticación y delegación de identidad entre servicios, y acordar con infraestructura la ejecución de respaldos y restauraciones. Para la prueba de concepto se propone verificar el recorrido MS01--MS05: consultar el contexto académico y registrar la solicitud solo cuando puedan comprobarse la matrícula y la asignación docente. La consulta de asignatura de demostración es un antecedente de ese recorrido.
+La PoC comprobó el recorrido MS01--MS05: consulta de contexto académico
+sintético y registro individual condicionado a la matrícula y a la
+asignación docente. Usa JWT interno para las tres consultas implementadas.
+Queda por confirmar la cobertura efectiva de la API institucional,
+incluidos el catálogo y la ocupación de espacios, y por ampliar la
+autenticación y delegación a los servicios planificados. También queda por
+acordar con infraestructura la ejecución de respaldos y restauraciones.

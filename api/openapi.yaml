@@ -40,18 +40,10 @@ paths:
         content:
           application/json:
             schema:
-              type: object
-              required:
-                - usuario
-                - contrasena
-              properties:
-                usuario:
-                  type: string
-                  example: estudiante.demo
-                contrasena:
-                  type: string
-                  format: password
-                  writeOnly: true
+              $ref: '#/components/schemas/CredencialesInicioSesion'
+            example:
+              usuario: estudiante.demo
+              contrasena: CONTRASENA_CONFIGURADA
       responses:
         '200':
           description: Autenticación correcta.
@@ -63,24 +55,13 @@ paths:
           content:
             application/json:
               schema:
-                type: object
-                required:
-                  - accessToken
-                  - tokenType
-                  - expiresIn
-                properties:
-                  accessToken:
-                    type: string
-                    description: Token JWT firmado.
-                  tokenType:
-                    type: string
-                    enum:
-                      - Bearer
-                  expiresIn:
-                    type: integer
-                    example: 900
+                $ref: '#/components/schemas/TokenAcceso'
+              example:
+                accessToken: TOKEN_JWT_OMITIDO
+                tokenType: Bearer
+                expiresIn: 900
         '400':
-          description: Cuerpo de solicitud inválido.
+          description: Cuerpo de solicitud ausente o JSON ilegible.
         '401':
           description: Credenciales incorrectas.
           content:
@@ -382,7 +363,7 @@ paths:
       tags:
         - Refuerzos
       summary: Consultar solicitudes visibles
-      description: El estudiante consulta las propias y las grupales a las que pertenece, incluido su estado de participación; el docente consulta las asignadas a él. Las revisiones y decisiones docentes se limitan a solicitudes pendientes. Sin coincidencias se devuelve una página vacía. PoC E2 - solo solicitudes propias del estudiante, con filtros y paginación. El acceso docente y grupal sigue planificado.
+      description: El estudiante consulta las propias y las grupales a las que pertenece, incluido su estado de participación; el docente consulta las asignadas a él. Las revisiones y decisiones docentes se limitan a solicitudes pendientes. Sin coincidencias se devuelve una página vacía. PoC E2 - solo solicitudes propias del estudiante, con filtros y paginación. El acceso docente y grupal sigue planificado. El orden por defecto de la PoC es fechaSolicitud,desc; los campos admitidos son id, fechaSolicitud, asignaturaId, estado y tipoSesion, con dirección asc o desc.
       operationId: listarSolicitudes
       x-microservicio: MS01
       x-requisitos:
@@ -404,6 +385,30 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/PaginaSolicitudes'
+              examples:
+                conResultados:
+                  summary: Primera página con una solicitud individual sintética
+                  value:
+                    content:
+                      - id: 1
+                        solicitanteId: 101
+                        asignaturaId: 15
+                        docenteId: 8
+                        motivo: Necesito reforzar conocimientos de algoritmos.
+                        tipoSesion: INDIVIDUAL
+                        modalidadPreferida: PRESENCIAL
+                        horarioPreferencia:
+                          fecha: '2026-12-06'
+                          horaInicio: '14:00:00'
+                          horaFin: '15:00:00'
+                        estado: PENDIENTE
+                        fechaSolicitud: '2026-12-05T09:00:00-05:00'
+                    page: 0
+                    size: 20
+                    totalElements: 1
+                    totalPages: 1
+                sinCoincidencias:
+                  $ref: '#/components/examples/PaginaSolicitudesVaciaEjemplo'
         '400':
           $ref: '#/components/responses/SolicitudInvalida'
         '401':
@@ -462,6 +467,20 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/SolicitudRefuerzo'
+              example:
+                id: 1
+                solicitanteId: 101
+                asignaturaId: 15
+                docenteId: 8
+                motivo: Necesito reforzar conocimientos de algoritmos.
+                tipoSesion: INDIVIDUAL
+                modalidadPreferida: PRESENCIAL
+                horarioPreferencia:
+                  fecha: '2026-12-06'
+                  horaInicio: '14:00:00'
+                  horaFin: '15:00:00'
+                estado: PENDIENTE
+                fechaSolicitud: '2026-12-05T09:00:00-05:00'
         '400':
           $ref: '#/components/responses/SolicitudInvalida'
         '401':

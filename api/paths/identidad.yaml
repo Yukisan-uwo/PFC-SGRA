@@ -23,18 +23,10 @@
       content:
         application/json:
           schema:
-            type: object
-            required:
-              - usuario
-              - contrasena
-            properties:
-              usuario:
-                type: string
-                example: estudiante.demo
-              contrasena:
-                type: string
-                format: password
-                writeOnly: true
+            $ref: '../components/schemas.yaml#/CredencialesInicioSesion'
+          example:
+            usuario: estudiante.demo
+            contrasena: CONTRASENA_CONFIGURADA
 
     responses:
       '200':
@@ -47,25 +39,14 @@
         content:
           application/json:
             schema:
-              type: object
-              required:
-                - accessToken
-                - tokenType
-                - expiresIn
-              properties:
-                accessToken:
-                  type: string
-                  description: Token JWT firmado.
-                tokenType:
-                  type: string
-                  enum:
-                    - Bearer
-                expiresIn:
-                  type: integer
-                  example: 900
+              $ref: '../components/schemas.yaml#/TokenAcceso'
+            example:
+              accessToken: TOKEN_JWT_OMITIDO
+              tokenType: Bearer
+              expiresIn: 900
 
       '400':
-        description: Cuerpo de solicitud inválido.
+        description: Cuerpo de solicitud ausente o JSON ilegible.
 
       '401':
         description: Credenciales incorrectas.
