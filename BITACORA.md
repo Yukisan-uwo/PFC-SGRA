@@ -3017,6 +3017,8 @@ El daemon de Docker devolvió `permission denied`. Validé la configuración de 
 - Verificación de persistencia en PostgreSQL.
 - Ampliación del filtro de limitación de solicitudes.
 - Pruebas de integración mediante Docker Compose.
+- Documentación del procedimiento de ejecución, resultados
+  de integración, persistencia y alcance funcional de E2.
 
 ### Resultados obtenidos
 
@@ -3042,8 +3044,9 @@ fuera del recorrido comprobado.
 ### Evidencias
 
 - ADR-004.
-- Capturas 20 a 30 de evidencias/E2/gateway/.
-- Issues #75 y #78.
+- Capturas 20 a 31 de evidencias/E2/gateway/.
+- Documentación de la prueba de concepto en LaTeX.
+- Issues #75, #78, #104 y #79.
 
 ### Tiempo dedicado
 

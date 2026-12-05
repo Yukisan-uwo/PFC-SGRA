@@ -1,3 +1,234 @@
 % Responsable: Khriz
-% Issues: R13.1 - R13.3
-\pendiente{Khriz: documentar la implementación e integración de la prueba de concepto de E2.}
+% Issue: R13.3 - #79
+
+La prueba de concepto de E2 amplía el esqueleto funcional de E1 mediante la incorporación del API Gateway, autenticación JWT, persistencia en PostgreSQL y operaciones de registro y consulta de solicitudes de refuerzo académico.
+
+La implementación utiliza Java 21, Spring Boot 4.0.10, Maven y Docker Compose. El recorrido seleccionado permite comprobar la comunicación entre Refuerzos e Integración Académica mediante una operación representativa del SGRA.
+
+\subsubsection{Componentes implementados}
+
+\begin{table}[htbp]
+\centering
+\small
+\caption{Componentes participantes en la prueba de concepto de E2.}
+\label{tab:e2-componentes-poc}
+\begin{tabularx}{\linewidth}{@{}lXc@{}}
+\toprule
+\textbf{Componente} & \textbf{Responsabilidad} & \textbf{Puerto} \\
+\midrule
+API Gateway & Autenticación, autorización, enrutamiento y limitación de solicitudes. & 8080 \\
+MS01 -- Refuerzos & Registro, consulta y persistencia de solicitudes. & 8081 \\
+MS05 -- Integración & Consulta y validación de información académica. & 8082 \\
+PostgreSQL 17 & Almacenamiento persistente de los microservicios. & 5432 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Los microservicios utilizan proyectos Maven independientes y se ejecutan en contenedores separados. Únicamente el Gateway publica su puerto en la interfaz local del equipo anfitrión.
+
+MS01 utiliza la base \texttt{db\_refuerzos}, mientras que MS05 utiliza \texttt{db\_integracion}. Cada servicio dispone de credenciales propias y migraciones independientes mediante Flyway.
+
+Aunque las bases se alojan en una misma instancia PostgreSQL, se mantiene la separación lógica de los datos conforme al patrón \emph{Database per Service}.
+
+\subsubsection{Recorrido funcional implementado}
+
+El recorrido comienza cuando el estudiante inicia sesión mediante el Gateway y obtiene un token JWT. A partir de este momento, las solicitudes protegidas incluyen el token mediante el esquema Bearer.
+
+La interacción se desarrolla de la siguiente manera:
+
+\begin{enumerate}
+    \item El estudiante consulta las asignaturas disponibles para solicitar un refuerzo académico.
+    
+    \item El Gateway comprueba el token, el rol y el límite de solicitudes antes de dirigir la petición a MS01.
+    
+    \item MS01 consulta a MS05 mediante REST para obtener el período vigente, las matrículas y las asignaciones docentes.
+    
+    \item El estudiante registra una solicitud individual indicando la asignatura, motivo, modalidad y horario preferido.
+    
+    \item MS01 verifica nuevamente la información académica antes de almacenar la solicitud en estado PENDIENTE.
+    
+    \item La solicitud y el evento SolicitudRegistrada se almacenan dentro de una misma transacción local.
+    
+    \item El estudiante consulta la solicitud registrada mediante su identificador o mediante el listado paginado.
+\end{enumerate}
+
+La comunicación interna utiliza un JWT independiente del token externo. MS05 valida las credenciales del servicio consumidor y conserva los registros de las consultas realizadas.
+
+\subsubsection{Procedimiento de ejecución}
+
+La comprobación se realizó el 5 de diciembre de 2026 mediante PowerShell y Docker Compose, utilizando el proyecto aislado \texttt{sgra-khriz}.
+
+Antes de iniciar los componentes se configuraron las variables del archivo \texttt{.env} a partir de \texttt{.env.example}, incluyendo las claves JWT independientes y las credenciales de PostgreSQL.
+
+Desde la raíz del repositorio se ejecutaron los siguientes comandos:
+
+\begin{verbatim}
+docker compose -p sgra-khriz config --quiet
+docker compose -p sgra-khriz up -d --build --wait
+docker compose -p sgra-khriz ps
+\end{verbatim}
+
+Los cuatro contenedores alcanzaron el estado \texttt{healthy}.
+
+Posteriormente se realizó el inicio de sesión:
+
+\begin{verbatim}
+$password = (Get-Content .env | Where-Object {
+    $_ -match '^SGRA_DEMO_PASSWORD='
+}) -replace '^SGRA_DEMO_PASSWORD=', ''
+
+$body = @{
+    usuario = "estudiante.demo"
+    contrasena = $password
+} | ConvertTo-Json
+
+$base = "http://127.0.0.1:8080/api/v1"
+
+$sesion = Invoke-RestMethod `
+    -Method Post `
+    -Uri "$base/sesiones" `
+    -ContentType "application/json" `
+    -Body $body
+
+$token = $sesion.accessToken
+\end{verbatim}
+
+Con el token obtenido se consultaron las opciones académicas:
+
+\begin{verbatim}
+curl.exe -i -H "Authorization: Bearer $token" `
+    "$base/solicitudes/opciones-academicas"
+\end{verbatim}
+
+La respuesta incluyó dos asignaturas sintéticas, una con docente asignado y otra sin asignación docente.
+
+Para registrar la solicitud se utilizó un cuerpo JSON enviado como parte de una petición multipart:
+
+\begin{verbatim}
+$solicitud = @{
+    asignaturaId = 15
+    motivo = "Necesito reforzar conocimientos de algoritmos."
+    tipoSesion = "INDIVIDUAL"
+    modalidadPreferida = "PRESENCIAL"
+    horarioPreferencia = @{
+        fecha = (Get-Date).AddDays(1).ToString("yyyy-MM-dd")
+        horaInicio = "14:00:00"
+        horaFin = "15:00:00"
+    }
+} | ConvertTo-Json -Depth 5
+
+$archivo = Join-Path $env:TEMP "sgra-solicitud.json"
+$solicitud | Set-Content $archivo -Encoding utf8NoBOM
+
+curl.exe -i -X POST `
+    -H "Authorization: Bearer $token" `
+    -F "solicitud=<$archivo;type=application/json" `
+    "$base/solicitudes"
+\end{verbatim}
+
+El servidor respondió HTTP 201 y devolvió la solicitud con identificador 1 y estado PENDIENTE.
+
+Utilizando el identificador obtenido durante la prueba, se realizaron las consultas posteriores:
+
+\begin{verbatim}
+curl.exe -i -H "Authorization: Bearer $token" `
+    "$base/solicitudes/1"
+
+curl.exe -i -H "Authorization: Bearer $token" `
+    "$base/solicitudes?page=0&size=20"
+\end{verbatim}
+
+En nuevas ejecuciones se debe utilizar el identificador devuelto por el servidor y renovar el token si ha expirado.
+
+\subsubsection{Resultados de integración}
+
+\begin{table}[htbp]
+\centering
+\small
+\caption{Resultados del recorrido funcional mediante el Gateway.}
+\label{tab:e2-resultados-poc}
+\begin{tabularx}{\linewidth}{@{}Xccc@{}}
+\toprule
+\textbf{Escenario} & \textbf{Esperado} & \textbf{Obtenido} & \textbf{Evidencia} \\
+\midrule
+Arranque de contenedores & 4 saludables & 4 saludables & 20 \\
+Opciones académicas con token & 200 & 200 & 21 \\
+Opciones académicas sin token & 401 & 401 & 22 \\
+Registro de solicitud & 201 & 201 & 23 \\
+Consulta individual & 200 & 200 & 24 \\
+Listado paginado & 200 & 200 & 25 \\
+Consulta después del reinicio & 200 & 200 & 29 \\
+Superación del límite de solicitudes & 429 & 429 & 30 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Los resultados permiten comprobar que las operaciones habilitadas funcionan mediante el Gateway y que el acceso sin autenticación se rechaza.
+
+\subsubsection{Persistencia y correlación entre servicios}
+
+La persistencia se comprobó mediante consultas SQL ejecutadas dentro del contenedor PostgreSQL.
+
+\begin{table}[htbp]
+\centering
+\small
+\caption{Resultados de las comprobaciones de persistencia.}
+\label{tab:e2-persistencia-poc}
+\begin{tabularx}{\linewidth}{@{}lXXc@{}}
+\toprule
+\textbf{Base de datos} & \textbf{Tabla} & \textbf{Resultado} & \textbf{Evidencia} \\
+\midrule
+\texttt{db\_refuerzos} &
+\texttt{solicitudes\_refuerzo} &
+Solicitud 1 en estado PENDIENTE. & 26 \\
+
+\texttt{db\_refuerzos} &
+\texttt{outbox\_refuerzos} &
+Evento registrado y pendiente de publicación. & 27 \\
+
+\texttt{db\_integracion} &
+\texttt{consultas\_integracion} &
+Dos consultas correlacionadas con resultado OK. & 28 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+El evento registrado utiliza el intercambio \texttt{sgra.events} y la clave de enrutamiento \texttt{solicitud.registrada}. La fecha de publicación permanece nula, debido a que el envío mediante RabbitMQ todavía no forma parte de la implementación comprobada.
+
+El identificador de correlación permitió relacionar el evento con las consultas del período académico y del contexto del estudiante realizadas por MS05.
+
+Para comprobar la conservación de los datos se reiniciaron ambos microservicios sin eliminar el volumen ni reiniciar PostgreSQL:
+
+\begin{verbatim}
+docker compose -p sgra-khriz restart `
+    servicio-academico servicio-refuerzos
+
+docker compose -p sgra-khriz up -d --wait
+\end{verbatim}
+
+Después del reinicio se obtuvo nuevamente HTTP 200 al consultar la solicitud registrada.
+
+\subsubsection{Alcance y funcionalidades pendientes}
+
+La implementación comprueba la comunicación autenticada entre dos microservicios, el registro de solicitudes individuales, la persistencia independiente, la consulta de información académica y el registro transaccional de eventos.
+
+Para la siguiente etapa quedan previstas las siguientes funcionalidades:
+
+\begin{itemize}
+    \item Implementación funcional de Espacios, Identidad y Notificaciones.
+    \item Integración con una fuente académica institucional real.
+    \item Registro de solicitudes grupales y archivos adjuntos.
+    \item Aceptación, rechazo y programación de refuerzos.
+    \item Publicación y consumo de eventos mediante RabbitMQ.
+    \item Incorporación y evaluación de mecanismos adicionales de resiliencia.
+\end{itemize}
+
+\noindent
+Las evidencias del recorrido se encuentran en:
+
+\path{evidencias/E2/gateway/}
+
+\noindent
+Las pruebas individuales de los microservicios se documentan en:
+
+\path{evidencias/E2/recorrido-ms01-ms05/}
