@@ -20,7 +20,7 @@ Se comparó el archivo referencias.bib de E1 con la versión actual de E2.
 | Referencias fechadas entre 2022 y 2026 | 50 |
 | Identificadores duplicados | 0 |
 
-## Verificación de artículos nuevos
+## Verificación de artículos científicos
 
 | Autor | Año | DOI | Revista | Indexación |
 |---|---:|---|---|---|
@@ -38,7 +38,7 @@ Se comparó el archivo referencias.bib de E1 con la versión actual de E2.
 | Almeida y Canedo | 2022 | 10.3390/app12063023 | Applied Sciences | Scopus |
 
 
-Los DOI corresponden a los trabajos incorporados en el informe. Los siete artículos se encuentran citados en los fundamentos teóricos de E2.
+Los DOI corresponden a los trabajos incorporados en el informe. Los doce artículos se encuentran citados en el informe. Se comprobó la correspondencia de sus DOI y la indexación de las cinco revistas en Scopus.
 
 ## Fuentes de comprobación de indexación
 
@@ -70,5 +70,4 @@ Se cumplen los mínimos bibliográficos exigidos para E2.
 
 ## Evidencias
 
-- [Referencias generadas por Biber](01-referencias-compiladas.png).
 - [Archivo bibliográfico](../../../docs/referencias/referencias.bib).

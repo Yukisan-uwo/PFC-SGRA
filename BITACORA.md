@@ -2475,3 +2475,32 @@ consolidado en el repositorio.
 ### Tiempo dedicado
 
 2 horas.
+
+## 5 de diciembre de 2026 — Verificación bibliográfica (issue #112)
+
+**Integrante participante:** ZAMBRANO PARRAGA LUIS MARIO.
+
+### Actividades realizadas
+
+- Comparación de las referencias de E1 y E2.
+- Revisión de las entradas generadas por Biber.
+- Comprobación de DOI e indexación de revistas.
+- Verificación de los mínimos bibliográficos.
+
+### Resultados obtenidos
+
+- 74 referencias compiladas.
+- 38 referencias nuevas compiladas.
+- 28 artículos de revista.
+- 12 artículos con DOI e indexación comprobados.
+- Cumplimiento de los mínimos bibliográficos de E2.
+
+### Evidencias
+
+- **Commit:** [45f791c](https://github.com/Yukisan-uwo/PFC-SGRA/commit/45f791c).
+- [Registro de verificación](evidencias/E2/bibliografia/verificacion-referencias.md).
+- **Issue:** #112.
+
+### Tiempo dedicado
+
+30 minutos.
