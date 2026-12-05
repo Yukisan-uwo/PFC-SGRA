@@ -13,24 +13,29 @@ El contrato interno usa \texttt{/api/v1/interno} como base relativa al servicio 
 \begin{table}[htbp]
 \centering
 \small
-\caption{Distribución de las nuevas operaciones REST por microservicio.}
+\caption{Operaciones REST integradas por microservicio y estado.}
 \label{tab:e2-openapi-distribucion}
-\begin{tabularx}{\linewidth}{@{}Xccc@{}}
+\begin{tabularx}{\linewidth}{@{}Xccccc@{}}
 \toprule
-\textbf{Microservicio} & \textbf{Externas} & \textbf{Internas} & \textbf{Total} \\
+\textbf{Microservicio} & \shortstack{\textbf{Ext.}\\\textbf{plan.}} & \shortstack{\textbf{Ext.}\\\textbf{impl.}} &
+\shortstack{\textbf{Int.}\\\textbf{plan.}} & \shortstack{\textbf{Int.}\\\textbf{impl.}} & \textbf{Total} \\
 \midrule
-MS01 -- Refuerzos & 23 & 2 & 25 \\
-MS02 -- Espacios & 11 & 4 & 15 \\
-MS03 -- Identidad & 24 & 3 & 27 \\
-MS04 -- Notificaciones & 6 & 1 & 7 \\
-MS05 -- Integración académica & 0 & 11 & 11 \\
+MS01 -- Refuerzos & 27 & 1 & 2 & 0 & 30 \\
+MS02 -- Espacios & 11 & 0 & 4 & 0 & 15 \\
+MS03 -- Identidad & 24 & 1 & 3 & 0 & 28 \\
+MS04 -- Notificaciones & 6 & 0 & 1 & 0 & 7 \\
+MS05 -- Integración académica & 0 & 0 & 11 & 0 & 11 \\
 \midrule
-\textbf{Total} & \textbf{64} & \textbf{21} & \textbf{85} \\
+\textbf{Total} & \textbf{68} & \textbf{2} & \textbf{21} & \textbf{0} & \textbf{91} \\
 \bottomrule
 \end{tabularx}
 \end{table}
 
-La Tabla~\ref{tab:e2-openapi-distribucion} contabiliza únicamente las operaciones nuevas. El total acumulado es de 91: las 85 nuevas, cuatro operaciones planificadas de Refuerzos ya especificadas (solicitar y consultar peticiones de reprogramación, confirmar un nuevo horario y retirar la participación propia) y las dos operaciones implementadas de la prueba de concepto (inicio de sesión y consulta de asignatura de demostración).
+La Tabla~\ref{tab:e2-openapi-distribucion} incluye las operaciones
+preexistentes: hay 70 externas y 21 internas. El inventario de las
+Tablas~\ref{tab:e2-trazabilidad-rest-externo}
+y~\ref{tab:e2-trazabilidad-rest-interno} distingue las dos operaciones
+comprobadas de la prueba de concepto de las planificadas.
 
 \subsubsection{Cobertura funcional y decisiones por dominio}
 
@@ -86,6 +91,13 @@ PUT & \path{/sesiones/{sesionId}/participacion-propia/retiro} & \texttt{retirar}
 
 \paragraph{Espacios.}
 REST permite consultar disponibilidad, estado y detalle, y tramitar las decisiones del gestor autorizado en su jurisdicción. Una consulta favorable no confirma una reserva. Si el gestor pide cancelar todo el refuerzo, MS02 verifica la jurisdicción y MS01 decide el cambio de estado mediante su contrato interno. Las solicitudes, revalidaciones y liberaciones originadas en MS01 mantienen los comandos asíncronos.
+
+Las consultas externa e interna y las acciones del gestor sobre
+\nolinkurl{/reservas/{solicitudReservaId}} identifican el recurso por el
+UUID de solicitud desde que está pendiente. \texttt{reservaId} sigue
+identificando únicamente la reserva efectiva; puede ser nulo. La
+reconciliación distingue la versión de programación de la revisión de
+reserva, según la Sección~\ref{sec:e2-comunicacion-asincrona}.
 
 \paragraph{Identidad.}
 MS03 consolida la auditoría mediante consultas a los servicios propietarios y coordina los respaldos y restauraciones con infraestructura, sin acceder directamente a bases de otros servicios. HTTP 202 indica que se aceptó un trabajo de respaldo o restauración; la respuesta remite al recurso donde se consulta su estado y resultado.
@@ -146,9 +158,9 @@ Se utilizó Redocly CLI 2.87.0 con \texttt{lint} para validar las fuentes y con 
 Validación y consolidación de fuentes externas e internas & Satisfactorias. \\
 Referencias, parámetros de ruta y ejemplos declarados & Sin errores reportados. \\
 Identificadores de operación y claves YAML duplicados & No se detectaron duplicados. \\
-Trazabilidad RF01--RF15 & Verificada en los contratos. \\
+Trazabilidad RF01--RF15 & Correspondencia documentada en la Tabla~\ref{tab:e2-rf-servicio-operacion}; la verificación integral de cobertura queda pendiente. \\
 \texttt{git diff --check} & Sin errores. \\
-Pruebas funcionales de las nuevas operaciones & No ejecutadas; las 85 operaciones nuevas están planificadas. \\
+Pruebas funcionales de las operaciones planificadas & No ejecutadas; 68 externas y 21 internas están en diseño. \\
 \bottomrule
 \end{tabularx}
 \end{table}

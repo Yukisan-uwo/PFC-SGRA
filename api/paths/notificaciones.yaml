@@ -75,7 +75,6 @@
     x-microservicio: MS04
     x-requisitos:
     - RF14
-    - RF13.5
     x-estado-implementacion: planificado
     responses:
       '200':
