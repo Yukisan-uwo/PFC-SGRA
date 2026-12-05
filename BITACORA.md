@@ -2840,3 +2840,39 @@ referencias a la validación de requisitos.
 Queda pendiente la comprobación definitiva de
 las contribuciones docentes y sus autorizaciones
 para proceder al cierre de L01.4.
+
+## 5 de diciembre de 2026 — Recorrido funcional y persistencia de MS01 y MS05 (issue #77)
+
+**Integrante participante:** Bryan Lombeida.
+
+### Actividades realizadas
+
+- Implementé el recorrido individual con MS01 y MS05 como procesos Spring Boot independientes, comunicación REST y bases PostgreSQL privadas.
+- Añadí en MS05 las consultas internas de períodos, matrículas y contexto académico sobre un adaptador sintético del SGA. Las consultas dejan una traza en `db_integracion`.
+- Implementé en MS01 la consulta de opciones académicas, el alta multipart y las consultas individual y paginada. La identidad académica se obtiene de la cuenta autenticada; la matrícula y la asignación docente se verifican de nuevo antes del alta.
+- Separé los JWT del Gateway y del enlace MS01 → MS05 con claves independientes. Añadí migraciones Flyway, configuración del perfil `poc` y datasources por servicio.
+- Persistí la solicitud y su evento `SolicitudRegistrada` en una misma transacción local. El evento queda pendiente en `outbox_refuerzos`.
+
+### Problemas y comportamientos observados
+
+El esqueleto existente solo ofrecía la consulta histórica de asignaturas. El nuevo recorrido conservó esa consulta y añadió persistencia y controles de acceso para las solicitudes. En la revisión final, las respuestas de error omitían el campo obligatorio `type` y los dos GET de solicitudes podían devolver HTTP `503` sin declararlo en OpenAPI. Corregí ambos desajustes y regeneré el contrato consolidado.
+
+El daemon de Docker devolvió `permission denied`. Validé la configuración de Compose y ejecuté el recorrido con los JAR y un clúster PostgreSQL 17.7 aislado.
+
+### Resultados obtenidos
+
+- El alta válida devolvió HTTP `201`, con estado `PENDIENTE` y el docente obtenido de la validación académica. La consulta devolvió `200` incluso después de reiniciar ambos servicios.
+- La matrícula inválida, la falta de docente y el motivo inválido devolvieron `422`. La caída de MS05 devolvió `503` sin generar un alta ni un evento. Un fallo inducido en Outbox también revirtió el alta.
+- Verifiqué el rechazo de credenciales ausentes, inválidas o expiradas, así como del emisor, audiencia y sujeto incorrectos. Una segunda identidad recibió `403` al consultar directamente una solicitud ajena.
+- Las conexiones cruzadas de `refuerzos_user` a `db_integracion` y de `integracion_user` a `db_refuerzos` fueron rechazadas. Verifiqué el contenido de EVT01 y su correlación con las consultas reales de MS05.
+- Pasaron las cinco pruebas Maven, la validación de OpenAPI con Redocly CLI 2.87.0 y `git diff --check`.
+
+### Evidencias
+
+- **Issue:** [#77 — Implementar el recorrido funcional y la persistencia de los microservicios](https://github.com/Yukisan-uwo/PFC-SGRA/issues/77).
+- **Procedimiento:** [Revisión final del recorrido MS01–MS05](evidencias/E2/recorrido-ms01-ms05/README.md).
+- **Salida observada:** [Maven, HTTP y SQL](evidencias/E2/recorrido-ms01-ms05/salida.txt).
+
+### Tiempo dedicado
+
+3 horas.

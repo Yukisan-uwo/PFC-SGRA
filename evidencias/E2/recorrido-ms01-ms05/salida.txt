@@ -1,0 +1,47 @@
+=== Maven: refuerzos ===
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 3.156 s -- in com.sgra.refuerzos.ServicioRefuerzosApplicationTests
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.448 s -- in com.sgra.refuerzos.SolicitudesControllerTests
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0
+[INFO] BUILD SUCCESS
+=== Maven: academico ===
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 3.150 s -- in com.sgra.academico.ServicioAcademicoApplicationTests
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0
+[INFO] BUILD SUCCESS
+
+=== Ejecución HTTP y SQL en procesos locales ===
+1: PostgreSQL activo; health MS05, MS01, Gateway = 200 UP
+2: opciones=200 (15 con docente, 16 sin docente); auditoría: consultarContextoEstudiante|24
+consultarMatriculasEstudiante|6
+listarPeriodosInstitucionales|16
+3: multipart=201; id=6; PENDIENTE, cuenta docente local=8
+4: detalle=200, paginada y filtros=200
+5: 422 MATRICULA_INVALIDA
+6: 422 DOCENTE_NO_ASIGNADO
+7: 422 MOTIVO_INVALIDO
+adjunto: 422 ADJUNTOS_FUERA_DE_ALCANCE
+grupo: 422 GRUPOS_FUERA_DE_ALCANCE
+8: MS05 detenido → 503; sin altas; recuperado → 200
+ref: firma de otra clave, emisor incorrecto y expirado → 401/401/401
+aca: firma de otra clave, emisor incorrecto y expirado → 401/401/401
+MS05: sujeto interno ajeno → 403
+Validación de paginación y de identificador: 400/400
+9: sin JWT=401; JWT externo rechazado en MS05=401; audiencia interna ajena=403; Gateway solicitudes autenticado=403
+10: lectura ajena directa=403; lista ajena=200 vacía
+11: después de reiniciar MS01 y MS05, detalle=200 y MS05 conserva 57 registros
+12: db_refuerzos|refuerzos_user psql: error: connection to server at "127.0.0.1", port 15477 failed: FATAL:  permission denied for database "db_integracion"
+DETAIL:  User does not have CONNECT privilege.
+12: db_integracion|integracion_user psql: error: connection to server at "127.0.0.1", port 15477 failed: FATAL:  permission denied for database "db_refuerzos"
+DETAIL:  User does not have CONNECT privilege.
+13: asignatura histórica por Gateway=200, sin token=401
+Fallo de persistencia aislado: GET paginado y GET por ID devuelven 503 Problem Details
+SQL MS01: 6|101|501|15|8|PENDIENTE
+SQL MS05: listarPeriodosInstitucionales|OK
+consultarContextoEstudiante|OK
+SQL Outbox: sgra.events|solicitud.registrada|t
+JSON Outbox: {"tipo": "SolicitudRegistrada", "datos": {"estado": "PENDIENTE", "contexto": {"docenteId": 8, "tipoSesion": "INDIVIDUAL", "asignaturaId": 15, "programacion": null, "docenteNombre": "Docente Sintético", "asignaturaNombre": "Algoritmos (demo)"}, "solicitudId": 6, "solicitanteId": 101, "destinatariosIds": [8, 101], "revisionRefuerzo": 1}, "mensajeId": "7553db24-6871-4015-b6ec-3cdf4f5abb0c", "productor": "MS01", "causacionId": null, "fechaEmision": "2026-12-05T09:17:01.903473Z", "correlacionId": "8120300f-959f-44d0-b89f-6f645717aab2", "versionEsquema": 1}
+Esquemas de las respuestas HTTP verificados contra los bundles con JSON Schema
+14: Outbox pendiente correlacionado con 2 consultas reales; error forzado=503 y rollback verificado
+
+=== Acceso al daemon Docker ===
+
+permission denied while trying to connect to the docker API at unix:///var/run/docker.sock

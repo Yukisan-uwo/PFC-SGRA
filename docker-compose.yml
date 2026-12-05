@@ -40,6 +40,9 @@ services:
     environment:
       SERVER_ADDRESS: "0.0.0.0"
       SERVER_PORT: "8082"
+      SPRING_PROFILES_ACTIVE: poc
+      DB_INTEGRACION_PASSWORD: ${DB_INTEGRACION_PASSWORD:?Configurar .env}
+      SGRA_INTERNO_JWT_SECRET: ${SGRA_INTERNO_JWT_SECRET:?Configurar .env}
 
     depends_on:
       postgres:
@@ -65,6 +68,10 @@ services:
       SERVER_ADDRESS: "0.0.0.0"
       SERVER_PORT: "8081"
       SGRA_ACADEMICO_URL: "http://servicio-academico:8082"
+      SPRING_PROFILES_ACTIVE: poc
+      DB_REFUERZOS_PASSWORD: ${DB_REFUERZOS_PASSWORD:?Configurar .env}
+      SGRA_JWT_SECRET: ${SGRA_JWT_SECRET:?Configurar .env}
+      SGRA_INTERNO_JWT_SECRET: ${SGRA_INTERNO_JWT_SECRET:?Configurar .env}
 
     depends_on:
       postgres:

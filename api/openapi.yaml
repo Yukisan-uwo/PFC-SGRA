@@ -409,6 +409,8 @@ paths:
           $ref: '#/components/responses/NoAutenticado'
         '403':
           $ref: '#/components/responses/AccesoDenegado'
+        '503':
+          $ref: '#/components/responses/ServicioNoDisponible'
     post:
       tags:
         - Refuerzos
@@ -477,6 +479,8 @@ paths:
           $ref: '#/components/responses/AccesoDenegado'
         '404':
           $ref: '#/components/responses/RecursoNoEncontrado'
+        '503':
+          $ref: '#/components/responses/ServicioNoDisponible'
   /solicitudes/opciones-academicas:
     get:
       tags:
