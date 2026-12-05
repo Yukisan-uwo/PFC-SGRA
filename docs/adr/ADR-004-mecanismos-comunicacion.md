@@ -1,8 +1,8 @@
 
 # ADR-004 — Mecanismos de comunicación del SGRA
 
-**Estado:** Propuesto, pendiente de ratificación del equipo.
-**Fecha:** 5 de diciembre de 2026.
+**Estado:** Aceptado por el equipo.
+**Fecha de aceptación:** 5 de diciembre de 2026.
 **Responsable:** Khriz Coronel.
 
 ## 1. Contexto
@@ -37,7 +37,7 @@ Estos resultados corresponden a una evaluación cualitativa y no a mediciones ex
 
 ## 3. Decisión
 
-Se propone una estrategia híbrida:
+El equipo acuerda adoptar una estrategia híbrida:
 
 - REST sobre HTTP con JSON para operaciones que
   requieren respuesta inmediata.

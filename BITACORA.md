@@ -3029,6 +3029,8 @@ El daemon de Docker devolvió `permission denied`. Validé la configuración de 
 - Conservación de la solicitud después del reinicio.
 - 60 respuestas HTTP 200 y 5 respuestas HTTP 429
   en una prueba de 65 solicitudes.
+- Ratificación del ADR-004 por el equipo, adoptando
+  REST y RabbitMQ con Transactional Outbox.
 
 La publicación de eventos mediante RabbitMQ continúa
 fuera del recorrido comprobado.
