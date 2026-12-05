@@ -157,14 +157,204 @@ confidencialidad y alcance funcional. \\
 \end{longtable}
 \endgroup
 
-Las propuestas anteriores constituyen alternativas de modificación y no cambios aprobados del catálogo de requisitos.
+\subsubsection{Contraste con las entrevistas docentes}
 
-\subsubsection{Requisitos no funcionales y limitaciones}
+Las entrevistas permitieron conocer las dificultades de los docentes al organizar los refuerzos.
 
-Los resultados relacionados con las dificultades para solicitar refuerzos aportan evidencia indirecta sobre la importancia de la usabilidad del sistema (RNF03).
+La primera docente identificó dificultades relacionadas con los cruces de horarios, la disponibilidad de aulas, la duplicidad de solicitudes y la comunicación de cambios.
 
-Sin embargo, la encuesta no permite validar los umbrales de rendimiento, disponibilidad, seguridad, compatibilidad ni integridad establecidos durante E1.
+La segunda docente destacó la importancia de los avisos anticipados, la consulta de sesiones programadas y el acceso desde distintos dispositivos.
 
-Tampoco proporciona evidencia directa suficiente para modificar las funciones administrativas agrupadas en RF13, ni las responsabilidades institucionales de coordinación y gestión de espacios.
+\begin{table}[htbp]
+\centering
+\small
+\caption{Contraste de necesidades entre estudiantes y docentes}
+\begin{tabularx}{\textwidth}{XXl}
+\toprule
+\textbf{Necesidad} &
+\textbf{Resultado del contraste} &
+\textbf{RF}\\
+\midrule
 
-Por tanto, se conservan provisionalmente estos requisitos y sus criterios de aceptación hasta disponer del contraste con el levantamiento docente y los resultados técnicos correspondientes.
+Programación de horarios &
+Coincidencia sobre la necesidad de considerar
+la disponibilidad de los participantes. &
+RF01, RF07 \\
+
+Reprogramación &
+Necesidad de facilitar los cambios sin perder
+la coordinación de la sesión. &
+RF08, RF15 \\
+
+Comunicación &
+Importancia de informar los cambios y disponer
+de recordatorios oportunos. &
+RF14 \\
+
+Seguimiento académico &
+Interés en conservar temas tratados, materiales,
+resultados y recomendaciones. &
+RF05, RF10 \\
+
+Participación grupal &
+Las preferencias estudiantiles requieren
+precisar las reglas de incorporación y retiro. &
+RF01, RF15 \\
+
+Disponibilidad de espacios &
+La entrevista docente confirma dificultades
+en la asignación de aulas. &
+RF12 \\
+
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsubsection{Acuerdos sobre la actualización de requisitos}
+
+Luego de comparar las encuestas con las entrevistas
+docentes, el equipo acordó incorporar cinco propuestas
+mediante ajustes a los requisitos existentes, sin ampliar
+la cantidad de requisitos funcionales.
+
+\begingroup
+\small
+\setlength{\tabcolsep}{4pt}
+
+\begin{longtable}{@{}p{0.10\textwidth}
+p{0.25\textwidth}
+p{0.57\textwidth}@{}}
+
+\caption{Decisiones sobre las propuestas del levantamiento}
+\label{tab:decisiones-requisitos-e2}\\
+
+\toprule
+\textbf{ID} &
+\textbf{Decisión} &
+\textbf{Justificación}\\
+\midrule
+\endfirsthead
+
+\toprule
+\textbf{ID} &
+\textbf{Decisión} &
+\textbf{Justificación}\\
+\midrule
+\endhead
+
+\bottomrule
+\endlastfoot
+
+PC-01 &
+Aceptada con ajustes. &
+El estudiante indica su modalidad preferida
+y el docente confirma la programación
+(RF01 y RF07). \\
+
+PC-02 &
+Pendiente de información. &
+Se necesita comprobar los horarios que
+puede proporcionar el SGA. \\
+
+PC-03 &
+Aceptada con ajustes. &
+Se recomienda comunicar la programación
+con 24 horas de anticipación, sin establecer
+un plazo obligatorio (RF07, RF08 y RF14). \\
+
+PC-04 &
+Aceptada con ajustes. &
+Se diferencia el retiro individual de la
+cancelación de una solicitud y de la
+inasistencia (RF03, RF09, RF14 y RF15). \\
+
+PC-05 &
+Aceptada con ajustes. &
+El estudiante puede solicitar una reprogramación,
+pero el docente confirma el cambio
+(RF08, RF14 y RF15). \\
+
+PC-06 &
+Diferida. &
+Se deben definir las condiciones de
+incorporación a sesiones grupales existentes. \\
+
+PC-07 &
+Pendiente de información. &
+Se necesita precisar el proceso de confirmación
+de los participantes de una solicitud grupal. \\
+
+PC-08 &
+Se mantiene el alcance actual. &
+El proceso de solicitud continúa iniciándose
+por el estudiante. \\
+
+PC-09 &
+Aceptada con ajustes. &
+Se amplía la información disponible en el
+historial con temas, recomendaciones y
+actividades sugeridas (RF05 y RF10). \\
+
+PC-10 &
+Diferida. &
+Solo uno de los catorce estudiantes seleccionó
+la consulta de su asistencia. \\
+
+PC-11 &
+Diferida. &
+Se requiere definir la finalidad y privacidad
+de la retroalimentación estudiantil. \\
+
+\end{longtable}
+\endgroup
+
+Los cambios conservan los identificadores originales y las responsabilidades de los actores del SGRA.
+
+\subsubsection{Revisión de requisitos no funcionales}
+
+\begin{table}[htbp]
+\centering
+\small
+\caption{Contraste de requisitos no funcionales}
+\begin{tabularx}{\textwidth}{lXX}
+\toprule
+\textbf{RNF} &
+\textbf{Evidencia del levantamiento} &
+\textbf{Valoración}\\
+\midrule
+
+RNF01 &
+Necesidad de gestionar solicitudes con rapidez. &
+Conservar el umbral de rendimiento establecido. \\
+
+RNF02 &
+Conveniencia de acceder al sistema incluso
+durante fines de semana. &
+Conservar la meta de disponibilidad del 99,5\,\%. \\
+
+RNF03 &
+Interés en agendas, recordatorios y facilidad
+de coordinación. &
+Considerar estos aspectos al evaluar la usabilidad. \\
+
+RNF04 &
+Acceso desde computadores, móviles y tabletas. &
+Conservar los criterios de compatibilidad. \\
+
+RNF05 &
+No se abordó en las entrevistas. &
+Conservar los criterios de auditoría. \\
+
+RNF06 &
+No se abordó en las entrevistas. &
+Conservar los criterios de integridad. \\
+
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Los tiempos declarados por la primera docente, entre 20 y 30 minutos para gestionar una solicitud, corresponden al proceso manual de coordinación y no al tiempo de respuesta del sistema.
+
+Las entrevistas tampoco aportan información suficiente para modificar las funciones de administración contempladas en RF13.1--RF13.6, ni las atribuciones institucionales de RF11 y RF12.
+
+Se mantienen las metas de calidad establecidas en E1.

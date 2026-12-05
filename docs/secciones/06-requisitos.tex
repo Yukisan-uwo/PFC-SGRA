@@ -35,6 +35,8 @@ rol solo puede cancelar las que registró. Los accesos
 fuera de ese ámbito, incluidos los intentos directos por identificador,
 se rechazan sin revelar información ajena ni modificar registros.
 
+Durante E2 se revisaron los requisitos a partir de las encuestas a catorce estudiantes y las entrevistas a dos docentes. El equipo acordó cinco propuestas de mejora, relacionadas con la programación, la participación estudiantil y el seguimiento de los refuerzos académicos.
+
 \begin{longtable}{@{}p{0.10\textwidth}p{0.40\textwidth}p{0.40\textwidth}@{}}
 \toprule\textbf{ID}&\textbf{Historia de usuario}&\textbf{Criterios de aceptación}\\\midrule\endhead
 % RF01. Origen: SGRA RF03, RF04 y RP01; HU-01.
@@ -54,6 +56,11 @@ El campo Horario de preferencia recoge la disponibilidad
 del estudiante y queda guardado con la solicitud, visible
 para el docente al revisarla. Es una preferencia;
 la programación se confirma mediante RF07.
+\par\smallskip\noindent
+El estudiante puede indicar su modalidad preferida:
+Presencial, Virtual o Sin preferencia. Esta información
+se muestra al docente al revisar la solicitud.
+La modalidad definitiva se establece mediante RF07.
 \par\smallskip\noindent
 El motivo debe tener al menos 10 caracteres después de
 retirar espacios iniciales y finales; el tipo es Individual
@@ -89,7 +96,11 @@ Si no hay coincidencias, se informa que no hay resultados.
 Después de una aceptación, rechazo, reprogramación,
 cancelación o cierre confirmado, al volver a consultar
 se muestra el estado resultante. La consulta no modifica
-la solicitud ni programa una sesión. \\
+la solicitud ni programa una sesión. 
+\par\smallskip\noindent
+La consulta muestra el estado de participación
+del estudiante, diferenciando su retiro individual
+del estado general del refuerzo.\\
 
 % RF03. Origen: SGRA RF07; HU-02.
 RF03 &
@@ -108,7 +119,11 @@ según RNF05.
 Si la solicitud ha dejado de estar Pendiente al confirmar,
 se rechaza la cancelación, se indica
 la causa y se conserva el estado vigente.
-Si el estudiante no confirma la acción, la solicitud no cambia. \\
+Si el estudiante no confirma la acción, la solicitud no cambia. 
+\par\smallskip\noindent
+El retiro individual de una sesión confirmada
+se gestiona mediante RF15 y es independiente
+de la cancelación de una solicitud pendiente. \\
 
 % RF04. Origen: SGRA RF08 y RP03; HU-02.
 RF04 &
@@ -150,7 +165,13 @@ Sin coincidencias, se informa que no hay resultados.
 Los recursos publicados por el docente para cada sesión
 pueden consultarse y descargarse conservando su asociación
 con ella. Si no hay recursos, se informa esa situación;
-no se muestran archivos de otras sesiones. \\
+no se muestran archivos de otras sesiones. 
+\par\smallskip\noindent
+El estudiante puede consultar los temas tratados,
+las recomendaciones y las actividades sugeridas
+que el docente haya publicado para la sesión.
+Las observaciones privadas y los resultados
+individuales de otros estudiantes no se muestran. \\
 
 % RF06 - Mario. Origen: SGRA RF10.
 RF06 &
@@ -197,7 +218,13 @@ espacio, Aula o Laboratorio. La programación genera una
 reserva con fecha, franja, duración y cupo requerido,
 dirigida al gestor correspondiente (RF12); el refuerzo queda
 En espera de espacio hasta obtener una asignación válida.
-Una sesión virtual no genera reserva física. \\
+Una sesión virtual no genera reserva física. 
+\par\smallskip\noindent
+El docente considera la modalidad y el horario
+preferidos por el estudiante al programar la sesión.
+Se recomienda comunicar la programación con al menos
+24 horas de anticipación, sin impedir la coordinación
+de sesiones con menor anticipación. \\
 
 % RF08 - Mario. Origen: SGRA RP04.
 RF08 &
@@ -220,7 +247,14 @@ participantes mediante RF14 para que respondan según RF15.
 Si la sesión es presencial, se vuelve a validar la reserva
 para el nuevo intervalo; si no puede mantenerse ni asignarse
 otra, queda En espera de espacio y se libera la anterior.
-La programación sustituida deja de figurar como vigente. \\
+La programación sustituida deja de figurar como vigente. 
+\par\smallskip\noindent
+Un estudiante vinculado a una sesión programada
+puede solicitar un cambio de horario e indicar
+horarios alternativos. El docente asignado revisa
+la solicitud y decide si realiza el cambio.
+Mientras no se confirme una nueva programación,
+se conserva el horario vigente. \\
 
 % RF09. Origen: SGRA RF15.
 RF09 &
@@ -240,7 +274,11 @@ su sesión, y se muestra al volver a consultar la asistencia.
 Guardar la asistencia no cambia el estado de la sesión a
 Realizada. En una sesión reprogramada solo se registra
 asistencia de quienes aceptaron el horario vigente (RF15);
-un rechazo de participación no se registra como ausencia. \\
+un rechazo de participación no se registra como ausencia. 
+\par\smallskip\noindent
+Los estudiantes que hayan retirado su participación
+antes del inicio de la sesión no se registran
+como ausentes. Se conserva el registro de su retiro. \\
 
 % RF10 - Mario. Origen: SGRA RF16.
 RF10 &
@@ -253,6 +291,12 @@ Aceptada o Reprogramada. Si hubo reprogramación,
 debe existir al menos una aceptación del horario vigente (RF15).
 \par\smallskip\noindent
 Las observaciones y los resultados son obligatorios.
+\par\smallskip\noindent
+El docente registra los temas tratados y puede
+publicar recomendaciones y actividades adicionales
+para los estudiantes participantes.
+Las observaciones individuales mantienen acceso
+restringido.
 \par\smallskip\noindent
 Al confirmar, el estado de la sesión cambia a Realizada.
 \par\smallskip\noindent
@@ -352,31 +396,53 @@ Se registra destinatario, evento, fecha y resultado del envío.
 Si falla, se conserva pendiente para reintento, sin deshacer
 el cambio de negocio. Una consulta o validación fallida
 no genera un cambio notificado. El registro de envío
-no acredita que la persona haya leído el mensaje. \\
+no acredita que la persona haya leído el mensaje. 
+\par\smallskip\noindent
+Las solicitudes de reprogramación y los retiros
+de participación se notifican al docente asignado.
+Los cambios confirmados se comunican a los
+participantes afectados. \\
 
 % RF15. Extensión actual: respuesta a reprogramación; antecedentes RP04 y RP06.
+
+% RF15. Actualizado durante E2.
 RF15 &
-Como estudiante vinculado a una sesión reprogramada,
-quiero aceptar o rechazar el nuevo horario, para confirmar
-si puedo participar de acuerdo con mi disponibilidad. &
-Desde su cuenta, cada estudiante responde Acepta o Rechaza
-a la programación vigente, con motivo opcional. Se conserva
-la respuesta con estudiante, horario y fecha, visible al docente;
-nadie responde en nombre de otro participante.
+Como estudiante vinculado a una sesión de refuerzo,
+quiero responder a los cambios de horario, solicitar
+una reprogramación o retirar mi participación,
+para gestionar mi asistencia según mi disponibilidad. &
+
+Desde su cuenta, cada estudiante responde Acepta
+o Rechaza al horario reprogramado, con motivo opcional.
+Se conserva la respuesta con estudiante, horario y fecha,
+visible al docente.
 \par\smallskip\noindent
 Las respuestas anteriores no confirman un horario nuevo.
 Mientras falten respuestas y nadie acepte, se muestra
 confirmación pendiente, sin tratar el silencio como rechazo.
 \par\smallskip\noindent
 Con al menos una aceptación, los estudiantes que aceptaron
-pueden asistir; el rechazo de otro no cancela la sesión.
-La ejecución exige además espacio confirmado si es presencial.
+pueden asistir. El rechazo de otro participante no cancela
+la sesión. En modalidad presencial se requiere un espacio
+confirmado.
 \par\smallskip\noindent
-Si todos los estudiantes vinculados responden Rechaza,
-el refuerzo pasa a Rechazada, se libera la reserva y se
-notifica el rechazo total mediante RF14. Desde ese estado
-no se permite registrar asistencia ni cerrar como Realizada.
-Las respuestas no modifican por sí solas la fecha o franja. \\
+El estudiante puede solicitar una reprogramación
+según RF08, sin modificar directamente el horario.
+\par\smallskip\noindent
+Antes del inicio de una sesión Aceptada o Reprogramada,
+el estudiante puede retirar su participación.
+El retiro se registra con fecha y usuario y no afecta
+la participación de los demás estudiantes.
+\par\smallskip\noindent
+Si todos los participantes restantes rechazan el horario
+reprogramado, el refuerzo pasa a Rechazada.
+Si todos retiran su participación, pasa a Cancelada.
+En ambos casos se libera la reserva correspondiente
+y se generan las notificaciones de RF14.
+\par\smallskip\noindent
+El retiro de participación no se registra como inasistencia
+ni permite modificar los resultados de una sesión realizada. \\
+
 \bottomrule
 \end{longtable}
 

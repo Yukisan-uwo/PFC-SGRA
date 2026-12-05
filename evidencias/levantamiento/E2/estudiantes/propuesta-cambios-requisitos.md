@@ -1,4 +1,3 @@
-
 # Propuesta de actualización de requisitos funcionales
 ## Levantamiento estudiantil — E2
 
@@ -8,7 +7,8 @@
 - **Responsable del levantamiento:** Belinda Toaquiza.
 - **Responsable de validación:** Mario Zambrano.
 - **Fecha:** 3 de diciembre de 2026.
-- **Estado:** Propuesta preliminar pendiente de validación.
+- **Estado:** Revisada y acordada por el equipo.
+- **Fecha de revisión:** 4 de diciembre de 2026.
 - **Participantes:** 14.
 
 ## 1. Propósito
@@ -507,22 +507,24 @@ contradictorias.
 
 ## 7. Matriz de revisión y formalización
 
-La siguiente tabla queda disponible para registrar
-las decisiones adoptadas durante L01.3.
+Después de revisar las encuestas estudiantiles y las entrevistas docentes, el equipo acordó incorporar cinco propuestas con ajustes a los requisitos existentes.
 
-| Propuesta | Decisión | RF definitivo | Justificación |
-| --- | --- | --- | --- |
-| PC-01 | Pendiente | — | — |
-| PC-02 | Pendiente | — | — |
-| PC-03 | Pendiente | — | — |
-| PC-04 | Pendiente | — | — |
-| PC-05 | Pendiente | — | — |
-| PC-06 | Pendiente | — | — |
-| PC-07 | Pendiente | — | — |
-| PC-08 | Pendiente | — | — |
-| PC-09 | Pendiente | — | — |
-| PC-10 | Pendiente | — | — |
-| PC-11 | En discusión | — | — |
+Las demás propuestas quedan pendientes de información adicional o se difieren para futuras entregas.
+
+| Propuesta | Decisión | RF relacionados | Justificación |
+|---|---|---|---|
+| PC-01 | Aceptada con ajustes | RF01, RF07 | La modalidad indicada por el estudiante es una preferencia. |
+| PC-02 | Pendiente de información | RF01, RF07, RF15 | Se requiere comprobar los horarios disponibles en el SGA. |
+| PC-03 | Aceptada con ajustes | RF07, RF08, RF14 | Se recomienda comunicar la programación con 24 horas de anticipación. |
+| PC-04 | Aceptada con ajustes | RF03, RF09, RF14, RF15 | El retiro individual no cancela la participación de los demás. |
+| PC-05 | Aceptada con ajustes | RF08, RF14, RF15 | El docente conserva la decisión sobre la reprogramación. |
+| PC-06 | Diferida | RF01, RF04, RF12, RF14 | Requiere definir las condiciones de incorporación. |
+| PC-07 | Pendiente de información | RF01, RF14, RF15 | Se deben precisar las reglas de confirmación grupal. |
+| PC-08 | Se mantiene el alcance actual | RF01, RF06, RF07 | El estudiante inicia el proceso de refuerzo. |
+| PC-09 | Aceptada con ajustes | RF05, RF10 | Se amplía la información académica disponible. |
+| PC-10 | Diferida | RF05, RF09 | Presenta poco respaldo en la encuesta. |
+| PC-11 | Diferida | Sin asignar | Requiere definir la finalidad y privacidad de la información. |
+
 
 Las decisiones podrán clasificarse como:
 
