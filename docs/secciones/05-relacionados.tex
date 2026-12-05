@@ -75,7 +75,20 @@ La comparación fundamenta tres criterios para el SGRA: trazabilidad mediante re
 
 \subsection{Fundamentos teóricos y alternativas para la distribución}
 \label{sec:fundamentos-distribucion}
-Este apartado reúne literatura técnica que complementa los antecedentes funcionales. Su propósito es explicar alternativas y criterios que deben conocerse antes de decidir la arquitectura del SGRA y fundamentar su posterior justificación.
+
+Los antecedentes funcionales se complementan con literatura
+científica y documentación técnica relacionada con el diseño
+de sistemas distribuidos y arquitecturas de microservicios.
+
+El análisis comprende la delimitación de responsabilidades,
+la propiedad y consistencia de los datos, los mecanismos
+de comunicación, el diseño de contratos de API, la seguridad,
+la resiliencia y las estrategias de despliegue.
+
+Para cada aspecto se examinan las alternativas disponibles,
+sus implicaciones técnicas, las limitaciones de la evidencia
+publicada y su pertinencia respecto a las necesidades
+funcionales y operativas del SGRA.
 
 \subsubsection{Descomposición, modularidad y servicios}
 La modularidad organiza responsabilidades y dependencias; la distribución añade fronteras entre procesos y comunicación remota. Por ello, separar módulos en el código y desplegar servicios independientes son decisiones diferentes. Abgaz y colaboradores~\cite{abgaz2023-decomposition} examinaron 35 estudios y organizaron la descomposición en recolección de información, análisis del monolito, identificación de servicios, optimización, evaluación y despliegue. Identificaron análisis de dominio, estático, dinámico y de versiones como fuentes complementarias de información.
@@ -101,53 +114,683 @@ Microservicios de granularidad fina & Divide responsabilidades en unidades menor
 
 La comunicación por eventos describe cómo se informan o procesan cambios; la granularidad describe cómo se reparten responsabilidades y despliegues. No son alternativas mutuamente excluyentes. Su relación debe estudiarse por interacción y requisito, en lugar de asumir que toda distribución necesita eventos o que cada módulo necesita un proceso propio.
 
+La delimitación de los servicios también debe considerar
+las dependencias con sistemas externos. El patrón
+\textit{Anti-Corruption Layer} (ACL), o capa anticorrupción,
+propone incorporar un componente intermediario que traduzca
+los contratos y modelos de información entre sistemas con
+diferentes semánticas, evitando que las particularidades
+de un sistema externo condicionen directamente el diseño
+del dominio interno~\cite{microsoft-anti-corruption-layer}.
+
+Esta capa puede implementarse como un componente interno
+o como un servicio independiente. Su separación permite
+centralizar la adaptación de las interfaces, aunque
+introduce costos adicionales de comunicación, mantenimiento
+y supervisión~\cite{microsoft-anti-corruption-layer}.
+
+En el SGRA, este patrón fundamenta la incorporación del
+microservicio de Integración Académica, encargado de mediar
+el acceso al Sistema de Gestión Académica (SGA) mediante
+un contrato interno común, conservando las validaciones
+del negocio dentro de los microservicios responsables.
+
 \subsubsection{Migración y propiedad de datos}
 Michael Ayas, Leitner y Hebig~\cite{ayas2023-migration} estudiaron 19 entrevistas y 215 discusiones de StackOverflow. Describieron la migración como un proceso iterativo que incluye cambios de organización, preparación de infraestructura y transformaciones técnicas. Su evidencia es cualitativa: no demuestra una mejora cuantitativa de rendimiento para cualquier sistema.
 
 En la separación de datos (sección 4.3.3), documentaron alternativas como bases compartidas junto con bases individuales y copias temporales de lectura. Una base compartida facilita acceso conjunto, pero conserva dependencias de esquema y operación; una base propia por servicio exige definir propiedad, intercambios y actualización de datos. Separar esquemas dentro de un servidor y separar servidores tampoco producen el mismo aislamiento. Cambiar de arquitectura no demuestra por sí solo que sea necesario sustituir un motor relacional.
 
+El patrón \textit{Database per Service} establece que cada
+microservicio administra los datos correspondientes a su
+dominio y proporciona acceso a ellos mediante contratos
+definidos. Esta separación reduce las dependencias directas
+entre modelos de persistencia, aunque requiere mecanismos
+para coordinar las operaciones que involucran información
+de diferentes servicios~\cite{microsoft-microservices-data,
+ayas2023-migration}.
+
+La propiedad independiente de los datos no exige
+necesariamente una instancia física de base de datos por
+microservicio. Es posible mantener almacenes privados dentro
+de una infraestructura compartida, diferenciando el aislamiento
+lógico de la independencia de recursos y fallos
+~\cite{microsoft-microservices-data,
+postgresql17-privileges}.
+
 Kazanavičius, Mažeika y Kalibatienė~\cite{kazanavicius2022-database} estudiaron la adaptación de una base de datos de mainframe hacia persistencia multimodelo expuesta mediante servicios. Su prueba de concepto mostró una alternativa de transformación del modelo y acceso a los datos. Sin embargo, los autores distinguieron su enfoque de dividir una base por cada microservicio y reconocieron el trabajo manual y la participación de expertos del negocio. Para el SGRA, este caso permite separar tres preguntas: quién es propietario de los datos, cómo se accede a ellos y qué modelo de almacenamiento requieren. La experiencia de mainframe no demuestra que PostgreSQL deba reemplazarse.
 
 Daraghmi, Zhang y Yuan~\cite{daraghmi2022-saga} abordaron otro problema: coordinar cambios que abarcan servicios distintos. Una saga encadena transacciones locales y acciones de compensación, pero puede exponer estados intermedios al carecer del aislamiento de una transacción local. Los autores propusieron una variante con caché de cuotas y un servicio de sincronización de confirmaciones, evaluada en comercio electrónico. Sus resultados corresponden a esa implementación; no acreditan que cualquier saga resuelva reservas o programación concurrente. La compensación expresa una acción de negocio y no debe confundirse con deshacer automáticamente todos los efectos externos.
 
-En el SGRA interesa estudiar quién puede modificar matrícula, asignación docente, período, solicitud y programación; qué restricciones necesitan una comprobación conjunta; y qué información podría tolerar una copia retrasada. Si una operación afecta datos en procesos distintos, deben analizarse atomicidad, estados intermedios, duplicados y recuperación. Estos son problemas de investigación previos a elegir entre persistencia compartida, propiedad separada o replicación selectiva.
+Cuando diferentes servicios necesitan consultar información
+administrada por una fuente externa, el patrón
+\textit{Cache-Aside} permite almacenar temporalmente los datos
+solicitados y recuperar la información desde su origen cuando
+no se encuentra disponible en caché. Su aplicación puede
+reducir consultas repetidas, aunque no garantiza la
+consistencia inmediata entre los datos almacenados y su
+fuente original~\cite{microsoft-cache-aside}.
+
+Por ello, su utilización requiere considerar la vigencia
+de los datos, las políticas de expiración y las consecuencias
+de emplear información desactualizada
+~\cite{microsoft-cache-aside}.
+
+
+Estos fundamentos orientan la separación de la persistencia
+del SGRA según las responsabilidades de sus microservicios,
+manteniendo al SGA como fuente autorizada de la información
+institucional.
+
+La aplicación del patrón \textit{Cache-Aside} se contempla
+para consultas académicas que admitan un desfase controlado,
+mientras que las operaciones que requieren información
+vigente, como la validación de matrículas o la programación
+de sesiones, deben considerar las limitaciones de
+consistencia de las copias temporales
+~\cite{microsoft-microservices-data,
+microsoft-cache-aside}.
+
+La coordinación de operaciones entre diferentes dominios
+requiere, además, considerar los estados intermedios, la
+recuperación ante fallos y las posibles acciones de
+compensación~\cite{daraghmi2022-saga}.
 
 \subsubsection{Comunicación síncrona, mensajería y tecnologías}
-Una interacción síncrona necesita una respuesta para continuar su flujo; una interacción diferida permite separar en el tiempo la solicitud de trabajo y su procesamiento. Un intermediario de mensajes también puede utilizarse para simular una llamada de ida y vuelta. Por tanto, comparar protocolos exige especificar el patrón de interacción y no solo el nombre de la tecnología.
 
-Kazanavičius y Mažeika~\cite{kazanavicius2023-communication} evaluaron REST, gRPC, GraphQL, RabbitMQ y Kafka mediante llamadas entre cinco procesos. Variaron tamaño y complejidad de mensajes y carga; midieron latencia, solicitudes correctas por segundo, consumo de recursos y otros criterios. El entorno fue C\#/.NET en un único equipo Windows, sin red externa (pp. 7--9). Los autores reconocieron que lenguaje, bibliotecas y plataforma podían cambiar los resultados (pp. 31--33). Sus cifras no son mediciones del SGRA ni permiten declarar un ganador universal para Java o Azure.
+La comunicación entre microservicios puede realizarse mediante
+interacciones síncronas, en las que el consumidor requiere una
+respuesta para continuar una operación, o asíncronas, que
+permiten separar temporalmente la solicitud de trabajo de su
+procesamiento. La selección del mecanismo depende de las
+restricciones de latencia, disponibilidad, rendimiento y
+acoplamiento entre servicios~\cite{kazanavicius2023-communication,
+soylemez2022-challenges}.
 
-Bolanowski y colaboradores~\cite{bolanowski2022-rest-grpc} compararon REST y gRPC en servicios .NET, variando operaciones, carga y uso de TLS. Examinaron clases de intercambio, en lugar de tratar toda comunicación como una carga uniforme, y plantearon repetir el estudio con otras plataformas y patrones. Este contraste indica que, para estudiar consultas de catálogos o estados en SGRA, importan el mensaje y el escenario completo; el formato binario o el uso de HTTP no bastan para anticipar el tiempo de respuesta.
+Kazanavičius y Mažeika~\cite{kazanavicius2023-communication}
+evaluaron REST, gRPC, GraphQL, RabbitMQ y Kafka considerando
+diferentes tamaños de mensajes, condiciones de carga y consumo
+de recursos. Por su parte, Bolanowski y
+colaboradores~\cite{bolanowski2022-rest-grpc} compararon REST
+y gRPC bajo distintas operaciones y configuraciones de
+seguridad. Ambos estudios permiten reconocer la influencia
+del escenario de ejecución sobre el rendimiento, sin
+establecer una tecnología universalmente superior.
 
-Maharjan y colaboradores~\cite{maharjan2023-queues} evaluaron Redis, ActiveMQ Artemis, RabbitMQ y Kafka con OpenMessaging Benchmark y distintas cargas en una instalación local. Encontraron diferencias entre los resultados de latencia y capacidad de procesamiento. Dejaron para trabajo futuro ampliar el análisis de persistencia, tolerancia a fallos, recursos y entornos de despliegue. Por tanto, comparar sus resultados con el experimento de llamadas de ida y vuelta exige distinguir el patrón de comunicación y las garantías evaluadas. En SGRA, la latencia de una consulta y la recuperación de una notificación pendiente son preguntas diferentes.
+En cuanto a la mensajería, Maharjan y
+colaboradores~\cite{maharjan2023-queues} compararon Redis,
+ActiveMQ Artemis, RabbitMQ y Kafka, identificando diferencias
+en latencia y capacidad de procesamiento. Henning y
+Hasselbring~\cite{henning2024-stream-scalability} complementaron
+esta perspectiva mediante la evaluación de frameworks de
+procesamiento de flujos de eventos, mostrando que su
+escalabilidad y eficiencia dependen de la carga y los
+recursos disponibles.
+
+La Tabla~\ref{tab:alternativas-comunicacion} sintetiza las
+principales alternativas y su posible aplicación al SGRA.
 
 \begingroup
-\small\setlength{\tabcolsep}{4pt}\renewcommand{\arraystretch}{1.12}
-\begin{longtable}{@{}p{0.20\textwidth}p{0.36\textwidth}p{0.38\textwidth}@{}}
-\caption{Tecnologías de comunicación y aspectos que deben investigarse.}\\
-\toprule\textbf{Tecnología}&\textbf{Características que comparar}&\textbf{Relación con preguntas del SGRA}\\\midrule\endfirsthead
-\toprule\textbf{Tecnología}&\textbf{Características que comparar}&\textbf{Relación con preguntas del SGRA}\\\midrule\endhead
-REST/HTTP JSON & Contratos de recursos y mensajes inspeccionables; costo de serialización y dependencia de respuesta remota. & Consultas de asignaturas y estados: ¿qué presupuesto de espera y tratamiento de errores requieren?\\\midrule
-gRPC & Contratos tipados, generación de clientes y serialización binaria; herramientas y evolución de contratos. & ¿El tamaño o frecuencia de las comunicaciones justificarían el cambio de herramientas y contratos?\\\midrule
-RabbitMQ & Intermediación y procesamiento mediante consumidores; configuración de confirmaciones, persistencia, reintentos y mensajes fallidos. & Correos y trabajos diferidos: ¿qué retraso y repetición son tolerables y qué ocurre si un consumidor reinicia?\\\midrule
-Kafka & Registro de eventos, consumo y reproducción; partición, retención y orden por estudiar. & ¿Existe una necesidad de reconstruir eventos o alimentar varios consumidores independientes?\\
+\small
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.12}
+
+\begin{longtable}{@{}p{0.20\textwidth}
+                     p{0.36\textwidth}
+                     p{0.38\textwidth}@{}}
+
+\caption{Alternativas de comunicación y aplicabilidad al SGRA.}
+\label{tab:alternativas-comunicacion}\\
+
+\toprule
+\textbf{Mecanismo} &
+\textbf{Características} &
+\textbf{Posible aplicación al SGRA}\\
+\midrule
+\endfirsthead
+
+\toprule
+\textbf{Mecanismo} &
+\textbf{Características} &
+\textbf{Posible aplicación al SGRA}\\
+\midrule
+\endhead
+
 \bottomrule
+\endlastfoot
+
+REST/HTTP &
+Intercambio mediante recursos y operaciones HTTP, adecuado
+para interfaces web~\cite{kazanavicius2023-communication,
+rfc9110-http-semantics}. &
+Consultas de información académica, solicitudes y
+disponibilidad de espacios.
+\\ \midrule
+
+gRPC &
+Comunicación mediante contratos tipados y serialización
+binaria~\cite{bolanowski2022-rest-grpc}. &
+Interacciones internas donde las exigencias de rendimiento
+justifiquen su incorporación.
+\\ \midrule
+
+RabbitMQ &
+Intermediación de mensajes mediante colas y
+enrutamiento~\cite{kazanavicius2023-communication,
+maharjan2023-queues}. &
+Procesamiento diferido de notificaciones y comunicación
+de cambios de estado.
+\\ \midrule
+
+Apache Kafka &
+Registro distribuido de eventos orientado a su almacenamiento
+y consumo posterior~\cite{maharjan2023-queues}. &
+Escenarios que requieran retención de eventos, múltiples
+consumidores o procesamiento continuo.
+\\ \midrule
+
+Procesamiento diferido con persistencia &
+Registro persistente de mensajes pendientes para su
+procesamiento posterior, como plantea el patrón
+\textit{Transactional Outbox}
+~\cite{microsoft-transactional-outbox}. &
+Recuperación de notificaciones pendientes y publicación
+de cambios del negocio.
+\\
+
 \end{longtable}
 \endgroup
 
-La evaluación de RPC del artículo no acredita por sí sola entrega durable de notificaciones. Asimismo, que un método se ejecute de forma asíncrona dentro de una aplicación no demuestra que exista una cola persistente ni recuperación tras reinicios. Para estudiar cada tecnología deben distinguirse respuesta de negocio, aceptación de trabajo, entrega y procesamiento efectivo.
+Además del rendimiento, la comunicación distribuida requiere
+considerar la consistencia de los datos, la recuperación
+ante interrupciones y los posibles efectos de repetir una
+operación. La idempotencia de las solicitudes HTTP y los
+mecanismos de persistencia de mensajes proporcionan fundamentos
+para abordar estos problemas
+~\cite{rfc9110-http-semantics,daraghmi2022-saga,
+microsoft-transactional-outbox}.
 
-\subsubsection{Criterios complementarios antes de decidir}
-La distribución también requiere estudiar seguridad y operación. De Almeida y Canedo~\cite{almeida2022-authentication} revisaron mecanismos de autenticación y autorización, entre ellos OAuth 2.0, OpenID Connect, JWT y pasarelas de API. Reconocieron escasez de validaciones prácticas y advirtieron que la frecuencia de mención no permite inferir el uso real de un mecanismo. Estos elementos cumplen funciones diferentes: su presencia en la literatura no constituye una configuración de seguridad completa para SGRA.
+Para el SGRA, estos antecedentes permiten distinguir entre
+operaciones que requieren verificar información vigente,
+como las consultas académicas y la disponibilidad de espacios,
+y actividades que admiten procesamiento diferido, como el
+envío de notificaciones.
 
-Berardi y colaboradores~\cite{berardi2022-security} analizaron 290 publicaciones sobre seguridad y señalaron problemas abiertos de procedencia de datos, modelos de amenaza y transferencia de soluciones a la práctica. Su revisión amplía la discusión más allá del inicio de sesión: también interesa qué componente produce un dato y bajo qué confianza lo utiliza otro servicio. Söylemez y colaboradores~\cite{soylemez2022-challenges} identificaron, además, dificultades de pruebas, orquestación y correlación de registros heterogéneos. Un servicio que responde o un contenedor que inicia no acreditan por sí solos la corrección y observabilidad del flujo completo.
+La comunicación con sistemas externos también puede
+encapsularse mediante componentes de integración que
+adapten las interfaces del proveedor a los contratos
+internos de los consumidores
+~\cite{microsoft-anti-corruption-layer}.
 
-Estas fuentes permiten formular criterios previos para el SGRA:
-\begin{enumerate}
-\item \textbf{Consistencia y concurrencia:} identificar reglas de programación, estados válidos y resultados inciertos o repetidos. La separación de datos y los límites de aislamiento de las sagas sustentan revisar qué necesita una transacción y qué tolera retraso~\cite{ayas2023-migration,kazanavicius2022-database,daraghmi2022-saga}.
-\item \textbf{Identidad y auditoría:} estudiar autenticación del usuario y del servicio, permisos remotos, procedencia del dato y correlación de acciones. Los trabajos de seguridad y operación permiten plantear estas preguntas sin presuponer un mecanismo concreto~\cite{almeida2022-authentication,berardi2022-security,soylemez2022-challenges}.
-\item \textbf{Archivos y efectos externos:} analizar qué ocurre si guardar un recurso, registrar su referencia o enviar un correo produce resultados parciales. La consistencia distribuida y las limitaciones de los experimentos de mensajería motivan comprobar recuperación y duplicados, sin afirmar que esos estudios validaron el almacenamiento de archivos del SGRA~\cite{daraghmi2022-saga,maharjan2023-queues,ayas2023-migration}.
-\item \textbf{Operación y despliegue:} comparar reproducibilidad, configuración, supervisión y costo de administrar procesos, BD e intermediarios. La migración incluye preparación operativa y evaluación de la descomposición, además del cambio de código~\cite{ayas2023-migration,abgaz2023-decomposition,soylemez2022-challenges}.
-\item \textbf{Evaluación:} contrastar escenarios y recursos comparables, registrando latencia, errores, resultados correctos y consumo total. Los experimentos de comunicación y colas muestran por qué debe explicitarse la carga y distinguir rendimiento de garantías no ensayadas~\cite{kazanavicius2023-communication,bolanowski2022-rest-grpc,maharjan2023-queues}.
-\end{enumerate}
-La selección arquitectónica y su justificación corresponden a una etapa posterior. Este marco aporta conceptos, opciones, límites de evidencia y preguntas para sustentarla.
+
+\subsubsection{Diseño y evolución de contratos de API}
+
+En los sistemas distribuidos, las interfaces de programación
+de aplicaciones (API) establecen las condiciones de interacción
+entre componentes. Su diseño y evolución introducen desafíos
+relacionados con la comprensión de las operaciones, la
+compatibilidad y la adaptación de los consumidores ante
+modificaciones del contrato~\cite{lamothe2022-api-evolution}.
+
+Bogner, Kotstein y Pfaff~\cite{bogner2023-rest-understandability}
+evaluaron la influencia de las convenciones de diseño REST
+sobre la comprensión de las API mediante un experimento con
+105 participantes. Sus resultados aportan evidencia empírica
+sobre la importancia de mantener reglas de diseño consistentes,
+aunque no establecen que todas las convenciones posibles
+produzcan los mismos beneficios.
+
+Lamothe, Guéhéneuc y Shang~\cite{lamothe2022-api-evolution}
+examinaron la literatura sobre evolución de API, identificando
+desafíos asociados con los cambios de interfaces y sus efectos
+sobre desarrolladores y consumidores. Estos antecedentes
+fundamentan la necesidad de considerar la compatibilidad
+y el versionado como parte de la gestión del contrato.
+
+El patrón \textit{API Gateway} proporciona un punto de
+entrada común para los consumidores de una arquitectura
+de microservicios. Mediante el enrutamiento de solicitudes,
+permite abstraer la ubicación de los servicios internos y
+centralizar determinadas responsabilidades transversales,
+como la autenticación y la limitación de solicitudes
+~\cite{microsoft-api-gateway}.
+
+La incorporación de este intermediario requiere considerar
+su capacidad de procesamiento y disponibilidad, puesto que
+puede convertirse en un cuello de botella o un punto único
+de fallo~\cite{microsoft-gateway-routing}.
+
+La especificación OpenAPI proporciona un mecanismo
+independiente del lenguaje de programación para describir
+interfaces HTTP, incluyendo operaciones, parámetros, esquemas
+de datos, respuestas y requisitos de seguridad. Asimismo,
+permite reutilizar definiciones mediante componentes y
+referencias, facilitando la organización de contratos
+extensos~\cite{openapi2020-oas303,openapi2024-oas30}.
+
+La definición de estas interfaces debe respetar la semántica
+de los métodos y códigos de estado HTTP establecida en
+RFC 9110~\cite{rfc9110-http-semantics}. Complementariamente,
+RFC 9457 establece una representación estructurada de errores
+mediante \textit{Problem Details}, que permite comunicar
+información procesable por los consumidores sin definir
+formatos de error independientes para cada
+operación~\cite{rfc9457-problem-details}.
+
+Para el SGRA, estos fundamentos orientan la adopción de
+
+Para el SGRA, estos fundamentos orientan la adopción de
+un punto de entrada común mediante el API Gateway y la
+definición de contratos explícitos, diferenciando las
+interfaces externas de las comunicaciones internas entre
+microservicios.
+
+La utilización de convenciones uniformes, componentes
+reutilizables y mecanismos de gestión de cambios busca
+mantener la coherencia de las interfaces y facilitar su
+evolución~\cite{bogner2023-rest-understandability,
+lamothe2022-api-evolution,openapi2020-oas303}.
+
+La conformidad estructural del contrato constituye un
+criterio de comprobación del diseño, mientras que su
+correspondencia con el comportamiento de las operaciones
+debe verificarse sobre la implementación.
+
+
+
+\subsubsection{Seguridad y control de acceso}
+
+La distribución de funcionalidades entre microservicios
+introduce desafíos de seguridad relacionados con la
+autenticación, la autorización, la protección de las
+comunicaciones y la confianza entre componentes.
+De Almeida y Canedo~\cite{almeida2022-authentication}
+identificaron mecanismos como OAuth 2.0, OpenID Connect,
+JWT y API Gateway en la literatura sobre autenticación
+y autorización de microservicios. Complementariamente,
+Berardi y colaboradores~\cite{berardi2022-security}
+destacaron desafíos asociados con la procedencia de los
+datos, los modelos de amenazas y la aplicación práctica
+de las soluciones de seguridad.
+
+La autenticación permite comprobar la identidad de una
+entidad, mientras que la autorización determina los
+recursos y operaciones a los que puede acceder.
+Rahaman y colaboradores~\cite{rahaman2023-cloud-access}
+analizaron mecanismos de control de acceso en arquitecturas
+nativas de la nube, proporcionando criterios para
+seleccionar modelos de autorización según las
+características y restricciones del sistema.
+
+Venčkauskas y colaboradores
+~\cite{venckauskas2023-token-access} estudiaron una
+estrategia de control de acceso basada en tokens que
+distingue las responsabilidades de autenticación y
+autorización. Este enfoque permite considerar mecanismos
+de verificación de identidad y permisos entre servicios,
+sin asumir que una solicitud es confiable únicamente
+por proceder de la red interna.
+
+Los JSON Web Tokens (JWT) permiten representar información
+asociada con una identidad mediante declaraciones
+(\textit{claims}). Su utilización requiere verificar
+la firma y las condiciones de validez del token,
+incluyendo su emisor y expiración
+~\cite{spring-security-jwt,venckauskas2023-token-access}.
+
+Chatterjee y Prinz~\cite{chatterjee2022-spring-security}
+evaluaron una solución de protección de API basada en
+Spring Security y Keycloak, proporcionando un antecedente
+práctico de integración de mecanismos de autenticación,
+autorización y protección de credenciales en aplicaciones
+de microservicios. Los resultados corresponden a las
+condiciones de su caso de estudio y no implican que
+la incorporación de Keycloak sea necesaria para toda
+implementación basada en Spring Security.
+
+La autorización debe considerar tanto los permisos
+asociados con las funciones del usuario como su acceso
+a recursos particulares. OWASP identifica la autorización
+incorrecta a nivel de objeto, la autenticación deficiente
+y el consumo no restringido de recursos entre los
+principales riesgos de seguridad de las API
+~\cite{owasp2023-api-security}.
+
+La limitación de solicitudes (\textit{Rate Limiting})
+constituye una medida complementaria para controlar
+el consumo de recursos. El estudio de El Malki y
+colaboradores~\cite{elmalki2022-rate-limit} analiza
+su influencia sobre la fiabilidad de arquitecturas
+de microservicios considerando las condiciones de carga
+y los límites establecidos.
+
+Asimismo, Genfer y colaboradores
+~\cite{genfer2025-security-models} estudiaron la
+comprensión de mecanismos de seguridad mediante modelos
+de descomposición arquitectónica enriquecidos con
+información de seguridad. Este antecedente fundamenta
+la representación explícita de las responsabilidades
+de autenticación, autorización y protección de las
+comunicaciones en los modelos arquitectónicos.
+
+Para el SGRA, estos fundamentos orientan la separación
+de las responsabilidades de identidad y acceso, la
+autenticación de solicitudes mediante el API Gateway,
+la utilización de JWT y la autorización específica
+sobre los recursos administrados por cada dominio.
+También sustentan la incorporación de mecanismos
+de limitación de solicitudes y la identificación
+de las responsabilidades de seguridad en el diseño
+arquitectónico.
+
+
+\subsubsection{Resiliencia y tolerancia a fallos}
+
+La comunicación entre componentes distribuidos introduce
+dependencias cuya indisponibilidad puede afectar a otros
+servicios. Soldani y colaboradores
+~\cite{soldani2025-cascading-failures} estudiaron la
+propagación de fallos en arquitecturas de microservicios
+y propusieron un mecanismo de análisis de causas mediante
+registros de ejecución. Su investigación destaca la
+importancia de identificar tanto el origen de un fallo
+como las dependencias a través de las cuales se propaga.
+
+Para reducir el impacto de las interrupciones en las
+comunicaciones remotas, se emplean mecanismos como
+\textit{Timeout}, \textit{Retry} y
+\textit{Circuit Breaker}. Estos permiten limitar las
+esperas, recuperar operaciones afectadas por fallos
+transitorios y evitar llamadas repetidas hacia
+dependencias que presentan errores persistentes
+~\cite{microsoft-transient-faults,
+microsoft-circuit-breaker}.
+
+\begin{table}[htbp]
+\centering
+\small
+\renewcommand{\arraystretch}{1.12}
+\caption{Mecanismos de resiliencia en sistemas distribuidos.}
+\label{tab:fundamentos-resiliencia}
+
+\begin{tabularx}{\textwidth}{@{}p{0.20\textwidth}XX@{}}
+\toprule
+
+\textbf{Mecanismo} &
+\textbf{Finalidad} &
+\textbf{Consideraciones}\\
+
+\midrule
+
+Timeout &
+Limitar el tiempo de espera de una operación remota. &
+Debe considerar la latencia esperada y los recursos
+retenidos durante la espera
+~\cite{microsoft-transient-faults}.\\
+
+\addlinespace
+
+Retry &
+Repetir operaciones afectadas por fallos transitorios. &
+Requiere limitar los intentos, establecer intervalos
+de espera y considerar la idempotencia
+~\cite{microsoft-transient-faults,
+rfc9110-http-semantics}.\\
+
+\addlinespace
+
+Circuit Breaker &
+Interrumpir temporalmente las llamadas hacia una
+dependencia que presenta fallos recurrentes. &
+Requiere establecer condiciones de apertura y
+recuperación del circuito
+~\cite{microsoft-circuit-breaker}.\\
+
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Saleh Sedghpour, Klein y Tordsson
+~\cite{sedghpour2022-traffic-management} evaluaron
+experimentalmente políticas de reintentos y circuit
+breakers en una arquitectura de microservicios.
+Su estudio evidencia que la eficacia de estos
+mecanismos depende de sus configuraciones y las
+condiciones de carga, puesto que una política
+inadecuada puede incrementar la presión sobre los
+servicios afectados.
+
+La recuperación también debe considerar la naturaleza
+de las operaciones. Mientras que determinadas consultas
+pueden repetirse sin modificar el estado del sistema,
+las operaciones no idempotentes requieren mecanismos
+adicionales para evitar efectos duplicados cuando su
+resultado es incierto~\cite{rfc9110-http-semantics}.
+
+Para el SGRA, estos fundamentos orientan la definición
+de políticas de resiliencia en las comunicaciones
+entre el API Gateway, los microservicios y el SGA.
+Se considera especialmente la dependencia compartida
+del servicio de Integración Académica y la necesidad
+de preservar las reglas del negocio cuando no es
+posible verificar información institucional vigente.
+
+La selección de los tiempos de espera, límites de
+reintentos y condiciones de recuperación debe responder
+a los requisitos de calidad y a las características
+de cada interacción, considerando que los resultados
+experimentales de otras arquitecturas no determinan
+directamente los valores adecuados para el SGRA
+~\cite{sedghpour2022-traffic-management,
+microsoft-transient-faults}.
+
+
+\subsubsection{Contenerización y seguridad operativa}
+
+La contenerización permite empaquetar aplicaciones junto
+con sus dependencias y establecer condiciones de ejecución
+reproducibles. Docker proporciona mecanismos para definir
+la construcción de imágenes, la configuración de los
+contenedores y la separación de los entornos de
+ejecución~\cite{docker-build-best-practices}.
+
+La construcción en múltiples etapas (\textit{Multi-stage
+Builds}) permite separar las herramientas necesarias para
+compilar una aplicación de los componentes requeridos
+durante su ejecución. Esta estrategia facilita la
+reducción del contenido de las imágenes finales y su
+combinación con prácticas como la selección de imágenes
+base apropiadas y la ejecución mediante usuarios sin
+privilegios administrativos~\cite{docker-multistage,
+docker-build-best-practices}.
+
+Mills, White y Legg~\cite{mills2023-docker-security}
+analizaron la evolución de 380 imágenes de contenedores
+en tres períodos de observación, considerando factores
+de mantenimiento y vulnerabilidades. Su investigación
+fundamenta la necesidad de revisar periódicamente las
+imágenes y sus dependencias, dado que la seguridad de
+una imagen no constituye una propiedad permanente.
+
+Complementariamente, Choi y colaboradores
+~\cite{choi2024-container-misconfiguration} estudiaron
+las amenazas asociadas con componentes de contenerización
+incorrectamente configurados y expuestos a Internet.
+Este antecedente destaca la importancia de controlar
+la exposición de servicios y revisar sus configuraciones
+de seguridad.
+
+Docker Compose permite organizar aplicaciones compuestas
+por múltiples contenedores, definiendo sus servicios,
+redes, dependencias y volúmenes. Las redes permiten
+delimitar la conectividad entre componentes, mientras
+que los volúmenes proporcionan almacenamiento persistente
+independiente del ciclo de vida de los contenedores
+~\cite{docker-compose-networking,docker-volumes}.
+
+Las comprobaciones de salud (\textit{Healthchecks})
+permiten evaluar condiciones específicas de funcionamiento
+y coordinar el inicio de servicios dependientes. Sin
+embargo, su alcance está determinado por las comprobaciones
+configuradas y no sustituye las pruebas funcionales
+ni la evaluación de disponibilidad del sistema
+~\cite{docker-compose-startup}.
+
+Para el SGRA, estos fundamentos orientan la utilización
+de Dockerfiles de múltiples etapas, usuarios sin
+privilegios de root, redes diferenciadas para la
+comunicación y el acceso a datos, almacenamiento
+persistente y comprobaciones de salud.
+
+La contenerización complementa la separación lógica
+de los microservicios, sin garantizar por sí sola
+la seguridad, la independencia de fallos o la alta
+disponibilidad de la infraestructura
+~\cite{mills2023-docker-security,
+choi2024-container-misconfiguration}.
+
+
+\subsubsection{Síntesis de criterios arquitectónicos}
+
+Los antecedentes funcionales y técnicos analizados permiten
+establecer criterios para el diseño de la arquitectura
+distribuida del SGRA. La Tabla~\ref{tab:criterios-arquitectonicos}
+sintetiza los fundamentos de la literatura y su relación
+con las necesidades particulares del sistema.
+
+\begingroup
+\small
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.15}
+
+\begin{longtable}{@{}p{0.19\textwidth}
+                     p{0.37\textwidth}
+                     p{0.37\textwidth}@{}}
+
+\caption{Criterios derivados de la literatura y su aplicación
+al SGRA.}
+\label{tab:criterios-arquitectonicos}\\
+
+\toprule
+\textbf{Criterio} &
+\textbf{Fundamento teórico} &
+\textbf{Aplicación al SGRA}\\
+\midrule
+\endfirsthead
+
+\toprule
+\textbf{Criterio} &
+\textbf{Fundamento teórico} &
+\textbf{Aplicación al SGRA}\\
+\midrule
+\endhead
+
+\bottomrule
+\endlastfoot
+
+Descomposición y modularidad &
+Delimitación de servicios según capacidades del negocio,
+cohesión y dependencias
+~\cite{abgaz2023-decomposition,
+soylemez2022-challenges}. &
+Separación de responsabilidades entre Refuerzos,
+Espacios, Identidad, Notificaciones e Integración
+Académica.
+\\ \midrule
+
+Integración externa &
+Adaptación de contratos y aislamiento del dominio
+respecto a modelos de sistemas externos
+~\cite{microsoft-anti-corruption-layer}. &
+Encapsulamiento de la comunicación con el SGA
+mediante el servicio de Integración Académica.
+\\ \midrule
+
+Propiedad y consistencia de datos &
+Persistencia privada, coordinación de transacciones
+locales y control de la vigencia de datos derivados
+~\cite{microsoft-microservices-data,
+daraghmi2022-saga,microsoft-cache-aside}. &
+Bases privadas por microservicio, conservación del
+SGA como fuente institucional y uso selectivo
+de caché.
+\\ \midrule
+
+Comunicación &
+Selección de mecanismos según dependencias
+temporales, rendimiento y garantías de entrega
+~\cite{kazanavicius2023-communication,
+maharjan2023-queues,
+microsoft-transactional-outbox}. &
+Diferenciación entre consultas que requieren
+respuesta inmediata y actividades que admiten
+procesamiento diferido.
+\\ \midrule
+
+Contratos e interfaces &
+Comprensibilidad, evolución, descripción formal
+y normalización de interfaces
+~\cite{bogner2023-rest-understandability,
+lamothe2022-api-evolution,
+openapi2020-oas303,rfc9457-problem-details}. &
+Contratos OpenAPI, convenciones uniformes,
+versionado y representación común de errores.
+\\ \midrule
+
+Seguridad &
+Control de acceso, verificación de identidad
+y protección de recursos
+~\cite{almeida2022-authentication,
+venckauskas2023-token-access,
+owasp2023-api-security}. &
+Autenticación mediante el API Gateway, JWT,
+autorización por roles y recursos, y protección
+de las comunicaciones internas.
+\\ \midrule
+
+Resiliencia &
+Control de esperas, recuperación de fallos
+transitorios y reducción de fallos en cascada
+~\cite{sedghpour2022-traffic-management,
+microsoft-transient-faults,
+microsoft-circuit-breaker}. &
+Políticas de timeout, reintentos y circuit breaker
+según las características de las dependencias.
+\\ \midrule
+
+Despliegue y operación &
+Construcción reproducible, mantenimiento de
+imágenes y coordinación de dependencias
+~\cite{docker-multistage,
+mills2023-docker-security,
+docker-compose-startup}. &
+Contenerización mediante Docker y Compose,
+redes diferenciadas, persistencia y
+comprobaciones de salud.
+\\ \midrule
+
+Evaluación y riesgos &
+Identificación de problemas técnicos y evaluación
+de las alternativas según sus condiciones de
+funcionamiento
+~\cite{soylemez2022-challenges,
+ayas2023-migration,
+soldani2025-cascading-failures}. &
+Comprobación de requisitos de calidad,
+comunicación, aislamiento de datos,
+seguridad y recuperación ante fallos.
+\\
+
+\end{longtable}
+\endgroup
+
+Los criterios anteriores constituyen una síntesis de
+la literatura y su aplicabilidad al dominio del SGRA.
+No representan resultados experimentales del sistema
+ni implican que todos los patrones analizados deban
+implementarse.
+
+La selección y justificación de las alternativas,
+su correspondencia con los requisitos y la comprobación
+de su funcionamiento se desarrollan en los apartados
+de arquitectura, comunicación, seguridad, resiliencia
+y despliegue.

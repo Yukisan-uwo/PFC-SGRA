@@ -1,38 +1,154 @@
 % Responsable: Belinda
 % Issues: R05.1, R05.2 y R05.5
-\subsubsection{Convenciones del contrato}
-Se propone OpenAPI 3.0.3 para el contrato REST externo del SGRA, con versión 1.0.0 y ruta base \nolinkurl{/api/v1} a través del Gateway. La especificación externa se distingue de los contratos REST internos; estos últimos no constituyen rutas públicas. La agrupación por etiquetas toma como referencia los cinco dominios de ADR-003, cuya revisión se encuentra pendiente.
 
-Los recursos se nombran en español, en plural, minúsculas y con guiones para nombres compuestos. Los campos JSON y los identificadores únicos de operación emplean camelCase; los esquemas reutilizables, PascalCase. Las enumeraciones se representan en mayúsculas con guiones bajos. GET se utiliza para consultas, POST para creaciones, PUT para reemplazos, PATCH para modificaciones parciales y DELETE para eliminaciones permitidas. Las transiciones complejas se representan mediante operaciones específicas, por ejemplo \nolinkurl{POST /solicitudes/{id}/cancelaciones}, sujetas a autorización y validación de estado. Este ejemplo ilustra la convención y no acredita implementación.
+\subsubsection{Convenciones del contrato}
+
+El contrato REST externo del SGRA utiliza la especificación
+OpenAPI 3.0.3~\cite{openapi2020-oas303}, con versión
+1.0.0 y ruta base \nolinkurl{/api/v1} a través del
+API Gateway. La especificación externa se distingue
+de los contratos REST internos, cuyas operaciones
+no constituyen necesariamente rutas públicas.
+La agrupación por etiquetas toma como referencia
+los cinco dominios establecidos en ADR-003.
+
+La adopción de convenciones uniformes y mecanismos
+de versionado se fundamenta en los estudios sobre
+comprensibilidad y evolución de interfaces
+~\cite{bogner2023-rest-understandability,
+lamothe2022-api-evolution}.
+
+Como convenciones propias del SGRA, los recursos se
+nombran en español, en plural, minúsculas y con
+guiones para nombres compuestos. Los campos JSON
+y los identificadores únicos de operación emplean
+camelCase; los esquemas reutilizables, PascalCase.
+Las enumeraciones se representan en mayúsculas
+con guiones bajos.
+
+La utilización de los métodos HTTP se establece
+conforme a su semántica: GET para consultas,
+POST para procesamiento específico del recurso,
+incluida la creación de registros, PUT para
+reemplazos y DELETE para eliminaciones permitidas
+~\cite{rfc9110-http-semantics}. PATCH se utiliza
+para modificaciones parciales
+~\cite{rfc5789-http-patch}.
+
+Las transiciones complejas del negocio se representan
+mediante operaciones específicas, por ejemplo
+\nolinkurl{POST /solicitudes/{id}/cancelaciones},
+sujetas a autorización y validación de estado.
+Este ejemplo ilustra una convención del diseño
+y no acredita su implementación.
 
 \subsubsection{Parámetros y representación de datos}
-Los filtros se aplican según la operación y el ámbito autorizado. Se propone paginación con \texttt{page} desde cero, \texttt{size} de 20 por defecto y máximo de 100 registros, y \texttt{sort} con campo y dirección. La respuesta paginada contiene \texttt{content}, \texttt{page}, \texttt{size}, \texttt{totalElements} y \texttt{totalPages}. Las fechas y horas se expresan conforme a ISO 8601 y, para instantes concretos, RFC 3339 con zona horaria; las duraciones se expresan en minutos.
+
+Los filtros se aplican según la operación y el ámbito
+autorizado. Se establece como convención del contrato
+la paginación con \texttt{page} desde cero,
+\texttt{size} de 20 por defecto y máximo de 100
+registros, y \texttt{sort} con campo y dirección.
+
+La respuesta paginada contiene \texttt{content},
+\texttt{page}, \texttt{size}, \texttt{totalElements}
+y \texttt{totalPages}.
+
+Las fechas y horas se representan mediante formatos
+compatibles con ISO 8601. Para instantes concretos
+se utiliza el formato \texttt{date-time}, definido
+por OpenAPI a partir de RFC 3339
+~\cite{openapi2020-oas303}. Las duraciones se
+expresan en minutos como convención del SGRA.
 
 \subsubsection{Errores, seguridad y trazabilidad}
-Se propone el formato Problem Details de RFC 9457 (\url{https://www.rfc-editor.org/rfc/rfc9457.html}), con tipo de contenido \nolinkurl{application/problem+json} y extensión \texttt{codigo} para identificar errores del negocio. Los códigos HTTP se seleccionan según el comportamiento de cada operación. La autenticación externa JWT Bearer se establece por defecto; las excepciones públicas y los detalles de seguridad se coordinarán con R07. Las extensiones \nolinkurl{x-microservicio}, \nolinkurl{x-requisitos} y \nolinkurl{x-estado-implementacion} permiten identificar el dominio, los requisitos asociados y distinguir operaciones planificadas de implementadas.
+
+La representación de errores utiliza el formato
+\textit{Problem Details}, establecido en RFC 9457
+~\cite{rfc9457-problem-details}, con tipo de
+contenido \nolinkurl{application/problem+json}.
+
+El contrato incorpora la extensión \texttt{codigo}
+para identificar condiciones de error específicas
+del SGRA. Los códigos de estado HTTP se seleccionan
+según el resultado y la semántica de cada operación
+~\cite{rfc9110-http-semantics}.
+
+La autenticación externa mediante JWT Bearer se
+establece por defecto en el contrato OpenAPI.
+Las operaciones públicas se declaran como excepciones
+explícitas mediante los mecanismos de seguridad de
+la especificación~\cite{openapi2020-oas303}.
+
+En la prueba de concepto, la operación de inicio
+de sesión constituye una excepción pública, mientras
+que la consulta académica de demostración requiere
+autenticación. La emisión y verificación de tokens
+se describen en el apartado de seguridad.
+
+Las extensiones \nolinkurl{x-microservicio},
+\nolinkurl{x-requisitos} y
+\nolinkurl{x-estado-implementacion} constituyen
+convenciones de trazabilidad del SGRA para
+identificar el dominio, los requisitos asociados
+y distinguir las operaciones planificadas de las
+implementadas.
 
 \subsubsection{Organización modular}
-El archivo \nolinkurl{api/openapi-root.yaml} registra referencias relativas a los Path Items por dominio y a los componentes reutilizables. El contrato autónomo \nolinkurl{api/openapi.yaml} se genera mediante Redocly CLI. Las convenciones y el procedimiento de integración se describen en \nolinkurl{api/README.md}. La estructura inicial no contiene operaciones definitivas; su validación y la aceptación del equipo deberán registrarse antes de cerrar R05.1. La especificación se basa en \url{https://spec.openapis.org/oas/v3.0.3.html}.
 
-\subsubsection{Componentes reutilizables}
-\pendiente{Belinda: completar los esquemas y componentes de R05.2.}
+OpenAPI admite la reutilización de definiciones
+mediante componentes y referencias a documentos
+externos~\cite{openapi2020-oas303}.
 
-\subsubsection{Tres endpoints representativos}
-\pendiente{Belinda: incorporar los tres endpoints representativos exigidos por la rúbrica en R05.5.}
+El archivo \nolinkurl{api/openapi-root.yaml}
+registra referencias relativas a los Path Items
+por dominio y a los componentes reutilizables.
+El contrato autónomo \nolinkurl{api/openapi.yaml}
+se genera mediante Redocly CLI.
+
+Esta organización permite distribuir la edición
+del contrato entre los responsables de cada
+dominio y mantener definiciones comunes para
+su posterior consolidación.
+
+Las convenciones y el procedimiento de integración
+se describen en \nolinkurl{api/README.md}.
+
+La estructura inicial del contrato fue comprobada
+antes de incorporar operaciones. Posteriormente
+se integraron las operaciones de autenticación
+y consulta académica correspondientes a la prueba
+de concepto.
 
 \paragraph{Herramienta de consolidación y comprobación.}
 
-Para la gestión del contrato OpenAPI modular se utiliza
-Redocly CLI, versión 2.87.0, que permite resolver las
-referencias externas, consolidar las definiciones en
-un único archivo y comprobar su conformidad con la
-especificación OpenAPI 3.0.3.
+Para la gestión del contrato modular se utiliza
+Redocly CLI, versión 2.87.0. La herramienta permite
+resolver referencias externas, consolidar las
+definiciones en un único archivo e identificar
+problemas mediante reglas de validación
+~\cite{redocly-lint-bundle}.
 
 La comprobación inicial de los archivos
 \nolinkurl{api/openapi-root.yaml} y
-\nolinkurl{api/openapi.yaml} se realizó satisfactoriamente
-mediante el conjunto de reglas \texttt{spec}.
+\nolinkurl{api/openapi.yaml} se realizó
+satisfactoriamente mediante el conjunto de reglas
+\texttt{spec}.
 
-Los comandos de consolidación y comprobación se
-documentan en \nolinkurl{api/README.md} para garantizar
-la reproducibilidad del procedimiento.
+Los comandos de consolidación y comprobación
+se documentan en \nolinkurl{api/README.md}
+para garantizar la reproducibilidad del
+procedimiento.
+
+La conformidad estructural del contrato no
+sustituye la comprobación de su correspondencia
+con el comportamiento de las operaciones
+implementadas.
+
+\subsubsection{Componentes reutilizables}
+
+\pendiente{Belinda: completar los esquemas y componentes de R05.2.}
+
+\subsubsection{Tres endpoints representativos}
+
+\pendiente{Belinda: incorporar los tres endpoints representativos exigidos por la rúbrica en R05.5.}
