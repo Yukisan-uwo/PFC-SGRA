@@ -173,7 +173,7 @@ autenticación.
 Modelos de intercambio, enumeraciones y tipos comunes. & 124 \\
 
 \texttt{parameters.yaml} &
-Identificadores de ruta, filtros y paginación. & 35 \\
+Identificadores de ruta, filtros y paginación. & 36 \\
 
 \texttt{responses.yaml} &
 Respuestas HTTP, errores y descargas binarias. & 18 \\
@@ -184,7 +184,7 @@ Ejemplos reutilizables con datos sintéticos. & 9 \\
 \texttt{security-schemes.yaml} &
 Autenticación JWT Bearer. & 1 \\
 \midrule
-\textbf{Total} & & \textbf{187} \\
+\textbf{Total} & & \textbf{188} \\
 \bottomrule
 \end{tabularx}
 \end{table}
@@ -256,6 +256,16 @@ reprogramaciones y la asistencia. Las versiones
 de programación permiten relacionar las reservas
 y las respuestas individuales con el horario
 correspondiente.
+
+La consulta de reserva distingue \texttt{solicitudReservaId}
+(UUID) de \texttt{reservaId} (entero positivo, anulable
+si todavía no existe asignación), sin un alias
+\texttt{id} que duplique la referencia a la reserva efectiva.
+Se incorpora \texttt{revisionReserva} opcional de salida, cuyo ámbito
+es la solicitud de reserva, sin confundirla con
+\texttt{versionProgramacion}.
+El estado de asignación válida es \texttt{CONFIRMADA}. La envoltura de mensajería y sus identificadores
+de operación no se trasladan automáticamente al API público.
 
 Las restricciones dependientes de información
 persistida, permisos, disponibilidad y transiciones

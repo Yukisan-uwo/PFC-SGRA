@@ -419,6 +419,8 @@ components:
       $ref: ./components/parameters.yaml#/SolicitudIdRuta
     ReservaIdRuta:
       $ref: ./components/parameters.yaml#/ReservaIdRuta
+    SolicitudReservaIdRuta:
+      $ref: ./components/parameters.yaml#/SolicitudReservaIdRuta
     RecursoIdRuta:
       $ref: ./components/parameters.yaml#/RecursoIdRuta
     FiltroAsignatura:

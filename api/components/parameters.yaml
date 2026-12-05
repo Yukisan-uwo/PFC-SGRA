@@ -57,8 +57,20 @@ ReservaIdRuta:
   name: reservaId
   in: path
   required: true
+  description: Identificador de una reserva efectiva, no de una solicitud pendiente.
   schema:
     $ref: './schemas.yaml#/Identificador'
+
+SolicitudReservaIdRuta:
+  name: solicitudReservaId
+  in: path
+  required: true
+  description: >
+    UUID de una solicitud de reserva, con o sin asignación efectiva.
+    Su registro no define ni publica una ruta REST.
+  schema:
+    type: string
+    format: uuid
 
 RecursoIdRuta:
   name: recursoId

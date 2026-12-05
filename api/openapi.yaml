@@ -575,6 +575,11 @@ components:
           $ref: '#/components/schemas/Identificador'
         reservaId:
           $ref: '#/components/schemas/Identificador'
+        solicitudReservaId:
+          type: string
+          format: uuid
+          description: |
+            Referencia para avisos de reserva, incluso si aún no existe una reserva efectiva. Se omite en eventos de otros dominios.
         destinatarioId:
           $ref: '#/components/schemas/Identificador'
         estado:
@@ -1397,10 +1402,10 @@ components:
     EstadoReserva:
       type: string
       description: |
-        Estado de la reserva física, independiente del estado general del refuerzo académico.
+        Estado de la reserva física, independiente del estado general del refuerzo académico. CONFIRMADA corresponde a una asignación válida según EVT03; no se utiliza ASIGNADA como valor del contrato.
       enum:
         - PENDIENTE
-        - ASIGNADA
+        - CONFIRMADA
         - RECHAZADA
         - LIBERADA
       example: PENDIENTE
@@ -1469,7 +1474,8 @@ components:
     ReservaEspacio:
       type: object
       required:
-        - id
+        - solicitudReservaId
+        - reservaId
         - sesionId
         - versionProgramacion
         - tipoEspacio
@@ -1480,13 +1486,29 @@ components:
         - estado
         - fechaSolicitud
       properties:
-        id:
-          $ref: '#/components/schemas/Identificador'
+        solicitudReservaId:
+          type: string
+          format: uuid
+          description: |
+            Identificador de la solicitud de reserva, incluso antes de existir una asignación efectiva. Corresponde a CMD01 y EVT03.
+        reservaId:
+          type: integer
+          format: int64
+          minimum: 1
+          nullable: true
+          description: |
+            Identificador de la reserva efectiva. Se incluye con null cuando todavía no existe; no se sustituye por un ID ficticio ni por solicitudReservaId. Se conserva como referencia histórica después de liberar una reserva que sí existió.
         sesionId:
           $ref: '#/components/schemas/Identificador'
         versionProgramacion:
           type: integer
           minimum: 1
+        revisionReserva:
+          type: integer
+          minimum: 1
+          readOnly: true
+          description: |
+            Revisión del resultado de MS02 por solicitudReservaId. No sustituye versionProgramacion ni se compara entre solicitudes distintas. Permite reconocer resultados sucesivos. Se omite si MS02 todavía no ha registrado un resultado; no se inventa una revisión para una solicitud en tránsito.
         tipoEspacio:
           $ref: '#/components/schemas/TipoEspacio'
         fecha:
@@ -1511,11 +1533,13 @@ components:
         motivoRechazo:
           type: string
       description: |
-        Reserva física asociada a una sesión y a una versión determinada de su programación. El espacio asignado solo se presenta como vigente cuando existe una asignación válida.
+        Consulta de la solicitud de reserva y de su asignación efectiva, si existe, asociada a una sesión y versión de programación. PENDIENTE no implica que exista reservaId. CONFIRMADA requiere reservaId no nulo y espacioAsignado válido. RECHAZADA no equivale a rechazar el refuerzo. LIBERADA puede resultar de invalidar una solicitud todavía sin asignación o de liberar una reserva efectiva. espacioAsignado solo se incluye como vigente en CONFIRMADA. Las transiciones y la coherencia de estos campos se validan en MS02. No representa la envoltura de mensajería ni el registro de Outbox.
       example:
-        id: 60
+        solicitudReservaId: 7126a20c-ff28-4295-ad91-dd216c9b5f9d
+        reservaId: null
         sesionId: 30
         versionProgramacion: 2
+        revisionReserva: 1
         tipoEspacio: LABORATORIO
         fecha: '2026-12-11'
         horaInicio: '10:00:00'
@@ -1546,7 +1570,7 @@ components:
           type: integer
           minimum: 1
       description: |
-        Asignación realizada por un gestor autorizado. El servicio comprueba la jurisdicción, el tipo, la capacidad y la disponibilidad durante todo el intervalo de la reserva. La programación debe corresponder a la versión vigente.
+        Asignación realizada por un gestor autorizado. Resuelve una solicitud de reserva pendiente y genera una reserva CONFIRMADA; no cambia directamente el refuerzo. El servicio comprueba la jurisdicción, el tipo, la capacidad y la disponibilidad durante todo el intervalo de la reserva. La programación debe corresponder a la versión vigente.
       example:
         espacioId: 12
         versionProgramacion: 2
@@ -1562,7 +1586,7 @@ components:
           type: string
           example: No existen espacios disponibles en ese intervalo.
       description: |
-        Rechazo de una reserva por el gestor autorizado. No implica cancelar ni rechazar el refuerzo académico.
+        Rechazo de una solicitud de reserva por el gestor autorizado. No exige que ya exista una reserva efectiva. No implica cancelar ni rechazar el refuerzo académico.
       example:
         versionProgramacion: 2
         motivo: No existen espacios disponibles en ese intervalo.
@@ -2208,7 +2232,7 @@ components:
           items:
             $ref: '#/components/schemas/MarcaAsistencia'
       description: |
-        Registro de asistencia correspondiente a la programación vigente. No se admiten estudiantes duplicados, retirados ni participantes que hayan rechazado una reprogramación. En una sesión reprogramada solo se registra asistencia de quienes aceptaron el horario vigente y permanecen activos. Guardar la asistencia no realiza el cierre de la sesión.
+        Registro de asistencia correspondiente a la programación vigente, en estado ACEPTADA o REPROGRAMADA. Una sesión presencial requiere un espacio confirmado. No se admiten estudiantes duplicados, retirados ni participantes que hayan rechazado una reprogramación. En una sesión reprogramada solo se registra asistencia de quienes aceptaron el horario vigente y permanecen activos. Guardar la asistencia no realiza el cierre de la sesión.
       example:
         versionProgramacion: 2
         participantes:
@@ -2396,7 +2420,7 @@ components:
           description: |
             Referencias a recursos previamente asociados a la sesión y cuya publicación ha sido autorizada.
       description: |
-        Registro de cierre realizado por el docente asignado. Solo procede en estado ACEPTADA o REPROGRAMADA, con participantes activos y, cuando corresponda, al menos una aceptación vigente de un participante activo. El servicio valida la pertenencia de los recursos y los permisos sobre las observaciones individuales.
+        Registro de cierre realizado por el docente asignado. Solo procede en estado ACEPTADA o REPROGRAMADA, con participantes activos y, cuando corresponda, al menos una aceptación vigente de un participante activo. Una sesión presencial requiere un espacio confirmado. El servicio valida la pertenencia de los recursos y los permisos sobre las observaciones individuales.
       example:
         versionProgramacion: 2
         temasTratados:
@@ -2691,8 +2715,18 @@ components:
       name: reservaId
       in: path
       required: true
+      description: Identificador de una reserva efectiva, no de una solicitud pendiente.
       schema:
         $ref: '#/components/schemas/Identificador'
+    SolicitudReservaIdRuta:
+      name: solicitudReservaId
+      in: path
+      required: true
+      description: |
+        UUID de una solicitud de reserva, con o sin asignación efectiva. Su registro no define ni publica una ruta REST.
+      schema:
+        type: string
+        format: uuid
     RecursoIdRuta:
       name: recursoId
       in: path
