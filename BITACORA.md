@@ -4896,3 +4896,39 @@ Los issues compartidos pueden contabilizarse para más de un integrante. El crit
 ### Tiempo dedicado
 
 30 minutos.
+
+## 5 de diciembre de 2026 — Verificación audiovisual y cierre de E2 (issues #115, #116, #120, #121 y #117)
+
+**Integrante participante:** Mario Zambrano.
+
+### Actividades realizadas
+
+- Preparé el entorno de demostración mediante Docker Compose.
+- Comprobé el funcionamiento de los cinco contenedores.
+- Verifiqué la autenticación mediante JWT y las respuestas HTTP 200, 201 y 401.
+- Presenté la demostración funcional correspondiente al líder de desarrollo debido a su ausencia en la grabación.
+- Expliqué las actividades y resultados de mi responsabilidad de calidad.
+- Participé en la grabación y revisé el video publicado.
+- Comprobé su duración, accesibilidad y ausencia de credenciales visibles.
+- Incorporé el enlace del video al README.
+- Actualicé el registro integral de verificación final.
+
+### Resultados obtenidos
+
+- Video publicado con una duración de 6 minutos y 51 segundos.
+- Demostración funcional incluida.
+- Enlace disponible mediante YouTube.
+- Salvedad de participación individual registrada.
+- Revisión técnica y documental finalizada.
+
+### Evidencias
+
+- [Video de presentación de E2](https://youtu.be/DcqLFKOAKD8).
+- `README.md`.
+- `evidencias/E2/verificacion-final/07-video-publicado.png`.
+- `evidencias/E2/verificacion-final/registro-verificacion-final.md`.
+
+### Tiempo dedicado
+
+1 hora.
+

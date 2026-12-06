@@ -134,16 +134,17 @@ Las cuatro contribuciones individuales contienen 56 enlaces a commits cuya autor
 
 ## 9. Registro de observaciones
 
-| ID | Fecha | Origen | Observación | Prioridad | Responsable | Estado |
-|---|---|---|---|---|---|---|
-| OBS-01 | 05/12/2026 | Revisión interna | Riesgos y contenerización desactualizados | Alta | Mario | Resuelta |
-| OBS-02 | 05/12/2026 | Revisión interna | Arquitectura y comunicación con referencias desactualizadas | Alta | Bryan | Resuelta |
-| OBS-03 | 05/12/2026 | Revisión interna | Inconsistencia contractual de RF08 y RF15 | Alta | Belinda y Bryan | Resuelta |
-| OBS-04 | 05/12/2026 | Pruebas de autenticación | Tratamiento de entradas inválidas de inicio de sesión | Alta | Khriz | Resuelta |
-| OBS-05 | 05/12/2026 | Revisión bibliográfica | Referencia registrada sin citar | Media | Mario | Resuelta |
-| OBS-06 | 05/12/2026 | Revisión de evidencias | Fotografías de diseño y bosquejo pendientes de incorporar | Alta | Bryan | Resuelta |
-| OBS-07 | 05/12/2026 | Compilación independiente | Desbordamientos horizontales y verticales en el PDF | Alta | Belinda | Resuelta y verificada |
-| OBS-08 | 05/12/2026 | Revisión interna | Video de presentación pendiente de publicación | Alta | Khriz y Mario | Pendiente |
+| ID | Fecha | Origen | Observación | Artefacto afectado | Prioridad | Responsable | Estado |
+|---|---|---|---|---|---|---|---|
+| OBS-01 | 05/12/2026 | Revisión interna | Riesgos y contenerización desactualizados | Matriz de riesgos y ADR-005 | Alta | Mario | Resuelta |
+| OBS-02 | 05/12/2026 | Revisión interna | Arquitectura y comunicación desactualizadas | Informe y ADR | Alta | Bryan | Resuelta |
+| OBS-03 | 05/12/2026 | Revisión interna | Inconsistencia contractual de RF08 y RF15 | OpenAPI y trazabilidad | Alta | Belinda y Bryan | Resuelta |
+| OBS-04 | 05/12/2026 | Pruebas de autenticación | Tratamiento de entradas inválidas | API Gateway | Alta | Khriz | Resuelta |
+| OBS-05 | 05/12/2026 | Revisión bibliográfica | Referencia registrada sin citar | Bibliografía | Media | Mario | Resuelta |
+| OBS-06 | 05/12/2026 | Revisión de evidencias | Fotografías de diseño y bosquejo pendientes | Evidencias de diseño | Alta | Bryan | Resuelta |
+| OBS-07 | 05/12/2026 | Compilación independiente | Desbordamientos horizontales y verticales | docs/main.pdf | Alta | Belinda | Resuelta y verificada |
+| OBS-08 | 05/12/2026 | Revisión interna | Video pendiente de publicación | Video y README.md | Alta | Khriz y Mario | Publicado y verificado |
+| OBS-09 | 05/12/2026 | Grabación | Ausencia del líder de desarrollo | Video de presentación | Alta | Khriz | Salvedad registrada |
 
 ## 10. Verificación de condiciones de entrega
 
@@ -159,9 +160,16 @@ Las cuatro contribuciones individuales contienen 56 enlaces a commits cuya autor
 | Historial y aportes individuales | Comprobados |
 | Archivos sensibles y patrones de secretos | Revisados |
 | Presentación final del PDF | Correcciones verificadas |
-| Accesibilidad del video | Pendiente |
+| Accesibilidad del video | Comprobada |
+| Duración del video | 6 minutos y 51 segundos |
+| Demostración funcional | Comprobada |
+| Participación audiovisual individual | Tres integrantes; ausencia de Khriz registrada |
 | PDF de una página para el SGA | Entregado en el SGA |
-| Cumplimiento del plazo de entrega | Pendiente de cierre |
+| Cumplimiento del plazo de entrega | Verificable mediante el historial del repositorio y el registro del SGA |
+
+El video fue publicado en YouTube con visibilidad no listada. Durante la revisión se comprobó la demostración funcional y la ausencia de credenciales visibles.
+
+Debido a la ausencia de Khriz Coronel, Mario Zambrano presentó la demostración correspondiente al líder de desarrollo, respetando la autoría de sus aportes.
 
 ## 11. Evidencias de verificación
 
@@ -171,6 +179,8 @@ Las cuatro contribuciones individuales contienen 56 enlaces a commits cuya autor
 4. [Revisión de archivos sensibles](04-verificacion-archivos-sensibles.png).
 5. [Revisión de credenciales](05-verificacion-credenciales.png).
 6. [Verificación del PDF corregido](06-verificacion-pdf-corregido.png).
+7. [Video publicado](07-video-publicado.png).
+8. [Video de presentación de E2](https://youtu.be/DcqLFKOAKD8).
 
 ## 12. Resultado de la revisión
 
@@ -178,6 +188,6 @@ Se comprobó la reproducibilidad del informe acumulativo, la validez de los cont
 
 Las correcciones de maquetación fueron verificadas mediante una nueva compilación independiente de 250 páginas.
 
-La carátula correspondiente a E2 fue entregada en el SGA por el responsable de calidad.
+La carátula correspondiente a E2 fue entregada en el SGA y el video de presentación fue publicado y enlazado desde el README.
 
-Queda pendiente la comprobación del video de presentación y la confirmación del cumplimiento del plazo de entrega.
+La revisión técnica y documental concluyó satisfactoriamente dentro del alcance implementado de la prueba de concepto. Se deja constancia de la salvedad relacionada con la participación audiovisual del líder de desarrollo.

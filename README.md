@@ -501,4 +501,5 @@ Estos repositorios corresponden a la base funcional de referencia. La prueba de 
 
 - [Repositorio principal](https://github.com/Yukisan-uwo/PFC-SGRA).
 - [GitHub Projects](https://github.com/users/Yukisan-uwo/projects/1/views/6).
-- Video de presentación E2: pendiente de publicación.
+- [Video de presentación de E2](https://youtu.be/DcqLFKOAKD8).
+- [Registro integral de verificación de calidad](evidencias/E2/verificacion-final/registro-verificacion-final.md).
