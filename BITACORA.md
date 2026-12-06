@@ -3931,3 +3931,37 @@ Las precisiones sobre reprogramación, reservas, participación individual y pri
 ### Tiempo dedicado
 
 15 minutos.
+
+## 5 de diciembre de 2026 — Verificación bibliográfica final de E2 (issue #112)
+
+**Integrante participante:** Mario Zambrano.
+
+### Actividades realizadas
+
+- Comparé el archivo bibliográfico de E1 con la versión final de E2.
+- Comprobé las referencias generadas mediante Biber.
+- Revisé los DOI y los resultados de indexación.
+- Identifiqué la referencia registrada que no aparece en el informe compilado.
+- Diferencié las publicaciones recientes de las fuentes históricas y normativas.
+- Actualicé el registro de verificación bibliográfica.
+
+### Resultados obtenidos
+
+- 75 referencias compiladas.
+- 39 referencias nuevas incorporadas al informe.
+- 29 artículos de revista.
+- 12 artículos indexados comprobados.
+- Cero identificadores duplicados.
+- Biber sin advertencias ni errores.
+
+Se comprobó el cumplimiento de los mínimos bibliográficos establecidos para E2.
+
+### Evidencias
+
+- `evidencias/E2/bibliografia/verificacion-referencias.md`.
+- `evidencias/E2/bibliografia/01-verificacion-bibliografia-final.png`.
+- `docs/referencias/referencias.bib`.
+
+### Tiempo dedicado
+
+20 minutos.
