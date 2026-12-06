@@ -59,7 +59,7 @@ La Figura~\ref{fig:c4-contenedores} distingue la aplicación web Angular, la API
 
 La Figura~\ref{fig:c4-e2-contenedores} muestra la evolución desde el backend modular de E1 hacia cinco microservicios: Refuerzos, Espacios, Identidad y Acceso, Notificaciones e Integración Académica. Angular accede a las API a través del API Gateway. Cada servicio es propietario de su base PostgreSQL; para desarrollo y pruebas, las cinco bases son lógicamente independientes y pueden compartir una sola instancia.
 
-Se propone REST sobre HTTP para las operaciones síncronas y RabbitMQ mediante AMQP 0-9-1 para los comandos y resultados de reserva y los eventos que generan avisos. La vista representa contenedores lógicos, no una topología física de despliegue. Sigue la descomposición, la propiedad de datos y los mecanismos propuestos en las Secciones~\ref{sec:e2-descomposicion}, \ref{sec:e2-propiedad-datos} y~\ref{sec:e2-mecanismos-comunicacion}.
+Se seleccionó REST sobre HTTP para las operaciones síncronas y RabbitMQ mediante AMQP 0-9-1 para los comandos y resultados de reserva y los eventos que generan avisos, conforme al ADR-004. La vista representa contenedores lógicos y arquitectura objetivo, no una topología física de despliegue ni el alcance funcional completo de la prueba de concepto. Sigue la descomposición, la propiedad de datos y los mecanismos de las Secciones~\ref{sec:e2-descomposicion}, \ref{sec:e2-propiedad-datos} y~\ref{sec:e2-mecanismos-comunicacion}.
 
 \begin{center}
   \includegraphics[width=\linewidth,height=9.8cm,keepaspectratio]{E2/c4-e2-nivel-2-contenedores.pdf}
@@ -71,7 +71,7 @@ Se propone REST sobre HTTP para las operaciones síncronas y RabbitMQ mediante A
 % Estructura de E2; se conserva el diseño documentado anteriormente.
 \subsection{Descomposición en microservicios}
 \label{sec:e2-descomposicion}
-En E1 se propuso conservar un backend modular y consultar al SGA simulado mediante una API (ADR-001). La demostración de E1 verificó una consulta mínima entre dos procesos. Para E2 se propone una arquitectura de cinco microservicios desplegables de forma independiente. La propuesta se documenta en el ADR-003 y queda sujeta a revisión del equipo.
+En E1 se propuso conservar un backend modular y consultar al SGA simulado mediante una API (ADR-001). La demostración de E1 verificó una consulta mínima entre dos procesos. Para E2 se propone una arquitectura objetivo de cinco microservicios desplegables de forma independiente. La decisión se documenta en el ADR-003, aceptado por el equipo. La prueba de concepto implementa MS01 y MS05 dentro de un recorrido seleccionado y configura las cinco bases, pero no convierte a los cinco servicios diseñados en servicios funcionales completos.
 
 \subsubsection{Capacidades y límites del negocio}
 Se contrastaron los requisitos RF01--RF15, el desglose de RF13, la documentación original del SGRA~\cite{SGRA-documentacion-original} y el alcance acordado en el ADR-000. La revisión de Abgaz y colaboradores identifica el análisis del dominio y el análisis del código existente como fuentes complementarias para delimitar servicios~\cite{abgaz2023-decomposition}. En el SGRA, los requisitos y las reglas del refuerzo orientan los límites; los paquetes del backend anterior sirven como referencia. Los actores, las tablas y los paquetes no se convierten directamente en servicios.
@@ -215,7 +215,7 @@ La Figura~\ref{fig:c4-e2-ms05} muestra el adaptador que traduce el contrato del 
 \end{landscape}
 \subsubsection{Consistencia entre las vistas arquitectónicas}
 
-Las cinco vistas detallan los microservicios de la Figura~\ref{fig:c4-e2-contenedores}, dentro del límite del SGRA mostrado en la Figura~\ref{fig:c4-e2-contexto}. La Figura~\ref{fig:c4-contenedores} documenta el punto de partida de E1. En E2, cada microservicio conserva los límites de la Sección~\ref{sec:e2-descomposicion} y la propiedad de datos de la Sección~\ref{sec:e2-propiedad-datos}. Sus relaciones siguen la propuesta de las Secciones~\ref{sec:e2-mecanismos-comunicacion} y~\ref{sec:e2-comunicacion-asincrona}. Las figuras representan el diseño propuesto, incluida la validación de acceso en los servicios y la mensajería; no acreditan su implementación en la prueba de concepto.
+Las cinco vistas detallan los microservicios de la Figura~\ref{fig:c4-e2-contenedores}, dentro del límite del SGRA mostrado en la Figura~\ref{fig:c4-e2-contexto}. La Figura~\ref{fig:c4-contenedores} documenta el punto de partida de E1. En E2, cada microservicio conserva los límites de la Sección~\ref{sec:e2-descomposicion} y la propiedad de datos de la Sección~\ref{sec:e2-propiedad-datos}. Sus relaciones siguen la propuesta de las Secciones~\ref{sec:e2-mecanismos-comunicacion} y~\ref{sec:e2-comunicacion-asincrona}. Las figuras representan la arquitectura objetivo, incluida la validación de acceso en los servicios y la mensajería. La prueba de concepto implementa MS01 y MS05 en un recorrido seleccionado; las vistas no acreditan la implementación funcional de MS02, MS03 ni MS04, ni la publicación y el consumo de mensajes.
 
 \subsection{Propiedad de datos}
 \label{sec:e2-propiedad-datos}
@@ -268,7 +268,7 @@ Bases privadas en una instancia & Mantiene la separación lógica con menor cost
 Instancias independientes & Aumenta el aislamiento de recursos y fallos. & Aumenta los recursos y el trabajo de administración. \\
 \end{longtable}
 
-Se propone alojar cinco bases privadas en una instancia PostgreSQL para desarrollo y pruebas, en línea con el estado \emph{Propuesto} del ADR-003. Cada cuenta de aplicación tendrá acceso únicamente a su base y privilegios limitados; las cuentas de infraestructura se gestionarán por separado. Esta separación permite migrar las bases a instancias independientes sin redefinir la propiedad. Una caída de la instancia puede afectar a los cinco servicios; el despliegue y la recuperación se concretarán en contenerización y resiliencia.
+Se adoptó alojar cinco bases privadas en una instancia PostgreSQL para desarrollo y pruebas, conforme al ADR-003 aceptado por el equipo. Cada cuenta de aplicación tendrá acceso únicamente a su base y privilegios limitados; las cuentas de infraestructura se gestionarán por separado. Esta separación permite migrar las bases a instancias independientes sin redefinir la propiedad. Una caída de la instancia puede afectar a los cinco servicios; el despliegue y la recuperación se concretarán en contenerización y resiliencia.
 
 \subsubsection{Bases y matriz de propiedad}
 
@@ -296,7 +296,7 @@ Servicio de origen & Auditoría de las acciones de su dominio. & MS03 ofrece con
 
 \subsubsection{Interacciones y referencias entre dominios}
 
-La Tabla~\ref{tab:e2-interacciones-microservicios} identifica las dependencias para OpenAPI y para el ADR-004. La Sección~\ref{sec:e2-mecanismos-comunicacion} presenta los mecanismos de transporte propuestos. Tanto las consultas como las operaciones internas requieren autenticación y autorización.
+La Tabla~\ref{tab:e2-interacciones-microservicios} identifica las dependencias para OpenAPI y para el ADR-004. La Sección~\ref{sec:e2-mecanismos-comunicacion} presenta los mecanismos de transporte seleccionados en el ADR-004. Tanto las consultas como las operaciones internas requieren autenticación y autorización.
 
 \begin{longtable}{@{}p{0.22\textwidth}p{0.55\textwidth}p{0.13\textwidth}@{}}
 \caption{Interacciones de datos entre servicios y dependencias externas.}
@@ -350,7 +350,7 @@ Las respuestas se conservan por versión de programación; el silencio no cuenta
 \paragraph{Notificación de cambios confirmados.}
 Para recuperar avisos cuando MS04 no esté disponible, se propone \emph{Transactional Outbox}: el servicio de origen conserva el cambio y el aviso pendiente en la misma transacción local~\cite{microsoft-transactional-outbox}. La Sección~\ref{sec:e2-mecanismos-comunicacion} distingue la publicación en el broker del procesamiento posterior en MS04. MS04 identifica cada aviso por evento y destinatario para evitar duplicar el registro. Si Gmail falla, MS04 mantiene el envío pendiente sin revertir el cambio de negocio. Si Gmail acepta el correo pero se pierde su respuesta, un reintento puede duplicar el envío aun cuando exista un solo registro de notificación.
 
-La coordinación de refuerzos y reservas puede aplicar los principios de \emph{Saga}: transacciones locales y compensaciones de negocio, como liberar una asignación obsoleta~\cite{daraghmi2022-saga}. Los identificadores de operación permiten recuperar resultados inciertos sin crear otra reserva. La consistencia eventual se aplica a la propagación y recuperación de cambios, mientras que disponibilidad, estado vigente y permisos se verifican antes de confirmar la operación crítica. El ADR-004 concretará el mecanismo de comunicación.
+La coordinación de refuerzos y reservas puede aplicar los principios de \emph{Saga}: transacciones locales y compensaciones de negocio, como liberar una asignación obsoleta~\cite{daraghmi2022-saga}. Los identificadores de operación permiten recuperar resultados inciertos sin crear otra reserva. La consistencia eventual se aplica a la propagación y recuperación de cambios, mientras que disponibilidad, estado vigente y permisos se verifican antes de confirmar la operación crítica. El mecanismo de comunicación se registra en el ADR-004; su implementación completa de mensajería permanece pendiente.
 
 \subsubsection{Escenarios de verificación previstos}
 

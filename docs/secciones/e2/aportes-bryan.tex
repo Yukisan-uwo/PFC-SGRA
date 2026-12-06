@@ -1,4 +1,34 @@
 % Autor: Bryan Lombeida
-% Issue: R14
-% Integrante & Aportes verificables & Enlaces a commits & Issues \\
-Bryan & \pendiente{Bryan: registrar aportes reales de E2.} & \pendiente{Commits} & \pendiente{Issues} \\
+% Issue: R14 - #80
+
+Bryan &
+
+Como arquitecto, documentó la justificación de la distribución, la descomposición en cinco microservicios y la propiedad de datos de E2. Elaboró el ADR-003 y las vistas C4 de contexto, contenedores y componentes de MS01--MS05, distinguiendo la arquitectura objetivo del alcance implementado.
+
+Formalizó la estrategia de comunicación asíncrona con el catálogo de comandos y eventos, el Transactional Outbox, los consumidores idempotentes, las confirmaciones, los reintentos, la recuperación y las compensaciones. Actualizó el análisis CAP y PACELC por servicio y dato crítico, sin clasificar al SGRA como CP o AP en ausencia de replicación.
+
+Completó la organización de los contratos REST por dominio y el recorrido funcional de MS01 y MS05 con persistencia PostgreSQL, JDBC, Flyway, JWT externo e interno y registro del evento en el Outbox. Integró el levantamiento docente de E2 y mantuvo la trazabilidad hacia requisitos y decisiones arquitectónicas.
+
+La integración posterior del API Gateway, la corrección de autenticación y la verificación independiente de infraestructura y mensajería corresponden al trabajo coordinado del equipo. Los aportes de esta fila se limitan a la documentación arquitectónica, los contratos y el recorrido funcional de MS01 y MS05 verificables en los commits enlazados. &
+
+\href{https://github.com/Yukisan-uwo/PFC-SGRA/commit/9fd4a29}{9fd4a29},
+\href{https://github.com/Yukisan-uwo/PFC-SGRA/commit/73eeb37}{73eeb37},
+\href{https://github.com/Yukisan-uwo/PFC-SGRA/commit/960e670}{960e670},
+\href{https://github.com/Yukisan-uwo/PFC-SGRA/commit/ea57621}{ea57621},
+\href{https://github.com/Yukisan-uwo/PFC-SGRA/commit/05a0a03}{05a0a03},
+\href{https://github.com/Yukisan-uwo/PFC-SGRA/commit/adb190e}{adb190e},
+\href{https://github.com/Yukisan-uwo/PFC-SGRA/commit/0cc5b84}{0cc5b84},
+\href{https://github.com/Yukisan-uwo/PFC-SGRA/commit/b8e4b23}{b8e4b23} &
+\href{https://github.com/Yukisan-uwo/PFC-SGRA/issues/49}{\#49},
+\href{https://github.com/Yukisan-uwo/PFC-SGRA/issues/51}{\#51},
+\href{https://github.com/Yukisan-uwo/PFC-SGRA/issues/52}{\#52},
+\href{https://github.com/Yukisan-uwo/PFC-SGRA/issues/71}{\#71},
+\href{https://github.com/Yukisan-uwo/PFC-SGRA/issues/74}{\#74},
+\href{https://github.com/Yukisan-uwo/PFC-SGRA/issues/77}{\#77},
+\href{https://github.com/Yukisan-uwo/PFC-SGRA/issues/88}{\#88},
+\href{https://github.com/Yukisan-uwo/PFC-SGRA/issues/95}{\#95},
+\href{https://github.com/Yukisan-uwo/PFC-SGRA/issues/98}{\#98},
+\href{https://github.com/Yukisan-uwo/PFC-SGRA/issues/101}{\#101},
+\href{https://github.com/Yukisan-uwo/PFC-SGRA/issues/102}{\#102},
+\href{https://github.com/Yukisan-uwo/PFC-SGRA/issues/103}{\#103},
+\href{https://github.com/Yukisan-uwo/PFC-SGRA/issues/121}{\#121} \\

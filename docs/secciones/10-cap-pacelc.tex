@@ -100,11 +100,26 @@ La demostración de E1 evidencia el manejo de una dependencia no disponible medi
 \subsection{Actualización del análisis CAP y PACELC para E2}
 \label{sec:e2-cap-pacelc}
 
-La evolución hacia cinco microservicios introduce nuevos límites de persistencia y comunicación entre dominios. Esta actualización considera la descomposición de la Sección~\ref{sec:e2-descomposicion}, la propiedad de datos de la Sección~\ref{sec:e2-propiedad-datos} y los mecanismos propuestos en la Sección~\ref{sec:e2-mecanismos-comunicacion}. Se distingue el compromiso entre consistencia y disponibilidad ante una partición de red (CAP) del compromiso entre consistencia y latencia en funcionamiento normal (PACELC)~\cite{vansteen2023-distributed,ahmed2023-consistency}.
+La evolución hacia cinco microservicios introduce nuevos límites de persistencia y comunicación entre dominios. Esta actualización considera la descomposición de la Sección~\ref{sec:e2-descomposicion}, la propiedad de datos de la Sección~\ref{sec:e2-propiedad-datos} y los mecanismos seleccionados en la Sección~\ref{sec:e2-mecanismos-comunicacion}. Se distingue el compromiso entre consistencia y disponibilidad ante una partición de red (CAP) del compromiso entre consistencia y latencia en funcionamiento normal (PACELC)~\cite{vansteen2023-distributed,ahmed2023-consistency}.
 
 \subsubsection{Alcance y condiciones de persistencia}
 
 Cada servicio dispone de una base PostgreSQL lógicamente privada. En desarrollo y pruebas pueden alojarse en una misma instancia, con tablas y credenciales de aplicación separadas. La arquitectura inicial no define replicación distribuida: usar PostgreSQL, REST o RabbitMQ no basta para clasificar los servicios como CP o AP. Se distinguen los fallos de comunicación con otras dependencias, los compromisos que aparecerían ante una eventual replicación y el costo de verificar la vigencia en funcionamiento normal. Las transacciones locales, el control de concurrencia y la propagación eventual preservan reglas distintas de las garantías formales de CAP.
+
+\subsubsection{Diseño, comprobación e implementación parcial}
+
+Las tablas siguientes describen criterios de diseño, no resultados comprobados. La prueba de concepto de E2 sí permite afirmar que:
+
+\begin{itemize}
+  \item MS01 y MS05 guardan sus datos en bases separadas.
+  \item Las cuentas de aplicación no acceden a bases de otros servicios.
+  \item Los registros se conservan después de reiniciar o recrear contenedores.
+  \item Una operación que depende de un servicio no disponible se rechaza.
+  \item La solicitud y su evento de Outbox se guardan en la misma transacción.
+  \item El recorrido aplica las validaciones de seguridad y RabbitMQ funciona como infraestructura.
+\end{itemize}
+
+Todavía no se ha comprobado la entrega de mensajes de extremo a extremo, la recuperación con consumidores idempotentes en ejecución, el reproceso de la cola de mensajes muertos, las garantías de entrega, las compensaciones distribuidas completas ni la alta disponibilidad. Tampoco hay mediciones de rendimiento. La funcionalidad completa de MS02, MS03 y MS04 y la publicación y el consumo de mensajes por RabbitMQ siguen pendientes.
 
 \subsubsection{Análisis por microservicio y dato crítico}
 

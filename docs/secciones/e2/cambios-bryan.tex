@@ -20,3 +20,53 @@ El análisis de recursos exigía verificar el archivo y su vínculo antes de pub
 Los archivos se almacenan en Azure Blob Storage y sus vínculos y metadatos en PostgreSQL. &
 Se explicitó la necesidad de verificar la coherencia entre el archivo y sus metadatos, y de prever la recuperación ante fallos antes de mostrar un recurso como disponible. &
 Ajuste\newline CAP/\allowbreak PACELC \\
+
+La arquitectura de E2 no contaba con una descomposición formal en microservicios. &
+Los requisitos RF01--RF15 y la necesidad de separar reglas y datos con ritmos de cambio distintos. &
+Se documentaron las alternativas de tres, cuatro, cinco y ocho servicios y se justificó la propuesta de cinco microservicios con sus límites y consecuencias. &
+ADR-003 \\
+
+La propiedad de los datos y las interacciones entre dominios no estaban delimitadas por servicio. &
+El patrón \emph{Database per Service} y la prohibición de acceso cruzado a las bases. &
+Se elaboraron la matriz de propiedad, la evolución de los esquemas y las interacciones entre MS01--MS05, con referencias, versiones y escenarios de recuperación. &
+ADR-003 \\
+
+La comunicación de E1 era únicamente síncrona y no cubría reservas ni avisos. &
+La evaluación multicriterio de los mecanismos de comunicación. &
+Se documentaron la selección de REST y RabbitMQ, el catálogo de comandos y eventos, el Transactional Outbox, los consumidores idempotentes, las confirmaciones, los reintentos y las compensaciones. &
+ADR-004 \\
+
+El análisis CAP y PACELC se limitaba a la demostración de E1. &
+La descomposición en cinco servicios y la ausencia de una política de replicación definida. &
+Se actualizó el análisis por servicio y dato crítico, distinguiendo el diseño de las garantías comprobadas y sin clasificar globalmente al SGRA como CP o AP. &
+Ajuste\newline CAP/\allowbreak PACELC \\
+
+Las vistas C4 de E2 no cubrían el contexto, los contenedores y los componentes de los cinco servicios. &
+La necesidad de representar la arquitectura objetivo sin confundirla con el alcance implementado. &
+Se elaboraron las siete vistas editables y sus exportaciones, con la distinción entre arquitectura diseñada, prueba de concepto y funcionalidades pendientes. &
+ADR-003 \\
+
+Los contratos REST no organizaban las operaciones por dominio ni distinguían con precisión lo implementado de lo planificado. &
+La revisión de los requisitos y de la propiedad de datos. &
+Se completaron las rutas externas e internas por dominio, se alinearon esquemas y respuestas, y se conservaron los estados reales de implementación. &
+ADR-003 \\
+
+El levantamiento de E2 no estaba integrado con los requisitos ni con las decisiones arquitectónicas. &
+Las entrevistas D01 y D02 del 4 de diciembre de 2026 y la encuesta estudiantil del 3 de diciembre de 2026. &
+Se documentaron las fichas, el análisis consolidado, las limitaciones de la muestra y la trazabilidad hacia requisitos, sin generalizar los resultados ni sustituir la evidencia de autorización. &
+No aplica \\
+
+La prueba de concepto de E1 se limitaba a una consulta entre dos procesos. &
+La necesidad de comprobar un recorrido representativo de la arquitectura de E2. &
+Se implementó el recorrido de solicitudes de MS01 y MS05 con REST, persistencia PostgreSQL, JDBC, Flyway, JWT externo e interno y registro del evento en el Outbox de MS01, y se conservaron sus evidencias de ejecución. &
+ADR-003; ADR-004 \\
+
+La documentación presentaba como pendientes varias capacidades ya integradas y mantenía referencias a una prueba de concepto limitada a consultar asignaturas. &
+La revisión final de coherencia con el README, los ADR y las evidencias del repositorio. &
+Se actualizaron la justificación, la arquitectura, la comunicación y el análisis CAP/PACELC para distinguir arquitectura objetivo, prueba de concepto y funcionalidades pendientes; el ADR-003 se actualizó a Aceptado por confirmación del equipo. &
+ADR-003; ADR-004; ADR-005 \\
+
+Las evidencias de las sesiones de diseño no estaban incorporadas al informe. &
+Las capturas de las sesiones del 2 y 3 de diciembre de 2026 y el bosquejo a mano de la descomposición en servicios. &
+Se incorporaron las dos capturas de sesión y el bosquejo original, con fecha, participantes y relación con la bitácora, sin alterar las imágenes. &
+ADR-003 \\

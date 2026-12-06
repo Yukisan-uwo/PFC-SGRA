@@ -1879,6 +1879,43 @@ Unifiqué ambos apartados: MS04 conserva la contraseña cifrada y recibe la clav
 
 4 horas.
 
+## 2 y 3 de diciembre de 2026 — Sesiones de diseño de la descomposición en microservicios (issues #102, #74 y #88)
+
+**Integrantes participantes:** Bryan Lombeida, Khriz Coronel, Belinda Toaquiza y Mario Zambrano.
+
+### Actividades realizadas
+
+- El 2 de diciembre se realizó una sesión virtual para discutir el bosquejo inicial de la descomposición. En esa versión se representaron el frontend Angular, el API Gateway con JWT y los servicios MS01, MS02 y MS03.
+- El 3 de diciembre se revisó el bosquejo hecho a mano y se completó la propuesta con MS04, MS05, las bases privadas por servicio y la relación entre REST y RabbitMQ.
+- Se acordó mantener unidos los servicios que comparten el ciclo de vida del refuerzo y separar Espacios, Identidad, Notificaciones e Integración Académica.
+- Se acordó que Angular y el API Gateway son componentes de acceso y presentación, no microservicios de negocio.
+- Se conservaron las capturas de ambas sesiones y el bosquejo original en `evidencias/sesiones de diseño/E2/`.
+
+### Problemas y comportamientos observados
+
+El primer bosquejo solo cubría tres servicios y no mostraba las bases de datos ni el mecanismo de mensajería. Durante la segunda sesión se completó la vista y se precisó que cada servicio tendría su propia base PostgreSQL, aunque para desarrollo y pruebas las cinco compartieran una instancia.
+
+### Solución y recuperación
+
+Se completó el bosquejo a mano con los cinco servicios, sus bases y las rutas principales del Gateway. Las capturas conservan la fecha y los nombres de los participantes visibles en la interfaz; no se modificaron para cambiar su contenido.
+
+### Resultados obtenidos
+
+- Quedó definida la descomposición en cinco microservicios que se documenta en el ADR-003.
+- Las evidencias de las sesiones se incorporaron a la sección de diseño del informe.
+- La propuesta fue confirmada por el equipo y el ADR-003 pasó a estado Aceptado.
+
+### Evidencias
+
+- `evidencias/sesiones de diseño/E2/bosquejo-discusion.png`, sesión del 2 de diciembre de 2026.
+- `evidencias/sesiones de diseño/E2/bosquejo-final.png`, sesión del 3 de diciembre de 2026.
+- `evidencias/sesiones de diseño/E2/bosquejo-mano.png`, bosquejo original.
+- `docs/secciones/e2/evidencias-diseno.tex`.
+
+### Tiempo dedicado
+
+Por confirmar por los integrantes.
+
 ## 4 de diciembre de 2026 — Persistencia, healthchecks y ADR-005 (issues #62, #107 y #108)
 
 **Integrante participante:** ZAMBRANO PARRAGA LUIS MARIO.
@@ -3993,3 +4030,61 @@ Se completaron los apartados individuales correspondientes a las issues #80 y #8
 ### Tiempo dedicado
 
 15 minutos.
+
+## 5 de diciembre de 2026 — Consolidación de la contribución arquitectónica y cierre documental de E2 (issues #73, #80, #85, #88 y #121)
+
+**Integrante participante:** Bryan Lombeida.
+
+### Actividades realizadas
+
+- Revisé la coherencia entre el README, los ADR-003, ADR-004 y ADR-005, las secciones de arquitectura, comunicación y CAP/PACELC, y el estado real de la prueba de concepto.
+- Actualicé la justificación de E2 para distinguir la arquitectura objetivo de cinco microservicios, la prueba de concepto implementada con MS01 y MS05 y las funcionalidades pendientes.
+- Alineé las referencias a la comunicación síncrona y asíncrona con el ADR-004 aceptado, sin declarar implementada la publicación ni el consumo de mensajes por RabbitMQ.
+- Incorporé la distinción entre propiedades diseñadas y garantías comprobadas en el análisis CAP/PACELC.
+- Completé el registro individual de cambios, los aportes verificables y la declaración de uso de IA.
+- Confirmé con el equipo la aceptación del ADR-003 y actualicé su estado en el registro Markdown y en el resumen LaTeX del informe. También quité las referencias que lo presentaban como propuesto o pendiente de ratificación en la justificación y en la arquitectura.
+- Agregar las tres imágenes de las sesiones de diseño y las incorporé a `docs/secciones/e2/evidencias-diseno.tex`: la sesión del 2 de diciembre de 2026, la sesión del 3 de diciembre de 2026 y el bosquejo hecho a mano, que anteriormente me olvide subir.
+- Registré en la bitácora las sesiones de diseño con sus participantes, decisiones y evidencias.
+- Reescribí la justificación de E2 con un lenguaje más directo, párrafos cortos y una lista simple de los cinco microservicios.
+- Simplifiqué la subsección de diseño y comprobación del análisis CAP/PACELC y el resumen del ADR-003 para evitar repeticiones y lenguaje excesivamente técnico.
+- Agregué el registro de la evidencia de diseño en el archivo de cambios individuales y en la lista de issues de los aportes.
+
+### Resultados obtenidos
+
+- Coherencia documental entre la justificación, la arquitectura, la comunicación, el análisis CAP/PACELC y los ADR.
+- Corrección de referencias que describían como pendientes capacidades ya integradas y de textos que presentaban la prueba de concepto como una consulta limitada de asignaturas.
+- Aportes individuales enlazados con commits e issues verificables, sin atribuir la integración posterior del Gateway ni las comprobaciones de infraestructura a otros responsables.
+- El ADR-003 queda en estado **Aceptado por el equipo**, con fecha 5 de diciembre de 2026.
+- Las evidencias de diseño quedan incorporadas al informe: dos capturas de sesión con integrantes y fecha visibles, y el bosquejo original a mano.
+- La justificación, el análisis CAP/PACELC y el resumen del ADR-003 son más claros y directos, sin cambiar el alcance ni las decisiones técnicas.
+- La bitácora relaciona las sesiones del 2 y 3 de diciembre con la descomposición en microservicios y con las evidencias conservadas.
+
+### Observaciones y correcciones
+
+El ADR-003 se actualizó a Aceptado por confirmación del equipo; el ADR-004 conserva su estado Aceptado y el ADR-005 continúa como Propuesto. No se modificó código Java, Docker Compose, la configuración de RabbitMQ, la persistencia ni el alcance funcional del SGRA.
+
+Las capturas de sesión corresponden a reuniones virtuales. Conservan los nombres de los participantes y la fecha del sistema, y no se recortaron ni alteraron. Si la rúbrica exigiera fotografías presenciales, habría que reemplazarlas; para el registro actual se documentan como evidencias de las sesiones virtuales.
+
+### Verificación realizada
+
+- Compilación del informe con pdfLaTeX y Biber: tres pasadas sin errores.
+- Sin referencias indefinidas ni figuras faltantes; las tres imágenes se cargan correctamente.
+- Informe compilado de 243 páginas.
+- Conteos de OpenAPI comprobados: 6 implementadas y 64 planificadas en el contrato externo; 3 implementadas y 18 planificadas en el interno; 9 y 82 en total.
+
+### Evidencias
+
+- `docs/secciones/07-justificacion.tex`.
+- `docs/secciones/08-arquitectura.tex`.
+- `docs/secciones/09-comunicacion.tex`.
+- `docs/secciones/10-cap-pacelc.tex`.
+- `docs/adr/ADR-003-descomposicion-microservicios.md`, `ADR-004-mecanismos-comunicacion.md` y `ADR-005-contenerizacion.md`.
+- `docs/secciones/e2/adr-003.tex` y `docs/secciones/e2/evidencias-diseno.tex`.
+- `docs/secciones/e2/cambios-bryan.tex`, `aportes-bryan.tex` e `ia-bryan.tex`.
+- `evidencias/sesiones de diseño/E2/bosquejo-discusion.png`.
+- `evidencias/sesiones de diseño/E2/bosquejo-final.png`.
+- `evidencias/sesiones de diseño/E2/bosquejo-mano.png`.
+
+### Tiempo dedicado
+
+4 horas.

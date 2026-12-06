@@ -3,8 +3,8 @@
 
 El ADR-003 documenta la descomposición del SGRA
 en cinco microservicios para E2. Su estado
-es \textbf{Propuesto}, pendiente de ratificación
-formal del equipo.
+es \textbf{Aceptado por el equipo} desde el
+5 de diciembre de 2026.
 
 Se evaluaron alternativas de tres, cuatro,
 cinco y ocho microservicios, considerando
@@ -25,16 +25,26 @@ Cada servicio dispone de una base de datos
 PostgreSQL lógicamente privada, conforme
 al patrón \emph{Database per Service}.
 
-La propuesta contempla REST para las interacciones
-síncronas y RabbitMQ para las operaciones asíncronas,
-con los mecanismos de recuperación y consistencia
-distribuida planteados para E2.
+Los mecanismos de comunicación se definieron en el ADR-004:
+REST para las operaciones que necesitan respuesta inmediata y
+RabbitMQ para las que admiten procesamiento diferido. El diseño
+incluye Transactional Outbox, consumidores idempotentes, versiones
+y compensaciones. La prueba de concepto usa REST en el recorrido
+seleccionado y registra el evento en el Outbox de MS01. RabbitMQ
+está operativo como infraestructura, pero la publicación y el
+consumo de mensajes todavía no se implementaron.
 
 Como consecuencias, se obtiene una mayor
 separación de responsabilidades y propiedad
 de datos, a cambio de incrementar las
 dependencias de red y la complejidad de
 coordinación entre servicios.
+
+La prueba de concepto implementa MS01 y MS05 dentro de un
+recorrido seleccionado, con el API Gateway integrado, las cinco
+bases PostgreSQL configuradas, persistencia con JDBC y Flyway, y
+JWT externo e interno. MS02, MS03 y MS04 no cuentan todavía con
+funcionalidad completa.
 
 La justificación de la descomposición se
 presenta en la

@@ -1,10 +1,12 @@
 # ADR-003 — Descomposición del SGRA en microservicios
 
-**Estado:** Propuesto, pendiente de ratificación del equipo.
+**Estado:** Aceptado por el equipo.
 
 **Fecha de elaboración:** 3 de diciembre de 2026.
 
 **Fecha de actualización:** 5 de diciembre de 2026.
+
+**Fecha de aceptación:** 5 de diciembre de 2026.
 
 **Responsable de la propuesta:** Bryan Lombeida.
 
@@ -249,15 +251,26 @@ ADR-005 a la estrategia de contenerización.
 - [ADR-002 — Mecanismo de comunicación](ADR-002-mecanismo-comunicacion.md).
 - Issues [#74](https://github.com/Yukisan-uwo/PFC-SGRA/issues/74), [#101](https://github.com/Yukisan-uwo/PFC-SGRA/issues/101) y [#103](https://github.com/Yukisan-uwo/PFC-SGRA/issues/103).
 
-## 12. Verificación y revisión
+## 12. Verificación y alcance implementado
 
 La propuesta se encuentra documentada mediante las vistas C4,
 el catálogo de microservicios, la matriz de propiedad de datos
 y las estrategias de comunicación de E2.
 
-La implementación completa, las mediciones de rendimiento y
-las comprobaciones de disponibilidad corresponden a etapas
-posteriores.
+La prueba de concepto de E2 implementa MS01 y MS05 dentro de un
+recorrido seleccionado. El API Gateway está integrado con las
+operaciones de solicitudes; PostgreSQL contiene las cinco bases
+configuradas y MS01 y MS05 persisten sus datos con JDBC y
+migraciones Flyway. El recorrido usa JWT externo e interno y datos
+académicos sintéticos, y MS01 registra el evento de solicitud en
+un Transactional Outbox. RabbitMQ se encuentra operativo como
+infraestructura.
 
-El estado del ADR se actualizará cuando el equipo ratifique
-formalmente la decisión.
+Estos resultados no convierten la propuesta en una implementación
+completa: MS02, MS03 y MS04 no tienen funcionalidad completa, y la
+publicación y el consumo de mensajes mediante RabbitMQ, la ejecución
+completa de idempotencia, reintentos y recuperación, las solicitudes
+grupales, los adjuntos, la programación completa de sesiones y la
+integración con una fuente académica institucional real permanecen
+pendientes. Las mediciones de rendimiento y las comprobaciones de
+disponibilidad corresponden a etapas posteriores.

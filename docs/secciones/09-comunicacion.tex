@@ -118,7 +118,7 @@ El esqueleto implementa ambos servicios con Spring Boot 4.0.10, Java 21 y Maven.
 \subsection{Mecanismos de comunicación de E2}
 \label{sec:e2-mecanismos-comunicacion}
 
-Para E2 se propone combinar REST para operaciones que requieren una respuesta inmediata y RabbitMQ para operaciones que admiten procesamiento diferido. La clasificación parte del inventario de la Tabla~\ref{tab:e2-interacciones-microservicios} y conserva los límites de propiedad de la Sección~\ref{sec:e2-propiedad-datos}. La propuesta amplía el uso de REST/HTTP con JSON registrado en el ADR-002 para E1 y queda sujeta al acuerdo del equipo en el ADR-004.
+Para E2 se seleccionó combinar REST para operaciones que requieren una respuesta inmediata y RabbitMQ para operaciones que admiten procesamiento diferido, conforme al ADR-004 aceptado por el equipo. La clasificación parte del inventario de la Tabla~\ref{tab:e2-interacciones-microservicios} y conserva los límites de propiedad de la Sección~\ref{sec:e2-propiedad-datos}. La selección amplía el uso de REST/HTTP con JSON registrado en el ADR-002 para E1. La prueba de concepto usa REST en el recorrido implementado, registra el evento en el Outbox de MS01 y mantiene RabbitMQ operativo como infraestructura; la publicación y el consumo de los mensajes descritos en esta sección permanecen pendientes.
 
 \subsubsection{Clasificación de las interacciones}
 
@@ -251,19 +251,19 @@ REST obtiene la mayor valoración para operaciones síncronas. En las asíncrona
 
 \subsubsection{Selección de la comunicación síncrona}
 
-Se propone REST sobre HTTP con JSON en los servicios. El esqueleto de Refuerzos ya emplea \texttt{RestClient}, el cliente HTTP síncrono de Spring Framework~\cite{spring-framework-rest-clients-7}. Las llamadas internas usarán contratos explícitos y versionados, autenticación y autorización, tiempos de espera limitados e identificadores de correlación. Los reintentos se restringen a operaciones seguras o idempotentes; se distinguirán rechazos de negocio, fallos de comunicación y resultados inciertos. La aplicación de \emph{Circuit Breaker} a dependencias críticas se detallará en resiliencia.
+Se seleccionó REST sobre HTTP con JSON para las operaciones síncronas. El esqueleto de Refuerzos ya emplea \texttt{RestClient}, el cliente HTTP síncrono de Spring Framework~\cite{spring-framework-rest-clients-7}. Las llamadas internas usarán contratos explícitos y versionados, autenticación y autorización, tiempos de espera limitados e identificadores de correlación. Los reintentos se restringen a operaciones seguras o idempotentes; se distinguirán rechazos de negocio, fallos de comunicación y resultados inciertos. La aplicación de \emph{Circuit Breaker} a dependencias críticas se detallará en resiliencia.
 
 RNF01 fija cinco segundos para las operaciones principales bajo las condiciones definidas, con hasta 100 usuarios concurrentes y 10\,000 solicitudes registradas. La elección de REST no acredita ese resultado. Para un flujo diferido se distinguirán el tiempo de respuesta inicial al usuario y el tiempo hasta conocer el resultado definitivo de la reserva.
 
 \subsubsection{Selección de la comunicación asíncrona}
 
-Se propone RabbitMQ con AMQP 0-9-1, Spring AMQP y mensajes JSON para comandos de reserva y eventos de resultado o aviso. Cada productor conserva el mensaje en el \emph{Outbox} de su base privada dentro de la transacción que confirma el cambio de negocio. Se plantean colas durables y mensajes persistentes~\cite{rabbitmq-reliability}.
+Se seleccionó RabbitMQ con AMQP 0-9-1, Spring AMQP y mensajes JSON para comandos de reserva y eventos de resultado o aviso. Cada productor conserva el mensaje en el \emph{Outbox} de su base privada dentro de la transacción que confirma el cambio de negocio. Se plantean colas durables y mensajes persistentes~\cite{rabbitmq-reliability}.
 
 El productor distingue la confirmación de publicación del resultado del enrutamiento. Un mensaje publicado con \texttt{mandatory} se devuelve si no encuentra ninguna cola, incluso si el broker confirma que procesó la publicación~\cite{rabbitmq-confirms,rabbitmq-publishers}. El productor conserva como pendiente una publicación rechazada, devuelta o sin confirmación. Si se pierde la confirmación, puede volver a publicar un mensaje ya encolado. El consumidor registra el resultado local de forma idempotente antes de reconocer la entrega~\cite{rabbitmq-confirms,rabbitmq-reliability}. Una confirmación del broker no demuestra que se haya asignado el espacio ni enviado el correo.
 
 Para desarrollo y pruebas se propone un contenedor RabbitMQ en Docker Compose, con volumen persistente y credenciales fuera del código. Una sola instancia introduce un punto de fallo: el \emph{Outbox} conserva las publicaciones pendientes durante una caída del broker, pero la pérdida de mensajes ya encolados junto con el volumen requiere una estrategia de recuperación distinta.
 
-\subsubsection{Consecuencias y decisión propuesta}
+\subsubsection{Consecuencias de la decisión}
 
 \begin{itemize}
     \item \textbf{Rendimiento y disponibilidad:} las validaciones inmediatas dependen de la respuesta del servicio propietario; los trabajos diferidos pueden recuperarse sin bloquear la respuesta inicial. Una dependencia síncrona indisponible impide confirmar las operaciones que requieren su resultado.
@@ -272,12 +272,12 @@ Para desarrollo y pruebas se propone un contenedor RabbitMQ en Docker Compose, c
     \item \textbf{Complejidad:} RabbitMQ añade configuración, monitoreo y recuperación de infraestructura, a cambio de reutilizar sus mecanismos de enrutamiento y entrega diferida.
 \end{itemize}
 
-La propuesta de REST y RabbitMQ con \emph{Transactional Outbox} y consumidores idempotentes deberá acordarse en el ADR-004 y coordinarse con los responsables de implementación, seguridad y contenerización.
+La selección de REST y RabbitMQ con \emph{Transactional Outbox} y consumidores idempotentes se registró en el ADR-004. La implementación cubre REST en el recorrido de la prueba de concepto, el registro transaccional en Outbox y RabbitMQ operativo como infraestructura; la publicación y el consumo de mensajes, así como la ejecución completa de las garantías de mensajería, continúan pendientes.
 
 \subsection{Comunicación asincrónica de E2}
 \label{sec:e2-comunicacion-asincrona}
 
-Esta especificación desarrolla la propuesta de RabbitMQ con AMQP 0-9-1, Spring AMQP, mensajes JSON y \emph{Transactional Outbox} de la Sección~\ref{sec:e2-mecanismos-comunicacion}. Está sujeta al acuerdo del equipo en el ADR-004 y respeta la propiedad de datos de la Sección~\ref{sec:e2-propiedad-datos}. MS01 y MS02 producen mensajes; MS01, MS02 y MS04 los consumen. MS03 y MS05 conservan sus contratos síncronos; los respaldos y restauraciones no requieren el broker. Las consultas de disponibilidad y estado, así como la solicitud del gestor para cancelar el refuerzo completo, siguen utilizando REST.
+Esta especificación desarrolla la decisión de RabbitMQ con AMQP 0-9-1, Spring AMQP, mensajes JSON y \emph{Transactional Outbox} registrada en el ADR-004 y respeta la propiedad de datos de la Sección~\ref{sec:e2-propiedad-datos}. MS01 y MS02 producen mensajes; MS01, MS02 y MS04 los consumen. MS03 y MS05 conservan sus contratos síncronos; los respaldos y restauraciones no requieren el broker. Las consultas de disponibilidad y estado, así como la solicitud del gestor para cancelar el refuerzo completo, siguen utilizando REST.
 
 \subsubsection{Catálogo y condiciones de publicación}
 

@@ -1,18 +1,49 @@
 \section{Justificación de la arquitectura distribuida}
 
-El SGRA requiere información académica institucional para gestionar las solicitudes de refuerzo. Por ejemplo, antes de registrar una solicitud, puede ser necesario verificar si el estudiante está matriculado en la asignatura correspondiente. La matrícula es un dato académico, mientras que el registro de la solicitud y sus cambios de estado forman parte del proceso de refuerzos. Por ello, se propone que el SGRA gestione las solicitudes y que un sistema de gestión académica (SGA) simulado proporcione, mediante una API, los datos académicos necesarios. La interfaz permitiría consultar esos datos sin acceder directamente a las tablas del SGA~\cite{swebok-v40a,kazanavicius2022-database}.
+\subsection{El punto de partida de E1}
 
-La distribución se justifica por esa separación de responsabilidades, no por la necesidad de dividir todas las funciones del SGRA en microservicios. Al comunicarse por red, los componentes pueden fallar de manera independiente~\cite{fu2025-distmeasure,vansteen2023-distributed}: por ejemplo, el SGA simulado podría dejar de responder mientras el SGRA continúa en ejecución. Esto no significa que todas las operaciones sigan disponibles. Si una solicitud exige verificar la matrícula, deberá definirse cómo responder cuando esa verificación no pueda realizarse.
+El SGRA necesita datos académicos para atender una solicitud de refuerzo. Antes de registrarla, por ejemplo, debe comprobar si el estudiante está matriculado en la asignatura. Esa matrícula pertenece al sistema de gestión académica (SGA), mientras que la solicitud y sus cambios de estado pertenecen al SGRA. Por eso se decidió consultar el SGA mediante una API y no acceder directamente a sus tablas~\cite{swebok-v40a,kazanavicius2022-database}.
 
-Un backend monolítico puede atender las funciones del SGRA y escalar replicando la aplicación completa. Si se ejecuta en una sola instancia sin redundancia, una caída interrumpe los flujos que dependen de ella; desplegar dos procesos en el mismo servidor no elimina ese riesgo. Separar el núcleo del SGRA y el SGA permitiría actualizarlos o asignarles recursos por separado \emph{si} se configuran como unidades de despliegue distintas y mantienen contratos compatibles. También añade trabajo de integración, pruebas y supervisión~\cite{soylemez2022-challenges,ayas2023-migration}. Por ello, la propuesta no exige convertir todo el backend en microservicios.
+La separación se justifica por responsabilidades, no por dividir todo el sistema. Al comunicarse por red, los componentes pueden fallar por separado~\cite{fu2025-distmeasure,vansteen2023-distributed}: si el SGA deja de responder, el SGRA sigue en ejecución, aunque las operaciones que dependen de esa consulta no puedan confirmarse.
+
+Un backend monolítico también puede atender estas funciones. Su límite aparece cuando se ejecuta en una sola instancia: una caída interrumpe todos los flujos. Separar el SGRA y el SGA permite actualizarlos o asignarles recursos por separado, pero añade integración, pruebas y supervisión~\cite{soylemez2022-challenges,ayas2023-migration}. La propuesta, entonces, no obliga a convertir todo el backend en microservicios.
+
+\subsection{Qué cambia en E2}
+
+En E2 el SGRA se organiza en cinco microservicios. La idea es sencilla: mantener juntas las operaciones que comparten reglas y separar las que tienen responsabilidades distintas.
+
+\begin{itemize}
+  \item \textbf{MS01. Refuerzos académicos.} Lleva las solicitudes, la programación, la participación, la asistencia y el historial. Estas operaciones comparten estados y reglas, por lo que separarlas añadiría coordinación sin un beneficio claro.
+  \item \textbf{MS02. Espacios físicos.} Maneja las reservas y sus reglas de disponibilidad, capacidad y concurrencia. Una reserva puede rechazarse o reasignarse sin cancelar el refuerzo.
+  \item \textbf{MS03. Identidad y acceso.} Administra cuentas, credenciales, roles y permisos, sin asumir las reglas propias de cada dominio.
+  \item \textbf{MS04. Notificaciones.} Envía los avisos y permite reintentar los envíos fallidos sin revertir la operación que los originó.
+  \item \textbf{MS05. Integración académica.} Consulta el SGA y ofrece un contrato común a los demás servicios. No es dueño de los datos institucionales.
+\end{itemize}
+
+Angular y el API Gateway son la puerta de entrada y la interfaz; no se cuentan como microservicios de negocio.
+
+\paragraph{Datos.}
+Cada servicio tiene su propia base PostgreSQL, con credenciales independientes y sin acceso a las bases de los demás. Para desarrollo y pruebas, las cinco bases comparten una instancia, lo que reduce costos pero también crea un punto de fallo común. La separación es lógica y permite mover cada base a una instancia propia más adelante.
+
+\paragraph{Comunicación.}
+Se adoptó REST para las operaciones que necesitan respuesta inmediata y RabbitMQ para las que admiten procesamiento diferido, conforme al ADR-004 aceptado por el equipo. Cuando un cambio debe generar un aviso, el servicio guarda el cambio y el mensaje pendiente en la misma transacción (Transactional Outbox). Los consumidores son idempotentes, las publicaciones se confirman y los mensajes con error se reintentan o se derivan a una cola de muertos. Las programaciones usan versiones para no aplicar resultados antiguos, y las operaciones parciales se corrigen con compensaciones.
+
+\paragraph{Consistencia.}
+El SGRA no define réplicas distribuidas, así que no se clasifica como CP o AP. La regla práctica es priorizar la consistencia: si no se puede verificar un dato crítico, la operación no se confirma. Las consultas informativas sí pueden aceptar un pequeño desfase si existe una copia autorizada y fechada. El análisis completo está en la Sección~\ref{sec:e2-cap-pacelc}.
+
+\subsection{Qué demuestra la prueba de concepto}
+
+La prueba de concepto no implementa toda la arquitectura. El recorrido actual incluye MS01 y MS05 funcionando, el API Gateway integrado con las solicitudes, las cinco bases configuradas, persistencia con JDBC y Flyway, JWT externo e interno, datos académicos sintéticos, registro y consulta de solicitudes individuales sin adjuntos, un Outbox en MS01 y RabbitMQ operativo como infraestructura. Son cinco contenedores, no cinco microservicios completos.
+
+Quedan pendientes la funcionalidad completa de MS02, MS03 y MS04, la publicación y el consumo de mensajes por RabbitMQ, la ejecución completa de idempotencia, reintentos y recuperación, las solicitudes grupales y los adjuntos, la programación completa de sesiones y la integración con una fuente académica real.
 
 \paragraph{Rendimiento.}
-El máximo de cinco segundos se debe verificar en las operaciones definidas en los requisitos, con hasta 100 usuarios concurrentes y 10\,000 solicitudes registradas en el período académico activo. La comunicación remota añade trabajo al procesamiento local. En una comparación controlada en Docker sobre una sola máquina, la variante monolítica evaluada por Tofan tuvo menor latencia y procesó más solicitudes por segundo que la variante de microservicios~\cite{tofan2026-tail}. El resultado no se extrapola al SGRA: justifica medir las operaciones completas en el entorno de referencia antes de atribuir una mejora o limitación al estilo arquitectónico.
+La meta es responder en cinco segundos con hasta 100 usuarios concurrentes y 10\,000 solicitudes activas. La comunicación remota añade latencia. Un estudio comparó un monolito y una variante de microservicios en Docker sobre una sola máquina y obtuvo mejores tiempos para el monolito~\cite{tofan2026-tail}; ese resultado no se traslada automáticamente al SGRA. La prueba de concepto de E2 no mide RNF01, así que la meta sigue pendiente de verificación.
 
 \paragraph{Disponibilidad.}
-La meta del 99,5\,\% mensual durante el período académico se evalúa sobre las operaciones de solicitud y consulta, con las exclusiones de mantenimiento del requisito. Limitar el tiempo de espera y controlar las llamadas simultáneas a una dependencia lenta ayuda a contener sus efectos~\cite{botros2024-unfragile,soylemez2022-challenges}. En el SGRA habrá que comprobar qué operaciones pueden seguir funcionando si el SGA no responde, sin omitir una validación académica obligatoria. La separación de procesos no acredita redundancia ni garantiza el cumplimiento de la meta.
+La meta es 99,5\,\% mensual durante el período académico. Controlar tiempos de espera y llamadas simultáneas ayuda a limitar el impacto de una dependencia lenta~\cite{botros2024-unfragile,soylemez2022-challenges}. Aun así, una sola instancia de PostgreSQL y un solo broker no ofrecen alta disponibilidad. La separación de procesos no garantiza por sí sola el cumplimiento de la meta.
 
 \paragraph{Integridad y auditoría.}
-El SGRA debe impedir escrituras no autorizadas, conservar la correspondencia de los reportes con los registros de origen e identificar quién realiza las acciones críticas y cuándo. La posible consulta al SGA añade otra pregunta: cómo proceder si el dato académico no está disponible o ha perdido vigencia. Una consulta de solo lectura seguida de una escritura local no requiere coordinar escrituras entre almacenes; ese problema surgiría solo si una operación debiera modificar datos en ambos sistemas~\cite{soylemez2022-challenges,daraghmi2022-saga,almeida2022-authentication}.
+El SGRA debe impedir escrituras no autorizadas, conservar la trazabilidad de las acciones críticas y mantener la correspondencia entre reportes y registros de origen. La consulta al SGA añade una pregunta: qué hacer si el dato académico no está disponible o perdió vigencia. Como el SGRA solo lee esos datos y escribe en su propia base, no necesita coordinar escrituras entre ambos sistemas~\cite{soylemez2022-challenges,daraghmi2022-saga,almeida2022-authentication}. Las versiones y compensaciones cubren los cambios distribuidos dentro del SGRA.
 
-Para esta entrega se propone una consulta entre dos procesos que devuelve los datos sintéticos de una asignatura. Su alcance es verificar el intercambio y el tratamiento básico del fallo de la dependencia, no validar todos los requisitos ni demostrar que la arquitectura propuesta ya esté desplegada.
+En resumen, la arquitectura se justifica por la separación de responsabilidades y de datos. La prueba de concepto demuestra un recorrido representativo, pero no acredita que los cinco servicios, la mensajería completa ni los objetivos no funcionales ya estén implementados.
