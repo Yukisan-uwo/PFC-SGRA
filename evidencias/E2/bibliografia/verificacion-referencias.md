@@ -11,8 +11,8 @@ Se comparó el archivo referencias.bib de E1 con la versión final de E2 y las r
 | Indicador | Resultado |
 |---|---:|
 | Registros bibliográficos de E1 | 36 |
-| Registros bibliográficos de E2 | 76 |
-| Nuevos registros incorporados | 40 |
+| Registros bibliográficos de E2 | 75 |
+| Nuevos registros incorporados | 39 |
 | Referencias compiladas | 75 |
 | Nuevas referencias compiladas | 39 |
 | Artículos de revista compilados | 29 |
