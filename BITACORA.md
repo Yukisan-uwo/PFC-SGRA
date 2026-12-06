@@ -4833,3 +4833,36 @@ Los issues compartidos pueden contabilizarse para más de un integrante. El crit
 ### Tiempo dedicado
 
 30 min.
+
+## 5 de diciembre de 2026 — Verificación integral de calidad de E2 (issues #120, #121 y #117)
+
+**Integrante participante:** Mario Zambrano.
+
+### Actividades realizadas
+
+- Realicé una clonación independiente del repositorio correspondiente al commit dc5c5df.
+- Regeneré el informe acumulativo mediante pdfLaTeX y Biber.
+- Revisé los registros de compilación e identifiqué desbordamientos de contenido.
+- Comuniqué las observaciones de presentación a la responsable de documentación.
+- Validé los tres contratos OpenAPI mediante Redocly CLI.
+- Revisé los archivos sensibles y los patrones de credenciales en la versión actual y el historial accesible del repositorio.
+- Comprobé las evidencias de diseño incorporadas por Bryan y los enlaces de los aportes individuales.
+- Consolidé los resultados y las observaciones en el registro de verificación final.
+
+### Resultados obtenidos
+
+- Informe regenerado correctamente con 250 páginas.
+- Tres contratos OpenAPI validados sin errores.
+- Sin coincidencias con los patrones de secretos examinados.
+- 56 enlaces a commits individuales comprobados.
+- Cinco evidencias adicionales de verificación.
+- Observaciones finales registradas y asignadas a sus responsables.
+
+### Evidencias
+
+- `evidencias/E2/verificacion-final/`.
+- `evidencias/E2/verificacion-final/registro-verificacion-final.md`.
+
+### Tiempo dedicado
+
+45 minutos.
