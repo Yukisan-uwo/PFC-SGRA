@@ -1226,19 +1226,27 @@ La matriz quedó incorporada en el apartado 12 del informe. La compilación perm
 
 ---
 
+
 # Entrega 2 (E2) — Microservicios, API y contenedores
+
 
 **Periodo:** Semana 6 — del 30 de noviembre al 6 de diciembre de 2026.
 
+
 **Fecha límite de entrega:** 5 de diciembre de 2026, 23:59.
+
 
 ---
 
+
 ## 2 de diciembre de 2026 — Evolución del bosquejo al C4 formal y renumeración de los ADR
+
 
 **Integrante participante:** Bryan Lombeida.
 
+
 ### Actividades realizadas
+
 
 - Atendí la observación del docente sobre la sección 8: el informe mostraba las vistas C4 formales, pero no explicaba cómo se llegó a ellas desde el bosquejo grupal.
 - Incorporé la subsección 8.1, «Evolución del diseño arquitectónico», con dos apartados: 8.1.1, bosquejo preliminar de contexto, y 8.1.2, bosquejo preliminar de contenedores.
@@ -1249,22 +1257,30 @@ La matriz quedó incorporada en el apartado 12 del informe. La compilación perm
 - Añadí la ruta de `docs/diagramas/preliminares/` al `\graphicspath` de `main.tex` para incluir los bocetos sin duplicar archivos.
 - Recompilé el informe con pdfLaTeX y Biber y revisé visualmente las páginas de la sección 8 y de la sección 11.
 
+
 ### Problemas y comportamientos observados
+
 
 La sección 8 describía únicamente las figuras formales, de modo que el lector no podía identificar el punto de partida ni qué se había conservado y qué se había precisado. Los bocetos están exportados en modo oscuro y con etiquetas pequeñas; el de contexto, al ser casi cuadrado, no cabía después del texto y dejaba una página con espacio sin usar. Además, el ADR de alcance conservaba el número 003 en su encabezado interno, en el README, en esta bitácora y en los enlaces de ADR-001 y ADR-002.
 
+
 ### Solución y recuperación
+
 
 Redacté 8.1 distinguiendo explícitamente lo conservado y lo precisado, y enlacé cada bosquejo con su vista formal. Ajusté el tamaño de las figuras y los saltos de página para que cada vista quedara completa y sin páginas vacías intermedias. Corregí también la redacción de apertura y presenté la consulta al SGA como una representación del diseño propuesto. Para la renumeración, actualicé el encabezado del ADR, los enlaces relativos de ADR-001 y ADR-002, el README y todas las menciones de la bitácora, y reordené los resúmenes de la sección 11.
 
+
 ### Resultados obtenidos
+
 
 - La sección 8 explica la evolución del bosquejo al C4 formal y permite comparar las Figuras 1 y 2 con las Figuras 3 y 4.
 - La sección 11 queda ordenada como ADR-000 (alcance), ADR-001 (estilo) y ADR-002 (comunicación), sin referencias residuales al anterior ADR-003.
 - El ADR-003 queda disponible para la decisión de descomposición en servicios prevista en la rúbrica de E2.
 - El informe recompilado tiene 71 páginas y no presenta citas ni referencias sin resolver.
 
+
 ### Evidencias
+
 
 - **Informe:** [sección 8](docs/secciones/08-arquitectura.tex), [sección 11](docs/secciones/11-adr.tex) e [informe compilado](docs/main.pdf).
 - **Bocetos:** [C4 nivel 1 — Contexto](docs/diagramas/preliminares/c4-nivel-1-contexto-preliminar.drawio.png) y [C4 nivel 2 — Contenedores](docs/diagramas/preliminares/c4-nivel-2-contenedores-preliminar.drawio.png).
@@ -1272,15 +1288,21 @@ Redacté 8.1 distinguiendo explícitamente lo conservado y lo precisado, y enlac
 - **Issues relacionados:** [#35 — Boceto preliminar de C4](https://github.com/Yukisan-uwo/PFC-SGRA/issues/35) y [#15 — Diagramas C4 formales](https://github.com/Yukisan-uwo/PFC-SGRA/issues/15).
 - **Verificación:** compilación con pdfLaTeX y Biber y revisión visual de las páginas modificadas.
 
+
 ### Tiempo dedicado
+
 
 1 hora
 
+
 ## 2 de diciembre de 2026 — Reorganización de la planificación y distribución del trabajo de E2 (issue #92)
+
 
 **Integrante participante:** TOAQUIZA ZAMBRANO BELINDA BETZABETH.
 
+
 ### Actividades realizadas
+
 
 - Revisión de la rúbrica de E2 y de la retroalimentación recibida en E1.
 - Reorganización de los issues preliminares del tablero de GitHub Projects.
@@ -1290,19 +1312,26 @@ Redacté 8.1 distinguiendo explícitamente lo conservado y lo precisado, y enlac
 - Distribución de las correcciones iniciales de E1 entre Bryan, Khriz y Mario, considerando sus roles oficiales.
 - Incorporación de actividades para la revisión integral, la reproducibilidad, las evidencias obligatorias y las correcciones derivadas de retroalimentación adicional.
 
+
 ### Problemas y comportamientos observados
 
+
 Aspectos que puedes explicar con tus propias palabras:
+
 
 - La planificación preliminar no contemplaba suficientemente las correcciones de E1 ni el levantamiento actual.
 - Algunas actividades necesitaban agruparse para evitar una división excesiva del trabajo.
 - Era necesario establecer actividades individuales que pudieran iniciarse sin depender de la aprobación de la nueva arquitectura.
 
+
 ### Solución y recuperación
+
 
 Explicar cómo reorganizaste los issues principales y subissues, delimitaste las responsabilidades individuales y estableciste las dependencias entre actividades, manteniendo la correspondencia con los dieciséis entregables de la rúbrica.
 
+
 ### Resultados obtenidos
+
 
 - Planificación de E2 reorganizada en GitHub Projects.
 - Incorporación del bloque de levantamiento actual y validación de requisitos.
@@ -1310,7 +1339,9 @@ Explicar cómo reorganizaste los issues principales y subissues, delimitaste las
 - Incorporación de actividades de evidencias, calidad, integración y retroalimentación.
 - Fechas objetivo establecidas considerando el cierre del 5 de diciembre a las 23:59.
 
+
 ### Evidencias
+
 
 - **Issue:** [#92 — Revisar y establecer la distribución del trabajo](https://github.com/Yukisan-uwo/PFC-SGRA/issues/92).
 - **Tablero:** [PFC-SGRA | Aplicaciones Distribuidas](https://github.com/users/Yukisan-uwo/projects/1/views/6).
@@ -1319,14 +1350,20 @@ Explicar cómo reorganizaste los issues principales y subissues, delimitaste las
 
 ### Tiempo dedicado
 
+
 2 horas.
+
+
 
 
 ## 2 de diciembre de 2026 — Verificación independiente del esqueleto E1 (issue #100)
 
+
 **Integrante participante:** ZAMBRANO PARRAGA LUIS MARIO.
 
+
 ### Actividades realizadas
+
 
 - Clonación del repositorio en un directorio independiente.
 - Ejecución de los servicios académico y de refuerzos.
@@ -1334,15 +1371,21 @@ Explicar cómo reorganizaste los issues principales y subissues, delimitaste las
 - Comprobación de la caída y recuperación del servicio académico.
 - Registro de evidencias y actualización del apartado correspondiente en LaTeX.
 
+
 ### Problemas y comportamientos observados
+
 
 El comando `java -version` mostró Java 25.0.1, mientras que los servicios iniciaron con Java 21.0.9. También se identificaron limitaciones relacionadas con la configuración local de los servicios, la falta de persistencia y autenticación.
 
+
 ### Solución y recuperación
+
 
 Se comprobó mediante Maven Wrapper que el JDK utilizado correspondía a Java 21. Se detuvo y reinició el servicio académico para verificar el comportamiento del servicio de refuerzos ante la indisponibilidad de su dependencia.
 
+
 ### Resultados obtenidos
+
 
 - Siete escenarios de prueba conformes.
 - Recuperación de la comunicación sin reiniciar el servicio de refuerzos.
@@ -1350,22 +1393,30 @@ Se comprobó mediante Maven Wrapper que el JDK utilizado correspondía a Java 21
 - Registro de las limitaciones técnicas que deberán atenderse durante E2.
 - Actualización del informe y del registro técnico de verificación.
 
+
 ### Evidencias
+
 
 - **Issue:** [#100](https://github.com/Yukisan-uwo/PFC-SGRA/issues/100).
 - **Commit:** [4ce1d49](https://github.com/Yukisan-uwo/PFC-SGRA/commit/4ce1d49dbe1a7eec30672ef754e59b192c56980b).
 - **Pruebas:** [Verificación inicial](evidencias/E2/verificacion-inicial/).
 - **Documentación:** [Esqueleto funcional](docs/secciones/14-esqueleto.tex).
 
+
 ### Tiempo dedicado
+
 
 2 horas.
 
+
 ## 2 de diciembre de 2026 — Organización de la estructura documental y convenciones de colaboración de E2 (issues #93 y #94)
+
 
 **Integrante participante:** TOAQUIZA ZAMBRANO BELINDA BETZABETH.
 
+
 ### Actividades realizadas
+
 
 - Revisión de la estructura LaTeX de E1, los avances recientes del equipo y los entregables solicitados en la rúbrica de E2.
 - Reorganización del archivo `docs/main.tex` para incorporar los nuevos apartados del documento acumulativo, conservando las secciones y evidencias históricas.
@@ -1376,17 +1427,24 @@ Se comprobó mediante Maven Wrapper que el JDK utilizado correspondía a Java 21
 - Preparación de los apartados destinados a las convenciones de colaboración, control de versiones, autoría y protección de evidencias.
 - Publicación de la estructura documental y del PDF actualizado en el repositorio.
 
+
 ### Problemas y comportamientos observados
+
 
 La estructura de E1 no contemplaba todos los apartados solicitados en E2. Además, varias secciones requerían aportes de diferentes integrantes, lo que podía generar conflictos durante la integración de los archivos LaTeX.
 
+
 ### Solución y recuperación
+
 
 Se conservaron los nombres de los archivos existentes y se incorporaron nuevas secciones con el prefijo `e2-`. Los apartados compartidos se dividieron en archivos independientes por autor y se integraron mediante la estructura del documento principal.
 
+
 Se centralizó en el apartado de planificación la distribución de archivos y sus responsables para facilitar la coordinación del equipo.
 
+
 ### Resultados obtenidos
+
 
 - Estructura documental acumulativa preparada para los dieciséis entregables de E2.
 - Archivos individuales organizados según las responsabilidades de cada integrante.
@@ -1396,25 +1454,35 @@ Se centralizó en el apartado de planificación la distribución de archivos y s
 - Cambios publicados en GitHub y cierre de los issues #93 y #94.
 - Queda pendiente completar y acordar las convenciones de colaboración y autoría señaladas en el apartado de planificación.
 
+
 ### Evidencias
+
 
 - **Issues:** [#93 — Preparar la estructura del documento LaTeX acumulativo](https://github.com/Yukisan-uwo/PFC-SGRA/issues/93) y [#94 — Establecer las convenciones de colaboración y autoría](https://github.com/Yukisan-uwo/PFC-SGRA/issues/94).
 - **Commit:** [a617022 — Organice la estructura documental y las convenciones de E2](https://github.com/Yukisan-uwo/PFC-SGRA/commit/a6170227b2a93a6391e81cbe64086e00cb625a5f).
 - **Archivos principales:** `docs/main.tex`, `docs/secciones/`, `docs/secciones/e2/` y `docs/main.pdf`.
 
+
 ### Asistencia de IA
+
 
 ChatGPT (GPT-6.2) como apoyo para la organización documental y la propuesta de estructuras y plantillas LaTeX.
 
+
 ### Tiempo dedicado
+
 
 1 hora.
 
+
 ## 2 de diciembre de 2026 — Integración de cambios de E2 y registro de cambios de Bryan (R02.1)
+
 
 **Integrante participante:** Bryan Lombeida.
 
+
 ### Actividades realizadas
+
 
 - Actualicé el repositorio local con los cambios publicados en `origin/main` mediante integración fast-forward, desde `b768274` hasta `a617022`.
 - Revisé los apartados nuevos de E2: registro de cambios, API Gateway, OpenAPI, seguridad, contenerización, resiliencia, trazabilidad y los marcadores de los ADR-003, ADR-004 y ADR-005.
@@ -1424,15 +1492,21 @@ ChatGPT (GPT-6.2) como apoyo para la organización documental y la propuesta de 
 - Ajusté la columna de ADR de la tabla para que el texto del análisis CAP/PACELC no desbordara el margen.
 - Recompilé el informe con pdfLaTeX y Biber y revisé visualmente la tabla del registro de cambios.
 
+
 ### Problemas y comportamientos observados
+
 
 Los cambios del equipo llegaron con marcadores pendientes asignados a varios integrantes y con una sección nueva al inicio del documento, lo que desplazó la numeración de arquitectura y de los ADR. En la tabla, el rótulo «Ajuste del análisis CAP/PACELC» excedía el ancho de la columna de ADR y provocaba un desbordamiento de 13 pt. La tabla general conserva además un desbordamiento mínimo previo de 1,85 pt en la alineación de columnas.
 
+
 ### Solución y recuperación
+
 
 Verifiqué que la numeración desplazada no rompiera las referencias internas del informe ni los enlaces entre figuras. Sustituí el rótulo largo por un salto de línea explícito y un punto de corte después de la barra, de modo que el texto se distribuya en dos líneas sin invadir la columna vecina. El desbordamiento mínimo de la tabla no proviene de esta entrada y no afecta la lectura.
 
+
 ### Resultados obtenidos
+
 
 - El registro de cambios incluye cuatro filas propias: la evolución del bosquejo al C4 formal, la renumeración del ADR de alcance, y las dos precisiones del análisis CAP/PACELC sobre reservas y recursos.
 - Las filas distinguen lo documentado de lo implementado y no atribuyen pruebas ni resultados que no se hayan ejecutado.
@@ -1440,7 +1514,9 @@ Verifiqué que la numeración desplazada no rompiera las referencias internas de
 - Los marcadores pendientes de los demás integrantes se conservaron intactos.
 - Los cambios se registraron en el commit `97e8bd4` y se integraron con los del equipo antes de publicarlos.
 
+
 ### Evidencias
+
 
 - **Archivos modificados:** `docs/secciones/e2/cambios-bryan.tex`, `docs/secciones/08-arquitectura.tex`, `docs/secciones/10-cap-pacelc.tex` y `docs/main.pdf`.
 - **Cambios integrados:** [commit a617022](https://github.com/Yukisan-uwo/PFC-SGRA/commit/a617022).
@@ -1448,15 +1524,21 @@ Verifiqué que la numeración desplazada no rompiera las referencias internas de
 - **Rúbrica de referencia:** `Rubrica E2.md`, entregable 2.
 - **Verificación:** compilación con pdfLaTeX y Biber y revisión visual de la tabla en el PDF.
 
+
 ### Tiempo dedicado
+
 
 1 hora.
 
+
 ## 3 de diciembre de 2026 — Registro de cambios de E1 y revisión del entorno Docker (issue #40)
+
 
 **Integrante participante:** ZAMBRANO PARRAGA LUIS MARIO.
 
+
 ### Actividades realizadas
+
 
 - Actualización del repositorio local.
 - Revisión de las correcciones realizadas por los integrantes.
@@ -1465,35 +1547,49 @@ Verifiqué que la numeración desplazada no rompiera las referencias internas de
 - Compilación y revisión visual del informe.
 - Comprobación de las versiones de Docker Engine y Docker Compose.
 
+
 ### Problemas y comportamientos observados
+
 
 Inicialmente Docker no estableció conexión con el motor de ejecución. Además, la configuración definitiva de los contenedores depende de la arquitectura de microservicios que se encuentra desarrollando el responsable de arquitectura.
 
+
 ### Solución y recuperación
+
 
 Se inició el motor de Docker y se comprobó nuevamente su disponibilidad. Se decidió esperar la definición de los microservicios antes de construir las imágenes definitivas.
 
+
 ### Resultados obtenidos
+
 
 - Registro individual de cambios incorporado al informe.
 - Compilación correcta del documento LaTeX.
 - Docker Engine 29.9.3 y Docker Compose v5.7.1 disponibles.
 - Referencia al ADR-005 pendiente de actualizar después de su elaboración.
 
+
 ### Evidencias
+
 
 - **Issue:** [#40](https://github.com/Yukisan-uwo/PFC-SGRA/issues/40).
 - **Documentación:** [Registro individual de cambios](docs/secciones/e2/cambios-mario.tex).
 
+
 ### Tiempo dedicado
+
 
 30 minutos.
 
+
 ## 3 de diciembre de 2026 — Descomposición en microservicios y propiedad de datos (issues #101, #103 y #74)
+
 
 **Integrante participante:** Bryan Lombeida.
 
+
 ### Actividades realizadas
+
 
 - Revisé los requisitos RF01–RF15 y RNF01–RNF06, el ADR-000 de alcance, el ADR-001 de estilo arquitectónico, el ADR-002 de comunicación y el análisis CAP/PACELC para contrastar la descomposición con las decisiones ya registradas.
 - Identifiqué las capacidades del negocio y las agrupé por cohesión de reglas: solicitudes, programación y participación, ejecución e historial, espacios físicos, seguimiento académico, identidad y acceso, administración y configuración, y notificaciones.
@@ -1506,15 +1602,21 @@ Se inició el motor de Docker y se comprobó nuevamente su disponibilidad. Se de
 - Redacté el ADR-003 «Descomposición del SGRA en microservicios» en estado Propuesto, con contexto, alternativas, decisión propuesta y consecuencias, y actualicé su resumen en el informe.
 - Recompilé el informe con pdfLaTeX y Biber y revisé la tabla de contenido y las tablas nuevas.
 
+
 ### Problemas y comportamientos observados
+
 
 La documentación de E1 describe un backend modular y una demostración de dos procesos, mientras que E2 requiere una arquitectura de microservicios. Era necesario distinguir lo implementado de lo propuesto para no atribuir a la demostración E1 resultados que no se verificaron. Además, el contrato del SGA simulado no confirma todavía si ofrece el catálogo y la ocupación institucional de aulas y laboratorios, dato del que depende parte de la validación de reservas. La subsección 9.5, correspondiente al C4 de nivel 3, sigue pendiente y no puede cerrarse hasta la revisión de diseño del equipo.
 
+
 ### Solución y recuperación
+
 
 Mantuve la propuesta en estado Propuesto y redacté el texto en condicional donde la decisión aún no está acordada. Separé explícitamente los datos institucionales, cuyo propietario es el SGA, de los datos operativos del SGRA. Para las operaciones de reserva, distinguí el estado del refuerzo (MS01) del estado de la asignación (MS02) y dejé constancia de que la ocupación conocida no garantiza exclusión frente a escrituras externas que el contrato no coordine. Donde el borrador atribuía resultados a la caché, lo reformulé como una medida a evaluar bajo las condiciones de RNF01 y RNF02.
 
+
 ### Resultados obtenidos
+
 
 - La sección 9.4 justifica la descomposición en cinco servicios y descarta explícitamente la separación excesiva de ocho servicios.
 - La sección 9.6 define la propiedad de datos por servicio y evita accesos directos entre bases.
@@ -1522,38 +1624,41 @@ Mantuve la propuesta en estado Propuesto y redacté el texto en condicional dond
 - El informe recompilado tiene 93 páginas, sin referencias sin resolver.
 - El C4 de nivel 3 permanece pendiente y no se presentó como completado.
 
+
 ### Evidencias
+
 
 - **Issues:** [#101](https://github.com/Yukisan-uwo/PFC-SGRA/issues/101), [#103](https://github.com/Yukisan-uwo/PFC-SGRA/issues/103) y [#74](https://github.com/Yukisan-uwo/PFC-SGRA/issues/74).
 - **Documentación:** [sección 9.4 y 9.6](docs/secciones/08-arquitectura.tex), [ADR-003](docs/adr/ADR-003-descomposicion-microservicios.md), [resumen del ADR-003](docs/secciones/e2/adr-003.tex) y [referencias](docs/referencias/referencias.bib).
 - **Rúbrica de referencia:** `Rubrica E2.md`, entregables 3, 4 y 12.
 - **Verificación:** compilación con pdfLaTeX y Biber; 93 páginas y sin referencias sin resolver.
 
+
 ### Tiempo dedicado
+
 
 4 horas.
 
 
-### 2026-12-03 — Reorganización de las evidencias del levantamiento
 
-- **Responsable:** Belinda Betzabeth Toaquiza Zambrano.
-- **Rol:** Responsable de documentación.
-- **Tiempo dedicado:** 30 min.
-- **Actividad:** Organización documental de E1 y E2.
 
-**Trabajo realizado:**
+## 3 de diciembre de 2026 — Reorganización de las evidencias del levantamiento
 
-Reorganicé las evidencias del levantamiento anterior para
-diferenciarlas de las obtenidas durante la segunda entrega.
-Trasladé los audios, consentimientos, fotografía,
-transcripciones, inventario e informe original a la carpeta
-`evidencias/levantamiento/E1/`.
 
-Actualicé las referencias y rutas de los archivos afectados
-para mantener la trazabilidad del material histórico y evitar
-conflictos con las nuevas evidencias del levantamiento actual.
+**Integrante participante:** TOAQUIZA ZAMBRANO BELINDA BETZABETH.
 
-**Resultados y comprobaciones:**
+
+### Actividades realizadas
+
+
+- Reorganicé las evidencias del levantamiento anterior para diferenciarlas de las obtenidas durante la segunda entrega. Trasladé los audios, consentimientos, fotografía, transcripciones, inventario e informe original a la carpeta `evidencias/levantamiento/E1/`.
+
+
+- Actualicé las referencias y rutas de los archivos afectados para mantener la trazabilidad del material histórico y evitar conflictos con las nuevas evidencias del levantamiento actual.
+
+
+### Resultados obtenidos
+
 
 - Separación de las evidencias históricas de E1 y actuales de E2.
 - Actualización de las referencias documentales y bibliográficas.
@@ -1564,7 +1669,11 @@ conflictos con las nuevas evidencias del levantamiento actual.
   en los archivos Markdown, LaTeX y BibTeX.
 
 
-**Evidencias:**
+### Evidencias
+
+
+- **Actividad:** Organización documental de E1 y E2.
+
 
 - **Commit:** `e0f5c3f`.
 - **Inventario histórico:** [Evidencias E1](evidencias/levantamiento/E1/README.md).
@@ -1574,63 +1683,43 @@ conflictos con las nuevas evidencias del levantamiento actual.
   trasladados a `evidencias/levantamiento/E1/`.
 
 
-### 2026-12-03 — L01.1: Levantamiento actual con estudiantes
+### Tiempo dedicado
 
-- **Responsable:** Belinda Betzabeth Toaquiza Zambrano.
-- **Rol:** Responsable de documentación.
-- **Tiempo dedicado:** 2 horas.
-- **Issue:** [#38](https://github.com/Yukisan-uwo/PFC-SGRA/issues/38).
 
-**Trabajo realizado:**
+30 min.
 
-Preparé y apliqué una encuesta mediante Microsoft Forms
-para identificar las necesidades, dificultades y preferencias
-de los estudiantes respecto a la gestión actual de los
-refuerzos académicos.
 
-El instrumento estuvo compuesto por 15 preguntas, incluyendo
-preguntas de selección simple, selección múltiple, valoración
-y respuesta abierta. Se obtuvieron 14 respuestas voluntarias
-durante el 3 de diciembre de 2026.
 
-Organicé las respuestas, retiré los correos electrónicos
-de los participantes de los datos destinados al repositorio
-y preparé los resultados descriptivos mediante frecuencias,
-porcentajes y gráficos.
 
-Durante la revisión de los resultados identifiqué la necesidad
-de recodificar la pregunta de satisfacción, convirtiendo
-las valoraciones originales de 1 a 6 estrellas en una
-escala de 0 a 5 puntos.
+## 3 de diciembre de 2026 — L01.1: Levantamiento actual con estudiantes
 
-Incorporé la metodología, los resultados, las interpretaciones,
-los hallazgos y las limitaciones del levantamiento en
-`docs/secciones/e2/contexto-estudiantes.tex`.
 
-Además, preparé un documento de propuestas de actualización
-de requisitos funcionales como insumo para la revisión
-y formalización correspondiente a L01.3 (#96).
+**Integrante participante:** TOAQUIZA ZAMBRANO BELINDA BETZABETH.
 
-**Resultados obtenidos:**
 
-- 14 respuestas recopiladas y anonimizadas.
-- Instrumento de encuesta documentado en PDF.
-- Dos archivos CSV con las respuestas anonimizadas
-  y los resultados descriptivos.
-- 14 gráficos estadísticos disponibles en formatos PDF y PNG.
-- Dos capturas de la aplicación de la encuesta.
-- 12 hallazgos estudiantiles relacionados con las
-  necesidades funcionales del SGRA.
-- 11 propuestas candidatas para la revisión de requisitos.
+### Actividades realizadas
 
-Entre los principales resultados se identificaron
-dificultades para solicitar refuerzos, preferencias
-respecto a la selección de horarios, interés en la
-participación grupal, necesidad de alternativas ante
-la imposibilidad de asistir y acceso a materiales
-posteriores a las sesiones.
 
-**Decisiones y consideraciones:**
+- Preparé y apliqué una encuesta mediante Microsoft Forms para identificar las necesidades, dificultades y preferencias de los estudiantes respecto a la gestión actual de los refuerzos académicos.
+
+
+- El instrumento estuvo compuesto por 15 preguntas, incluyendo preguntas de selección simple, selección múltiple, valoración y respuesta abierta. Se obtuvieron 14 respuestas voluntarias durante el 3 de diciembre de 2026.
+
+
+- Organicé las respuestas, retiré los correos electrónicos de los participantes de los datos destinados al repositorio y preparé los resultados descriptivos mediante frecuencias, porcentajes y gráficos.
+
+
+- Durante la revisión de los resultados identifiqué la necesidad de recodificar la pregunta de satisfacción, convirtiendo las valoraciones originales de 1 a 6 estrellas en una escala de 0 a 5 puntos.
+
+
+- Incorporé la metodología, los resultados, las interpretaciones, los hallazgos y las limitaciones del levantamiento en `docs/secciones/e2/contexto-estudiantes.tex`.
+
+
+- Además, preparé un documento de propuestas de actualización de requisitos funcionales como insumo para la revisión y formalización correspondiente a L01.3 (#96).
+
+
+### Decisiones y acuerdos
+
 
 - Diferenciar el levantamiento actual del material
   histórico utilizado en E1.
@@ -1647,12 +1736,44 @@ posteriores a las sesiones.
   funcionales hasta completar su revisión y formalización
   en L01.3.
 
-**Uso de IA:**
 
-Utilicé ChatGPT (GPT-6.2) como apoyo en el diseño, procesamiento de las respuestas y generación de gráficos-
+### Resultados obtenidos
 
 
-**Evidencias:**
+- 14 respuestas recopiladas y anonimizadas.
+- Instrumento de encuesta documentado en PDF.
+- Dos archivos CSV con las respuestas anonimizadas
+  y los resultados descriptivos.
+- 14 gráficos estadísticos disponibles en formatos PDF y PNG.
+- Dos capturas de la aplicación de la encuesta.
+- 12 hallazgos estudiantiles relacionados con las
+  necesidades funcionales del SGRA.
+- 11 propuestas candidatas para la revisión de requisitos.
+
+
+Entre los principales resultados se identificaron
+dificultades para solicitar refuerzos, preferencias
+respecto a la selección de horarios, interés en la
+participación grupal, necesidad de alternativas ante
+la imposibilidad de asistir y acceso a materiales
+posteriores a las sesiones.
+
+
+### Actividades pendientes
+
+
+Contrastar los hallazgos estudiantiles con el levantamiento
+docente y formalizar los requisitos mediante L01.3 (#96),
+a cargo del responsable de calidad. Posteriormente,
+completar la integración documental y los anexos del
+levantamiento actual mediante L01.4 (#97).
+
+
+### Evidencias
+
+
+- **Issue:** [#38](https://github.com/Yukisan-uwo/PFC-SGRA/issues/38).
+
 
 - **Commit:** `cb70598`.
 - **Issue de origen:** [#38](https://github.com/Yukisan-uwo/PFC-SGRA/issues/38).
@@ -1667,33 +1788,38 @@ Utilicé ChatGPT (GPT-6.2) como apoyo en el diseño, procesamiento de las respue
 - **Documentación:** `docs/secciones/e2/contexto-estudiantes.tex`
   y `docs/main.pdf`.
 
-**Actividad siguiente:**
 
-Contrastar los hallazgos estudiantiles con el levantamiento
-docente y formalizar los requisitos mediante L01.3 (#96),
-a cargo del responsable de calidad. Posteriormente,
-completar la integración documental y los anexos del
-levantamiento actual mediante L01.4 (#97).
+### Asistencia de IA
 
 
-### 2026-12-03 — R01: Actualización de la portada del informe
+Utilicé ChatGPT (GPT-6.2) como apoyo en el diseño, procesamiento de las respuestas y generación de gráficos-
 
-- **Responsable:** Belinda Betzabeth Toaquiza Zambrano.
-- **Rol:** Responsable de documentación.
-- **Tiempo dedicado:** 30 min.
-- **Issue:** [#39](https://github.com/Yukisan-uwo/PFC-SGRA/issues/39).
 
-**Trabajo realizado:**
+### Tiempo dedicado
 
-Actualicé la portada del informe acumulativo para identificar
-la segunda entrega del Proyecto Fin de Curso, correspondiente
-a la versión 2.0 del SGRA.
 
-Modifiqué las macros compartidas de identificación para
-diferenciar las fechas, versiones y títulos de E1 y E2,
-conservando la identificación histórica de la primera entrega.
+2 horas.
 
-**Resultados y decisiones:**
+
+
+
+## 3 de diciembre de 2026 — R01: Actualización de la portada del informe
+
+
+**Integrante participante:** TOAQUIZA ZAMBRANO BELINDA BETZABETH.
+
+
+### Actividades realizadas
+
+
+- Actualicé la portada del informe acumulativo para identificar la segunda entrega del Proyecto Fin de Curso, correspondiente a la versión 2.0 del SGRA.
+
+
+- Modifiqué las macros compartidas de identificación para diferenciar las fechas, versiones y títulos de E1 y E2, conservando la identificación histórica de la primera entrega.
+
+
+### Resultados obtenidos
+
 
 - Actualización de la identificación del informe a E2,
   versión 2.0.
@@ -1708,7 +1834,11 @@ conservando la identificación histórica de la primera entrega.
 - Regeneración del informe acumulativo.
 
 
-**Evidencias:**
+### Evidencias
+
+
+- **Issue:** [#39](https://github.com/Yukisan-uwo/PFC-SGRA/issues/39).
+
 
 - **Commit:** [`83a2454`](https://github.com/Yukisan-uwo/PFC-SGRA/commit/83a24546415a3db92fe88828c9f43474068cc561).
 - **Archivos modificados:** `docs/datos-portada.tex`,
@@ -1717,32 +1847,37 @@ conservando la identificación histórica de la primera entrega.
 - **Informe actualizado:** [main.pdf](docs/main.pdf).
 
 
-### 2026-12-03 — R05.1: Estructura y convenciones del contrato OpenAPI
+### Tiempo dedicado
 
-- **Responsable:** Belinda Betzabeth Toaquiza Zambrano.
-- **Rol:** Responsable de documentación.
-- **Tiempo dedicado:** 1 hora 30 min.
-- **Issue:** [#47](https://github.com/Yukisan-uwo/PFC-SGRA/issues/47).
 
-**Trabajo realizado:**
+30 min.
 
-Revisé la descomposición del SGRA en cinco microservicios
-documentada en el ADR-003 como referencia para establecer
-la organización del contrato REST.
 
-Definí las convenciones iniciales de nomenclatura de recursos,
-versionado, métodos HTTP, parámetros, filtros, paginación,
-identificadores de operaciones, seguridad y manejo de errores.
 
-Opté por una estructura modular del contrato OpenAPI para
-facilitar el trabajo simultáneo de los integrantes y reducir
-los conflictos de integración.
 
-Preparé los archivos iniciales por dominio, los componentes
-comunes y la guía de convenciones para los responsables
-de incorporar las operaciones REST.
+## 3 de diciembre de 2026 — R05.1: Estructura y convenciones del contrato OpenAPI
 
-**Decisiones técnicas:**
+
+**Integrante participante:** TOAQUIZA ZAMBRANO BELINDA BETZABETH.
+
+
+### Actividades realizadas
+
+
+- Revisé la descomposición del SGRA en cinco microservicios documentada en el ADR-003 como referencia para establecer la organización del contrato REST.
+
+
+- Definí las convenciones iniciales de nomenclatura de recursos, versionado, métodos HTTP, parámetros, filtros, paginación, identificadores de operaciones, seguridad y manejo de errores.
+
+
+- Opté por una estructura modular del contrato OpenAPI para facilitar el trabajo simultáneo de los integrantes y reducir los conflictos de integración.
+
+
+- Preparé los archivos iniciales por dominio, los componentes comunes y la guía de convenciones para los responsables de incorporar las operaciones REST.
+
+
+### Decisiones y acuerdos
+
 
 - OpenAPI 3.0.3 y versión 1.0.0 del contrato.
 - Ruta base externa `/api/v1`.
@@ -1757,10 +1892,13 @@ de incorporar las operaciones REST.
 - Separación entre contratos REST externos e internos.
 - Consolidación automática mediante Redocly CLI 2.87.0.
 
-**Comprobaciones realizadas:**
+
+### Validaciones
+
 
 Utilicé Node.js 26.13.1, NPM 11.20.0 y Redocly CLI 2.87.0
 para comprobar la estructura inicial del contrato.
+
 
 | Comprobación | Tiempo | Resultado |
 | --- | --- | --- |
@@ -1768,21 +1906,30 @@ para comprobar la estructura inicial del contrato.
 | Consolidación de `openapi.yaml` | 16 ms | Correcto |
 | Validación de `openapi.yaml` | 19 ms | Válido |
 
+
 Las validaciones se realizaron mediante el conjunto de
 reglas `spec`. Se comprobó la estructura inicial y la
 resolución de las referencias existentes.
+
 
 Estas comprobaciones no constituyen la validación definitiva
 del contrato completo ni de su concordancia con la
 implementación, actividades correspondientes a R05.6 (#106).
 
-**Uso de IA:**
 
-Utilicé ChatGPT (GPT-6.2) para analizar alternativas de
-organización del contrato, revisar las convenciones REST
-y OpenAPI.
+### Actividades pendientes
 
-**Evidencias:**
+
+Construir los esquemas y componentes reutilizables
+del contrato mediante R05.2 (#48), en coordinación
+con los responsables de arquitectura y desarrollo.
+
+
+### Evidencias
+
+
+- **Issue:** [#47](https://github.com/Yukisan-uwo/PFC-SGRA/issues/47).
+
 
 - **Commit:** [`2286a5e`](https://github.com/Yukisan-uwo/PFC-SGRA/commit/2286a5e13731f63ca6c92c63e2671064a046a2d0).
 - **Contrato modular:** [openapi-root.yaml](api/openapi-root.yaml).
@@ -1794,18 +1941,31 @@ y OpenAPI.
 - **Documentación:** `docs/secciones/e2/openapi-diseno.tex`.
 - **Informe:** [main.pdf](docs/main.pdf).
 
-**Actividad siguiente:**
 
-Construir los esquemas y componentes reutilizables
-del contrato mediante R05.2 (#48), en coordinación
-con los responsables de arquitectura y desarrollo.
+### Asistencia de IA
+
+
+Utilicé ChatGPT (GPT-6.2) para analizar alternativas de
+organización del contrato, revisar las convenciones REST
+y OpenAPI.
+
+
+### Tiempo dedicado
+
+
+1 hora 30 min.
+
+
 
 
 ## 3 de diciembre de 2026 — Contenerización inicial e integración de servicios (issues #61, #62 y #107)
 
+
 **Integrante participante:** ZAMBRANO PARRAGA LUIS MARIO.
 
+
 ### Actividades realizadas
+
 
 - Construcción de Dockerfiles multi-stage para los servicios académico y de refuerzos.
 - Configuración de archivos `.dockerignore`.
@@ -1815,16 +1975,22 @@ con los responsables de arquitectura y desarrollo.
 - Pruebas de comunicación, indisponibilidad y recuperación.
 - Actualización del apartado de contenerización del informe.
 
+
 ### Problemas y comportamientos observados
+
 
 Durante las primeras pruebas, el servicio de refuerzos devolvió HTTP 503 porque utilizaba una dirección localhost para consultar al servicio académico desde otro contenedor.
 
+
 ### Solución y recuperación
+
 
 Se externalizó la dirección del receptor mediante la variable `SGRA_ACADEMICO_URL` y se configuró la comunicación utilizando el nombre del servicio dentro de la red Docker.
 Posteriormente, se detuvo y reinició el servicio académico para comprobar la recuperación de la comunicación.
 
+
 ### Resultados obtenidos
+
 
 - Dos imágenes Docker construidas y ejecutadas correctamente.
 - Comunicación REST mediante la red interna de Docker Compose.
@@ -1834,7 +2000,9 @@ Posteriormente, se detuvo y reinició el servicio académico para comprobar la r
 - Siete capturas de evidencia.
 - Documentación técnica actualizada.
 
+
 ### Evidencias
+
 
 - **Commit:** [755439f](https://github.com/Yukisan-uwo/PFC-SGRA/commit/755439fdaf433f49da2481bb805a42599995310f).
 - **Configuración:** [docker-compose.yml](docker-compose.yml).
@@ -1842,48 +2010,68 @@ Posteriormente, se detuvo y reinició el servicio académico para comprobar la r
 - **Documentación:** [Estrategia de contenerización](docs/secciones/e2-contenerizacion.tex).
 - **Issues:** #61, #62 y #107.
 
+
 ### Tiempo dedicado
+
 
 3 horas.
 
+
 ## 3 de diciembre de 2026 — Propiedad de datos e interacciones entre microservicios (issues #103 y #101)
+
 
 **Integrante participante:** Bryan Lombeida.
 
+
 ### Actividades realizadas
+
 
 - Amplié la sección 9.6 con la evolución del modelo de datos original, la comparación de alternativas de persistencia y las matrices de propiedad e interacciones. Propuse cinco bases privadas en una instancia PostgreSQL para desarrollo y pruebas.
 - Documenté el control de reservas concurrentes, la recuperación de resultados pendientes y el tratamiento de confirmaciones tardías mediante la versión de programación. Incorporé escenarios de verificación para reservas, avisos, archivos, auditoría y restauración.
 - Actualicé el catálogo de MS04 en la sección 9.4 para indicar que la contraseña SMTP, modificable desde el panel administrativo, se almacena cifrada con AES-256-GCM y que la clave se suministra como secreto externo.
 - Incorporé dos guías de Microsoft Learn para respaldar la persistencia privada por servicio y el patrón Transactional Outbox.
 
+
 ### Problemas y comportamientos observados
+
 
 El catálogo de MS04 describía las credenciales del proveedor como secretos externos, mientras que el diseño de RF13.5 prevé actualizar la contraseña SMTP desde el panel administrativo. Además, sigue pendiente confirmar si el contrato del SGA simulado permite consultar la ocupación institucional de los espacios.
 
+
 ### Solución y recuperación
+
 
 Unifiqué ambos apartados: MS04 conserva la contraseña cifrada y recibe la clave por separado. También distinguí el control de concurrencia de las reservas del SGRA de la consulta de ocupación institucional. Cuando esta consulta sea necesaria y no pueda verificarse, MS02 no confirma la asignación.
 
+
 ### Resultados obtenidos
+
 
 - La sección 9.6 identifica los propietarios, las referencias entre dominios y el comportamiento esperado ante fallos parciales. La topología se documentó como propuesta y los escenarios como verificaciones previstas.
 - El informe se recompiló con pdfLaTeX y Biber: 108 páginas, sin referencias sin resolver.
 
+
 ### Evidencias
+
 
 - **Issues:** [#103](https://github.com/Yukisan-uwo/PFC-SGRA/issues/103) y [#101](https://github.com/Yukisan-uwo/PFC-SGRA/issues/101).
 - **Documentación:** [Secciones 9.4 y 9.6](docs/secciones/08-arquitectura.tex), [referencias](docs/referencias/referencias.bib) e [informe compilado](docs/main.pdf).
 
+
 ### Tiempo dedicado
+
 
 4 horas.
 
+
 ## 2 y 3 de diciembre de 2026 — Sesiones de diseño de la descomposición en microservicios (issues #102, #74 y #88)
+
 
 **Integrantes participantes:** Bryan Lombeida, Khriz Coronel, Belinda Toaquiza y Mario Zambrano.
 
+
 ### Actividades realizadas
+
 
 - El 2 de diciembre se realizó una sesión virtual para discutir el bosquejo inicial de la descomposición. En esa versión se representaron el frontend Angular, el API Gateway con JWT y los servicios MS01, MS02 y MS03.
 - El 3 de diciembre se revisó el bosquejo hecho a mano y se completó la propuesta con MS04, MS05, las bases privadas por servicio y la relación entre REST y RabbitMQ.
@@ -1891,36 +2079,50 @@ Unifiqué ambos apartados: MS04 conserva la contraseña cifrada y recibe la clav
 - Se acordó que Angular y el API Gateway son componentes de acceso y presentación, no microservicios de negocio.
 - Se conservaron las capturas de ambas sesiones y el bosquejo original en `evidencias/sesiones de diseño/E2/`.
 
+
 ### Problemas y comportamientos observados
+
 
 El primer bosquejo solo cubría tres servicios y no mostraba las bases de datos ni el mecanismo de mensajería. Durante la segunda sesión se completó la vista y se precisó que cada servicio tendría su propia base PostgreSQL, aunque para desarrollo y pruebas las cinco compartieran una instancia.
 
+
 ### Solución y recuperación
+
 
 Se completó el bosquejo a mano con los cinco servicios, sus bases y las rutas principales del Gateway. Las capturas conservan la fecha y los nombres de los participantes visibles en la interfaz; no se modificaron para cambiar su contenido.
 
+
 ### Resultados obtenidos
+
 
 - Quedó definida la descomposición en cinco microservicios que se documenta en el ADR-003.
 - Las evidencias de las sesiones se incorporaron a la sección de diseño del informe.
 - La propuesta fue confirmada por el equipo y el ADR-003 pasó a estado Aceptado.
 
+
 ### Evidencias
+
 
 - `evidencias/sesiones de diseño/E2/bosquejo-discusion.png`, sesión del 2 de diciembre de 2026.
 - `evidencias/sesiones de diseño/E2/bosquejo-final.png`, sesión del 3 de diciembre de 2026.
 - `evidencias/sesiones de diseño/E2/bosquejo-mano.png`, bosquejo original.
 - `docs/secciones/e2/evidencias-diseno.tex`.
 
+
 ### Tiempo dedicado
+
 
 Por confirmar por los integrantes.
 
+
 ## 4 de diciembre de 2026 — Persistencia, healthchecks y ADR-005 (issues #62, #107 y #108)
+
 
 **Integrante participante:** ZAMBRANO PARRAGA LUIS MARIO.
 
+
 ### Actividades realizadas
+
 
 - Configuración de PostgreSQL 17 siguiendo el patrón Database per Service.
 - Creación de cinco bases privadas con usuarios independientes.
@@ -1931,17 +2133,23 @@ Por confirmar por los integrantes.
 - Elaboración del ADR-005.
 - Actualización del informe y del registro individual de cambios.
 
+
 ### Problemas y comportamientos observados
+
 
 La utilización de una instancia PostgreSQL compartida requiere restringir los permisos de cada usuario para evitar el acceso directo a bases de otros servicios.
 La instancia también representa un punto común de fallo para los microservicios.
 
+
 ### Solución y recuperación
+
 
 Se configuraron permisos independientes mediante un script SQL de inicialización. Se incorporó un volumen persistente y comprobaciones de salud para PostgreSQL y las aplicaciones Java.
 Se recreó el contenedor PostgreSQL para verificar la conservación de los registros de prueba.
 
+
 ### Resultados obtenidos
+
 
 - Cinco bases privadas creadas.
 - 25 privilegios de conexión conformes.
@@ -1951,25 +2159,35 @@ Se recreó el contenedor PostgreSQL para verificar la conservación de los regis
 - Siete capturas adicionales.
 - ADR-005 documentado.
 
+
 La integración JDBC y el Gateway permanecen pendientes.
 
+
 ### Evidencias
+
 
 - **Commit:** [5c1e38d](https://github.com/Yukisan-uwo/PFC-SGRA/commit/5c1e38d47a4442ce614c5c59bc8f3517d230e59f).
 - **Capturas:** [Contenerización](evidencias/E2/contenerizacion/).
 - **ADR:** [ADR-005](docs/adr/ADR-005-contenerizacion.md).
 - **Issues:** #62, #107, #108 y #40.
 
+
 ### Tiempo dedicado
+
 
 4 horas.
 
 
+
+
 ## 4 de diciembre de 2026 — Políticas de resiliencia y actualización de riesgos (issues #64 y #72)
+
 
 **Integrante participante:** ZAMBRANO PARRAGA LUIS MARIO.
 
+
 ### Actividades realizadas
+
 
 - Revisión de las interacciones entre microservicios y los requisitos no funcionales.
 - Definición de políticas de timeout, reintentos y circuit breaker.
@@ -1977,16 +2195,22 @@ La integración JDBC y el Gateway permanecen pendientes.
 - Incorporación de prioridades, responsables, medidas de mitigación y mecanismos de comprobación.
 - Actualización y compilación del informe.
 
+
 ### Problemas y comportamientos observados
+
 
 La distribución del SGRA introduce nuevas dependencias que pueden afectar la disponibilidad y la integridad de los datos. Los reintentos sin control también pueden generar sobrecarga o duplicar operaciones.
 
+
 ### Solución propuesta
+
 
 Se establecieron límites de espera por llamada, reintentos controlados para consultas seguras y condiciones de apertura y recuperación del circuit breaker.
 Se ampliaron los riesgos considerando la arquitectura de microservicios, el Gateway, la persistencia y la contenerización.
 
+
 ### Resultados obtenidos
+
 
 - Matriz de políticas para diez grupos de interacciones.
 - Doce riesgos técnicos identificados.
@@ -1994,23 +2218,32 @@ Se ampliaron los riesgos considerando la arquitectura de microservicios, el Gate
 - Medidas de mitigación y comprobación documentadas.
 - Diferenciación entre las medidas propuestas y las verificadas experimentalmente.
 
+
 ### Evidencias
+
 
 - **Commit:** [1f13773](https://github.com/Yukisan-uwo/PFC-SGRA/commit/1f1377321d3fb88069abe32dbd7dbeae59b91e81).
 - **Resiliencia:** [e2-resiliencia.tex](docs/secciones/e2-resiliencia.tex).
 - **Riesgos:** [12-riesgos.tex](docs/secciones/12-riesgos.tex).
 - **Issues:** #64 y #72.
 
+
 ### Tiempo dedicado
+
 
 1 hora.
 
 
+
+
 ## 4 de diciembre de 2026 — Validación preliminar de requisitos (issue #96)
+
 
 **Integrante participante:** ZAMBRANO PARRAGA LUIS MARIO.
 
+
 ### Actividades realizadas
+
 
 - Revisión del levantamiento estudiantil realizado durante E2.
 - Comprobación de los resultados mediante las respuestas anonimizadas.
@@ -2018,11 +2251,15 @@ Se ampliaron los riesgos considerando la arquitectura de microservicios, el Gate
 - Análisis de las once propuestas de modificación y ampliación.
 - Actualización y compilación del informe.
 
+
 ### Problemas y comportamientos observados
+
 
 Varias propuestas estudiantiles requieren modificar las reglas de programación y participación en sesiones grupales. Sin embargo, todavía falta contrastarlas con las necesidades y restricciones identificadas por los docentes.
 
+
 ### Resultados obtenidos
+
 
 - Verificación de las 14 respuestas recopiladas.
 - Ocho participantes respaldan el retiro individual.
@@ -2030,57 +2267,80 @@ Varias propuestas estudiantiles requieren modificar las reglas de programación 
 - Once propuestas evaluadas preliminarmente.
 - Identificación de requisitos respaldados y limitaciones del levantamiento.
 
+
 Se conserva el catálogo vigente hasta completar la validación conjunta.
 
+
 ### Evidencias
+
 
 - **Commit:** [a04ed7c](https://github.com/Yukisan-uwo/PFC-SGRA/commit/a04ed7c7d4777acc8e0e63daecc879ba6bf6f801).
 - **Documentación:** [Validación de requisitos](docs/secciones/e2/validacion-requisitos.tex).
 - **Captura:** [Verificación de resultados](evidencias/levantamiento/E2/validacion/).
 - **Issue:** #96.
 
+
 ### Tiempo dedicado
+
 
 1 hora.
 
+
 ## 4 de diciembre de 2026 — Entrevistas docentes y restricciones del dominio (issue #95)
+
 
 **Integrante participante:** Bryan Lombeida.
 
+
 ### Actividades realizadas
+
 
 - Realicé dos entrevistas semiestructuradas a docentes. La primera (D01) se centró en la gestión de solicitudes, horarios, espacios y registro de sesiones; la segunda (D02) exploró expectativas de agilidad, disponibilidad, usabilidad y acceso desde distintos dispositivos.
 - Integré las 13 preguntas principales, los datos generales de las entrevistas y la matriz de hallazgos en el apartado «Instrumentos y registros de entrevistas» del informe de E2.
 - Contrasté las respuestas con los requisitos funcionales, RNF01–RNF04 y las responsabilidades de los cinco microservicios. Dejé como propuestas de refinamiento la detección de solicitudes duplicadas, la agenda y los recordatorios anticipados.
 
+
 ### Problemas y comportamientos observados
+
 
 D01 estimó el tiempo de gestión manual por solicitud, mientras que D02 describió la duración de actividades pedagógicas sin cuantificar el tiempo de trámite. El registro de D02 se basa en una transcripción automática sintetizada. La recepción de su consentimiento y la autorización del audio siguen pendientes de verificar.
 
+
 ### Solución y recuperación
+
 
 Separé los dos tipos de tiempos y vinculé los hallazgos con los códigos de participante y pregunta. Presenté las expectativas de D02 como evidencia cualitativa y conservé los criterios vigentes de los RNF. Documenté la limitación del registro de D02 y el respaldo que exige el issue #95: consentimiento y acta firmada o audio autorizado.
 
+
 ### Resultados obtenidos
+
 
 - Quedó documentada la estimación de D01: 20–30 minutos para una solicitud habitual y 45 minutos o más con reprogramación o coordinación compleja. Es una referencia exploratoria del proceso manual.
 - Los hallazgos son compatibles con la distribución de responsabilidades propuesta para E2 y no justifican por sí solos modificar los límites de los servicios.
 - Verifiqué la compilación con pdfLaTeX y Biber en un directorio temporal: 120 páginas, sin referencias sin resolver.
 
+
 ### Evidencias
+
 
 - **Issue:** [#95 — Entrevistas a docentes y restricciones del dominio](https://github.com/Yukisan-uwo/PFC-SGRA/issues/95).
 - **Documentación:** [Levantamiento de E2](docs/secciones/e2-levantamiento.tex), [guía de entrevistas](evidencias/levantamiento/E2/docentes/guia-entrevista.md) y [análisis de resultados](evidencias/levantamiento/E2/docentes/analisis-resultados.md).
 
+
 ### Tiempo dedicado
+
 
 1 hora y media.
 
+
 ## 4 de diciembre de 2026 — Implementación del API Gateway y autenticación JWT (issues #43, #44, #58, #59 y #78)
+
 
 **Integrante participante:** CORONEL GOMEZ KHRIZ ALEXANDER.
 
+
 ### Actividades realizadas
+
 
 - Creación del proyecto API Gateway con Spring Cloud Gateway y Java 21.
 - Configuración del enrutamiento hacia el servicio de refuerzos.
@@ -2090,15 +2350,21 @@ Separé los dos tipos de tiempos y vinculé los hallazgos con los códigos de pa
 - Integración del Gateway con Docker Compose.
 - Pruebas de comunicación y autenticación.
 
+
 ### Problemas y comportamientos observados
+
 
 Durante la compilación inicial se presentó un error de sintaxis en el archivo pom.xml. También se detectaron problemas de indentación en Docker Compose y ausencia de variables de entorno en el clon utilizado.
 
+
 ### Solución y recuperación
+
 
 Se corrigieron los archivos de configuración y se generaron las variables de entorno necesarias. Se utilizaron redes internas para la comunicación entre servicios, dejando únicamente el Gateway con un puerto publicado en el nuevo entorno.
 
+
 ### Resultados obtenidos
+
 
 - Compilación satisfactoria del API Gateway.
 - Cuatro contenedores en estado healthy.
@@ -2107,9 +2373,12 @@ Se corrigieron los archivos de configuración y se generaron las variables de en
 - Rechazo de tokens inválidos mediante HTTP 401.
 - Ocho capturas de evidencia.
 
+
 La autenticación implementada corresponde al alcance de demostración de E2.
 
+
 ### Evidencias
+
 
 - **Commit:** [e0a1748](https://github.com/Yukisan-uwo/PFC-SGRA/commit/e0a17482155274ac35d38e75234f133f18baa56d).
 - **Implementación:** [API Gateway](gateway/).
@@ -2117,27 +2386,29 @@ La autenticación implementada corresponde al alcance de demostración de E2.
 - **Capturas:** [Evidencias del Gateway](evidencias/E2/gateway/).
 - **Issues:** #43, #44, #58, #59 y #78.
 
+
 ### Tiempo dedicado
+
 
 4 horas.
 
 
-### 2026-12-04 — R16.1: Ampliación del respaldo bibliográfico de E2
 
-- **Responsable:** Belinda Betzabeth Toaquiza Zambrano.
-- **Rol:** Responsable de documentación.
-- **Tiempo dedicado:** 1 hora.
-- **Issue:** [#110](https://github.com/Yukisan-uwo/PFC-SGRA/issues/110).
 
-**Trabajo realizado:**
+## 4 de diciembre de 2026 — R16.1: Ampliación del respaldo bibliográfico de E2
 
-Revisé las referencias bibliográficas existentes de E1 y
-los avances de las secciones técnicas de E2 para identificar
-las decisiones y afirmaciones que requieren respaldo
-científico o normativo adicional.
 
-Realicé la búsqueda de nuevas fuentes considerando los
-siguientes criterios:
+**Integrante participante:** TOAQUIZA ZAMBRANO BELINDA BETZABETH.
+
+
+### Actividades realizadas
+
+
+- Revisé las referencias bibliográficas existentes de E1 y los avances de las secciones técnicas de E2 para identificar las decisiones y afirmaciones que requieren respaldo científico o normativo adicional.
+
+
+- Realicé la búsqueda de nuevas fuentes considerando los siguientes criterios:
+
 
 - Publicaciones desde 2021.
 - Pertinencia respecto a las decisiones técnicas del SGRA.
@@ -2146,19 +2417,20 @@ siguientes criterios:
 - Disponibilidad de versiones de acceso abierto.
 - Procedencia oficial de la documentación técnica.
 
-Incorporé 25 referencias bibliográficas adicionales,
-distribuidas en:
+
+- Incorporé 25 referencias bibliográficas adicionales, distribuidas en:
+
 
 - 11 artículos de revistas científicas.
 - 2 publicaciones de congresos científicos.
 - 12 fuentes normativas y de documentación técnica oficial.
 
-Las fuentes seleccionadas abarcan el diseño de API REST,
-OpenAPI, seguridad, autenticación, autorización,
-comunicación asíncrona, contenerización, resiliencia,
-limitación de solicitudes y manejo de fallos.
 
-**Decisiones tomadas:**
+- Las fuentes seleccionadas abarcan el diseño de API REST, OpenAPI, seguridad, autenticación, autorización, comunicación asíncrona, contenerización, resiliencia, limitación de solicitudes y manejo de fallos.
+
+
+### Decisiones y acuerdos
+
 
 - Superar el mínimo de cuatro referencias nuevas solicitado
   por la rúbrica, priorizando las necesidades de fundamentación.
@@ -2174,44 +2446,66 @@ limitación de solicitudes y manejo de fallos.
   experimentales propios o decisiones particulares que
   todavía requieren validación.
 
-**Verificación bibliográfica:**
+
+### Validaciones
+
 
 Durante la revisión se contrastaron los DOI,
 títulos, autores, años y datos editoriales de las fuentes
 seleccionadas.
+
 
 Se identificaron discrepancias en algunos metadatos,
 principalmente en los nombres de autores y los datos de
 publicación, por lo que se ajustaron las entradas BibTeX
 antes de incorporarlas al repositorio.
 
+
 La comprobación independiente de la indexación y la revisión
 definitiva de la bibliografía deberán complementarse
 mediante R16.3 (#112).
 
 
-**Uso de IA:**
+### Actividades pendientes
 
-Utilicé ChatGPT (GPT-6.2) y la herramienta de búsqueda
-científica SciSpace como apoyo para localizar publicaciones científicas pertinentes.
-
-**Evidencias:**
-
-- **Commit:** [`e197cb09`](https://github.com/Yukisan-uwo/PFC-SGRA/commit/e197cb09d1244f05620d24a969421eccecef9b88).
-- **Archivo actualizado:** [referencias.bib](docs/referencias/referencias.bib).
-- **Issue asociado:** [#110](https://github.com/Yukisan-uwo/PFC-SGRA/issues/110).
-
-**Actividad siguiente:**
 
 Actualizar los trabajos relacionados y coordinar la
 incorporación de las nuevas citas en los apartados
 técnicos correspondientes mediante R16.2 (#111).
 
+
+### Evidencias
+
+
+- **Issue:** [#110](https://github.com/Yukisan-uwo/PFC-SGRA/issues/110).
+
+
+- **Commit:** [`e197cb09`](https://github.com/Yukisan-uwo/PFC-SGRA/commit/e197cb09d1244f05620d24a969421eccecef9b88).
+- **Archivo actualizado:** [referencias.bib](docs/referencias/referencias.bib).
+- **Issue asociado:** [#110](https://github.com/Yukisan-uwo/PFC-SGRA/issues/110).
+
+
+### Asistencia de IA
+
+
+Utilicé ChatGPT (GPT-6.2) y la herramienta de búsqueda
+científica SciSpace como apoyo para localizar publicaciones científicas pertinentes.
+
+
+### Tiempo dedicado
+
+
+1 hora.
+
+
 ## 4 de diciembre de 2026 — Limitación de solicitudes y manejo de errores del Gateway (issues #44 y #78)
+
 
 **Integrante participante:** CORONEL GOMEZ KHRIZ ALEXANDER.
 
+
 ### Actividades realizadas
+
 
 - Implementación de un filtro de limitación de solicitudes.
 - Configuración de límites por dirección IP y usuario autenticado.
@@ -2220,15 +2514,21 @@ técnicos correspondientes mediante R16.2 (#111).
 - Pruebas de indisponibilidad, recuperación y timeout.
 - Simulación de una respuesta HTTP inválida mediante un servidor temporal.
 
+
 ### Problemas y comportamientos observados
+
 
 Las respuestas de infraestructura requerían incorporar el campo type para mantener la estructura de errores definida en el contrato OpenAPI.
 
+
 ### Solución y recuperación
+
 
 Se unificó la estructura de las respuestas mediante application/problem+json. Se realizaron pruebas controladas de detención y suspensión del servicio de refuerzos, además de utilizar un servidor temporal para comprobar el HTTP 502.
 
+
 ### Resultados obtenidos
+
 
 - Límite de cinco solicitudes de autenticación por minuto comprobado.
 - 60 consultas autenticadas con HTTP 200 y una adicional rechazada con HTTP 429.
@@ -2238,22 +2538,30 @@ Se unificó la estructura de las respuestas mediante application/problem+json. S
 - Recuperación de la comunicación mediante HTTP 200.
 - Seis capturas adicionales de evidencia.
 
+
 ### Evidencias
+
 
 - **Commit:** [9a92379](https://github.com/Yukisan-uwo/PFC-SGRA/commit/9a923790cf499104ddfe160f41e9814b84a7cfe0).
 - **Implementación:** [API Gateway](gateway/).
 - **Capturas:** [Evidencias del Gateway](evidencias/E2/gateway/).
 - **Issues:** #44 y #78.
 
+
 ### Tiempo dedicado
+
 
 45 minutos.
 
+
 ## 4 de diciembre de 2026 — Documentación del Gateway y seguridad (issues #43, #44, #58 y #59)
+
 
 **Integrante participante:** CORONEL GOMEZ KHRIZ ALEXANDER.
 
+
 ### Actividades realizadas
+
 
 - Verificación del rechazo de tokens expirados.
 - Comprobación de la autorización basada en roles.
@@ -2262,7 +2570,9 @@ Se unificó la estructura de las respuestas mediante application/problem+json. S
 - Documentación del ciclo de tokens y gestión de secretos.
 - Compilación y revisión del informe.
 
+
 ### Resultados obtenidos
+
 
 - HTTP 401 ante un token expirado.
 - HTTP 403 ante permisos insuficientes.
@@ -2270,24 +2580,33 @@ Se unificó la estructura de las respuestas mediante application/problem+json. S
 - Apartados de Gateway y seguridad actualizados.
 - Dieciséis capturas de evidencia acumuladas.
 
+
 Se diferenciaron las funcionalidades implementadas de aquellas previstas para la arquitectura definitiva.
 
+
 ### Evidencias
+
 
 - **Commit:** [685536f](https://github.com/Yukisan-uwo/PFC-SGRA/commit/685536f340291405dbb3039782f481ee363d5b52).
 - **Documentación:** [Gateway](docs/secciones/e2-gateway.tex) y [Seguridad](docs/secciones/e2-seguridad.tex).
 - **Capturas:** [Evidencias del Gateway](evidencias/E2/gateway/).
 - **Issues:** #43, #44, #58 y #59.
 
+
 ### Tiempo dedicado
+
 
 30 minutos.
 
+
 ## 4 de diciembre de 2026 — Documentación y validación OpenAPI (issues #104, #43 y #44)
+
 
 **Integrante participante:** CORONEL GOMEZ KHRIZ ALEXANDER.
 
+
 ### Actividades realizadas
+
 
 - Especificación de la operación de inicio de sesión.
 - Documentación de la consulta autenticada de asignaturas.
@@ -2296,7 +2615,9 @@ Se diferenciaron las funcionalidades implementadas de aquellas previstas para la
 - Validación y consolidación mediante Redocly CLI.
 - Visualización del contrato en Swagger Editor.
 
+
 ### Resultados obtenidos
+
 
 - Dos operaciones documentadas mediante OpenAPI 3.0.3.
 - Validación del contrato modular en 49 ms.
@@ -2304,50 +2625,69 @@ Se diferenciaron las funcionalidades implementadas de aquellas previstas para la
 - Validación del consolidado en 25 ms.
 - Dos capturas adicionales de evidencia.
 
+
 Queda pendiente incorporar las operaciones del recorrido funcional definitivo.
 
+
 ### Evidencias
+
 
 - **Commit:** [8272da3](https://github.com/Yukisan-uwo/PFC-SGRA/commit/8272da3225f77949e786275f981996fbb5ce2763).
 - **Contrato:** [OpenAPI](api/openapi.yaml).
 - **Capturas:** [Evidencias del Gateway](evidencias/E2/gateway/).
 - **Issues:** #104, #43 y #44.
 
+
 ### Tiempo dedicado
+
 
 45 minutos.
 
+
 ## 4 de diciembre de 2026 — Verificación de credenciales y cierre del Gateway
+
 
 **Integrante participante:** CORONEL GOMEZ KHRIZ ALEXANDER.
 
+
 ### Actividades realizadas
+
 
 - Verificación de la exclusión del archivo .env.
 - Comprobación de las ocho variables sensibles en los archivos versionados.
 - Revisión de la configuración externa de credenciales.
 - Revisión de los criterios de cierre del Gateway y seguridad.
 
+
 ### Resultados obtenidos
+
 
 - Ocho variables sensibles verificadas sin coincidencias en los archivos de texto versionados.
 - Archivo .env excluido del repositorio.
 - Gateway y autenticación comprobados para el recorrido inicial de E2.
 
+
 ### Evidencias
+
 
 - [Verificación de secretos](evidencias/E2/gateway/19-verificacion-secretos.png).
 - Issues: #42, #43, #44, #57, #58 y #59.
 
+
 ### Tiempo dedicado
+
 
 10 minutos.
 
+
 ## 4 de diciembre de 2026 — Mecanismos de comunicación entre microservicios (issue #51)
+
 
 **Integrante participante:** Bryan Lombeida.
 
+
 ### Actividades realizadas
+
 
 - Revisé la tabla de interacciones entre microservicios y clasifiqué cada una según requiriera respuesta inmediata o admitiera procesamiento diferido. Distinguí los comandos, que solicitan una acción al servicio propietario, de los eventos, que comunican un resultado ya confirmado.
 - Incorporé la subsección «Mecanismos de comunicación de E2» en «Modelo de comunicación entre servicios», después de la comprobación de E1. Añadí el inventario de interacciones, la comparación de alternativas síncronas (REST, Java RMI y gRPC) y asíncronas (Outbox con HTTP, RabbitMQ o Kafka), la evaluación multicriterio ponderada y la justificación de la propuesta.
@@ -2355,46 +2695,54 @@ Queda pendiente incorporar las operaciones del recorrido funcional definitivo.
 - Precisé que la confirmación del broker no acredita que MS02 haya asignado un aula ni que MS04 haya enviado el correo. Diferencié la publicación con `mandatory` sin ruta, la confirmación del publicador y el reconocimiento del consumidor tras persistir su resultado local.
 - Añadí tres guías oficiales de RabbitMQ y una de Spring Framework a la bibliografía, y reutilicé la referencia de Transactional Outbox y los estudios comparativos de comunicación y colas.
 
+
 ### Problemas y comportamientos observados
+
 
 La propuesta inicial usaba «HTTP» como etiqueta de una alternativa asíncrona cuando en realidad se trataba de Outbox con entrega HTTP. La evaluación multicriterio debía comprobar la suma de pesos y el recálculo de las puntuaciones. Además, el ADR-004 aún se esta editando: la decisión formal corresponde a Khriz en el issue #75, y el diseño de mensajes al issue #52.
 
+
 ### Solución y recuperación
+
 
 Renombré la alternativa como «Outbox + HTTP». Dejé la decisión como propuesta sujeta al acuerdo del equipo en el ADR-004 del cual se esta por subir por Khriz, y aclaré que una sola instancia de RabbitMQ constituye un punto de fallo.
 
+
 ### Resultados obtenidos
+
 
 - La subsección justifica REST para las operaciones que requieren respuesta inmediata y RabbitMQ con Transactional Outbox para las diferidas, con consumidores idempotentes.
 - La propuesta distingue los tiempos de respuesta inicial y de resultado definitivo, y no atribuye a REST ni a RabbitMQ resultados experimentales que no se han medido.
 - Verifiqué la compilación con pdfLaTeX y Biber en un directorio temporal: 127 páginas, sin referencias sin resolver. `git diff --check` no reportó errores.
 
+
 ### Evidencias
+
 
 - **Issue:** [#51 — Interacciones y mecanismos de comunicación](https://github.com/Yukisan-uwo/PFC-SGRA/issues/51).
 - **Documentación:** [modelo de comunicación entre servicios](docs/secciones/09-comunicacion.tex) y [referencias](docs/referencias/referencias.bib).
 
+
 ### Tiempo dedicado
+
 
 2 horas.
 
-### 2026-12-05 — R16.2: Actualización de trabajos relacionados y sustento bibliográfico
 
-- **Responsable:** Belinda Betzabeth Toaquiza Zambrano.
-- **Rol:** Responsable de documentación.
-- **Tiempo dedicado:** 1 hora y 30 min.
-- **Issue:** [#111](https://github.com/Yukisan-uwo/PFC-SGRA/issues/111).
+## 5 de diciembre de 2026 — R16.2: Actualización de trabajos relacionados y sustento bibliográfico
 
-**Trabajo realizado:**
 
-Revisé los antecedentes funcionales, los fundamentos teóricos
-existentes y las decisiones arquitectónicas documentadas por
-los integrantes del equipo para identificar los aspectos que
-requerían ampliación y respaldo bibliográfico.
+**Integrante participante:** TOAQUIZA ZAMBRANO BELINDA BETZABETH.
 
-Actualicé el archivo `05-relacionados.tex`, conservando los
-antecedentes funcionales y reorganizando los fundamentos
-teóricos en los siguientes apartados:
+
+### Actividades realizadas
+
+
+- Revisé los antecedentes funcionales, los fundamentos teóricos existentes y las decisiones arquitectónicas documentadas por los integrantes del equipo para identificar los aspectos que requerían ampliación y respaldo bibliográfico.
+
+
+- Actualicé el archivo `05-relacionados.tex`, conservando los antecedentes funcionales y reorganizando los fundamentos teóricos en los siguientes apartados:
+
 
 - Descomposición, modularidad y servicios.
 - Migración y propiedad de datos.
@@ -2405,21 +2753,15 @@ teóricos en los siguientes apartados:
 - Contenerización y seguridad operativa.
 - Síntesis de criterios arquitectónicos.
 
-Incorporé fundamentos relacionados con las decisiones
-arquitectónicas del SGRA, incluyendo los patrones
-Anti-Corruption Layer, Database per Service, Cache-Aside,
-Transactional Outbox, API Gateway y Gateway Routing,
-además de los mecanismos de seguridad, resiliencia y
-contenerización.
 
-Actualicé `openapi-diseno.tex` para incorporar el sustento
-científico y normativo de las convenciones del contrato,
-la semántica HTTP, la representación de errores, la
-organización modular y el procedimiento de consolidación
-mediante Redocly CLI.
+- Incorporé fundamentos relacionados con las decisiones arquitectónicas del SGRA, incluyendo los patrones Anti-Corruption Layer, Database per Service, Cache-Aside, Transactional Outbox, API Gateway y Gateway Routing, además de los mecanismos de seguridad, resiliencia y contenerización.
 
-Agregué siete referencias normativas y de documentación
-técnica oficial al archivo bibliográfico acumulativo:
+
+- Actualicé `openapi-diseno.tex` para incorporar el sustento científico y normativo de las convenciones del contrato, la semántica HTTP, la representación de errores, la organización modular y el procedimiento de consolidación mediante Redocly CLI.
+
+
+- Agregué siete referencias normativas y de documentación técnica oficial al archivo bibliográfico acumulativo:
+
 
 - Especificación OpenAPI 3.0.3.
 - Anti-Corruption Layer.
@@ -2429,12 +2771,12 @@ técnica oficial al archivo bibliográfico acumulativo:
 - Docker Volumes.
 - RFC 5789: método PATCH.
 
-También actualicé los criterios bibliográficos registrados
-en `17-referencias.tex` y preparé la distribución de fuentes
-pertinentes para los responsables de arquitectura, desarrollo
-y calidad.
 
-**Decisiones tomadas:**
+- También actualicé los criterios bibliográficos registrados en `17-referencias.tex` y preparé la distribución de fuentes pertinentes para los responsables de arquitectura, desarrollo y calidad.
+
+
+### Decisiones y acuerdos
+
 
 - Mantener la continuidad del informe acumulativo, evitando
   organizar los fundamentos teóricos por entregas académicas.
@@ -2454,16 +2796,21 @@ y calidad.
   y Biber, sin incorporar referencias no utilizadas de
   manera artificial.
 
-**Uso de IA:**
 
-Utilicé ChatGPT (GPT-6.2) como apoyo para:
-
-- Identificar afirmaciones que requerían respaldo
-  bibliográfico adicional.
-- Proponer la reorganización de los fundamentos teóricos.
+### Resultados obtenidos
 
 
-**Evidencias:**
+Actualización de los trabajos relacionados y los fundamentos
+teóricos, integración del sustento bibliográfico de las
+decisiones arquitectónicas y publicación del informe
+consolidado en el repositorio.
+
+
+### Evidencias
+
+
+- **Issue:** [#111](https://github.com/Yukisan-uwo/PFC-SGRA/issues/111).
+
 
 - **Commit:** [`a8cb499`](https://github.com/Yukisan-uwo/PFC-SGRA/commit/a8cb499).
 - **Issue asociado:** [#111](https://github.com/Yukisan-uwo/PFC-SGRA/issues/111).
@@ -2474,18 +2821,32 @@ Utilicé ChatGPT (GPT-6.2) como apoyo para:
   - `docs/referencias/referencias.bib`
   - `docs/main.pdf`
 
-**Resultado:**
 
-Actualización de los trabajos relacionados y los fundamentos
-teóricos, integración del sustento bibliográfico de las
-decisiones arquitectónicas y publicación del informe
-consolidado en el repositorio.
+### Asistencia de IA
+
+
+Utilicé ChatGPT (GPT-6.2) como apoyo para:
+
+
+- Identificar afirmaciones que requerían respaldo
+  bibliográfico adicional.
+- Proponer la reorganización de los fundamentos teóricos.
+
+
+### Tiempo dedicado
+
+
+1 hora y 30 min.
+
 
 ## 5 de diciembre de 2026 — Validación y actualización de requisitos (issue #96)
 
+
 **Integrante participante:** ZAMBRANO PARRAGA LUIS MARIO.
 
+
 ### Actividades realizadas
+
 
 - Revisión de las dos entrevistas docentes.
 - Comparación con las 14 respuestas estudiantiles.
@@ -2494,7 +2855,9 @@ consolidado en el repositorio.
 - Actualización de los requisitos y criterios de aceptación.
 - Revisión de los requisitos no funcionales.
 
+
 ### Resultados obtenidos
+
 
 - Cinco propuestas aceptadas con ajustes.
 - Tres propuestas diferidas.
@@ -2502,29 +2865,39 @@ consolidado en el repositorio.
 - Una propuesta que conserva el alcance actual.
 - Se mantienen los 15 RF y los seis RNF.
 
+
 ### Evidencias
+
 
 - **Commit:** [8788551](https://github.com/Yukisan-uwo/PFC-SGRA/commit/87885511e34c1610471b55eceebb26c1940d9c1f).
 - **Issue:** #96.
 - **Documentación:** [Requisitos](docs/secciones/06-requisitos.tex).
 - **Validación:** [Matriz de requisitos](docs/secciones/e2/validacion-requisitos.tex).
 
+
 ### Tiempo dedicado
+
 
 2 horas.
 
+
 ## 5 de diciembre de 2026 — Verificación bibliográfica (issue #112)
+
 
 **Integrante participante:** ZAMBRANO PARRAGA LUIS MARIO.
 
+
 ### Actividades realizadas
+
 
 - Comparación de las referencias de E1 y E2.
 - Revisión de las entradas generadas por Biber.
 - Comprobación de DOI e indexación de revistas.
 - Verificación de los mínimos bibliográficos.
 
+
 ### Resultados obtenidos
+
 
 - 74 referencias compiladas.
 - 38 referencias nuevas compiladas.
@@ -2532,20 +2905,27 @@ consolidado en el repositorio.
 - 12 artículos con DOI e indexación comprobados.
 - Cumplimiento de los mínimos bibliográficos de E2.
 
+
 ### Evidencias
+
 
 - **Commit:** [45f791c](https://github.com/Yukisan-uwo/PFC-SGRA/commit/45f791c).
 - [Registro de verificación](evidencias/E2/bibliografia/verificacion-referencias.md).
 - **Issue:** #112.
 
+
 ### Tiempo dedicado
+
 
 30 minutos.
 ## 5 de diciembre de 2026 — Comunicación asíncrona y diagramas C4 nivel 3 (issues #52 y #102)
 
+
 **Integrante participante:** Bryan Lombeida.
 
+
 ### Actividades realizadas
+
 
 - Especifiqué la comunicación asíncrona de E2 en «Modelo de comunicación entre servicios», a continuación del análisis de mecanismos. Documenté la envoltura común, el catálogo de dos comandos y cuatro eventos, sus campos obligatorios y anulables, el contexto de los avisos y la resolución de destinatarios.
 - Separé el aviso del refuerzo, que se emite al persistir una reprogramación aunque el espacio siga pendiente, de la decisión posterior sobre la reserva. Precisé cómo se evita que una confirmación tardía modifique el horario vigente y que una liberación antigua afecte una reserva revalidada.
@@ -2554,48 +2934,57 @@ consolidado en el repositorio.
 - Elaboré las cinco vistas C4 de nivel 3 para MS01 a MS05 y las exporté a PDF desde sus archivos editables en `docs/diagramas/E2/`. Redacté la explicación de cada vista y un apartado de consistencia con los niveles anteriores.
 - Ajusté la ruta de las imágenes preliminares en `docs/main.tex` para que la compilación encuentre los archivos organizados por entrega.
 
+
 ### Problemas y comportamientos observados
+
 
 La vista de contenedores que muestra el informe corresponde a E1, mientras que los diagramas de componentes representan la arquitectura de E2. Los PDF de los diagramas aún no existían en `docs/figuras/E2/` y las rutas preliminares dependían de una carpeta reemplazada. Durante la primera compilación, el diagrama de MS01 y el pie de figura no cabían en la misma página horizontal.
 
+
 ### Solución y recuperación
+
 
 Expliqué la diferencia entre ambas vistas y conservé el fuente de contenedores de E2 como referencia. Exporté las figuras desde los archivos `.drawio` y ajusté su altura; cada diagrama queda en una página horizontal con su explicación y su pie. Corregí la ruta de las imágenes preliminares en `graphicspath`.
 
+
 ### Resultados obtenidos
+
 
 - La especificación cubre productores, consumidores, condiciones de publicación, esquemas, recuperación, duplicados y orden, en correspondencia con RF01–RF15.
 - Los cinco diagramas de componentes son legibles y mantienen los nombres, límites y relaciones de la descomposición y de la propiedad de datos.
 - Verifiqué la compilación con pdfLaTeX y Biber en un directorio temporal: 155 páginas, sin referencias sin resolver. `git diff --check` no reportó errores.
 
+
 ### Evidencias
+
 
 - **Issues:** [#52](https://github.com/Yukisan-uwo/PFC-SGRA/issues/52) y [#102](https://github.com/Yukisan-uwo/PFC-SGRA/issues/102).
 - **Documentación:** [modelo de comunicación](docs/secciones/09-comunicacion.tex), [arquitectura](docs/secciones/08-arquitectura.tex) y [referencias](docs/referencias/referencias.bib).
 - **Diagramas:** [fuentes editables](docs/diagramas/E2/) y [figuras PDF](docs/figuras/E2/).
 
+
 ### Tiempo dedicado
+
 
 5 horas.
 
 
-### 2026-12-05 — R05.2: Construcción de componentes reutilizables del contrato OpenAPI
 
-- **Responsable:** Belinda Betzabeth Toaquiza Zambrano.
-- **Rol:** Responsable de documentación.
-- **Tiempo dedicado:** 1 hora y 30 min.
-- **Issue:** [#48](https://github.com/Yukisan-uwo/PFC-SGRA/issues/48).
 
-**Trabajo realizado:**
+## 5 de diciembre de 2026 — R05.2: Construcción de componentes reutilizables del contrato OpenAPI
 
-Revisé los requisitos funcionales actualizados, la
-descomposición en microservicios, los mecanismos de
-comunicación y las operaciones de autenticación y
-consulta académica incorporadas en la prueba de concepto.
 
-Construí los componentes reutilizables del contrato
-OpenAPI 3.0.3, organizando los modelos correspondientes
-a los cinco microservicios:
+**Integrante participante:** TOAQUIZA ZAMBRANO BELINDA BETZABETH.
+
+
+### Actividades realizadas
+
+
+- Revisé los requisitos funcionales actualizados, la descomposición en microservicios, los mecanismos de comunicación y las operaciones de autenticación y consulta académica incorporadas en la prueba de concepto.
+
+
+- Construí los componentes reutilizables del contrato OpenAPI 3.0.3, organizando los modelos correspondientes a los cinco microservicios:
+
 
 - MS01: solicitudes, programación, participación,
   asistencia, cierre, recursos, historial y seguimiento.
@@ -2608,11 +2997,12 @@ a los cinco microservicios:
 - MS05: referencias académicas adaptadas, matrículas,
   asignaciones docentes, horarios y ocupación institucional.
 
-Completé los parámetros reutilizables, las respuestas
-HTTP, los errores basados en RFC 9457, las respuestas
-binarias y los ejemplos con datos sintéticos.
 
-El catálogo resultante contiene:
+- Completé los parámetros reutilizables, las respuestas HTTP, los errores basados en RFC 9457, las respuestas binarias y los ejemplos con datos sintéticos.
+
+
+- El catálogo resultante contiene:
+
 
 | Tipo de componente | Cantidad |
 | --- | ---: |
@@ -2623,16 +3013,15 @@ El catálogo resultante contiene:
 | Esquemas de seguridad | 1 |
 | **Total** | **187** |
 
-Registré los componentes mediante referencias `$ref`
-en `openapi-root.yaml` y generé la especificación
-consolidada `openapi.yaml` mediante Redocly CLI.
 
-Actualicé la documentación técnica en `api/README.md`
-y `openapi-diseno.tex`, incorporando la distribución
-de componentes, las decisiones de representación
-y los resultados de validación.
+- Registré los componentes mediante referencias `$ref` en `openapi-root.yaml` y generé la especificación consolidada `openapi.yaml` mediante Redocly CLI.
 
-**Decisiones tomadas:**
+
+- Actualicé la documentación técnica en `api/README.md` y `openapi-diseno.tex`, incorporando la distribución de componentes, las decisiones de representación y los resultados de validación.
+
+
+### Decisiones y acuerdos
+
 
 - Diferenciar los modelos de intercambio de las
   estructuras internas de persistencia.
@@ -2653,10 +3042,13 @@ y los resultados de validación.
 - Distinguir la validación estructural del contrato
   de las comprobaciones funcionales de implementación.
 
-**Descripción de solución y recuperación:**
+
+### Solución y recuperación
+
 
 Las comprobaciones parciales realizadas mediante
 Redocly CLI 2.87.0 obtuvieron los siguientes resultados:
+
 
 | Comprobación | Tiempo | Resultado |
 | --- | ---: | --- |
@@ -2668,15 +3060,24 @@ Redocly CLI 2.87.0 obtuvieron los siguientes resultados:
 | MS05 | 107 ms | Válido |
 | Contrato consolidado | 75 ms | Válido |
 
+
 Se comprobó adicionalmente la ausencia de nombres
 superiores duplicados en los archivos de componentes.
 
-**Uso de IA:**
 
-Utilicé ChatGPT (GPT-6.2) como apoyo para:
-- Revisar decisiones de representación del contrato.
+### Resultados obtenidos
 
-**Evidencias:**
+
+Catálogo de 187 componentes reutilizables incorporado
+al contrato OpenAPI del SGRA, con validación estructural
+satisfactoria y publicación en el repositorio principal.
+
+
+### Evidencias
+
+
+- **Issue:** [#48](https://github.com/Yukisan-uwo/PFC-SGRA/issues/48).
+
 
 - **Commit:** [`27be5a0`](https://github.com/Yukisan-uwo/PFC-SGRA/commit/27be5a0).
 - **Issue:** [#48](https://github.com/Yukisan-uwo/PFC-SGRA/issues/48).
@@ -2691,17 +3092,28 @@ Utilicé ChatGPT (GPT-6.2) como apoyo para:
   - `api/README.md`
   - `docs/secciones/e2/openapi-diseno.tex`
 
-**Resultado:**
 
-Catálogo de 187 componentes reutilizables incorporado
-al contrato OpenAPI del SGRA, con validación estructural
-satisfactoria y publicación en el repositorio principal.
+### Asistencia de IA
+
+
+Utilicé ChatGPT (GPT-6.2) como apoyo para:
+- Revisar decisiones de representación del contrato.
+
+
+### Tiempo dedicado
+
+
+1 hora y 30 min.
+
 
 ## 5 de diciembre de 2026 — Actualización de las vistas C4 de E2 (issue #102)
 
+
 **Integrante participante:** Bryan Lombeida.
 
+
 ### Actividades realizadas
+
 
 - Revisé los diagramas editables de contexto y contenedores de E2 y completé la parte que faltaba para cerrar el issue: las figuras de los niveles 1 y 2 todavía no estaban incorporadas al informe.
 - Exporté ambas vistas a PDF con el mismo procedimiento utilizado para los componentes y las guardé en `docs/figuras/E2/`.
@@ -2709,31 +3121,43 @@ satisfactoria y publicación en el repositorio principal.
 - Añadí «Actualización de contenedores para E2» con la transición al API Gateway, los cinco microservicios y sus bases privadas, además de la comunicación propuesta con REST y RabbitMQ.
 - Actualicé el apartado de consistencia del nivel 3 para que las vistas de componentes remitan a las nuevas figuras de E2, conservando las de E1 como antecedente.
 
+
 ### Problemas y comportamientos observados
+
 
 El issue #102 se había avanzado con las vistas de componentes, pero el informe seguía mostrando el contexto y los contenedores de E1. Faltaba explicar la actualización de ambos niveles y enlazar las nuevas figuras con el resto de la arquitectura.
 
+
 ### Resultados obtenidos
+
 
 - Los tres niveles C4 cuentan con figura y explicación propia: contexto, contenedores y componentes.
 - Las vistas de E2 mantienen nombres, límites y relaciones coherentes con la descomposición, la propiedad de datos y los mecanismos de comunicación.
 - Verifiqué la compilación con pdfLaTeX y Biber en un directorio temporal: 157 páginas, sin referencias sin resolver. `git diff --check` no reportó errores.
 
+
 ### Evidencias
+
 
 - **Issue:** [#102 — Diagramas C4 y actualización de la arquitectura](https://github.com/Yukisan-uwo/PFC-SGRA/issues/102).
 - **Documentación:** [Arquitectura](docs/secciones/08-arquitectura.tex).
 - **Figuras:** [contexto](docs/figuras/E2/c4-e2-nivel-1-contexto.pdf) y [contenedores](docs/figuras/E2/c4-e2-nivel-2-contenedores.pdf) de E2.
 
+
 ### Tiempo dedicado
+
 
 15 minutos.
 
+
 ## 5 de diciembre de 2026 — Análisis del levantamiento docente (issue #95)
+
 
 **Integrante participante:** Bryan Lombeida.
 
+
 ### Actividades realizadas
+
 
 - Redacté el apartado «Levantamiento actual con docentes» siguiendo la estructura del apartado estudiantil: metodología, proceso actual, trazabilidad de hallazgos, expectativas y limitaciones.
 - Adapté el tratamiento a dos entrevistas cualitativas. En lugar de porcentajes y gráficos, incluí una matriz que relaciona cada hallazgo con sus requisitos y con las responsabilidades de MS01, MS02, MS04 y MS05.
@@ -2741,91 +3165,107 @@ El issue #102 se había avanzado con las vistas de componentes, pero el informe 
 - Distinguí los tiempos de 20–30 minutos y 45 minutos o más declarados por D01 como coordinación manual, no como rendimiento del SGRA. Traté la disponibilidad ampliada, los recordatorios y el acceso desde varios dispositivos como propuestas, sin modificar los requisitos vigentes.
 - Unifiqué la modalidad de D02 como virtual en el análisis consolidado y en la guía de entrevista.
 
+
 ### Problemas y comportamientos observados
+
 
 El apartado docente seguía con el marcador pendiente, aunque los instrumentos y registros ya estaban en el informe. El análisis consolidado mantenía la modalidad de D02 como «por confirmar», en contraste con su ficha. El cierre del issue exige verificar el consentimiento y el acta firmada o audio autorizado de al menos una entrevista.
 
+
 ### Resultados obtenidos
+
 
 - El levantamiento docente cuenta con hallazgos analizados y vinculados con los requisitos y la descomposición en microservicios.
 - Las limitaciones del registro automático de D02 y el carácter exploratorio de la muestra quedaron documentados.
 - Verifiqué la compilación con pdfLaTeX y Biber en un directorio temporal: 160 páginas, sin referencias sin resolver. `git diff --check` no reportó errores.
 
+
 ### Evidencias
+
 
 - **Issue:** [#95 — Entrevistas a docentes y restricciones del dominio](https://github.com/Yukisan-uwo/PFC-SGRA/issues/95).
 - **Documentación:** [Levantamiento con docentes](docs/secciones/e2/contexto-docentes.tex) y [registros de entrevistas](docs/secciones/e2-levantamiento.tex).
 - **Respaldo:** [análisis consolidado](evidencias/levantamiento/E2/docentes/analisis-resultados.md) y [guía de entrevista](evidencias/levantamiento/E2/docentes/guia-entrevista.md).
 
+
 ### Tiempo dedicado
+
 
 15 minutos.
 
+
 ## 5 de diciembre de 2026 — Especificación de operaciones REST por dominio (issue #49)
+
 
 **Integrante participante:** Bryan Lombeida.
 
+
 ### Actividades realizadas
+
 
 - Derivé las operaciones REST de los requisitos RF01–RF15 y de las responsabilidades de los cinco microservicios. Reutilicé los esquemas, parámetros y respuestas existentes y añadí los esquemas necesarios para las nuevas consultas y operaciones.
 - Separé las rutas externas, previstas para el API Gateway, de las consultas y coordinaciones internas entre servicios. Los comandos de reserva y los eventos que generan avisos permanecen en RabbitMQ.
 - Distinguí la aceptación de una solicitud y su programación inicial de la petición de cambio de horario, la confirmación docente, la respuesta del estudiante y el retiro individual. Conservé los métodos y las rutas de las cuatro operaciones ya especificadas y ajusté la respuesta paginada de solicitudes de reprogramación a la propiedad `content`.
 - Regeneré el contrato externo y documenté la distribución de operaciones, la trazabilidad, las rutas representativas y los resultados de validación en el apartado «Operaciones REST de los dominios».
 
+
 ### Problemas y comportamientos observados
+
 
 Los componentes de OpenAPI ya existían, pero faltaban las rutas que los vinculaban con los requisitos. También era necesario distinguir una operación registrada de su resultado final: una programación presencial puede quedar pendiente de espacio y un HTTP 202 para respaldo o restauración indica que se aceptó el trabajo, no que haya terminado.
 
+
 ### Resultados obtenidos
+
 
 - Incorporé 85 operaciones planificadas: 64 externas y 21 internas. El inventario acumulado reúne 91, incluidas cuatro operaciones planificadas previas de Refuerzos y dos implementadas de la prueba de concepto.
 - Validé las fuentes modulares y los contratos consolidados con Redocly CLI 2.87.0. La revisión de referencias, parámetros de ruta, ejemplos y trazabilidad contractual no reportó errores. No se ejecutaron pruebas funcionales de las operaciones planificadas.
 - Verifiqué la compilación del informe con pdfLaTeX y Biber en un directorio temporal: 174 páginas, sin referencias sin resolver. `git diff --check` pasó.
 
+
 ### Evidencias
+
 
 - **Issue:** [#49 — Especificar las operaciones REST derivadas de los dominios](https://github.com/Yukisan-uwo/PFC-SGRA/issues/49).
 - **Documentación:** [Operaciones REST de los dominios](docs/secciones/e2/openapi-dominios.tex).
 - **Contratos:** [fuente externa](api/openapi-root.yaml), [consolidado externo](api/openapi.yaml) y [fuente interna](api/internal/openapi.yaml).
 
+
 ### Tiempo dedicado
+
 
 1 hora y media.
 
-### 2026-12-05 — L01.4: Actualización del contexto y levantamiento de información
 
-- **Responsable:** Belinda Betzabeth Toaquiza Zambrano.
-- **Rol:** Responsable de documentación.
-- **Tiempo dedicado:** 40 min.
-- **Issue:** [#97](https://github.com/Yukisan-uwo/PFC-SGRA/issues/97).
+## 5 de diciembre de 2026 — L01.4: Actualización del contexto y levantamiento de información
 
-**Trabajo realizado:**
 
-Actualicé los apartados del informe relacionados con
-el contexto, la metodología del levantamiento y la
-procedencia de los requisitos del SGRA.
+**Integrante participante:** TOAQUIZA ZAMBRANO BELINDA BETZABETH.
 
-Diferencié el levantamiento histórico de junio de 2025
-del realizado durante diciembre de 2026, conservando
-los antecedentes del proyecto y sus referencias.
 
-Integré la metodología del levantamiento actual,
-considerando la encuesta aplicada a catorce estudiantes
-y las dos entrevistas realizadas a docentes.
+### Actividades realizadas
 
-Actualicé el análisis estudiantil para relacionar los
-hallazgos con las decisiones de validación de requisitos
-documentadas por el responsable de calidad.
 
-Organicé el anexo del levantamiento actual, incorporando
-el inventario de instrumentos, respuestas anonimizadas,
-resultados descriptivos y capturas de Microsoft Forms.
+- Actualicé los apartados del informe relacionados con el contexto, la metodología del levantamiento y la procedencia de los requisitos del SGRA.
 
-Establecí referencias cruzadas entre el contexto,
-los resultados del levantamiento, la validación de
-requisitos y los anexos de evidencias.
 
-**Decisiones tomadas:**
+- Diferencié el levantamiento histórico de junio de 2025 del realizado durante diciembre de 2026, conservando los antecedentes del proyecto y sus referencias.
+
+
+- Integré la metodología del levantamiento actual, considerando la encuesta aplicada a catorce estudiantes y las dos entrevistas realizadas a docentes.
+
+
+- Actualicé el análisis estudiantil para relacionar los hallazgos con las decisiones de validación de requisitos documentadas por el responsable de calidad.
+
+
+- Organicé el anexo del levantamiento actual, incorporando el inventario de instrumentos, respuestas anonimizadas, resultados descriptivos y capturas de Microsoft Forms.
+
+
+- Establecí referencias cruzadas entre el contexto, los resultados del levantamiento, la validación de requisitos y los anexos de evidencias.
+
+
+### Decisiones y acuerdos
+
 
 - Mantener diferenciadas las evidencias históricas
   y actuales.
@@ -2841,21 +3281,38 @@ requisitos y los anexos de evidencias.
   integración definitiva de los hallazgos docentes
   y las autorizaciones correspondientes.
 
-**Descripción de solución y recuperación:**
+
+### Solución y recuperación
+
 
 Durante la publicación se presentó inicialmente
 un error de conectividad con GitHub al intentar
 establecer una conexión HTTPS.
 
+
 Una vez recuperada la conexión, se continuó con
 la actualización documental.
 
-**Uso de IA:**
 
-Utilicé ChatGPT (GPT-6.2) como apoyo para identificar referencias
-pendientes.
+### Resultados obtenidos
 
-**Evidencias:**
+
+Integración documental del levantamiento actual
+publicada en el repositorio principal, con
+diferenciación temporal de las evidencias y
+referencias a la validación de requisitos.
+
+
+Queda pendiente la comprobación definitiva de
+las contribuciones docentes y sus autorizaciones
+para proceder al cierre de L01.4.
+
+
+### Evidencias
+
+
+- **Issue:** [#97](https://github.com/Yukisan-uwo/PFC-SGRA/issues/97).
+
 
 - **Commit:** [`39f60c7`](https://github.com/Yukisan-uwo/PFC-SGRA/commit/39f60c7b9a7d275c5645b7ef90475725a1ad49e6).
 - **Issue:** [#97](https://github.com/Yukisan-uwo/PFC-SGRA/issues/97).
@@ -2867,32 +3324,34 @@ pendientes.
   - `docs/secciones/18-evidencias.tex`
   - `docs/main.pdf`
 
-**Resultado:**
 
-Integración documental del levantamiento actual
-publicada en el repositorio principal, con
-diferenciación temporal de las evidencias y
-referencias a la validación de requisitos.
+### Asistencia de IA
 
-Queda pendiente la comprobación definitiva de
-las contribuciones docentes y sus autorizaciones
-para proceder al cierre de L01.4.
 
-### 2026-12-05 — R10.1: Matriz de trazabilidad RF–servicio–operación
+Utilicé ChatGPT (GPT-6.2) como apoyo para identificar referencias
+pendientes.
 
-- **Responsable:** Belinda Betzabeth Toaquiza Zambrano.
-- **Rol:** Responsable de documentación.
-- **Tiempo dedicado:** 1 hora y 30 min.
-- **Issue:** [#68](https://github.com/Yukisan-uwo/PFC-SGRA/issues/68).
 
-**Trabajo realizado:**
+### Tiempo dedicado
 
-Se revisaron las operaciones REST y los contratos de
-mensajería incorporados por el responsable de arquitectura,
-contrastándolos con los requisitos funcionales actualizados
-y los componentes reutilizables de OpenAPI.
 
-Se elaboró la matriz de trazabilidad, relacionando:
+40 min.
+
+
+## 5 de diciembre de 2026 — R10.1: Matriz de trazabilidad RF–servicio–operación
+
+
+**Integrante participante:** TOAQUIZA ZAMBRANO BELINDA BETZABETH.
+
+
+### Actividades realizadas
+
+
+- Se revisaron las operaciones REST y los contratos de mensajería incorporados por el responsable de arquitectura, contrastándolos con los requisitos funcionales actualizados y los componentes reutilizables de OpenAPI.
+
+
+- Se elaboró la matriz de trazabilidad, relacionando:
+
 
 - 21 identificadores de requisitos funcionales,
   incluyendo el desglose de RF13.
@@ -2901,47 +3360,86 @@ Se elaboró la matriz de trazabilidad, relacionando:
 - 21 operaciones REST internas.
 - Dos comandos y seis eventos asíncronos.
 
-Se diferenciaron los servicios responsables de los
-colaboradores, así como las operaciones planificadas,
-implementadas y respaldadas por evidencias de ejecución.
 
-También se conservaron las relaciones con los requisitos
-históricos y las modificaciones derivadas del levantamiento
-actual mediante referencias cruzadas.
+- Se diferenciaron los servicios responsables de los colaboradores, así como las operaciones planificadas, implementadas y respaldadas por evidencias de ejecución.
 
-**Problemas identificados:**
+
+- También se conservaron las relaciones con los requisitos históricos y las modificaciones derivadas del levantamiento actual mediante referencias cruzadas.
+
+
+### Decisiones y acuerdos
+
+
+- Utilizar solicitudReservaId en las operaciones
+  que gestionan el ciclo de vida de una solicitud.
+- Mantener reservaId como identificador de la
+  reserva efectiva.
+- Separar las operaciones REST externas e internas
+  dentro de la matriz.
+- Diferenciar cobertura documental de implementación.
+- Mantener RF13 como requisito agrupador.
+- Reservar la verificación integral de cobertura
+  para el issue #69.
+
+
+### Problemas y comportamientos observados
+
 
 Las operaciones REST de gestión de reservas utilizaban
 reservaId como parámetro de ruta, incluso cuando la
 solicitud todavía no disponía de una reserva efectiva.
 
+
 Esta inconsistencia impedía identificar correctamente
 una solicitud pendiente durante su asignación, rechazo,
 consulta o cancelación.
 
-**Descripción de solución y recuperación:**
+
+### Solución y recuperación
+
 
 Se armonizaron cinco rutas externas y una interna
 del microservicio de Espacios, utilizando
 solicitudReservaId como identificador estable de la
 solicitud durante su ciclo de vida.
 
+
 Se conservaron los operationId existentes, el estado
 CONFIRMADA y el identificador reservaId para representar
 la reserva efectiva.
 
+
 Se actualizaron los parámetros, referencias, descripciones
 y contratos consolidados correspondientes.
+
 
 Adicionalmente, se corrigió la asociación de la operación
 consultarIntentosEnvio con RF14, diferenciándola de las
 funcionalidades administrativas de configuración SMTP
 correspondientes a RF13.5.
 
-**Validaciones:**
+
+### Resultados obtenidos
+
+
+Matriz de trazabilidad completada y contratos REST
+armonizados, manteniendo un total de 202 componentes
+reutilizables, 91 operaciones REST y ocho mensajes
+asíncronos.
+
+
+Quedan pendientes la consolidación definitiva del
+contrato y la documentación de endpoints representativos
+(#105), así como la verificación integral de cobertura
+(#69).
+
+
+### Validaciones
+
 
 Según los resultados obtenidos mediante las herramientas
 de validación:
+
 
 - Validación de los contratos OpenAPI externos e internos
   mediante Redocly CLI 2.87.0.
@@ -2956,29 +3454,17 @@ de validación:
 - Compilación del informe LaTeX con 181 páginas,
   sin citas ni referencias indefinidas.
 
+
 Estas comprobaciones corresponden a la consistencia
 documental y contractual, no a la ejecución de las
 funcionalidades todavía planificadas.
 
-**Decisiones tomadas:**
 
-- Utilizar solicitudReservaId en las operaciones
-  que gestionan el ciclo de vida de una solicitud.
-- Mantener reservaId como identificador de la
-  reserva efectiva.
-- Separar las operaciones REST externas e internas
-  dentro de la matriz.
-- Diferenciar cobertura documental de implementación.
-- Mantener RF13 como requisito agrupador.
-- Reservar la verificación integral de cobertura
-  para el issue #69.
+### Evidencias
 
-**Uso de herramientas de apoyo:**
 
-Se utilizó ChatGPT (GPT-6.2) para orientar la revisión
-de inconsistencias y estructurar las actividades.
+- **Issue:** [#68](https://github.com/Yukisan-uwo/PFC-SGRA/issues/68).
 
-**Evidencias:**
 
 - **Commit:** [`49db3a4`](https://github.com/Yukisan-uwo/PFC-SGRA/commit/49db3a455f696107c20895f79eda6bb2e0a54edf).
 - **Issue:** [#68](https://github.com/Yukisan-uwo/PFC-SGRA/issues/68) — Cerrado.
@@ -2993,23 +3479,28 @@ de inconsistencias y estructurar las actividades.
   - `api/README.md`
   - `docs/main.pdf`
 
-**Resultado:**
 
-Matriz de trazabilidad completada y contratos REST
-armonizados, manteniendo un total de 202 componentes
-reutilizables, 91 operaciones REST y ocho mensajes
-asíncronos.
+### Asistencia de IA
 
-Quedan pendientes la consolidación definitiva del
-contrato y la documentación de endpoints representativos
-(#105), así como la verificación integral de cobertura
-(#69).
+
+Se utilizó ChatGPT (GPT-6.2) para orientar la revisión
+de inconsistencias y estructurar las actividades.
+
+
+### Tiempo dedicado
+
+
+1 hora y 30 min.
+
 
 ## 5 de diciembre de 2026 — Recorrido funcional y persistencia de MS01 y MS05 (issue #77)
 
+
 **Integrante participante:** Bryan Lombeida.
 
+
 ### Actividades realizadas
+
 
 - Implementé el recorrido individual con MS01 y MS05 como procesos Spring Boot independientes, comunicación REST y bases PostgreSQL privadas.
 - Añadí en MS05 las consultas internas de períodos, matrículas y contexto académico sobre un adaptador sintético del SGA. Las consultas dejan una traza en `db_integracion`.
@@ -3017,13 +3508,18 @@ contrato y la documentación de endpoints representativos
 - Separé los JWT del Gateway y del enlace MS01 → MS05 con claves independientes. Añadí migraciones Flyway, configuración del perfil `poc` y datasources por servicio.
 - Persistí la solicitud y su evento `SolicitudRegistrada` en una misma transacción local. El evento queda pendiente en `outbox_refuerzos`.
 
+
 ### Problemas y comportamientos observados
+
 
 El esqueleto existente solo ofrecía la consulta histórica de asignaturas. El nuevo recorrido conservó esa consulta y añadió persistencia y controles de acceso para las solicitudes. En la revisión final, las respuestas de error omitían el campo obligatorio `type` y los dos GET de solicitudes podían devolver HTTP `503` sin declararlo en OpenAPI. Corregí ambos desajustes y regeneré el contrato consolidado.
 
+
 El daemon de Docker devolvió `permission denied`. Validé la configuración de Compose y ejecuté el recorrido con los JAR y un clúster PostgreSQL 17.7 aislado.
 
+
 ### Resultados obtenidos
+
 
 - El alta válida devolvió HTTP `201`, con estado `PENDIENTE` y el docente obtenido de la validación académica. La consulta devolvió `200` incluso después de reiniciar ambos servicios.
 - La matrícula inválida, la falta de docente y el motivo inválido devolvieron `422`. La caída de MS05 devolvió `503` sin generar un alta ni un evento. Un fallo inducido en Outbox también revirtió el alta.
@@ -3031,21 +3527,29 @@ El daemon de Docker devolvió `permission denied`. Validé la configuración de 
 - Las conexiones cruzadas de `refuerzos_user` a `db_integracion` y de `integracion_user` a `db_refuerzos` fueron rechazadas. Verifiqué el contenido de EVT01 y su correlación con las consultas reales de MS05.
 - Pasaron las cinco pruebas Maven, la validación de OpenAPI con Redocly CLI 2.87.0 y `git diff --check`.
 
+
 ### Evidencias
+
 
 - **Issue:** [#77 — Implementar el recorrido funcional y la persistencia de los microservicios](https://github.com/Yukisan-uwo/PFC-SGRA/issues/77).
 - **Procedimiento:** [Revisión final del recorrido MS01–MS05](evidencias/E2/recorrido-ms01-ms05/README.md).
 - **Salida observada:** [Maven, HTTP y SQL](evidencias/E2/recorrido-ms01-ms05/salida.txt).
 
+
 ### Tiempo dedicado
+
 
 3 horas.
 
+
 ## 5 de diciembre de 2026 — Integración del recorrido funcional (issue #78)
+
 
 **Integrante participante:** Khriz Coronel.
 
+
 ### Actividades realizadas
+
 
 - Elaboración del ADR-004.
 - Incorporación de las rutas de solicitudes al Gateway.
@@ -3061,7 +3565,9 @@ El daemon de Docker devolvió `permission denied`. Validé la configuración de 
 - Actualización de los aportes individuales,
   declaración de IA y registro de cambios.
 
+
 ### Resultados obtenidos
+
 
 - Cuatro contenedores saludables.
 - Registro de solicitudes mediante HTTP 201.
@@ -3082,27 +3588,37 @@ El daemon de Docker devolvió `permission denied`. Validé la configuración de 
   recorrido funcional, configuración de credenciales,
   persistencia y validación del contrato OpenAPI.
 
+
 La publicación de eventos mediante RabbitMQ continúa
 fuera del recorrido comprobado.
 
+
 ### Evidencias
+
 
 - ADR-004.
 - Capturas 20 a 31 de evidencias/E2/gateway/.
 - Documentación de la prueba de concepto en LaTeX.
 - Issues #75, #78, #79, #80, #85, #104, #118 y #121.
 
+
 ### Tiempo dedicado
+
 
 5 horas.
 
+
 ## 5 de diciembre de 2026 — Configuración final de Docker Compose y persistencia (issue #62)
+
 
 **Integrante participante:** Mario Zambrano.
 
+
 **Rol:** Responsable de Calidad.
 
+
 ### Actividades realizadas
+
 
 - Incorporé RabbitMQ 4.4.1 a la configuración de Docker Compose, considerando la decisión arquitectónica adoptada para la comunicación asíncrona.
 - Configuré una red interna de mensajería y un volumen persistente para el broker.
@@ -3114,15 +3630,21 @@ fuera del recorrido comprobado.
 - Eliminé los datos temporales utilizados durante las pruebas.
 - Actualicé el README, el apartado de contenerización y el anexo de evidencias del informe LaTeX.
 
+
 ### Problemas y comportamientos observados
+
 
 La configuración anterior de Docker Compose no incorporaba todavía el broker de mensajería contemplado en la arquitectura de E2. Además, la documentación describía una composición anterior de los contenedores.
 
+
 ### Solución y recuperación
+
 
 Se incorporó RabbitMQ como componente de infraestructura, separando su comunicación mediante una red privada y estableciendo un volumen persistente. Se actualizaron los apartados documentales para mantener consistencia con la configuración ejecutada.
 
+
 ### Resultados obtenidos
+
 
 - Cinco contenedores en estado `healthy`.
 - Tres redes configuradas y verificadas.
@@ -3135,9 +3657,12 @@ Se incorporó RabbitMQ como componente de infraestructura, separando su comunica
 - Ocho capturas de evidencia recopiladas.
 - Diez variables de entorno configuradas y archivo `.env` excluido del control de versiones.
 
+
 La publicación y el consumo de eventos mediante RabbitMQ permanecen fuera del alcance funcional comprobado en estas pruebas.
 
+
 ### Evidencias
+
 
 - **Issue:** [#62](https://github.com/Yukisan-uwo/PFC-SGRA/issues/62).
 - **Capturas:** [Verificación de infraestructura](evidencias/E2/ejecucion/).
@@ -3147,15 +3672,21 @@ La publicación y el consumo de eventos mediante RabbitMQ permanecen fuera del a
 - `docs/secciones/e2-contenerizacion.tex`
 - `docs/secciones/e2/evidencias-ejecucion.tex`
 
+
 ### Tiempo dedicado
+
 
 3 horas.
 
+
 ## 5 de diciembre de 2026 — Verificación de healthchecks y dependencias de arranque (issue #107)
+
 
 **Integrante participante:** Mario Zambrano.
 
+
 ### Actividades realizadas
+
 
 - Revisé la correspondencia entre las variables de entorno y Docker Compose.
 - Reutilicé las comprobaciones de protección de credenciales realizadas en la issue #62.
@@ -3163,7 +3694,9 @@ La publicación y el consumo de eventos mediante RabbitMQ permanecen fuera del a
 - Comprobé el funcionamiento de los healthchecks.
 - Actualicé el informe y el anexo de evidencias.
 
+
 ### Resultados obtenidos
+
 
 - Diez variables de entorno configuradas.
 - Archivo `.env` excluido del control de versiones.
@@ -3171,22 +3704,30 @@ La publicación y el consumo de eventos mediante RabbitMQ permanecen fuera del a
 - Cinco contenedores saludables.
 - Arranque independiente de RabbitMQ comprobado.
 
+
 ### Evidencias
+
 
 - Issue #107.
 - Commit previo: `da683c7`.
 - `evidencias/E2/ejecucion/08-verificacion-variables-entorno.png`
 - `evidencias/E2/ejecucion/09-dependencias-arranque.png`
 
+
 ### Tiempo dedicado
+
 
 10 minutos.
 
+
 ## 5 de diciembre de 2026 — Verificación de Dockerfiles multi-stage (issue #61)
+
 
 **Integrante participante:** Mario Zambrano.
 
+
 ### Actividades realizadas
+
 
 - Revisé los Dockerfiles de los dos microservicios funcionales y del API Gateway.
 - Realicé la construcción de las tres imágenes sin utilizar la caché de Docker.
@@ -3195,7 +3736,9 @@ La publicación y el consumo de eventos mediante RabbitMQ permanecen fuera del a
 - Documenté el estado de los microservicios planificados.
 - Actualicé el informe LaTeX, el README y las evidencias.
 
+
 ### Resultados obtenidos
+
 
 - Tres imágenes construidas correctamente.
 - Código de salida 0.
@@ -3203,23 +3746,32 @@ La publicación y el consumo de eventos mediante RabbitMQ permanecen fuera del a
 - Seis Dockerfiles disponibles, de los cuales tres corresponden a componentes funcionales y tres a plantillas.
 - Dos nuevas capturas incorporadas al informe.
 
+
 Las plantillas de los microservicios planificados quedan pendientes de construcción hasta disponer de su implementación.
 
+
 ### Evidencias
+
 
 - Issue #61.
 - `evidencias/E2/ejecucion/10-construccion-imagenes.png`
 - `evidencias/E2/ejecucion/11-verificacion-imagenes.png`
 
+
 ### Tiempo dedicado
+
 
 17 minutos.
 
+
 ## 5 de diciembre de 2026 — Verificación de resiliencia del recorrido funcional (issue #65)
+
 
 **Integrante participante:** Mario Zambrano.
 
+
 ### Actividades realizadas
+
 
 - Verifiqué el acceso autenticado mediante el API Gateway.
 - Comprobé el rechazo de solicitudes sin token.
@@ -3228,7 +3780,9 @@ Las plantillas de los microservicios planificados quedan pendientes de construcc
 - Restablecí el servicio académico sin reiniciar los demás componentes.
 - Actualicé el apartado de resiliencia y las evidencias del informe.
 
+
 ### Resultados obtenidos
+
 
 - Consulta autenticada: HTTP 200.
 - Consulta sin token: HTTP 401.
@@ -3237,26 +3791,36 @@ Las plantillas de los microservicios planificados quedan pendientes de construcc
 - Servicio académico recuperado: HTTP 200.
 - Cinco contenedores saludables al finalizar.
 
+
 Se comprobó la recuperación de la comunicación sin reiniciar el servicio de refuerzos ni el API Gateway.
+
 
 Los mecanismos de Circuit Breaker y reintentos automáticos permanecen como propuestas de arquitectura.
 
+
 ### Evidencias
+
 
 - Issue #65.
 - `evidencias/E2/ejecucion/12-verificacion-autenticacion.png`
 - `evidencias/E2/ejecucion/13-indisponibilidad-servicio-academico.png`
 - `evidencias/E2/ejecucion/14-recuperacion-servicio-academico.png`
 
+
 ### Tiempo dedicado
+
 
 16 minutos.
 
+
 ## 5 de diciembre de 2026 — Validación independiente de OpenAPI (issue #106)
+
 
 **Integrante participante:** Mario Zambrano.
 
+
 ### Actividades realizadas
+
 
 - Validé los contratos OpenAPI modular, interno y consolidado mediante Redocly CLI 2.87.0.
 - Contrasté las nueve operaciones implementadas con las respuestas reales de la prueba de concepto.
@@ -3266,19 +3830,27 @@ Los mecanismos de Circuit Breaker y reintentos automáticos permanecen como prop
 - Actualicé el inventario de operaciones de `api/README.md`.
 - Incorporé los resultados y las evidencias al informe LaTeX.
 
+
 ### Problemas identificados
+
 
 Durante la primera consulta de asignaturas se obtuvo HTTP 403 de manera inesperada. También se identificó que el README del contrato conservaba el inventario anterior de operaciones implementadas.
 
+
 ### Solución y recuperación
+
 
 Recreé los contenedores utilizando las imágenes actualizadas, comprobé la comunicación directa entre los servicios y repetí las consultas con un nuevo JWT.
 
+
 Los resultados posteriores fueron satisfactorios. El HTTP 403 inicial no volvió a reproducirse y su causa definitiva no fue determinada.
+
 
 Actualicé el inventario documental sin modificar los archivos YAML ni el código fuente.
 
+
 ### Resultados obtenidos
+
 
 - Tres contratos OpenAPI válidos y sin errores.
 - Seis operaciones externas verificadas.
@@ -3287,9 +3859,12 @@ Actualicé el inventario documental sin modificar los archivos YAML ni el códig
 - 91 operaciones documentadas: nueve implementadas y 82 planificadas.
 - Siete nuevas capturas de evidencia.
 
+
 La concordancia se comprobó sobre los escenarios ejecutados y mediante la revisión de las estructuras de respuesta observadas.
 
+
 ### Evidencias
+
 
 - Issue #106.
 - `evidencias/E2/ejecucion/`, capturas 15 a 21.
@@ -3297,15 +3872,21 @@ La concordancia se comprobó sobre los escenarios ejecutados y mediante la revis
 - `docs/secciones/e2/openapi-validacion.tex`
 - `docs/secciones/e2/evidencias-ejecucion.tex`
 
+
 ### Tiempo dedicado
+
 
 1 hora.
 
+
 ## 5 de diciembre de 2026 — Verificación independiente desde un clon limpio (issue #109)
+
 
 **Integrante participante:** Mario Zambrano.
 
+
 ### Actividades realizadas
+
 
 - Cloné nuevamente el repositorio para comprobar su reproducibilidad.
 - Verifiqué la revisión 2aefb5e y la ausencia de cambios locales.
@@ -3317,7 +3898,9 @@ La concordancia se comprobó sobre los escenarios ejecutados y mediante la revis
 - Verifiqué la conservación de los datos después del reinicio.
 - Documenté los resultados e incorporé las evidencias al informe.
 
+
 ### Resultados obtenidos
+
 
 - Diez variables de entorno generadas correctamente.
 - Cinco contenedores saludables.
@@ -3330,13 +3913,18 @@ La concordancia se comprobó sobre los escenarios ejecutados y mediante la revis
 - Persistencia de la solicitud y del evento Outbox comprobada.
 - Ocho nuevas capturas de evidencia.
 
+
 ### Problemas identificados
+
 
 No se identificaron obstáculos que impidieran reproducir el recorrido funcional siguiendo el README.
 
+
 La prueba se realizó en el mismo equipo anfitrión, utilizando un entorno Docker independiente, sin garantizar la ausencia de capas de construcción previamente almacenadas.
 
+
 ### Evidencias
+
 
 - Issue #109.
 - Revisión verificada: 2aefb5e.
@@ -3344,18 +3932,23 @@ La prueba se realizó en el mismo equipo anfitrión, utilizando un entorno Docke
 - `evidencias/E2/ejecucion/`, capturas 22 a 29.
 - `docs/secciones/e2/poc-verificacion.tex`
 
+
 ### Tiempo dedicado
+
 
 1 hora.
 
 
+
+
 ## 5 de diciembre de 2026 — Consolidación del contrato OpenAPI y endpoints representativos (issue #105)
 
-**Integrante participante:** Belinda Betzabeth Toaquiza Zambrano.
 
-**Rol:** Responsable de documentación.
+**Integrante participante:** TOAQUIZA ZAMBRANO BELINDA BETZABETH.
+
 
 ### Actividades realizadas
+
 
 - Revisión e integración de las operaciones REST y los
   componentes reutilizables del contrato OpenAPI.
@@ -3379,38 +3972,9 @@ La prueba se realizó en el mismo equipo anfitrión, utilizando un entorno Docke
 - Regeneración del contrato consolidado y del PDF
   acumulativo del informe.
 
-### Problemas identificados
 
-La matriz de trazabilidad conservaba el inventario
-anterior de dos operaciones implementadas, mientras
-que el recorrido funcional actualizado incorpora
-nueve operaciones externas e internas.
+### Decisiones y acuerdos
 
-También se identificaron ejemplos incompletos en
-las operaciones seleccionadas y referencias
-documentales correspondientes a etapas anteriores
-de la integración del contrato.
-
-### Descripción de solución y recuperación
-
-Se actualizaron los conteos globales y los estados
-individuales de las operaciones de la matriz,
-considerando las evidencias de implementación
-y validación aportadas por los responsables
-de desarrollo y calidad.
-
-Se reutilizaron los componentes existentes y se
-completaron los ejemplos necesarios para explicar
-los tres endpoints representativos, manteniendo
-concordancia entre OpenAPI y el informe.
-
-Se diferenció la persistencia del evento
-SolicitudRegistrada mediante Transactional Outbox
-de su publicación, consumo y posterior envío de
-notificaciones, funcionalidades que todavía no
-forman parte del recorrido comprobado.
-
-### Decisiones tomadas
 
 - Seleccionar tres operaciones pertenecientes al
   recorrido funcional implementado: autenticación,
@@ -3426,7 +3990,47 @@ forman parte del recorrido comprobado.
 - Mantener la verificación integral de cobertura
   como actividad correspondiente al issue #69.
 
+
+### Problemas y comportamientos observados
+
+
+La matriz de trazabilidad conservaba el inventario
+anterior de dos operaciones implementadas, mientras
+que el recorrido funcional actualizado incorpora
+nueve operaciones externas e internas.
+
+
+También se identificaron ejemplos incompletos en
+las operaciones seleccionadas y referencias
+documentales correspondientes a etapas anteriores
+de la integración del contrato.
+
+
+### Solución y recuperación
+
+
+Se actualizaron los conteos globales y los estados
+individuales de las operaciones de la matriz,
+considerando las evidencias de implementación
+y validación aportadas por los responsables
+de desarrollo y calidad.
+
+
+Se reutilizaron los componentes existentes y se
+completaron los ejemplos necesarios para explicar
+los tres endpoints representativos, manteniendo
+concordancia entre OpenAPI y el informe.
+
+
+Se diferenció la persistencia del evento
+SolicitudRegistrada mediante Transactional Outbox
+de su publicación, consumo y posterior envío de
+notificaciones, funcionalidades que todavía no
+forman parte del recorrido comprobado.
+
+
 ### Resultados obtenidos
+
 
 - 91 operaciones REST documentadas.
 - 70 operaciones externas y 21 internas.
@@ -3440,8 +4044,10 @@ forman parte del recorrido comprobado.
 - Tres endpoints representativos explicados
   en el informe.
 
+
 Mediante las herramientas de validación se reportaron
 los siguientes resultados:
+
 
 - Seis comandos de Redocly CLI 2.87.0 ejecutados
   satisfactoriamente.
@@ -3453,15 +4059,25 @@ los siguientes resultados:
 - Compilación del informe de 222 páginas, sin citas
   ni referencias indefinidas.
 
+
 Las comprobaciones estructurales no acreditan
 la ejecución de las operaciones planificadas.
 
-### Herramientas de apoyo
 
-Se utilizó ChatGPT (GPT-6.2) para identificar inconsistencias
-documentales.
+### Estado de las actividades
+
+
+Consolidación del contrato y documentación de los
+tres endpoints representativos completadas.
+
+
+El cierre definitivo del issue queda sujeto a
+la revisión integral de cobertura correspondiente
+al #69.
+
 
 ### Evidencias
+
 
 - **Issue:** [#105](https://github.com/Yukisan-uwo/PFC-SGRA/issues/105).
 - **Commit:** [`4e5012d`](https://github.com/Yukisan-uwo/PFC-SGRA/commit/4e5012d3553b982c866e473c5aceb5caaab88be4).
@@ -3477,27 +4093,30 @@ documentales.
 - `docs/secciones/e2-openapi.tex`
 - `docs/main.pdf`
 
-### Estado de la actividad
 
-Consolidación del contrato y documentación de los
-tres endpoints representativos completadas.
+### Asistencia de IA
 
-El cierre definitivo del issue queda sujeto a
-la revisión integral de cobertura correspondiente
-al #69.
+
+Se utilizó ChatGPT (GPT-6.2) para identificar inconsistencias
+documentales.
+
 
 ### Tiempo dedicado
+
 
 1 hora.
 
 
+
+
 ## 5 de diciembre de 2026 — Verificación final de cobertura, consolidación del API y actualización de anexos (issues #69, #105 y #119)
 
-**Integrante participante:** Belinda Betzabeth Toaquiza Zambrano.
 
-**Rol:** Responsable de documentación.
+**Integrante participante:** TOAQUIZA ZAMBRANO BELINDA BETZABETH.
+
 
 ### Actividades realizadas
+
 
 - Revisión bidireccional de la matriz de trazabilidad
   entre requisitos funcionales, microservicios,
@@ -3523,56 +4142,9 @@ al #69.
   entre contexto, requisitos y anexos.
 - Regeneración del informe acumulativo.
 
-### Problemas identificados
 
-Durante la verificación de cobertura se identificó
-que el flujo de reprogramación de RF08 no distinguía
-suficientemente entre una reserva efectiva y una
-solicitud de reserva todavía pendiente.
+### Decisiones y acuerdos
 
-También se identificó que las operaciones de consulta
-no representaban explícitamente la confirmación
-pendiente del horario vigente exigida por RF15.
-
-En la revisión documental se encontró una sección
-redundante en los anexos, así como instrumentos y
-evidencias del levantamiento actual que todavía
-no estaban incorporados explícitamente al informe.
-
-### Descripción de solución y recuperación
-
-Para RF08 se precisó el uso de CMD01 y CMD02,
-diferenciando la revalidación de una reserva
-efectiva de la invalidación y sustitución de
-una solicitud pendiente.
-
-La solución conserva los identificadores de solicitud
-de reserva y las versiones de programación para
-evitar que resultados obsoletos afecten al horario
-vigente.
-
-Para RF15 se incorporaron los campos
-participacionPropia y confirmacionPendiente
-en el modelo DetalleSolicitudRefuerzo.
-
-Se mantuvo la separación entre las respuestas
-individuales, la confirmación general del horario
-y la disponibilidad de espacio físico.
-
-Estos ajustes corresponden al diseño de las
-funcionalidades planificadas y no modifican
-el código de la prueba de concepto.
-
-Respecto a los anexos, se eliminó la sección
-redundante y se reorganizaron las evidencias
-en cuatro apartados.
-
-Se incorporó el cuestionario aplicado a los
-estudiantes, los registros de las entrevistas
-docentes, las referencias a sus respaldos
-y las evidencias de validación disponibles.
-
-### Decisiones tomadas
 
 - Conservar los requisitos funcionales vigentes.
 - Reutilizar los comandos, eventos y modelos
@@ -3586,7 +4158,70 @@ y las evidencias de validación disponibles.
 - Evitar duplicaciones de gráficos, instrumentos
   y archivos de evidencia.
 
+
+### Problemas y comportamientos observados
+
+
+Durante la verificación de cobertura se identificó
+que el flujo de reprogramación de RF08 no distinguía
+suficientemente entre una reserva efectiva y una
+solicitud de reserva todavía pendiente.
+
+
+También se identificó que las operaciones de consulta
+no representaban explícitamente la confirmación
+pendiente del horario vigente exigida por RF15.
+
+
+En la revisión documental se encontró una sección
+redundante en los anexos, así como instrumentos y
+evidencias del levantamiento actual que todavía
+no estaban incorporados explícitamente al informe.
+
+
+### Solución y recuperación
+
+
+Para RF08 se precisó el uso de CMD01 y CMD02,
+diferenciando la revalidación de una reserva
+efectiva de la invalidación y sustitución de
+una solicitud pendiente.
+
+
+La solución conserva los identificadores de solicitud
+de reserva y las versiones de programación para
+evitar que resultados obsoletos afecten al horario
+vigente.
+
+
+Para RF15 se incorporaron los campos
+participacionPropia y confirmacionPendiente
+en el modelo DetalleSolicitudRefuerzo.
+
+
+Se mantuvo la separación entre las respuestas
+individuales, la confirmación general del horario
+y la disponibilidad de espacio físico.
+
+
+Estos ajustes corresponden al diseño de las
+funcionalidades planificadas y no modifican
+el código de la prueba de concepto.
+
+
+Respecto a los anexos, se eliminó la sección
+redundante y se reorganizaron las evidencias
+en cuatro apartados.
+
+
+Se incorporó el cuestionario aplicado a los
+estudiantes, los registros de las entrevistas
+docentes, las referencias a sus respaldos
+y las evidencias de validación disponibles.
+
+
 ### Resultados obtenidos
+
 
 - 21 identificadores de requisitos, incluido
   RF13 como agrupador.
@@ -3610,10 +4245,13 @@ y las evidencias de validación disponibles.
 - Catorce respuestas estudiantiles anonimizadas.
 - Dos entrevistas docentes actuales documentadas.
 
+
 ### Validaciones
+
 
 Durante las comprobaciones asistidas del contrato
 se reportaron los siguientes resultados:
+
 
 - Seis comandos de Redocly CLI 2.87.0
   ejecutados satisfactoriamente.
@@ -3628,11 +4266,14 @@ se reportaron los siguientes resultados:
 - Compilación del informe mediante pdfLaTeX
   y Biber.
 
+
 Las comprobaciones semánticas y estructurales
 no constituyen nuevas pruebas funcionales
 de los flujos planificados.
 
+
 ### Limitaciones y seguimiento
+
 
 Se mantienen como aspectos pendientes la
 confirmación de la cobertura real del SGA,
@@ -3640,21 +4281,28 @@ la zona horaria institucional, la ejecución
 de respaldos y restauraciones, y la ampliación
 de la autenticación entre servicios.
 
+
 Las precisiones de diseño de RF08 y RF15
 deben mantenerse coordinadas con los responsables
 de arquitectura, desarrollo y calidad.
+
 
 Asimismo, queda por confirmar la disponibilidad
 de los respaldos de consentimiento correspondientes
 al levantamiento docente y el alcance autorizado
 de difusión de los archivos originales.
 
-### Herramientas de apoyo
 
-Se utilizó ChatGPT (GPT-6.2) para identificar
-inconsistencias.
+### Estado de las actividades
+
+
+- #69: cerrado.
+- #105: cerrado.
+- #119: en proceso de integración final.
+
 
 ### Evidencias
+
 
 - **Issue cerrado:** [#69](https://github.com/Yukisan-uwo/PFC-SGRA/issues/69).
 - **Issue cerrado:** [#105](https://github.com/Yukisan-uwo/PFC-SGRA/issues/105).
@@ -3676,21 +4324,28 @@ inconsistencias.
 - `docs/secciones/e2/validacion-requisitos.tex`
 - `docs/main.pdf`
 
-### Estado de las actividades
 
-- #69: cerrado.
-- #105: cerrado.
-- #119: en proceso de integración final.
+### Asistencia de IA
+
+
+Se utilizó ChatGPT (GPT-6.2) para identificar
+inconsistencias.
+
 
 ### Tiempo dedicado
 
+
 1 hora.
+
 
 ## 5 de diciembre de 2026 — Correcciones finales de desarrollo (issues #75, #104 y #121)
 
+
 **Integrante participante:** Khriz Coronel.
 
+
 ### Actividades realizadas
+
 
 - Actualicé el ADR-004 conforme al alcance implementado y las pruebas independientes.
 - Identifiqué y corregí el tratamiento de solicitudes de autenticación inválidas.
@@ -3700,7 +4355,9 @@ inconsistencias.
 - Actualicé los códigos de error y regeneré el contrato OpenAPI.
 - Actualicé la documentación de seguridad y el registro de cambios.
 
+
 ### Resultados obtenidos
+
 
 - Cuatro escenarios de entrada inválida respondieron HTTP 400.
 - Las credenciales incorrectas conservaron HTTP 401.
@@ -3709,7 +4366,9 @@ inconsistencias.
 - Consulta sin token: HTTP 401.
 - Validación satisfactoria de los tres contratos OpenAPI.
 
+
 ### Problemas identificados y resueltos
+
 
 - Variable de RabbitMQ ausente en la configuración local.
 - Desactualización de las credenciales persistidas del broker.
@@ -3717,7 +4376,9 @@ inconsistencias.
 - Activación del límite de intentos de autenticación durante las pruebas.
 - Respuesta HTTP 504 transitoria, seguida de una consulta satisfactoria HTTP 200.
 
+
 ### Evidencias
+
 
 - `evidencias/E2/gateway/`, capturas 32 a 35.
 - `gateway/src/main/java/com/sgra/gateway/AuthController.java`.
@@ -3725,15 +4386,21 @@ inconsistencias.
 - `api/paths/identidad.yaml`.
 - `docs/adr/ADR-004-mecanismos-comunicacion.md`.
 
+
 ### Tiempo dedicado
+
 
 1 hora.
 
+
 ## 5 de diciembre de 2026 — Revisión final de coherencia técnica de E2 (issues #76, #80 y #121)
+
 
 **Integrante participante:** Khriz Coronel.
 
+
 ### Actividades realizadas
+
 
 - Revisé la correspondencia entre el Gateway, el contrato OpenAPI, la arquitectura y la implementación de los microservicios.
 - Completé la distribución de las rutas externas implementadas y planificadas.
@@ -3744,7 +4411,9 @@ inconsistencias.
 - Comprobé nuevamente la autenticación y la validez de los contratos OpenAPI.
 - Actualicé la evidencia de visualización del contrato completo en Swagger.
 
+
 ### Resultados obtenidos
+
 
 - Concordancia documental de las seis operaciones externas y tres internas implementadas.
 - Identificación de las 82 operaciones que permanecen planificadas.
@@ -3752,13 +4421,18 @@ inconsistencias.
 - Cierre de la issue #76 mediante el commit e3217f7.
 - Actualización de las evidencias correspondientes a la revisión final.
 
+
 ### Observaciones y correcciones
+
 
 Se identificaron referencias documentales correspondientes a estados anteriores del proyecto y evidencias de OpenAPI que no representaban el contrato definitivo.
 
+
 Se actualizaron los apartados correspondientes sin ampliar el alcance funcional de E2 ni atribuir pruebas realizadas por otros integrantes.
 
+
 ### Evidencias
+
 
 - `docs/secciones/e2-gateway.tex`.
 - `docs/secciones/e2/poc-implementacion.tex`.
@@ -3767,23 +4441,29 @@ Se actualizaron los apartados correspondientes sin ampliar el alcance funcional 
 - `evidencias/E2/gateway/`, capturas 34, 35 y 36.
 - Commit `e3217f7`.
 
+
 ### Pendientes de coordinación
+
 
 - Grabación del video de presentación.
 - Verificación de acceso al video.
 - Integración y cierre grupal de las issues #80, #85 y #121.
 
+
 ### Tiempo dedicado
+
 
 20 minutos.
 
+
 ## 5 de diciembre de 2026 — Revisión documental, aportes individuales y declaración de IA
 
-**Integrante:** Belinda Betzabeth Toaquiza Zambrano.
 
-**Rol:** Responsable de documentación.
+**Integrante participante:** TOAQUIZA ZAMBRANO BELINDA BETZABETH.
+
 
 ### Actividades realizadas
+
 
 - Revisión general de la coherencia del repositorio
   respecto de la rúbrica y los criterios de aceptación
@@ -3804,30 +4484,38 @@ Se actualizaron los apartados correspondientes sin ampliar el alcance funcional 
 - Integración de los apartados actualizados en el
   informe acumulativo.
 
-### Problemas identificados
+
+### Problemas y comportamientos observados
+
 
 El resumen ejecutivo todavía describía principalmente
 la arquitectura y los resultados correspondientes
 a E1.
 
+
 El registro individual de cambios, los aportes de E2
 y la declaración de uso de IA permanecían pendientes
 de completar.
+
 
 También se identificaron inconsistencias documentales
 y evidencias pendientes correspondientes a otros
 responsables del proyecto.
 
-### Descripción de solución y recuperación
+
+### Solución y recuperación
+
 
 Se actualizó el resumen ejecutivo para representar
 la arquitectura de cinco microservicios, el contrato
 OpenAPI consolidado y el alcance funcional comprobado
 de la prueba de concepto.
 
+
 Se incorporaron las modificaciones relevantes
 respecto de E1, indicando su origen, justificación
 y relación con las decisiones arquitectónicas.
+
 
 Para los aportes individuales se consultó el historial
 de GitHub y se seleccionaron commits representativos
@@ -3835,12 +4523,15 @@ de las actividades de planificación, levantamiento,
 bibliografía, contratos OpenAPI, trazabilidad e
 integración documental.
 
+
 Se documentaron las herramientas de IA utilizadas,
 diferenciando la búsqueda bibliográfica, la revisión,
 la generación de contenido, la modificación directa
 de archivos y las comprobaciones asistidas.
 
+
 ### Resultados obtenidos
+
 
 - Resumen ejecutivo actualizado.
 - Nueve registros individuales de cambios respecto de E1.
@@ -3856,30 +4547,9 @@ de archivos y las comprobaciones asistidas.
 - Observaciones de coherencia identificadas para
   su atención mediante los issues #119 y #121.
 
-### Herramientas de apoyo
-
-Se utilizó ChatGPT (GPT-6.2) para identificar inconsistencias,
-organizar las observaciones y asistir en la redacción formalizada
-de los apartados documentales.
-
-### Evidencias
-
-- `docs/secciones/02-resumen.tex`
-- `docs/secciones/e2/cambios-belinda.tex`
-- `docs/secciones/e2/aportes-belinda.tex`
-- `docs/secciones/e2/ia-belinda.tex`
-- `docs/main.pdf`
-
-**Commits:**
-
-- [`970434b`](https://github.com/Yukisan-uwo/PFC-SGRA/commit/970434b1fc0cb9498bae1da778b843eca587014c):
-  Actualización del resumen ejecutivo y registro
-  de cambios respecto de E1.
-- [`fd89518`](https://github.com/Yukisan-uwo/PFC-SGRA/commit/fd89518a3b9e6a380391c03a6d90d3c8d6fc5d94):
-  Registro de aportes individuales y declaración
-  de uso de IA de Belinda en E2.
 
 ### Estado de las actividades
+
 
 - #80: contribución individual completada.
 - #85: declaración individual completada.
@@ -3888,15 +4558,50 @@ de los apartados documentales.
 - #121: observaciones identificadas y distribuidas
   según las responsabilidades del equipo.
 
+
+### Evidencias
+
+
+- `docs/secciones/02-resumen.tex`
+- `docs/secciones/e2/cambios-belinda.tex`
+- `docs/secciones/e2/aportes-belinda.tex`
+- `docs/secciones/e2/ia-belinda.tex`
+- `docs/main.pdf`
+
+
+**Commits:**
+
+
+- [`970434b`](https://github.com/Yukisan-uwo/PFC-SGRA/commit/970434b1fc0cb9498bae1da778b843eca587014c):
+  Actualización del resumen ejecutivo y registro
+  de cambios respecto de E1.
+- [`fd89518`](https://github.com/Yukisan-uwo/PFC-SGRA/commit/fd89518a3b9e6a380391c03a6d90d3c8d6fc5d94):
+  Registro de aportes individuales y declaración
+  de uso de IA de Belinda en E2.
+
+
+### Asistencia de IA
+
+
+Se utilizó ChatGPT (GPT-6.2) para identificar inconsistencias,
+organizar las observaciones y asistir en la redacción formalizada
+de los apartados documentales.
+
+
 ### Tiempo dedicado
+
 
 30 min.
 
+
 ## 5 de diciembre de 2026 — Revisión de riesgos, resiliencia y contenerización de E2
+
 
 **Integrante participante:** Mario Zambrano.
 
+
 ### Actividades realizadas
+
 
 - Revisé los cambios finales incorporados por el responsable de desarrollo.
 - Actualicé el análisis de los doce riesgos técnicos conforme a las evidencias obtenidas durante E2.
@@ -3906,19 +4611,27 @@ de los apartados documentales.
 - Actualicé el registro de cambios respecto de E1.
 - Comuniqué a los responsables de arquitectura y documentación las observaciones identificadas durante la revisión.
 
+
 ### Decisiones y acuerdos
+
 
 El equipo confirmó la aceptación del ADR-005, correspondiente a la estrategia de contenerización del SGRA.
 
+
 Se mantiene el alcance funcional de E2 con dos microservicios implementados, un API Gateway, PostgreSQL y RabbitMQ.
+
 
 ### Resultados
 
+
 Se armonizó la documentación con las comprobaciones de infraestructura, autenticación, persistencia, aislamiento de datos y recuperación ante fallos.
+
 
 Se conservaron los resultados iniciales como antecedentes y se identificaron las limitaciones de la prueba de concepto, sin atribuir funcionalidades que todavía no se encuentran implementadas.
 
+
 ### Archivos modificados
+
 
 - `docs/secciones/12-riesgos.tex`.
 - `docs/adr/ADR-005-contenerizacion.md`.
@@ -3926,7 +4639,9 @@ Se conservaron los resultados iniciales como antecedentes y se identificaron las
 - `docs/secciones/e2-resiliencia.tex`.
 - `docs/secciones/e2/cambios-mario.tex`.
 
+
 ### Issues relacionadas
+
 
 - #65: Resiliencia.
 - #72: Riesgos técnicos.
@@ -3934,15 +4649,21 @@ Se conservaron los resultados iniciales como antecedentes y se identificaron las
 - #120: Revisión final de calidad.
 - #121: Correcciones finales.
 
+
 ### Tiempo dedicado
+
 
 2 horas.
 
+
 ## 5 de diciembre de 2026 — Validación final de requisitos y levantamiento (issues #96 y #37)
+
 
 **Integrante participante:** Mario Zambrano.
 
+
 ### Actividades realizadas
+
 
 - Revisé los resultados de las 14 encuestas estudiantiles y las dos entrevistas docentes.
 - Contrasté las necesidades identificadas con los requisitos funcionales y no funcionales de E1.
@@ -3951,29 +4672,41 @@ Se conservaron los resultados iniciales como antecedentes y se identificaron las
 - Diferencié los requisitos comprobados mediante la prueba de concepto de aquellos que permanecen planificados.
 - Actualicé el apartado de validación de requisitos y compilé el informe LaTeX.
 
+
 ### Resultados obtenidos
+
 
 Se conservaron los quince requisitos funcionales, las seis obligaciones específicas de RF13 y los seis requisitos no funcionales.
 
+
 Se confirmó la incorporación de cinco propuestas estudiantiles mediante ajustes a los requisitos existentes, sin ampliar el alcance del proyecto.
+
 
 Las precisiones sobre reprogramación, reservas, participación individual y privacidad mantienen concordancia con los contratos y las decisiones arquitectónicas de E2.
 
+
 ### Archivos modificados
+
 
 - `docs/secciones/e2/validacion-requisitos.tex`.
 - `docs/main.pdf`.
 - `BITACORA.md`.
 
+
 ### Tiempo dedicado
+
 
 15 minutos.
 
+
 ## 5 de diciembre de 2026 — Verificación bibliográfica final de E2 (issue #112)
+
 
 **Integrante participante:** Mario Zambrano.
 
+
 ### Actividades realizadas
+
 
 - Comparé el archivo bibliográfico de E1 con la versión final de E2.
 - Comprobé las referencias generadas mediante Biber.
@@ -3982,7 +4715,9 @@ Las precisiones sobre reprogramación, reservas, participación individual y pri
 - Diferencié las publicaciones recientes de las fuentes históricas y normativas.
 - Actualicé el registro de verificación bibliográfica.
 
+
 ### Resultados obtenidos
+
 
 - 75 referencias compiladas.
 - 39 referencias nuevas incorporadas al informe.
@@ -3991,23 +4726,32 @@ Las precisiones sobre reprogramación, reservas, participación individual y pri
 - Cero identificadores duplicados.
 - Biber sin advertencias ni errores.
 
+
 Se comprobó el cumplimiento de los mínimos bibliográficos establecidos para E2.
 
+
 ### Evidencias
+
 
 - `evidencias/E2/bibliografia/verificacion-referencias.md`.
 - `evidencias/E2/bibliografia/01-verificacion-bibliografia-final.png`.
 - `docs/referencias/referencias.bib`.
 
+
 ### Tiempo dedicado
+
 
 20 minutos.
 
+
 ## 5 de diciembre de 2026 — Consolidación de aportes individuales y declaración de IA (issues #80 y #85)
+
 
 **Integrante participante:** Mario Zambrano.
 
+
 ### Actividades realizadas
+
 
 - Revisé mi historial de commits correspondientes a E2.
 - Diferencié las contribuciones del PFC de las actividades individuales complementarias.
@@ -4015,27 +4759,37 @@ Se comprobó el cumplimiento de los mínimos bibliográficos establecidos para E
 - Incorporé los enlaces a commits e issues relacionados.
 - Actualicé mi declaración individual de uso de inteligencia artificial, incluyendo su finalidad, alcance y procedimientos de verificación.
 
+
 ### Resultados obtenidos
+
 
 Se identificaron 27 commits correspondientes al PFC E2, distribuidos durante cuatro días de trabajo.
 Se seleccionaron 17 commits representativos para respaldar los aportes individuales registrados en el informe.
 Se completaron los apartados individuales correspondientes a las issues #80 y #85.
 
+
 ### Archivos modificados
+
 
 - `docs/secciones/e2/aportes-mario.tex`.
 - `docs/secciones/e2/ia-mario.tex`.
 - `docs/main.pdf`.
 
+
 ### Tiempo dedicado
+
 
 15 minutos.
 
+
 ## 5 de diciembre de 2026 — Consolidación de la contribución arquitectónica y cierre documental de E2 (issues #73, #80, #85, #88 y #121)
+
 
 **Integrante participante:** Bryan Lombeida.
 
+
 ### Actividades realizadas
+
 
 - Revisé la coherencia entre el README, los ADR-003, ADR-004 y ADR-005, las secciones de arquitectura, comunicación y CAP/PACELC, y el estado real de la prueba de concepto.
 - Actualicé la justificación de E2 para distinguir la arquitectura objetivo de cinco microservicios, la prueba de concepto implementada con MS01 y MS05 y las funcionalidades pendientes.
@@ -4049,7 +4803,9 @@ Se completaron los apartados individuales correspondientes a las issues #80 y #8
 - Simplifiqué la subsección de diseño y comprobación del análisis CAP/PACELC y el resumen del ADR-003 para evitar repeticiones y lenguaje excesivamente técnico.
 - Agregué el registro de la evidencia de diseño en el archivo de cambios individuales y en la lista de issues de los aportes.
 
+
 ### Resultados obtenidos
+
 
 - Coherencia documental entre la justificación, la arquitectura, la comunicación, el análisis CAP/PACELC y los ADR.
 - Corrección de referencias que describían como pendientes capacidades ya integradas y de textos que presentaban la prueba de concepto como una consulta limitada de asignaturas.
@@ -4059,20 +4815,27 @@ Se completaron los apartados individuales correspondientes a las issues #80 y #8
 - La justificación, el análisis CAP/PACELC y el resumen del ADR-003 son más claros y directos, sin cambiar el alcance ni las decisiones técnicas.
 - La bitácora relaciona las sesiones del 2 y 3 de diciembre con la descomposición en microservicios y con las evidencias conservadas.
 
+
 ### Observaciones y correcciones
+
 
 El ADR-003 se actualizó a Aceptado por confirmación del equipo; el ADR-004 conserva su estado Aceptado. No se modificó código Java, Docker Compose, la configuración de RabbitMQ, la persistencia ni el alcance funcional del SGRA.
 
+
 Las capturas de sesión corresponden a reuniones virtuales. Conservan los nombres de los participantes y la fecha del sistema, y no se recortaron ni alteraron. Si la rúbrica exigiera fotografías presenciales, habría que reemplazarlas; para el registro actual se documentan como evidencias de las sesiones virtuales.
 
+
 ### Verificación realizada
+
 
 - Compilación del informe con pdfLaTeX y Biber: tres pasadas sin errores.
 - Sin referencias indefinidas ni figuras faltantes; las tres imágenes se cargan correctamente.
 - Informe compilado de 243 páginas.
 - Conteos de OpenAPI comprobados: 6 implementadas y 64 planificadas en el contrato externo; 3 implementadas y 18 planificadas en el interno; 9 y 82 en total.
 
+
 ### Evidencias
+
 
 - `docs/secciones/07-justificacion.tex`.
 - `docs/secciones/08-arquitectura.tex`.
@@ -4084,6 +4847,7 @@ Las capturas de sesión corresponden a reuniones virtuales. Conservan los nombre
 - `evidencias/sesiones de diseño/E2/bosquejo-discusion.png`.
 - `evidencias/sesiones de diseño/E2/bosquejo-final.png`.
 - `evidencias/sesiones de diseño/E2/bosquejo-mano.png`.
+
 
 ### Tiempo dedicado
 
