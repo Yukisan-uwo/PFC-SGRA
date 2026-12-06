@@ -3965,3 +3965,31 @@ Se comprobó el cumplimiento de los mínimos bibliográficos establecidos para E
 ### Tiempo dedicado
 
 20 minutos.
+
+## 5 de diciembre de 2026 — Consolidación de aportes individuales y declaración de IA (issues #80 y #85)
+
+**Integrante participante:** Mario Zambrano.
+
+### Actividades realizadas
+
+- Revisé mi historial de commits correspondientes a E2.
+- Diferencié las contribuciones del PFC de las actividades individuales complementarias.
+- Consolidé los aportes realizados como responsable de calidad.
+- Incorporé los enlaces a commits e issues relacionados.
+- Actualicé mi declaración individual de uso de inteligencia artificial, incluyendo su finalidad, alcance y procedimientos de verificación.
+
+### Resultados obtenidos
+
+Se identificaron 27 commits correspondientes al PFC E2, distribuidos durante cuatro días de trabajo.
+Se seleccionaron 17 commits representativos para respaldar los aportes individuales registrados en el informe.
+Se completaron los apartados individuales correspondientes a las issues #80 y #85.
+
+### Archivos modificados
+
+- `docs/secciones/e2/aportes-mario.tex`.
+- `docs/secciones/e2/ia-mario.tex`.
+- `docs/main.pdf`.
+
+### Tiempo dedicado
+
+15 minutos.
