@@ -47,6 +47,12 @@ Se eliminó el PDF versionado únicamente del clon independiente y se ejecutó l
 
 La regeneración del documento se completó correctamente. Los desbordamientos identificados fueron comunicados a la responsable de documentación para su revisión.
 
+### Verificación posterior a las correcciones
+
+Tras las correcciones de maquetación incorporadas por Belinda en el commit 3db8848, se regeneró nuevamente el informe desde el clon independiente actualizado a la revisión fb743da.
+
+La comprobación realizada a las 20:58 del 5 de diciembre confirmó la generación de 250 páginas, sin desbordamientos, referencias indefinidas, errores de LaTeX ni advertencias de Biber en los registros examinados.
+
 ## 4. Validación de OpenAPI
 
 | Contrato | Tiempo de validación | Resultado |
@@ -136,7 +142,7 @@ Las cuatro contribuciones individuales contienen 56 enlaces a commits cuya autor
 | OBS-04 | 05/12/2026 | Pruebas de autenticación | Tratamiento de entradas inválidas de inicio de sesión | Alta | Khriz | Resuelta |
 | OBS-05 | 05/12/2026 | Revisión bibliográfica | Referencia registrada sin citar | Media | Mario | Resuelta |
 | OBS-06 | 05/12/2026 | Revisión de evidencias | Fotografías de diseño y bosquejo pendientes de incorporar | Alta | Bryan | Resuelta |
-| OBS-07 | 05/12/2026 | Compilación independiente | Desbordamientos horizontales y verticales en el PDF | Alta | Belinda | Pendiente de verificación |
+| OBS-07 | 05/12/2026 | Compilación independiente | Desbordamientos horizontales y verticales en el PDF | Alta | Belinda | Resuelta y verificada |
 | OBS-08 | 05/12/2026 | Revisión interna | Video de presentación pendiente de publicación | Alta | Khriz y Mario | Pendiente |
 
 ## 10. Verificación de condiciones de entrega
@@ -152,9 +158,9 @@ Las cuatro contribuciones individuales contienen 56 enlaces a commits cuya autor
 | Evidencias de diseño | Revisadas; sesiones virtuales |
 | Historial y aportes individuales | Comprobados |
 | Archivos sensibles y patrones de secretos | Revisados |
-| Presentación final del PDF | Pendiente |
+| Presentación final del PDF | Correcciones verificadas |
 | Accesibilidad del video | Pendiente |
-| PDF de una página para el SGA | Pendiente de verificación |
+| PDF de una página para el SGA | Entregado en el SGA |
 | Cumplimiento del plazo de entrega | Pendiente de cierre |
 
 ## 11. Evidencias de verificación
@@ -164,11 +170,14 @@ Las cuatro contribuciones individuales contienen 56 enlaces a commits cuya autor
 3. [Validación de OpenAPI](03-validacion-openapi-final.png).
 4. [Revisión de archivos sensibles](04-verificacion-archivos-sensibles.png).
 5. [Revisión de credenciales](05-verificacion-credenciales.png).
+6. [Verificación del PDF corregido](06-verificacion-pdf-corregido.png).
 
 ## 12. Resultado de la revisión
 
-La versión evaluada permite regenerar el informe acumulativo y validar los contratos OpenAPI desde un entorno independiente.
+Se comprobó la reproducibilidad del informe acumulativo, la validez de los contratos OpenAPI y la coherencia de los artefactos técnicos de E2.
 
-La revisión técnica y documental presenta resultados satisfactorios dentro del alcance implementado de E2.
+Las correcciones de maquetación fueron verificadas mediante una nueva compilación independiente de 250 páginas.
 
-La conformidad definitiva queda condicionada a la revisión de los desbordamientos del informe, la integración documental, la comprobación del video y las condiciones finales de entrega.
+La carátula correspondiente a E2 fue entregada en el SGA por el responsable de calidad.
+
+Queda pendiente la comprobación del video de presentación y la confirmación del cumplimiento del plazo de entrega.
