@@ -4061,7 +4061,7 @@ Se completaron los apartados individuales correspondientes a las issues #80 y #8
 
 ### Observaciones y correcciones
 
-El ADR-003 se actualizó a Aceptado por confirmación del equipo; el ADR-004 conserva su estado Aceptado y el ADR-005 continúa como Propuesto. No se modificó código Java, Docker Compose, la configuración de RabbitMQ, la persistencia ni el alcance funcional del SGRA.
+El ADR-003 se actualizó a Aceptado por confirmación del equipo; el ADR-004 conserva su estado Aceptado. No se modificó código Java, Docker Compose, la configuración de RabbitMQ, la persistencia ni el alcance funcional del SGRA.
 
 Las capturas de sesión corresponden a reuniones virtuales. Conservan los nombres de los participantes y la fecha del sistema, y no se recortaron ni alteraron. Si la rúbrica exigiera fotografías presenciales, habría que reemplazarlas; para el registro actual se documentan como evidencias de las sesiones virtuales.
 
