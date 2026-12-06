@@ -47,6 +47,11 @@
 }
 \hypersetup{colorlinks=true,linkcolor=black,citecolor=black,urlcolor=blue!55!black}
 \urlstyle{same}
+\newcommand{\literaltecnico}[1]{\texttt{\nolinkurl{#1}}}
+% Reserva espacio para números de subapartado como 17.6.10 en el índice.
+\makeatletter
+\renewcommand*{\l@subsubsection}{\@dottedtocline{3}{7.0em}{4.3em}}
+\makeatother
 \newcommand{\pendiente}[1]{{\color{red!65!black}\textbf{[Pendiente: #1]}}}
 
 % Datos compartidos por la portada del informe y la carátula del SGA.

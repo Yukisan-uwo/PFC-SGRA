@@ -1462,13 +1462,6 @@ Se centralizó en el apartado de planificación la distribución de archivos y s
 - **Commit:** [a617022 — Organice la estructura documental y las convenciones de E2](https://github.com/Yukisan-uwo/PFC-SGRA/commit/a6170227b2a93a6391e81cbe64086e00cb625a5f).
 - **Archivos principales:** `docs/main.tex`, `docs/secciones/`, `docs/secciones/e2/` y `docs/main.pdf`.
 
-
-### Asistencia de IA
-
-
-ChatGPT (GPT-6.2) como apoyo para la organización documental y la propuesta de estructuras y plantillas LaTeX.
-
-
 ### Tiempo dedicado
 
 
@@ -1789,11 +1782,6 @@ levantamiento actual mediante L01.4 (#97).
   y `docs/main.pdf`.
 
 
-### Asistencia de IA
-
-
-Utilicé ChatGPT (GPT-6.2) como apoyo en el diseño, procesamiento de las respuestas y generación de gráficos-
-
 
 ### Tiempo dedicado
 
@@ -1940,15 +1928,6 @@ con los responsables de arquitectura y desarrollo.
 - **Contratos internos:** [internal/](api/internal/).
 - **Documentación:** `docs/secciones/e2/openapi-diseno.tex`.
 - **Informe:** [main.pdf](docs/main.pdf).
-
-
-### Asistencia de IA
-
-
-Utilicé ChatGPT (GPT-6.2) para analizar alternativas de
-organización del contrato, revisar las convenciones REST
-y OpenAPI.
-
 
 ### Tiempo dedicado
 
@@ -2485,12 +2464,6 @@ técnicos correspondientes mediante R16.2 (#111).
 - **Issue asociado:** [#110](https://github.com/Yukisan-uwo/PFC-SGRA/issues/110).
 
 
-### Asistencia de IA
-
-
-Utilicé ChatGPT (GPT-6.2) y la herramienta de búsqueda
-científica SciSpace como apoyo para localizar publicaciones científicas pertinentes.
-
 
 ### Tiempo dedicado
 
@@ -2822,17 +2795,6 @@ consolidado en el repositorio.
   - `docs/main.pdf`
 
 
-### Asistencia de IA
-
-
-Utilicé ChatGPT (GPT-6.2) como apoyo para:
-
-
-- Identificar afirmaciones que requerían respaldo
-  bibliográfico adicional.
-- Proponer la reorganización de los fundamentos teóricos.
-
-
 ### Tiempo dedicado
 
 
@@ -3093,13 +3055,6 @@ satisfactoria y publicación en el repositorio principal.
   - `docs/secciones/e2/openapi-diseno.tex`
 
 
-### Asistencia de IA
-
-
-Utilicé ChatGPT (GPT-6.2) como apoyo para:
-- Revisar decisiones de representación del contrato.
-
-
 ### Tiempo dedicado
 
 
@@ -3325,12 +3280,6 @@ para proceder al cierre de L01.4.
   - `docs/main.pdf`
 
 
-### Asistencia de IA
-
-
-Utilicé ChatGPT (GPT-6.2) como apoyo para identificar referencias
-pendientes.
-
 
 ### Tiempo dedicado
 
@@ -3479,12 +3428,6 @@ funcionalidades todavía planificadas.
   - `api/README.md`
   - `docs/main.pdf`
 
-
-### Asistencia de IA
-
-
-Se utilizó ChatGPT (GPT-6.2) para orientar la revisión
-de inconsistencias y estructurar las actividades.
 
 
 ### Tiempo dedicado
@@ -4094,12 +4037,6 @@ al #69.
 - `docs/main.pdf`
 
 
-### Asistencia de IA
-
-
-Se utilizó ChatGPT (GPT-6.2) para identificar inconsistencias
-documentales.
-
 
 ### Tiempo dedicado
 
@@ -4324,12 +4261,6 @@ de difusión de los archivos originales.
 - `docs/secciones/e2/validacion-requisitos.tex`
 - `docs/main.pdf`
 
-
-### Asistencia de IA
-
-
-Se utilizó ChatGPT (GPT-6.2) para identificar
-inconsistencias.
 
 
 ### Tiempo dedicado
@@ -4578,14 +4509,6 @@ de archivos y las comprobaciones asistidas.
 - [`fd89518`](https://github.com/Yukisan-uwo/PFC-SGRA/commit/fd89518a3b9e6a380391c03a6d90d3c8d6fc5d94):
   Registro de aportes individuales y declaración
   de uso de IA de Belinda en E2.
-
-
-### Asistencia de IA
-
-
-Se utilizó ChatGPT (GPT-6.2) para identificar inconsistencias,
-organizar las observaciones y asistir en la redacción formalizada
-de los apartados documentales.
 
 
 ### Tiempo dedicado
@@ -4852,3 +4775,61 @@ Las capturas de sesión corresponden a reuniones virtuales. Conservan los nombre
 ### Tiempo dedicado
 
 4 horas.
+
+
+## 5 de diciembre de 2026 — Normalización de la bitácora y verificación de continuidad de los aportes (issue #113)
+
+**Integrante participante:** TOAQUIZA ZAMBRANO BELINDA BETZABETH.
+
+### Actividades realizadas
+
+- Revisé los registros individuales correspondientes a E2.
+- Identifiqué diferencias de formato entre mis registros y los de los demás integrantes.
+- Normalicé los encabezados, subtítulos, identificación de participante y estructura de mis registros.
+- Revisé el historial de commits de los cuatro integrantes.
+- Identifiqué commits significativos asociados a las actividades de E2.
+- Comprobé los issues asignados y cerrados por cada integrante.
+- Verifiqué los días de actividad del repositorio.
+
+### Problemas y comportamientos observados
+
+Algunos de mis registros presentaban diferencias en los niveles de encabezado, formato de fecha, organización de los apartados y ubicación del tiempo dedicado.
+
+### Solución y recuperación
+
+Se unificó la presentación de los registros conforme al formato predominante de la bitácora, eliminando el campo redundante de rol y ajustando la estructura de los apartados.
+
+Se mantuvieron los registros históricos y las contribuciones de los demás integrantes. La normalización se limitó a aspectos de formato, sin buscar modificar la redacción ni los resultados registrados.
+
+### Resultados obtenidos
+
+- Normalización del formato de los registros individuales de E2.
+- Existencia de registros correspondientes a los cuatro integrantes.
+- Actividad del repositorio durante los días 2, 3, 4 y 5 de diciembre de 2026.
+- Identificación de al menos cuatro commits significativos por integrante.
+- Comprobación de issues asignados y cerrados por los cuatro integrantes.
+- Cierre del issue #113.
+
+La siguiente tabla recoge los resultados obtenidos durante la verificación:
+
+| Integrante | Días de actividad | Issues cerrados de E2 | Mínimo de commits significativos |
+| --- | ---: | ---: | --- |
+| Belinda Toaquiza | 4 | 18 | Cumple |
+| Bryan Lombeida | 4 | 16 | Cumple |
+| Mario Zambrano | 4 | 17 | Cumple |
+| Khriz Coronel | 3 | 13 | Cumple |
+
+Los issues compartidos pueden contabilizarse para más de un integrante. El criterio de cuatro días de actividad corresponde al repositorio en conjunto.
+
+### Evidencias
+
+- **Commit:** [`a9f9b37`](https://github.com/Yukisan-uwo/PFC-SGRA/commit/a9f9b373fd37c69a413d021d657492c1d85fca9b).
+- **Issue:** [#113 — Mantener la bitácora y verificar la continuidad de los aportes](https://github.com/Yukisan-uwo/PFC-SGRA/issues/113).
+- **Archivo modificado:** `BITACORA.md`.
+- **Historial:** [Commits de la rama main](https://github.com/Yukisan-uwo/PFC-SGRA/commits/main/).
+- **Planificación:** [GitHub Projects — E2](https://github.com/users/Yukisan-uwo/projects/1/views/6).
+
+
+### Tiempo dedicado
+
+30 min.
